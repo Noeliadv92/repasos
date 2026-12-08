@@ -55,6 +55,12 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .goal{display:flex;gap:12px;align-items:center;background:#fff8dc;border:2px solid #f0d77c;border-radius:16px;padding:10px 14px;margin:0 0 16px;text-align:left}.goal.open{background:#e2f5ea;border-color:#9ad7b3}
 .goal .gtro{font-size:30px;flex:none}.goal .gtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.goal b{font-size:15px}.goal small{font-size:12.5px;color:var(--soft)}
 .gbar{display:block;height:10px;border-radius:9px;background:#f3e6b0;overflow:hidden}.gbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f2b705,#f59e0b)}.goal.open .gbar{background:#c7ebd5}.goal.open .gbar i{background:var(--ok)}
+.minib{width:100%;justify-content:flex-start;gap:14px;padding:12px 16px;margin:0 0 14px;border:2px solid #f0c14b;border-radius:18px;background:linear-gradient(180deg,#ffe48a,#ffd25a);color:#5c4200;text-align:left;box-shadow:0 5px 0 #d9a21f;transition:transform .08s,box-shadow .08s}
+.minib:active{transform:translateY(4px);box-shadow:0 1px 0 #d9a21f}.minib .mbi{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px}
+.minib>span:last-child{display:flex;flex-direction:column;gap:2px}.minib b{font-size:19px;font-weight:800}.minib small{font-size:13.5px;font-weight:500}
+.stepx{min-height:36px;margin-top:8px;padding:4px 12px;border-radius:12px;font-size:14px;gap:8px;background:#fff;border-color:#f0d77c}.stepx small{font-size:12px;color:var(--soft);font-weight:500}
+.stepx.go2{background:#ffd25a;border-color:#e3ad2b;color:#5c4200;font-weight:800;box-shadow:0 3px 0 #d9a21f}
+.mstars{font-size:40px;margin:0;letter-spacing:4px}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .modes button{--c:#2643b5;--bgc:#eef2ff;--sh:#c9d4f7;flex-direction:column;gap:4px;min-height:132px;padding:14px 8px 12px;line-height:1.2;border:2px solid var(--sh);border-radius:18px;background:var(--bgc);
   box-shadow:0 4px 0 var(--sh);transition:transform .08s,box-shadow .08s;text-align:center}
@@ -251,7 +257,7 @@ function progresoView(){
   const days=new Set(all.map(s=>dayKey(s.t)));
   let ok=0,ko=0;for(const p of Object.values(P)){ok+=p.ok||0;ko+=p.ko||0}
   const dom=Object.values(TD).reduce((s,t)=>s+core(t.preguntes).filter(q=>known(q.id)).length,0);
-  const modes={test:'Practicar',exam:'Examen',cards:'Targetes',fails:'El que més falle'};
+  const modes={test:'Practicar',exam:'Examen final',mini:'Mini-examen',cards:'Targetes',fails:'El que més falle'};
   let h=`<p class="crumb"><a href="#inicio">Inici</a> · El meu progrés</p><section class="card"><h2>El meu progrés</h2><div class="stats">
     <div><i>📅</i><b>${days.size}</b><span>dies estudiant</span></div>
     <div><i>✍️</i><b>${ok+ko}</b><span>respostes</span></div><div><i>🎯</i><b>${ok+ko?Math.round(100*ok/(ok+ko)):0} %</b><span>encerts</span></div><div><i>⭐</i><b>${dom}</b><span>dominades</span></div></div>
@@ -341,22 +347,30 @@ function temaView(){
   const what=pl.np?`Lliçó «${esc(pl.np.titol)}» i ${pl.qs.length} preguntes`:pl.left?`${pl.qs.length} preguntes: ${pl.nw} noves i ${pl.rv} de repàs`:`Repàs de ${pl.qs.length} preguntes. Ja pots fer l’examen!`;
   return `<p class="crumb"><a href="#inicio">Inici</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
   <button class="go" data-a="test"><span class="gi" aria-hidden="true">▶</span><span class="gt"><b>Practicar</b><small>${what}</small></span></button>
-  ${goalBar()}
+  ${miniPending()?miniBtn(miniPending(),1):''}${goalBar()}
   <div class="modes">
     <button class="m-res" data-a="resum"><span class="mi" aria-hidden="true">📖</span><b>Llegir el resum</b><small>Per a repassar la teoria</small></button>
-    <button class="m-exam" data-a="exam" ${np?'disabled':''}><span class="mi" aria-hidden="true">${np?'🔒':'📝'}</span><b>Examen</b><small>${np?lockMsg(np):Math.min(20,nq)+' preguntes, nota al final'}</small></button>
+    <button class="m-exam" data-a="exam" ${np?'disabled':''}><span class="mi" aria-hidden="true">${np?'🔒':'📝'}</span><b>Examen final</b><small>${np?lockMsg(np):Math.min(20,nq)+' preguntes, nota al final'}</small></button>
     <button class="m-fail" data-a="fails" ${nf&&!np?'':'disabled'}><span class="mi" aria-hidden="true">${np?'🔒':'🎯'}</span><b>El que més falle</b><small>${np?lockMsg(np):nf?Math.min(15,nf)+' preguntes per a afermar':'Res pendent'}</small></button>
   </div></section>
   <section class="card"><p class="lk">🗺️ El teu camí</p><div class="path">${pl.parts.map((p,i)=>{const l=core(d.preguntes.filter(q=>q.part===p.id)),done=pl.ldone(p)&&l.every(q=>P[q.id]),cur=p===pl.np;
-    return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${cur?'Ara et toca · ':pl.ldone(p)?'':'Lliçó pendent · '}${l.filter(q=>P[q.id]).length} de ${l.length} preguntes fetes</small><span class="mini"><i style="width:${Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span></span></div>`}).join('')}</div></section>
+    return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${cur?'Ara et toca · ':pl.ldone(p)?'':'Lliçó pendent · '}${l.filter(q=>P[q.id]).length} de ${l.length} preguntes fetes</small><span class="mini"><i style="width:${Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span>${partDone(p)?(miniBest(p.id)==null?`<button class="stepx go2" data-a="mini" data-p="${esc(p.id)}">⭐ Mini-examen</button>`:`<button class="stepx" data-a="mini" data-p="${esc(p.id)}" title="Repetir el mini-examen"><span>${stars(miniBest(p.id))||'🔁'}</span><small>Mini-examen: ${fmtN(miniBest(p.id))} · repetir</small></button>`):''}</span></div>`}).join('')}</div></section>
   ${weakCard(d)}
   <p class="msg" style="text-align:center">Contingut revisat el ${esc(fmtDate(d.revisat))}. Una pregunta està dominada quan l’encertes dues vegades seguides.</p>`}
+/* Mini-examen por parte: al acabar una parte (lección + todas sus preguntas), 5 preguntas de esa parte con nota y estrellas */
+const MINI_N=5;
+const partQs=pid=>core(TD[S.tema].preguntes.filter(q=>q.part===pid&&q.t!=='fitxa'));
+function partDone(p){return (!p.leccio?.length||!!P[lk(p.id)]?.done)&&partQs(p.id).length>0&&partQs(p.id).every(q=>P[q.id])}
+function miniBest(pid){const a=(SES[S.tema]||[]).filter(s=>s.m==='mini'&&s.part===pid&&s.n);return a.length?Math.max(...a.map(s=>Math.round(100*s.ok/s.n)/10)):null}
+const stars=n=>n>=9?'⭐⭐⭐':n>=7?'⭐⭐':n>=5?'⭐':'';
+function miniPending(){return TD[S.tema].parts.find(p=>partDone(p)&&miniBest(p.id)==null)||null}
+const miniBtn=(p,pri)=>`<button class="minib${pri?' big':''}" data-a="mini" data-p="${esc(p.id)}"><span class="mbi" aria-hidden="true">⭐</span><span><b>Mini-examen</b><small>«${esc(p.titol)}» · ${MINI_N} preguntes</small></span></button>`;
 /* Lo que falta para el examen se dice en tandas, no en preguntas (21 preguntas desaniman; «3 tandes» no) */
 function tandes(){const pl=plan(),pend=pl.parts.filter(p=>!pl.ldone(p)).length;return pl.left?Math.max(pend,Math.ceil(pl.left/NEW_MAX),1):0}
 const tTxt=t=>t===1?'1 tanda':t+' tandes';
 const lockMsg=()=>`Et ${tandes()===1?'queda':'queden'} ${tTxt(tandes())}`;
 function goalBar(){const pl=plan(),t=tandes(),done=pl.total-pl.left,pc=Math.round(100*done/pl.total);
-  return `<div class="goal${t?'':' open'}"><span class="gtro" aria-hidden="true">${t?'🏆':'🎉'}</span><span class="gtx"><b>${t?(t===1?'Última tanda i desbloqueges l’examen!':`Et queden ${tTxt(t)} per a l’examen`):'Examen desbloquejat!'}</b><span class="gbar"><i style="width:${pc}%"></i></span><small>${done} de ${pl.total} preguntes fetes</small></span></div>`}
+  return `<div class="goal${t?'':' open'}"><span class="gtro" aria-hidden="true">${t?'🏆':'🎉'}</span><span class="gtx"><b>${t?(t===1?'Última tanda i desbloqueges l’examen final!':`Et queden ${tTxt(t)} per a l’examen final`):'Examen final desbloquejat!'}</b><span class="gbar"><i style="width:${pc}%"></i></span><small>${done} de ${pl.total} preguntes fetes</small></span></div>`}
 function fmtDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${+m[3]}/${+m[2]}/${m[1]}`:''}
 
 /* «Concepto: explicación» o «concepto → explicación» se muestra como tarjeta con el concepto destacado */
@@ -380,7 +394,7 @@ function qView(){
   const R=S.run,q=R.qs[R.i],r=R.res[R.i],d=TD[S.tema],L=VF[d.lang]||VF.es;
   if(q.L)return lessonView();
   const card=R.mode==='cards'||q.t==='fitxa',nr=R.qs.filter(x=>!x.L).length,ri=R.qs.slice(0,R.i).filter(x=>!x.L).length;
-  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen',cards:'Targetes',fails:'El que més falle'}[R.mode]} · ${ri+1} de ${nr}</span><button class="ghost" data-a="quit">Eixir</button></div>
+  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen final',mini:'Mini-examen',cards:'Targetes',fails:'El que més falle'}[R.mode]} · ${ri+1} de ${nr}</span><button class="ghost" data-a="quit">Eixir</button></div>
   <article class="sheet" lang="${esc(d.lang)}">${figHtml(q)}<h2>${esc(q.q)}</h2>`;
   const show=r!=null;
   if(card){
@@ -430,12 +444,13 @@ document.addEventListener('submit',e=>{if(e.target.matches('[data-code]')){e.pre
 
 function endView(){
   const R=S.run,ix=R.qs.map((q,i)=>i).filter(i=>!R.qs[i].L),n=ix.length||1,ok=ix.filter(i=>R.okv[i]).length,lo=R.lok||0,ln=lo+(R.lko||0),nota=Math.round(100*(ok+0.5*lo)/(n+0.5*ln))/10;
-  if(!R.logged){R.logged=true;(SES[S.tema]??=[]).push({t:Date.now(),m:R.mode,ok,n,...(ln?{lo,ln}:{})});mark(S.tema)}
+  if(!R.logged){R.logged=true;(SES[S.tema]??=[]).push({t:Date.now(),m:R.mode,...(R.part?{part:R.part}:{}),ok,n,...(ln?{lo,ln}:{})});mark(S.tema)}
   const bad=ix.filter(i=>!R.okv[i]).map(i=>R.qs[i]);
   const say=nota>=9?'Te’l saps genial!':nota>=7?'Molt bé, ja quasi ho tens.':nota>=5?'Vas bé. Repassa les errades.':'Toca repassar un poc més. Tu pots!';
-  let h=`<article class="sheet" style="text-align:center"><p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bé${ln?` · lliçó: ${lo} de ${ln} (compten mig punt)`:''}</p>
-  ${R.mode==='test'?goalBar():''}<div class="acts" style="justify-content:center">${R.mode==='test'?'<button class="pri" data-a="more">▶ Continuar practicant</button>':''}${bad.length?`<button class="${R.mode==='test'?'':'pri'}" data-a="redo">Repetir les ${bad.length} errades</button>`:''}<button data-a="quit">Tornar al tema</button></div></article>`;
-  if(R.mode==='exam')h+=`<section class="card"><h2>Correcció de l’examen</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bé':'Malament'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;
+  const mp=R.mode==='mini'&&TD[S.tema].parts.find(p=>p.id===R.part),nx=R.mode==='test'&&miniPending();
+  let h=`<article class="sheet" style="text-align:center">${mp?`<p class="mstars" aria-label="Estreles">${stars(nota)||'💪'}</p><p class="msg">Mini-examen · ${esc(mp.titol)}</p>`:''}<p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bé${ln?` · lliçó: ${lo} de ${ln} (compten mig punt)`:''}</p>
+  ${nx?`<p class="hand">🎉 Has acabat «${esc(nx.titol)}»!</p>${miniBtn(nx,1)}`:''}${R.mode==='test'?goalBar():''}<div class="acts" style="justify-content:center">${R.mode==='test'?`<button class="${nx?'':'pri'}" data-a="more">▶ Continuar practicant</button>`:''}${bad.length?`<button class="${R.mode==='test'?'':'pri'}" data-a="redo">Repetir les ${bad.length} errades</button>`:''}<button data-a="quit">Tornar al tema</button></div></article>`;
+  if(R.mode==='exam'||R.mode==='mini')h+=`<section class="card"><h2>Correcció</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bé':'Malament'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;
   else if(bad.length)h+=`<section class="card"><h2>Per a repassar</h2>${bad.map(q=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${esc(q.q)}</b><p>${esc(answerText(q))}</p></div>`).join('')}</section>`;
   return h}
 
@@ -474,11 +489,11 @@ const pending=list=>list.filter(q=>!P[q.id]).length;
 const lk=pid=>'L:'+S.tema+':'+pid;
 function withLessons(qs,list){const d=TD[S.tema],out=[];qs.forEach((q,k)=>{const p=d.parts.find(x=>x.id===q.part);
   if(p?.leccio?.length&&(list.find(x=>x.part===q.part)===q||(k===0&&!P[lk(q.part)]?.done)))out.push({L:q.part});out.push(q)});return out}
-function start(mode,list){
+function start(mode,list,part){
   if(!list.length&&mode!=='test')return;
   const pl=mode==='test'?plan():null;
-  const qs=mode==='test'?[...(pl.np?[{L:pl.np.id}]:[]),...pl.qs]:mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,20));
-  S.run={mode,qs,i:0,res:[],okv:[],open:false,ord:qs.map(q=>q.t==='test'?shuffle(q.o.map((_,i)=>i)):null)};render();scrollTo({top:0})}
+  const qs=mode==='test'?[...(pl.np?[{L:pl.np.id}]:[]),...pl.qs]:mode==='cards'||mode==='fails'?shuffle(list):mode==='mini'?mixParts(shuffle(pick(list,MINI_N))):shuffle(pick(list,20));
+  S.run={mode,part,qs,i:0,res:[],okv:[],open:false,ord:qs.map(q=>q.t==='test'?shuffle(q.o.map((_,i)=>i)):null)};render();scrollTo({top:0})}
 function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.i]=r;const ok=isOk(q,r);R.okv[R.i]=ok;rec(q,ok);
   render();$('#next')?.focus()}
 
@@ -489,13 +504,13 @@ const RUN_KEY='repas-tanda';
 function saveRun(){try{const R=S.run;if(!R||!S.tema){localStorage.removeItem(RUN_KEY);return}
   let les=null;if(R.les){const p=TD[S.tema].parts.find(x=>x.id===R.les.part),ix=x=>x.intro?-1:p.leccio.indexOf(x);
     les={i:R.les.i,part:R.les.part,j:R.les.j,r:R.les.r,rq:!!R.les.rq,st:R.les.steps.map(ix),ag:[...R.les.again].map(ix),sn:[...(R.les.seen||[])].map(ix),ord:R.les.ord}}
-  localStorage.setItem(RUN_KEY,JSON.stringify({v:1,at:Date.now(),tema:S.tema,parts:[...S.parts],mode:R.mode,qs:R.qs.map(q=>q.L?{L:q.L}:q.id),i:R.i,res:R.res,okv:R.okv,open:!!R.open,ord:R.ord,lok:R.lok||0,lko:R.lko||0,logged:!!R.logged,les}))}catch(e){}}
+  localStorage.setItem(RUN_KEY,JSON.stringify({v:1,at:Date.now(),tema:S.tema,parts:[...S.parts],mode:R.mode,part:R.part,qs:R.qs.map(q=>q.L?{L:q.L}:q.id),i:R.i,res:R.res,okv:R.okv,open:!!R.open,ord:R.ord,lok:R.lok||0,lko:R.lko||0,logged:!!R.logged,les}))}catch(e){}}
 function loadRun(){try{const v=JSON.parse(localStorage.getItem(RUN_KEY)||'null');
   /* Dentro de Claude la recarga puede perder el #: entonces se vuelve al tema de la tanda */
   const hs=location.hash.replace(/^#/,'');if(!v||v.v!==1||Date.now()-v.at>6*36e5||(hs&&hs!=='inicio'&&hs!=='t-'+v.tema)||!TD[v.tema])return;
   if(location.hash!=='#t-'+v.tema)try{history.replaceState(null,'','#t-'+v.tema)}catch(e){}
   const d=TD[v.tema],byId=new Map(d.preguntes.map(q=>[q.id,q])),qs=v.qs.map(x=>typeof x==='string'?byId.get(x):x);if(qs.some(q=>!q))return;
-  const R={mode:v.mode,qs,i:v.i,res:v.res||[],okv:v.okv||[],open:v.open,ord:v.ord||qs.map(()=>null),lok:v.lok,lko:v.lko,logged:v.logged};
+  const R={mode:v.mode,part:v.part,qs,i:v.i,res:v.res||[],okv:v.okv||[],open:v.open,ord:v.ord||qs.map(()=>null),lok:v.lok,lko:v.lko,logged:v.logged};
   if(v.les){const p=d.parts.find(x=>x.id===v.les.part),g=k=>k===-1?{intro:1}:p?.leccio?.[k],st=(v.les.st||[]).map(g);
     if(p&&st.length&&st.every(Boolean))R.les={i:v.les.i,part:v.les.part,steps:st,j:Math.min(v.les.j,st.length-1),r:v.les.r,rq:v.les.rq,again:new Set((v.les.ag||[]).map(g)),seen:new Set((v.les.sn||[]).map(g)),ord:v.les.ord||{}}}
   S.tema=v.tema;S.parts=new Set(v.parts);S.view='tema';S.run=R}catch(e){}}
@@ -516,6 +531,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='practpart'){S.parts=new Set([b.dataset.p]);S.view='tema';start('test',pool())}
   else if(a==='exam'&&pending(pool()))return;
   else if(a==='test')start('test',[]);
+  else if(a==='mini'){S.run=null;start('mini',partQs(b.dataset.p),b.dataset.p)}
   else if(a==='more'){S.run=null;start('test',[])}
   else if(a==='exam')start('exam',pool().filter(q=>q.t!=='fitxa'));
   else if(a==='lpick')lAns(+b.dataset.i);

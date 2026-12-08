@@ -89,7 +89,13 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 - **La lección de cada parte** sale antes de su primera pregunta.
 - **Las preguntas de la lección cuentan medio punto:** en la nota de la tanda y en el % de aciertos de la parte. Solo cuenta el primer intento.
 
-### Examen y «Lo que más fallo»
+### Mini-examen por parte
+
+- Al **terminar una parte** del camino (lección hecha y todas sus preguntas contestadas) se desbloquea su **mini-examen**: 5 preguntas solo de esa parte, corregidas al momento, con nota y estrellas (⭐ 5, ⭐⭐ 7, ⭐⭐⭐ 9).
+- Sale como botón amarillo debajo de Practicar, en «El teu camí» y al acabar la tanda en la que se termina la parte («🎉 Has acabat…»). Se puede repetir; en el camino se ve la mejor nota.
+- Es un premio a mitad de camino: no hace falta para el examen final.
+
+### Examen final y «Lo que más fallo»
 
 - Están **bloqueados hasta haber contestado todas las preguntas en uso** del tema.
 - **Lo que falta se dice en tandas, nunca en preguntas** («Et queden 3 tandes», no «faltan 21»): desanima menos. Debajo de Practicar y al acabar cada tanda sale la barra 🏆 hacia el examen.
