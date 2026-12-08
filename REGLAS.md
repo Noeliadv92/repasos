@@ -1,7 +1,26 @@
 # Reglas de la web de repaso
 
-Decisiones tomadas con la familia. Son obligatorias para cualquier cambio y para cada tema nuevo.
-Si una regla cambia, se actualiza aquí en el mismo cambio.
+Decisiones tomadas con la familia. **Son obligatorias para cualquier cambio y para cada tema nuevo.**
+Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único documento de reglas del proyecto.
+
+**Índice:** 0. Lo esencial · 1. Objetivo · 2. Cómo funciona el repaso · 3. Contenido y preguntas · 4. Diseño · 5. Crear un tema nuevo · 6. Progreso y datos · 7. Publicar · 8. Estructura del proyecto · 9. Lo aprendido
+
+---
+
+## 0. Lo esencial (si solo lees esto)
+
+1. Cada tema se repasa **el día antes del examen del cole, en 1 hora como máximo**.
+2. **Examen inicial** (2 preguntas por parte) → **se practican solo las partes que falla** (lección + tanda) → **examen final** de 15, siempre abierto.
+3. **Tema sabido = 8 o más en el examen final.** Si no, practica las partes falladas y repite el final.
+4. **Unas 8 preguntas en uso por parte**, como máximo 5 partes y 45 preguntas por tema. Nunca la misma pregunta dos veces el mismo día.
+5. **«💡 Recorda»** con los ejemplos de la lección cuando una pregunta se ha fallado 3 veces.
+6. **Todo cálculo de ejemplo va paso a paso** (ejemplo resuelto `w`): operación arriba, cuenta en columna, pasos numerados, resultado en verde. Nunca una línea con flechas.
+7. Todo en **valenciano (AVL)**, colores claros, frases cortas, nivel de 9 años. Los datos, revisados y calculados.
+8. **El progreso no se pierde nunca:** no se cambian ids de preguntas ni la forma del progreso.
+9. Antes de publicar: `node tools/validar.js` sin errores y revisar las pantallas (`node tools/captures.js`).
+10. Se publica en **los dos sitios**: la app de Claude y `main` de GitHub (app del móvil).
+
+---
 
 ## 1. Objetivo
 
@@ -13,84 +32,11 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 - **Medidas reales (diciembre 2026):** unos 40 segundos por pregunta y unos 3 minutos por lección.
 - **Tiene que estar todo lo necesario para el examen**, sin preguntas de más ni repetidas.
 - **Los datos tienen que ser correctos.** Todo el contenido se revisa y cada resultado de mates se calcula.
-- **El progreso no se pierde nunca** (ver sección 5).
+- **El progreso no se pierde nunca** (sección 6).
 
-### Al crear un tema nuevo (fotos de apuntes)
+## 2. Cómo funciona el repaso
 
-El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
-- **Como máximo 5 partes.** Si los apuntes dan para más, se juntan partes.
-- **Unas 8 preguntas en uso por parte y 30-40 por tema** (nunca más de 45). Las demás que se escriban van a reserva.
-- **Lección de 3-4 pantallas y 2-3 preguntas de comprobación** por parte.
-- **Cada parte con al menos 4 preguntas en uso**: 2 salen en el examen inicial y el resto se practica.
-- **Cada lección con al menos una pantalla con ejemplos (`ex`)**: es lo que sale en «💡 Recorda» cuando una pregunta se falla 3 veces.
-- **Cada parte con títulos (`h`) en el resumen**: son los conceptos que salen en «Què has de repassar» al acabar el examen final.
-- **Preguntas `num` con unidades**: la unidad va en `u` («kg», «€»); la respuesta vale aunque la niña escriba texto o unidades detrás.
-- **Lo demás es automático en la app y vale para todos los temas** (sección 4): examen inicial de 2 preguntas por parte, práctica solo de las partes falladas, examen final de 15 siempre abierto con estadísticas, tema sabido con 8 o más, «Recorda» tras 3 fallos.
-- `node tools/validar.js` comprueba todo esto y avisa si un tema o una parte se pasa o se queda corto.
-- **Al publicar un tema nuevo**: en el artefacto de Claude y en `main` de GitHub (app del móvil), comprobando el progreso antes y después.
-
-## 2. Diseño
-
-### General
-
-- **Siempre colores claros**, nunca modo oscuro: el tema claro está forzado.
-- **Visual antes que texto.** Emojis o dibujos, tarjetas, barras y recuadros para los ejemplos.
-- **Nada de párrafos largos.**
-- **Idiomas:**
-  - **Todo en el mismo idioma: la interfaz está en valenciano (AVL)**, como los temas. Nunca mezclar castellano y valenciano en pantalla.
-  - El contenido va en el idioma de la asignatura: valenciano normativo (AVL), castellano o inglés.
-- **Todo lo visual es común a todas las asignaturas.** Se genera a partir de los datos, no a mano tema por tema.
-
-### Mates
-
-- Los gráficos, rectas, tablas y figuras de los apuntes se redibujan como SVG.
-- Los dibujos no llevan palabras que den la respuesta.
-
-### Resumen («Leer el resumen»)
-
-- **Arriba, los «Conceptos clave»:** etiquetas numeradas, una por cada título (`h`) de la parte.
-- **Cada concepto** lleva un título con un número en un círculo amarillo.
-- **Una idea por tarjeta.** Las líneas «Concepto: explicación» o «Concepto → explicación» salen con el concepto destacado.
-- **Los ejemplos con números** (=, →, ×, +) van en un recuadro amarillo.
-
-### Lección del principio de cada parte (tipo Duolingo)
-
-- **Pantalla inicial** 🎯 «En esta lección vas a aprender», con la lista de conceptos y cuántas preguntas tendrá.
-- **Pantallas cortas:** un emoji, un título, 1-2 frases y un recuadro con el ejemplo. Arriba pone «💡 Concepto N de M». Si ayuda, incluyen el dibujo del tema.
-- **Entre pantallas** hay 2-3 preguntas fáciles de «Comprueba si lo has entendido».
-- **Si falla una,** ve la respuesta y se le vuelve a preguntar al final de la lección.
-- **La primera vez es obligatoria.** Después se puede saltar.
-
-### Estadísticas
-
-- **Siempre lo positivo junto a lo negativo:** «Lo que mejor se te da 💪» (verde) va antes que «Lo que más te cuesta 🔎» (naranja).
-- **En «Mi progreso»:**
-  - Indicadores con icono: días estudiando, respuestas, % de aciertos y dominadas.
-  - Barras de preguntas por día de los últimos 14 días.
-  - Barras de % de aciertos por parte.
-  - Gráfico de notas de examen con ⭐ en la mejor.
-- **No hay racha de días seguidos.**
-- **«Acertada»** = acertada al menos una vez. **«Dominada»** = acertada dos veces seguidas.
-- **Una parte entra en las estadísticas** cuando tiene al menos 4 respuestas. **70 % o más de aciertos → «El que millor se te dona»; menos del 70 % → «El que més et costa».**
-
-## 3. Contenido y preguntas
-
-- **Nivel 9 años:** frases cortas, opciones claras y sin trampas.
-- **Solo lo que dicen los apuntes, ya corregido.** No se pregunta nada en lo que los expertos no se ponen de acuerdo.
-- **Errores en los apuntes o en las respuestas de la niña:** se corrigen y se avisa a la familia.
-- **Tipos de pregunta permitidos:**
-  - `test`: 3-4 opciones, que salen desordenadas.
-  - `vf`: verdadero o falso.
-  - `num`: para cálculos. Si escribe el número con texto o unidades detrás («150llapis», «150 kg»), vale si es el único número de la respuesta.
-- **Nunca preguntas de autoevaluación** («¿la sabías?»): tiene que demostrar que lo sabe. El validador rechaza el tipo `fitxa`.
-- **Cantidad:**
-  - Unas 8 preguntas en uso por parte (como mucho 10).
-  - 30-40 en uso por tema (como mucho 45), para que quepa en 1 hora.
-  - Ningún ejercicio repetido del mismo tipo más de 2-3 veces. Los cálculos largos (multiplicaciones de dos cifras, etc.) cansan mucho: 2-3 por tema como máximo.
-- **Cada concepto del resumen tiene al menos una pregunta** y aparece en la lección.
-- **Cada parte tiene su lección:** 3-5 pantallas y 2-3 preguntas de comprobación.
-
-## 4. Cómo funcionan los modos
+Todo esto es automático en la app y vale igual para todos los temas.
 
 ### Examen inicial
 
@@ -102,94 +48,201 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
 
 ### Practicar
 
-- **Es automático:** solo hay un botón grande, arriba del todo del tema: «▶ Examen inicial» si aún no lo ha hecho y «▶ Practicar» después. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle) y luego «El teu camí». No se eligen partes.
-- **Solo las partes que falló en el examen inicial**, por orden (`plan()` en index.html):
+- **Un solo botón grande**, arriba del todo del tema: «▶ Examen inicial» si aún no lo ha hecho y «▶ Practicar» después. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle) y luego «🗺️ El teu camí». No se eligen partes.
+- **Solo las partes que falló en el último examen** (inicial o final), por orden (`plan()` en index.html):
   - La tanda empieza por la **lección** de esa parte.
   - Luego **todas sus preguntas** (hasta 8), en su orden.
   - Entre ellas, **hasta 2 de las que ha fallado antes**, de cualquier parte.
 - **Las falladas vuelven en la tanda siguiente, el mismo día.** No hay repaso de días siguientes.
+- **Nunca preguntas repetidas el mismo día** en Practicar.
 - Cuando ha practicado todas las partes que fallaba, Practicar sigue disponible como repaso libre.
-- **Pruebas:** antes de publicar un cambio en Practicar, simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar: sin atascos, sin preguntas repetidas en una tanda, una tanda por parte y cabe en 1 hora.
-- Arriba del botón, **«🗺️ El teu camí»** enseña cada parte: hecha ✅, «Ara et toca» 👉 o lección pendiente, con cuántas preguntas lleva.
+- **«🗺️ El teu camí»** enseña cada parte: hecha ✅, «Ara et toca» 👉 o lección pendiente, con cuántas preguntas lleva.
 - Al acabar una tanda, **«▶ Continuar practicant»** prepara la siguiente.
-- **La lección de cada parte** sale antes de sus preguntas.
-- **Si una pregunta ya la ha fallado 3 veces o más**, antes de contestarla sale «💡 Recorda» con los ejemplos de la lección de su parte (sin la respuesta). En el examen final no sale.
+- **«💡 Recorda»:** si una pregunta ya la ha fallado 3 veces o más, antes de contestarla ve los ejemplos de la lección de su parte (sin la respuesta). En los exámenes no sale.
 - **Las preguntas de la lección cuentan medio punto:** en la nota de la tanda y en el % de aciertos de la parte. Solo cuenta el primer intento.
-
-### Mini-examen por parte
-
-- **Ya no está en el camino** (quitado el 8/12/2026 para que el repaso quepa en 1 hora). El código sigue en index.html pero no se enseña. Las notas de mini-exámenes ya hechos se conservan.
-
-### «Lo que más fallo» (El que més falle)
-
-- **Siempre disponible** en cuanto haya algún fallo: repasar errores nunca se bloquea. Si no hay nada que repasar, sale ✅ «Res pendent».
 
 ### Examen final
 
 - **Siempre abierto**: se puede hacer en cualquier momento. Lo normal es hacerlo después de practicar lo que falló en el examen inicial.
-- **Tema sabido = 8 o más en el examen final.** Sale «🎉 Tema sabut!» y queda así en el tema y en la barra 🏆.
-- **Con menos de un 8**, sale «Encara no està sabut» con las partes en las que ha fallado alguna pregunta: se practican (lección + tanda) y se repite el examen final. El último examen (inicial o final) es el que decide qué partes faltan.
+- **15 preguntas**, repartidas entre las partes según su tamaño. Solo preguntas en uso, nunca las de reserva.
+- **Corrección en cada pregunta**, en el momento. Si falla una multiplicación, ve la cuenta resuelta paso a paso.
+- **Tema sabido = 8 o más.** Sale «🎉 Tema sabut!» y queda así en el tema y en la barra 🏆.
+- **Con menos de un 8**, sale «Encara no està sabut» con las partes en las que ha fallado alguna pregunta: se practican (lección + tanda) y se repite el examen final.
+- Al final: la nota, **«Les teues estadístiques»** (aciertos por parte en este examen: lo que mejor se le da primero, en verde, y lo que más le cuesta, en naranja; qué conceptos repasar; comparación con su mejor nota anterior), la corrección completa y el botón para repetir los fallos.
 - La barra 🏆 dice cuántas partes le faltan por practicar, nunca cuántas preguntas.
 
-### Examen
+### «El que més falle»
 
-- 15 preguntas, repartidas entre las partes según su tamaño.
-- Solo preguntas actuales: nunca las de reserva, aunque ya las haya contestado. Lo mismo en el repaso de Practicar y en «El que més falle».
-- **Corrección en cada pregunta**, en el momento.
-- Al final, la nota, **«Les teues estadístiques»** (aciertos por parte en este examen: lo que mejor se le da primero, en verde, y lo que más le cuesta, en naranja; qué conceptos repasar; comparación con su mejor nota anterior), la corrección completa y el botón para repetir los fallos.
-
-### Lo que más fallo
-
+- **Siempre disponible** en cuanto haya algún fallo. Si no hay nada que repasar, sale ✅ «Res pendent».
 - Hasta 15 preguntas, de la que más le cuesta a la que menos.
 - Una pregunta cuenta como fallada si la falló alguna vez y todavía no la ha acertado dos veces seguidas.
+
+### Mini-examen por parte
+
+- **Quitado del camino** el 8/12/2026 para que el repaso quepa en 1 hora. El código sigue en index.html pero no se enseña. Las notas de mini-exámenes ya hechos se conservan.
 
 ### Preguntas de reserva
 
 - `tools/reserva.js` dice qué preguntas están en uso en cada tema.
-- Las demás llevan `r:1`: no salen, pero **no se borran**.
-- Si ya la había contestado, sigue contando en su progreso.
+- Las demás llevan `r:1`: no salen en ningún modo, pero **no se borran**. Si ya la había contestado, sigue contando en su progreso.
 
-## 5. Backend y datos
+## 3. Contenido y preguntas
 
-### Dónde se guarda el progreso
+- **Nivel 9 años:** frases cortas, opciones claras y sin trampas.
+- **Solo lo que dicen los apuntes, ya corregido.** No se pregunta nada en lo que los expertos no se ponen de acuerdo.
+- **Errores en los apuntes o en las respuestas de la niña:** se corrigen y se avisa a la familia.
+- **Tipos de pregunta permitidos:**
+  - `test`: 3-4 opciones, que salen desordenadas.
+  - `vf`: verdadero o falso.
+  - `num`: para cálculos. La unidad va en `u` («kg», «€»). Si escribe el número con texto o unidades detrás («150llapis», «150 kg»), vale si es el único número de la respuesta.
+- **Nunca preguntas de autoevaluación** («¿la sabías?»): tiene que demostrar que lo sabe. El validador rechaza el tipo `fitxa`.
+- **Cantidad:**
+  - Unas 8 preguntas en uso por parte (como mucho 10; al menos 4).
+  - 30-40 en uso por tema (como mucho 45) y como mucho 5 partes.
+  - Ningún ejercicio repetido del mismo tipo más de 2-3 veces. Los cálculos largos (multiplicaciones de dos cifras, etc.) cansan mucho: 2-3 por tema como máximo.
+- **Cada concepto del resumen tiene al menos una pregunta** y aparece en la lección.
+- **Multiplicaciones en las preguntas:** `t.calc('437 × 4')` añade sola la cuenta resuelta (`w`) que sale en la corrección. En los problemas, se añade a mano con `w:X.mul(a,b)`.
+
+## 4. Diseño
+
+### General
+
+- **Siempre colores claros**, nunca modo oscuro: el tema claro está forzado.
+- **Visual antes que texto.** Emojis o dibujos, tarjetas, barras y recuadros para los ejemplos.
+- **Nada de párrafos largos.**
+- **Idiomas:**
+  - **La interfaz está en valenciano (AVL)**, como los temas. Nunca mezclar castellano y valenciano en pantalla.
+  - El contenido va en el idioma de la asignatura: valenciano normativo (AVL), castellano o inglés.
+- **Todo lo visual es común a todas las asignaturas.** Se genera a partir de los datos, no a mano tema por tema.
+
+### Mates
+
+- Los gráficos, rectas, tablas y figuras de los apuntes se redibujan como SVG.
+- Los dibujos no llevan palabras que den la respuesta.
+
+### Ejemplos resueltos (cálculos)
+
+Aprendido el 8/12/2026: «437 × 4: 4 × 7 = 28…» y «4 × 4 = 16, + 1 = 17 → 1.748» en una línea no se entendía.
+
+- **Todo cálculo de ejemplo va como ejemplo resuelto (`w`)**, en el resumen, en la lección y en «Recorda»:
+  - la operación arriba, grande;
+  - la cuenta en columna si es una multiplicación;
+  - los pasos numerados (1, 2, 3), con frases cortas («Unitats: 4 × 7 = 28. Escric 8 i me'n porte 2.»);
+  - el resultado final en verde («437 × 4 = **1.748**»). En estimaciones y comparaciones, `fi` («Resultat aproximat: 400», «34.920 > 34.532»).
+- **Multiplicaciones en columna:** cada paso tiene un color, y las cifras que salen de ese paso y las que «me'n porte» van del mismo color, para que se vea de dónde sale cada cifra. Por dos cifras: las dos filas, el buit a la dreta y la suma.
+- **Las multiplicaciones se generan con `X.mul(a,b)`** (`tools/exemples.js`), con los resultados calculados. Los demás ejemplos se escriben con `X.pas(operación, pasos, resultado)`, que comprueba el resultado.
+- **Nunca cadenas de flechas o cálculos de varios pasos en una sola línea.** `validar.js` da error si los encuentra en el resumen o la lección, y comprueba que cada «A = B» de los textos cuadra.
+- Las líneas cortas sin cálculo («Patricis → lliures i rics», «1 auri = 25 denaris») siguen siendo líneas `ex` o `li`.
+
+### Resumen («Llegir el resum»)
+
+- **Arriba, los «Conceptes clau»:** etiquetas numeradas, una por cada título (`h`) de la parte.
+- **Cada concepto** lleva un título con un número en un círculo amarillo.
+- **Una idea por tarjeta.** Las líneas «Concepto: explicación» o «Concepto → explicación» salen con el concepto destacado (solo si el concepto es una palabra, nunca un cálculo).
+- **Los ejemplos con números cortos** (=, →, ×, +) van en un recuadro amarillo; los de varios pasos, como ejemplo resuelto.
+
+### Lección del principio de cada parte (tipo Duolingo)
+
+- **Pantalla inicial** 🎯 «En aquesta lliçó aprendràs», con la lista de conceptos y cuántas preguntas tendrá.
+- **Pantallas cortas:** un emoji, un título, 1-2 frases y un ejemplo (`ex` o `w`). Arriba pone «💡 Concepte N de M». Si ayuda, incluyen el dibujo del tema.
+- **3-5 pantallas y, entre ellas, 2-3 preguntas fáciles** de «Comprova si ho has entés».
+- **Si falla una,** ve la respuesta y se le vuelve a preguntar al final de la lección.
+- **La primera vez es obligatoria.** Después se puede saltar.
+
+### Estadísticas
+
+- **Siempre lo positivo junto a lo negativo:** «El que millor se te dona 💪» (verde) va antes que «El que més et costa 🔎» (naranja).
+- **En «El meu progrés»:**
+  - Indicadores con icono: días estudiando, respuestas, % de aciertos y dominadas.
+  - Barras de preguntas por día de los últimos 14 días.
+  - Barras de % de aciertos por parte.
+  - Gráfico de notas de examen con ⭐ en la mejor.
+- **No hay racha de días seguidos.**
+- **«Acertada»** = acertada al menos una vez. **«Dominada»** = acertada dos veces seguidas.
+- **Una parte entra en las estadísticas** cuando tiene al menos 4 respuestas. **70 % o más → «El que millor se te dona»; menos del 70 % → «El que més et costa».**
+
+## 5. Crear un tema nuevo (a partir de fotos de apuntes)
+
+El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
+
+1. **Leer los apuntes** y corregir lo que esté mal (avisando a la familia).
+2. **Partes:** como máximo 5. Si los apuntes dan para más, se juntan partes.
+3. **Resumen de cada parte** con títulos (`h`): son los «Conceptes clau» y lo que sale en «Què has de repassar» al acabar el examen final.
+4. **Preguntas:** unas 8 en uso por parte (al menos 4: 2 salen en el examen inicial) y 30-40 por tema (nunca más de 45). Las demás que se escriban van a reserva (`tools/reserva.js`).
+5. **Lección de cada parte** (`tools/leccions.js`): 3-4 pantallas, 2-3 preguntas de comprobación y al menos una pantalla con ejemplos (`ex` o `w`), que es lo que sale en «Recorda».
+6. **Cálculos:** siempre como ejemplo resuelto (`w`), sección 4.
+7. **Mates:** se escribe en `tools/gen-mates.js` y se genera con `node tools/gen-mates.js` (los JSON no se editan a mano). Otras asignaturas: `temes/<asignatura>/<tema>.json` y una línea en `temes/index.json`.
+8. **Comprobar:** `node tools/validar.js` sin errores y `node tools/captures.js <tema>` para ver todas las pantallas.
+9. **Publicar** (sección 7).
+
+## 6. Progreso y datos
+
+### Dónde se guarda
 
 - **En la base de datos del artefacto:** `data/users/<uid>/lists/progreso/<temaId>` = `{tema, p:{idPregunta:{ok,ko,st,last,t,pt}}, ses:[{t,m,ok,n,lo,ln}]}`.
 - **La lección de cada parte:** `p["L:<tema>:<parte>"] = {done,ok,ko,t}`.
 - **También en el aparato:** en localStorage, `temas-progreso-v2`. Se mezcla con la nube pregunta a pregunta y gana la más reciente (`t`).
 - **Cada respuesta se guarda al momento**, en el aparato y en la nube.
 - **La tanda en curso** se guarda en `repas-tanda`. Si la página se recarga, por ejemplo al publicar una versión nueva, sigue donde estaba.
+- **App del móvil (GitHub Pages):** el progreso se guarda en ese aparato. La sincronización con Supabase (`tools/supabase.sql`) está preparada pero sin activar; si se activa, **solo con la clave anon**, nunca la service_role.
 
 ### Lo que no se puede hacer nunca
 
 - **Cambiar o reutilizar el id de una pregunta**, porque el progreso va por id. Al corregir una pregunta se mantiene su id; para quitarla se pone en reserva.
+- **Las preguntas nuevas van al final de su parte**, porque en mates los ids dependen del orden.
 - **Cambiar la forma del progreso.** Solo se pueden añadir campos nuevos; nunca quitar ni renombrar los que hay.
 - **Borrar o reescribir documentos de progreso** sin una migración comprobada.
+- **Datos personales en el repo público:** ni nombres, ni correos, ni códigos de acceso.
 
-### Al publicar
-
-- **Antes y después de publicar**, comprobar que el progreso sigue entero (db_list).
-- **Mientras estudia, no publicar varias veces seguidas.** Se juntan los cambios y se publica una sola vez.
-
-### Mates
-
-- Los temas se generan con `node tools/gen-mates.js`, que calcula todos los resultados y dibuja los SVG. Los JSON no se editan a mano.
-- **Las preguntas nuevas van al final de su parte**, porque los ids dependen del orden.
-- Las lecciones (`tools/leccions.js`) y la reserva (`tools/reserva.js`) se aplican al final de la generación.
-
-### Comprobaciones antes de publicar
+## 7. Publicar
 
 1. `node tools/validar.js`, sin errores.
-2. Probar en el servidor local con el navegador.
-3. Revisar los dibujos con `tools/figuras.html`.
+2. Probar en el servidor local con el navegador y revisar las pantallas con `node tools/captures.js`. Los dibujos, con `tools/figuras.html`.
+3. Si el cambio toca Practicar: simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar que no hay atascos ni preguntas repetidas en una tanda, que hay una tanda por parte y que cabe en 1 hora.
+4. **Comprobar el progreso antes de publicar** (db_list) y no publicar mientras la niña está a mitad de un examen (mirar la hora del último progreso). Si está estudiando, se juntan los cambios y se publica una sola vez.
+5. **Publicar en los dos sitios:**
+   - la app de Claude: artefacto «Temes d'estudi» (publish_files con index.html y temes/);
+   - GitHub: PR a `main`. Al fusionarlo se actualiza la app del móvil (GitHub Pages).
+6. **Comprobar el progreso después** (db_list): tiene que seguir entero.
 
-### Dónde se publica
+## 8. Estructura del proyecto
 
-Cada cambio se publica en los **dos sitios**:
-- el artefacto de Claude (publish_files);
-- el repo de GitHub, con commit y push, que es la app instalable en el móvil.
+```
+index.html             La app entera (HTML, estilos y código). Funciona igual en Claude y en el móvil.
+sw.js                  Modo sin conexión del móvil (primero la red, si no hay, la copia guardada).
+manifest.webmanifest   App instalable en el móvil. icon-*.png: iconos (tools/icono.js).
+.nojekyll              Para que GitHub Pages sirva los archivos tal cual.
+REGLAS.md              Este documento.
+temes/
+  index.json           Lista de temas: id, asignatura, título, idioma y archivo.
+  <asignatura>/*.json  Cada tema: parts (resum, leccio), figures (SVG) y preguntes.
+tools/
+  gen-mates.js         Genera los temas de mates: resúmenes, preguntas calculadas y dibujos.
+  exemples.js          Ejemplos resueltos (multiplicaciones en columna, pasos y comprobación).
+  leccions.js          Lecciones de todos los temas (se aplican al generar).
+  reserva.js           Qué preguntas están en uso en cada tema (las demás, r:1).
+  validar.js           Comprueba todos los temas: estructura, ids, límites de 1 hora, cuentas y formato.
+  captures.js          Fotos de todas las pantallas de un tema para revisarlas.
+  figuras.html         Ver todos los dibujos de un tema en el navegador.
+  mock.js              Simula la base de datos de Claude para pruebas locales.
+  icono.js             Dibuja los iconos de la app.
+  supabase.sql         Tabla y funciones para la sincronización del móvil (sin activar).
+```
 
-### App del móvil
+**Comandos:**
+- `node tools/gen-mates.js` → regenera los temas de mates (y aplica lecciones y reserva).
+- `node tools/leccions.js` → aplica solo las lecciones (temas que no son de mates).
+- `node tools/validar.js` → comprueba todo.
+- `python3 -m http.server 8765` y abrir `http://localhost:8765` → probar la app; `node tools/captures.js` → fotos de las pantallas.
 
-- Usa el mismo `index.html` en modo app.
-- La sincronización en la nube con Supabase usa **solo la clave anon**, nunca la service_role.
-- **En el repo público no van datos personales:** ni nombres, ni correos, ni códigos de acceso.
+**Dónde va cada cosa:** el texto y las preguntas de mates en `gen-mates.js`; las lecciones en `leccions.js`; lo que está en uso en `reserva.js`; cómo se dibuja todo en `index.html`. Nada visual se hace a mano tema por tema.
+
+## 9. Lo aprendido (decisiones con fecha)
+
+- **8/12/2026 · Repaso de 1 hora.** Se usa el día antes del examen, no varios días. Se quitaron los mini-exámenes y los repasos de días siguientes; quedan examen inicial → práctica de lo flojo → examen final.
+- **8/12/2026 · La niña se harta de multiplicaciones repetidas.** Como mucho 2-3 cálculos largos por tema y ninguna pregunta repetida el mismo día.
+- **8/12/2026 · Tema sabido con 8 o más** en el examen final; si no, se practican solo las partes falladas.
+- **8/12/2026 · Mates T1, parte n4** (gráficos de barras) se queda con 9 preguntas: decidido por la familia, no completarla.
+- **8/12/2026 · Lo que más le cuesta:** el orden de las operaciones (× antes que + y −) y las multiplicaciones largas con llevadas. Por eso tienen ejemplos resueltos con colores y la corrección paso a paso.
+- **8/12/2026 · Explicaciones confusas.** Los cálculos en una línea con flechas no se entendían, y la app resaltaba trozos de cálculo como si fueran conceptos. Ahora van como ejemplo resuelto y el validador lo exige.
+- **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque la niña escribe «150 llapis».

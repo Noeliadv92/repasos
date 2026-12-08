@@ -1,6 +1,7 @@
 // Genera temes/matematiques/tema1.json, tema2.json, tema3.json
 // Totes les respostes es calculen aquí (no es copien a mà). Uso: node tools/gen-mates.js
 const fs=require('fs'),path=require('path');
+const X=require('./exemples.js');
 const OUT=path.join(__dirname,'..','temes','matematiques');fs.mkdirSync(OUT,{recursive:true});
 const fmt=n=>{const s=String(Math.abs(n));const r=s.length>3?s.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):s;return (n<0?'-':'')+r};
 const ev=e=>Function('return ('+e.replace(/×/g,'*').replace(/−/g,'-').replace(/\./g,'')+')')();
@@ -58,7 +59,7 @@ function Tema(id,titol){const t={id,asig:'Matemàtiques',titol,lang:'va',revisat
   t.test=(q,o,e,x={})=>{if(new Set(o).size!==o.length)throw new Error('opcions repetides: '+q+' '+o);add({t:'test',q,o,c:0,...(e?{e}:{}),...x})};
   t.vf=(q,c,e,x={})=>add({t:'vf',q,c,...(e?{e}:{}),...x});
   t.fitxa=(q,a)=>add({t:'fitxa',q,a});
-  t.calc=(expr,x={})=>t.num(`Calcula: ${expr}`,ev(expr),x.e,x.fig?{fig:x.fig}:{});
+  t.calc=(expr,x={})=>{const m=/^([\d.]+) × ([\d.]+)$/.exec(expr),w=m&&X.mul(ev(m[1]),ev(m[2]));t.num(`Calcula: ${expr}`,ev(expr),x.e,{...(x.fig?{fig:x.fig}:{}),...(w?{w}:{})})};
   return t}
 const dist=(v,arr)=>{const o=[v,...arr.filter(x=>x!==v)];return [...new Set(o)].slice(0,4)};
 
@@ -78,7 +79,7 @@ t.figures.camisetes=barres(['Dijous','Divendres','Dissabte'],Object.entries(cam)
 t.part('n1','Números de quatre i cinc xifres',[
  {h:'Les unitats'},{li:['1 UM (unitat de miler) = 10 C = 1.000 U','1 DM (desena de miler) = 10 UM = 10.000 U','10.000 es llig «deu mil».']},
  {h:'Descompondre un número'},{p:'15.368 = 1 DM + 5 UM + 3 C + 6 D + 8 U = 10.000 + 5.000 + 300 + 60 + 8'},{p:'15.368 es llig «quinze mil tres-cents seixanta-huit».'},
- {h:'Comparar números'},{p:'Si tenen el mateix nombre de xifres, comparem xifra a xifra començant per l\'esquerra (DM, UM, C...). La primera que és diferent decideix.'},{p:'Exemple: 34.920 i 34.532 → 3 = 3; 4 = 4; 9 > 5 → 34.920 > 34.532'},{p:'Un número amb més xifres sempre és major: 26.780 > 5.690.'}]);
+ {h:'Comparar números'},{p:'Si tenen el mateix nombre de xifres, comparem xifra a xifra començant per l\'esquerra (DM, UM, C...). La primera que és diferent decideix.'},{w:{op:'34.920 o 34.532?',pasos:['Desenes de miler: 3 i 3. Són iguals, seguim.','Unitats de miler: 4 i 4. Són iguals, seguim.','Centenes: 9 i 5. 9 és major: ja ho sabem!'],res:'',fi:'34.920 > 34.532'}},{p:'Un número amb més xifres sempre és major: 26.780 > 5.690.'}]);
 t.num('Quin número hi ha en aquesta taula de valor posicional?',47205,'4 DM + 7 UM + 2 C + 0 D + 5 U = 47.205',{fig:'posicio'});
 t.test('Quina xifra hi ha en el lloc de les centenes (C) a la taula?',['2','7','0','5'],'A la columna C hi ha un 2.',{fig:'posicio'});
 for(const[d,v]of[['5 UM + 5 C + 7 D + 2 U',5572],['6 DM + 7 UM + 5 C + 4 D + 6 U',67546],['8 DM + 1 UM + 5 D + 1 U',81051],['9 DM + 3 UM + 6 U',93006],['4 UM + 3 C + 2 D + 5 U',4325],['7 DM + 1 C',70100]])t.num(`Escriu el número: ${d}`,v,`${d} = ${fmt(v)}`);
@@ -98,7 +99,7 @@ t.num('Quin número té aquests valors de posició: 20.000, 30 i 4?',20034,'20.0
 t.part('n2','Les aproximacions',[
  {h:'Com s\'aproxima'},{li:['A les desenes: mirem la xifra de les unitats.','A les centenes: mirem la xifra de les desenes.','Als milers: mirem la xifra de les centenes.']},
  {p:'Si la xifra que mirem és menor que 5 (0, 1, 2, 3, 4), ens quedem amb la desena, centena o miler de baix. Si és 5 o més (5, 6, 7, 8, 9), pugem al de dalt.'},
- {h:'Exemples'},{li:['74 està entre 70 i 80. 4 < 5 → 70','379 està entre 300 i 400. 7 > 5 → 400','2.578 està entre 2.000 i 3.000. 5 = 5 → 3.000','5.628 a les centenes → 5.600 (2 < 5); a les desenes → 5.630 (8 > 5)']}]);
+ {h:'Exemples'},{w:{op:'379 a les centenes',pasos:['379 està entre 300 i 400.','Mira la xifra de les desenes: 7.','7 és 5 o més: pugem.'],res:'',fi:'379 → 400'}},{w:{op:'5.628 a les centenes',pasos:['5.628 està entre 5.600 i 5.700.','Mira la xifra de les desenes: 2.','2 és menor que 5: baixem.'],res:'',fi:'5.628 → 5.600'}},{li:['74 a les desenes → 70 (4 és menor que 5)','2.578 als milers → 3.000 (5: pugem)']}]);
 t.num('Quin número marca el punt verd?',28,'De 20 a 30 hi ha 10 marques d\'1 en 1. El punt està a 28.',{fig:'recta_d'});
 t.num('A quina desena està més a prop el punt verd (28)?',30,'28 està entre 20 i 30. 8 > 5 → 30.',{fig:'recta_d'});
 t.num('Quin número marca el punt groc?',420,'De 400 a 500 les marques van de 10 en 10. El punt està a 420.',{fig:'recta_c'});
@@ -163,8 +164,8 @@ t.figures.carreteres=cartell(['Madrid – Burgos: 248 km','Burgos – Santander:
 t.part('s1','Propietats de la suma',[
  {h:'Propietat commutativa'},{p:'Si canvies l\'ordre dels sumands, el resultat no canvia.'},{p:'5 + 3 = 3 + 5 = 8'},
  {h:'Propietat associativa'},{p:'Si canvies la manera d\'agrupar els sumands, el resultat no canvia.'},{p:'(2 + 4) + 1 = 2 + (4 + 1) = 7'},
- {h:'Per a què serveixen?'},{p:'Per a calcular més ràpid, buscant números que facen desenes: 6 + 5 + 4 = 6 + 4 + 5 = 10 + 5 = 15'},
- {h:'I la resta?'},{p:'La resta NO compleix aquestes propietats: 24 − 15 no és igual que 15 − 24, i (9 − 5) − 1 = 3 però 9 − (5 − 1) = 5.'}]);
+ {h:'Per a què serveixen?'},{p:'Per a calcular més ràpid, busca números que facen una desena.'},{w:X.pas('6 + 5 + 4',['Canvia l\'ordre: 6 + 4 + 5.','6 + 4 = 10.','10 + 5 = 15.'],'15')},
+ {h:'I la resta?'},{p:'La resta NO compleix aquestes propietats:'},{li:['Canviar l\'ordre: 24 − 15 = 9, però 15 − 24 no es pot fer.','Agrupar diferent: (9 − 5) − 1 = 3, però 9 − (5 − 1) = 5.']}]);
 t.test('Quina propietat diu que 5 + 3 = 3 + 5?',['Commutativa','Associativa','Distributiva'],'Canviar l\'ordre dels sumands → commutativa.');
 t.test('Quina propietat diu que (2 + 4) + 1 = 2 + (4 + 1)?',['Associativa','Commutativa','Distributiva'],'Canviar com s\'agrupen → associativa.');
 t.num('Completa: 22 + 6 = 6 + ☐',22,'Propietat commutativa: 22 + 6 = 6 + 22');
@@ -182,7 +183,7 @@ t.num('Quants quilòmetres recorres de Madrid a Santander passant per Burgos?',2
 t.num('Eixint de Santander: Santander → Burgos → Sòria → Santander. Quants quilòmetres en total?',178+141+328,'178 + 141 + 328 = 647 km (i en l\'ordre contrari, el mateix).',{fig:'carreteres',u:'km'});
 t.part('s2','Operacions combinades',[
  {h:'Passos'},{li:['1r Calcula les operacions dins dels parèntesis.','2n Fes les sumes i les restes d\'esquerra a dreta.']},
- {h:'Exemples'},{p:'9 − 1 + 6 = 8 + 6 = 14'},{p:'9 − (1 + 6) = 9 − 7 = 2'},{p:'Compte! Els parèntesis canvien el resultat.'}]);
+ {h:'Exemples'},{w:X.pas('9 − 1 + 6',['No hi ha parèntesis: d\'esquerra a dreta.','9 − 1 = 8.','8 + 6 = 14.'],'14')},{w:X.pas('9 − (1 + 6)',['Primer el parèntesi: 1 + 6 = 7.','Després: 9 − 7 = 2.'],'2')},{p:'Compte! Els parèntesis canvien el resultat.'}]);
 for(const e of['7 + 3 − 5','9 − 4 − 2','12 + 15 − 21','34 − 10 + 13','11 + (9 − 6)','(7 + 10) − 15','45 − (25 + 8)','(36 − 29) + 14','8 + 3 − 2 − 7','14 + 3 − 12','32 − 14 − 11','11 − (8 − 2)','(4 + 7) − 3','(8 − 4) − 3 + 5','8 − (4 − 3) + 5','(22 + 6) − (20 + 5)'])t.calc(e);
 t.test('Tens 5 bolígrafs, en compres 1 i en regales 3. Quina operació ho representa?',['5 + 1 − 3','5 − (3 + 1)','(5 + 3) − 1','5 − 3 − 1'],'Tens 5, sumes 1 i restes 3: 5 + 1 − 3 = 3.');
 t.test('Cèlia tenia 54 €, li donen 36 € i es gasta 25 €. Quina operació NO ho resol?',['54 − (36 − 25)','54 + 36 − 25','54 + (36 − 25)','36 − 25 + 54'],'54 − (36 − 25) = 43, però la resposta és 54 + 36 − 25 = 65.');
@@ -195,8 +196,8 @@ t.num('Línies d\'autobús: C1 fa 18 km, C2 fa 26 km i C3 fa 43 km. Quants quil�
 t.num('Quants quilòmetres més fan la C2 i la C3 juntes que la C1?',(26+43)-18,'(26 + 43) − 18 = 69 − 18 = 51 km',{u:'km'});
 t.part('s3','Estimacions de sumes i restes',[
  {h:'Estimar'},{p:'Estimar és calcular un resultat aproximat. Aproximem cada terme i després sumem o restem les aproximacions.'},
- {li:['128 + 302 → 100 + 300 = 400 (a les centenes)','2.740 − 1.265 → 3.000 − 1.000 = 2.000 (als milers)']},
- {h:'Termes amb diferent nombre de xifres'},{p:'Mira el terme més curt i aproxima tots dos a l\'ordre més gran d\'aquest terme: 3.214 + 785 → 3.200 + 800 = 4.000 (a les centenes).'}]);
+ {w:X.pas('128 + 302',['Aproxima a les centenes: 128 → 100 i 302 → 300.','Suma: 100 + 300 = 400.'],'400','Resultat aproximat: 400')},{w:X.pas('2.740 − 1.265',['Aproxima als milers: 2.740 → 3.000 i 1.265 → 1.000.','Resta: 3.000 − 1.000 = 2.000.'],'2.000','Resultat aproximat: 2.000')},
+ {h:'Termes amb diferent nombre de xifres'},{p:'Mira el número més curt i aproxima tots dos a la seua xifra més gran.'},{w:X.pas('3.214 + 785',['El més curt és 785: la seua xifra més gran són les centenes.','Aproxima tots dos a les centenes: 3.214 → 3.200 i 785 → 800.','Suma: 3.200 + 800 = 4.000.'],'4.000','Resultat aproximat: 4.000')}]);
 for(const[e,o,ex]of[['21 + 34',10],['65 − 23',10],['42 + 58',10],['89 − 47',10],['305 + 142',100],['278 + 494',100],['855 − 196',100],['730 − 361',100],['1.325 + 2.560',1000],['8.409 − 5.158',1000],['7.706 − 2.515',1000]]){
  const [a,op,b]=e.split(' ');const A=ev(a),B=ev(b),ra=R(A,o),rb=R(B,o),r=op==='+'?ra+rb:ra-rb;
  t.num(`Estima aproximant ${o===10?'a les desenes':o===100?'a les centenes':'als milers'}: ${e}`,r,`${a} → ${fmt(ra)}; ${b} → ${fmt(rb)}; ${fmt(ra)} ${op} ${fmt(rb)} = ${fmt(r)}`)}
@@ -240,19 +241,19 @@ t.figures.contenidors=contenidors();
 t.figures.preus=cartell(['Casc: 49 €','Plataforma elèctrica: 393 €'],'Preus de la botiga');
 t.part('x1','Multiplicar per una i dues xifres',[
  {h:'Els termes'},{p:'En 437 × 4 = 1.748, els números 437 i 4 són els factors i 1.748 és el producte.'},
- {h:'Per una xifra'},{p:'Multiplica les unitats, després les desenes, les centenes... i no oblides les que portes.'},{li:['437 × 4: 4 × 7 = 28 (escric 8, porte 2)','4 × 3 = 12, + 2 = 14 (escric 4, porte 1)','4 × 4 = 16, + 1 = 17 → 1.748']},
- {h:'Per dues xifres'},{li:['1r Multiplica pel número de les unitats.','2n Multiplica pel de les desenes i escriu-ho davall, deixant un buit a la dreta.','3r Suma els dos productes.']},{p:'384 × 56: 384 × 6 = 2.304; 384 × 5 = 1.920 (davall, corregut un lloc); 2.304 + 19.200 = 21.504'},
- {h:'Amb zeros al final'},{p:'Multiplica sense els zeros i afig-los al final: 418 × 50 → 418 × 5 = 2.090 → 20.900; 800 × 30 = 24.000'}]);
-t.num('Calcula aquesta multiplicació.',437*4,'4 × 7 = 28; 4 × 3 + 2 = 14; 4 × 4 + 1 = 17 → 1.748',{fig:'col1'});
-t.num('Calcula aquesta multiplicació.',384*56,'384 × 6 = 2.304; 384 × 50 = 19.200; 2.304 + 19.200 = 21.504',{fig:'col2'});
+ {h:'Per una xifra'},{p:'Multiplica les unitats, després les desenes, les centenes... i no oblides les que portes.'},{w:X.mul(437,4)},
+ {h:'Per dues xifres'},{p:'Fes dues multiplicacions per una xifra (unitats i desenes) i suma-les.'},{w:X.mul(384,56)},
+ {h:'Amb zeros al final'},{p:'Multiplica sense els zeros i afig-los al final.'},{w:X.mul(418,50)},{w:X.mul(800,30)}]);
+t.num('Calcula aquesta multiplicació.',437*4,'4 × 7 = 28; 4 × 3 + 2 = 14; 4 × 4 + 1 = 17 → 1.748',{fig:'col1',w:X.mul(437,4)});
+t.num('Calcula aquesta multiplicació.',384*56,'384 × 6 = 2.304; 384 × 50 = 19.200; 2.304 + 19.200 = 21.504',{fig:'col2',w:X.mul(384,56)});
 t.test('En 437 × 4 = 1.748, com s\'anomena el 1.748?',['Producte','Factor','Suma','Resta'],'Els números que es multipliquen són els factors; el resultat és el producte.');
 for(const e of['315 × 7','562 × 8','1.267 × 5','4.885 × 3','9.134 × 4','22.306 × 3','948 × 8','12.057 × 5','243 × 2','408 × 6'])t.calc(e);
 for(const e of['514 × 52','670 × 34','1.250 × 65','5.304 × 18','2.284 × 39','1.486 × 59','1.987 × 46','2.399 × 34','3.469 × 76'])t.calc(e);
 for(const e of['418 × 50','800 × 30','1.200 × 80','1.900 × 40'])t.calc(e,{e:''});
-t.num('Una plataforma elèctrica costa 393 €. Quant costen 2?',393*2,'393 × 2 = 786 €',{fig:'preus',u:'€'});
+t.num('Una plataforma elèctrica costa 393 €. Quant costen 2?',393*2,'393 × 2 = 786 €',{fig:'preus',u:'€',w:X.mul(393,2)});
 t.part('x2','Estimació de productes',[
  {h:'Estimar un producte'},{p:'Aproxima el factor gran i multiplica l\'aproximació per l\'altre factor.'},
- {p:'2.841 × 3 → 3.000 × 3 = 9.000'},{p:'Truc: 7.000 × 8 → fes 7 × 8 = 56 i afig els tres zeros → 56.000'},
+ {w:X.pas('2.841 × 3',['Aproxima el factor gran: 2.841 → 3.000.','Multiplica: 3.000 × 3 = 9.000.'],'9.000','Resultat aproximat: 9.000')},{p:'Truc per als zeros:'},{w:X.mul(7000,8)},
  {h:'Compte amb els zeros!'},{p:'5.000 × 3 = 15.000 (no 25.000) i 7.000 × 8 = 56.000 (no 5.600). Conta bé els zeros.'}]);
 for(const[e,o]of[['436 × 7',100],['983 × 5',1000],['607 × 9',100],['4.675 × 4',1000],['7.121 × 8',1000],['5.308 × 3',1000],['8.789 × 2',1000],['3.586 × 9',1000],['9.065 × 6',1000],['2.841 × 3',1000],['6.790 × 7',1000],['4.371 × 8',1000]]){
  const[a,,b]=e.split(' ');const A=ev(a),B=+b,ra=R(A,o);t.num(`Estima: ${e}`,ra*B,`${a} → ${fmt(ra)}; ${fmt(ra)} × ${B} = ${fmt(ra*B)}`)}
@@ -266,7 +267,7 @@ t.part('x3','Propietats de la multiplicació',[
  {h:'Commutativa'},{p:'Si canvies l\'ordre dels factors, el resultat no canvia: 5 × 4 = 4 × 5 = 20'},
  {h:'Associativa'},{p:'Si canvies com agrupes tres factors, el resultat no canvia: 2 × (3 × 6) = (2 × 3) × 6 = 36'},
  {h:'Distributiva'},{p:'Multiplicar un número per una suma (o resta) és igual que multiplicar-lo per cada terme i després sumar (o restar).'},
- {li:['8 × (5 + 2) = 8 × 5 + 8 × 2 = 40 + 16 = 56','8 × (5 − 2) = 8 × 5 − 8 × 2 = 40 − 16 = 24']},{p:'Primer fes sempre el parèntesi: 8 × (15 − 6) = 8 × 9 = 72'}]);
+ {w:X.pas('8 × (5 + 2)',['Multiplica el 8 per cada número: 8 × 5 = 40 i 8 × 2 = 16.','Suma: 40 + 16 = 56.'],'56')},{w:X.pas('8 × (5 − 2)',['Multiplica el 8 per cada número: 8 × 5 = 40 i 8 × 2 = 16.','Resta: 40 − 16 = 24.'],'24')},{p:'Si només has de calcular, fes primer el parèntesi:'},{w:X.pas('8 × (15 − 6)',['Primer el parèntesi: 15 − 6 = 9.','Després: 8 × 9 = 72.'],'72')}]);
 t.num('Quantes caselles hi ha en total?',24,'4 files de 6: 4 × 6 = 24. També 6 × 4 = 24 (commutativa).',{fig:'graella'});
 t.test('Quina propietat diu que 4 × 6 = 6 × 4?',['Commutativa','Associativa','Distributiva'],'Canviar l\'ordre dels factors → commutativa.',{fig:'graella'});
 t.test('Quina propietat diu que 2 × (3 × 6) = (2 × 3) × 6?',['Associativa','Commutativa','Distributiva'],'Canviar com s\'agrupen → associativa.');
@@ -281,8 +282,8 @@ t.num('Un edifici té 7 plantes amb 8 habitatges per planta. Quants habitatges t
 t.vf('Si cada un dels 56 veïns paga 84 €, tenen prou per a una reforma de 5.000 €.',false,'56 × 84 = 4.704 €, no arriba a 5.000 €.');
 t.part('x4','Operacions combinades',[
  {h:'L\'ordre'},{li:['1r Les operacions dins dels parèntesis.','2n Les multiplicacions, d\'esquerra a dreta.','3r Les sumes i les restes, d\'esquerra a dreta.']},
- {h:'Exemples'},{p:'9 × 3 − 4 × 6 = 27 − 24 = 3'},{p:'3 × 2 + (8 − 4) − 1 = 3 × 2 + 4 − 1 = 6 + 4 − 1 = 9'},
- {p:'Compte: 8 + 5 − 3 × 4 = 1, però 8 + (5 − 3) × 4 = 16. Els parèntesis canvien el resultat!'}]);
+ {h:'Exemples'},{w:X.pas('9 × 3 − 4 × 6',['Primer les multiplicacions: 9 × 3 = 27 i 4 × 6 = 24. Queda 27 − 24.','Després la resta: 27 − 24 = 3.'],'3')},{w:X.pas('3 × 2 + (8 − 4) − 1',['Parèntesi: 8 − 4 = 4. Queda 3 × 2 + 4 − 1.','Multiplicació: 3 × 2 = 6. Queda 6 + 4 − 1.','Sumes i restes d\'esquerra a dreta: 6 + 4 = 10 i 10 − 1 = 9.'],'9')},
+ {p:'Compte: els parèntesis canvien el resultat! 8 + 5 − 3 × 4 dona 1, però 8 + (5 − 3) × 4 dona 16.'}]);
 for(const e of['5 × 3 − 6 × 2','9 + 6 × 5 − 26','15 − (8 + 4) + 2 × 6','12 − 4 × (5 − 3)','(8 + 3) × 2 − 3 × (6 − 3) + 1','2 × (4 + 7) + 3','4 × 8 − 5 × 3','90 − 9 × (2 + 7)','12 × (23 − 7)','4 × 6 − 3 × 5','19 + 2 × (3 + 2)','18 − 3 × (9 − 6)','(5 + 3) × 2 + 4 − 2 × (10 − 2)','3 + 7 × (6 − 4) − 6 + 7','8 + 5 − 3 × 4','8 + (5 − 3) × 4'])t.calc(e);
 t.vf('9 × 5 × 4 − 10 = 19',false,'9 × 5 × 4 = 180 (no 9 + 20). 180 − 10 = 170.');
 t.vf('12 − 4 + 5 × 3 = 23',true,'5 × 3 = 15; 12 − 4 = 8; 8 + 15 = 23. Està ben resolta.');
@@ -308,11 +309,11 @@ t.test('En quin grup d\'estatura hi ha més persones?',['De 160 a 170 cm','Menys
 t.test('En quin grup d\'estatura hi ha menys persones?',['Més de 190 cm','Menys de 160 cm','De 180 a 190 cm','De 170 a 180 cm'],'La barra més baixa és la de més de 190 cm (2 persones).',{fig:'estatura'});
 t.num('Quantes persones mesuren més de 160 cm?',es[1]+es[2]+es[3]+es[4],'15 + 10 + 6 + 2 = 33',{fig:'estatura'});
 t.num('Quantes persones hi ha en total?',es.reduce((a,b)=>a+b),'7 + 15 + 10 + 6 + 2 = 40',{fig:'estatura'});
-t.num('Hi ha 28 contenidors de plàstic. Quants quilos de plàstic s\'han reciclat en total?',375*28,'375 × 28 = 10.500 kg',{fig:'contenidors',u:'kg'});
-t.num('Hi ha 32 contenidors de cartó. Quants quilos de cartó en total?',240*32,'240 × 32 = 7.680 kg',{fig:'contenidors',u:'kg'});
-t.num('Hi ha 19 contenidors de vidre. Quants quilos de vidre en total?',450*19,'450 × 19 = 8.550 kg',{fig:'contenidors',u:'kg'});
-t.num('Un camió porta 156 caixes de 35 kg de taronges. Quants quilos són?',156*35,'156 × 35 = 5.460 kg',{u:'kg'});
-t.num('I 105 caixes de 12 kg de maduixes, quants quilos són?',105*12,'105 × 12 = 1.260 kg',{u:'kg'});
+t.num('Hi ha 28 contenidors de plàstic. Quants quilos de plàstic s\'han reciclat en total?',375*28,'375 × 28 = 10.500 kg',{fig:'contenidors',u:'kg',w:X.mul(375,28)});
+t.num('Hi ha 32 contenidors de cartó. Quants quilos de cartó en total?',240*32,'240 × 32 = 7.680 kg',{fig:'contenidors',u:'kg',w:X.mul(240,32)});
+t.num('Hi ha 19 contenidors de vidre. Quants quilos de vidre en total?',450*19,'450 × 19 = 8.550 kg',{fig:'contenidors',u:'kg',w:X.mul(450,19)});
+t.num('Un camió porta 156 caixes de 35 kg de taronges. Quants quilos són?',156*35,'156 × 35 = 5.460 kg',{u:'kg',w:X.mul(156,35)});
+t.num('I 105 caixes de 12 kg de maduixes, quants quilos són?',105*12,'105 × 12 = 1.260 kg',{u:'kg',w:X.mul(105,12)});
 t.vf('El camió (límit 15.000 kg) pot portar les 156 caixes de 35 kg i les 105 caixes de 12 kg.',true,'5.460 + 1.260 = 6.720 kg, menys de 15.000 kg. Sí que pot.');
 t.num('A una prestatgeria hi ha 117 contes i 62 còmics menys que contes. Quants llibres hi ha?',117+(117-62),'Còmics: 117 − 62 = 55. Total: 117 + 55 = 172',{});
 t.num('Un forn ha cuit 275 fogasses: 128 multicereals i 89 de sègol. Quantes són d\'altres tipus?',275-128-89,'275 − 128 − 89 = 58');

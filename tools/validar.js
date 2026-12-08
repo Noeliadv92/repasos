@@ -3,12 +3,24 @@
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..');
 const idx=JSON.parse(fs.readFileSync(path.join(root,'temes/index.json'),'utf8'));
+const {ev}=require('./exemples.js');
+/* Cada «A = B = C» con solo números y operaciones tiene que cuadrar */
+function cuentas(id,t){for(const m of String(t).matchAll(/[\d.()×+−\s]+(?:=[\d.()×+−\s]+)+/g)){const core=m[0].replace(/[\s.]+$/,''),rest=String(t).slice(m.index+core.length),pre=String(t).slice(0,m.index);if(/^\s*\p{L}/u.test(rest)||/\p{L}$/u.test(pre))continue;const ps=core.split('=').map(x=>x.trim());if(ps.some(x=>!/^[\d(].*[\d)]$|^\d$/.test(x)))continue;let v;try{v=ps.map(ev)}catch(e){continue}if(v.some(x=>x!==v[0]))err(id,'cuenta que no cuadra: '+m[0].trim())}}
+/* Ejemplo resuelto: operación, pasos y resultado (si no es una estimación, con fi) */
+function wOk(id,w){if(!w.op||!Array.isArray(w.pasos)||!w.pasos.length)return err(id,'ejemplo sin operación o sin pasos');if(!w.fi&&ev(w.op)!==ev(w.res))err(id,'ejemplo mal calculado: '+w.op+' ≠ '+w.res);[w.op,w.fi,...w.pasos].forEach(t=>cuentas(id,t))}
+/* Formato de los ejemplos (REGLAS §2 «Ejemplos resueltos»): un cálculo de varios pasos no va en una sola línea con flechas;
+   va como ejemplo resuelto «w» (operación, pasos numerados y resultado). Así no vuelve a pasar lo de «4 × 4 = 16, + 1 = 17 → 1.748». */
+function formato(id,t){t=String(t);const n=(t.match(/=/g)||[]).length,fl=(t.match(/→/g)||[]).length,cal=/\d\s*[×+−]\s*\d/.test(t);
+  if(/=\s*[\d.]+\s*,\s*[+−×]/.test(t)||(cal&&(n>=3||(fl>=1&&n>=1)))||(/\d/.test(t)&&fl>=2)||(fl>=1&&/\d\s*[<>=]\s*\d/.test(t)))
+    err(id,'cálculo de varios pasos en una línea: pásalo a ejemplo resuelto (w) → «'+t.slice(0,60)+'»')}
 let errores=0;const err=(t,m)=>{errores++;console.log('  ✗',t,m)};
 const ids=new Set();
 for(const t of idx){
   let d;try{d=JSON.parse(fs.readFileSync(path.join(root,t.fitxer),'utf8'))}catch(e){err(t.id,'JSON inválido: '+e.message);continue}
   if(d.id!==t.id)err(t.id,'id distinto en index.json');
   const parts=new Set(d.parts.map(p=>p.id));
+  for(const p of d.parts){for(const b of p.resum||[]){if(b.w)wOk(p.id+' resumen',b.w);[b.p,...(b.li||[])].forEach(t=>t&&(cuentas(p.id+' resumen',t),formato(p.id+' resumen',t)))}
+    for(const x of p.leccio||[]){[].concat(x.w||[]).forEach(w=>wOk(p.id+' lección',w));[x.p,...(x.ex||[])].forEach(t=>t&&(cuentas(p.id+' lección',t),formato(p.id+' lección',t)))}}
   for(const p of d.parts){if(!p.titol)err(p.id,'parte sin título');if(!Array.isArray(p.resum)||!p.resum.length)err(p.id,'parte sin resumen')}
   const porParte={};
   for(const q of d.preguntes){
@@ -16,6 +28,8 @@ for(const t of idx){
     if(!parts.has(q.part))err(q.id,'parte inexistente '+q.part);
     porParte[q.part]=(porParte[q.part]||0)+1;
     if(!q.q)err(q.id,'sin enunciado');
+    if(q.e)cuentas(q.id,q.e);
+    if(q.w){wOk(q.id,q.w);if(q.t==='num'&&!q.w.fi&&ev(q.w.res)!==ev(q.a))err(q.id,'el ejemplo resuelto no da la respuesta')}
     if(q.fig&&!(d.figures||{})[q.fig])err(q.id,'figura inexistente '+q.fig);
     if(q.t==='test'){
       if(!Array.isArray(q.o)||q.o.length<3)err(q.id,'pocas opciones');
@@ -41,7 +55,7 @@ for(const t of idx){
   if(enUso.length>45)err(t.id,enUso.length+' preguntas en uso: como mucho 45 (pasa el resto a reserva)');
   for(const [k,v] of Object.entries(uso))if(v>10)err(k,v+' preguntas en uso: como mucho 10 por parte');
   for(const p of d.parts){if((uso[p.id]||0)<4)err(p.id,(uso[p.id]||0)+' preguntas en uso: hacen falta al menos 4 (2 para el examen inicial)');
-    if(!(p.leccio||[]).some(x=>!x.t&&x.ex?.length))err(p.id,'la lección no tiene ninguna pantalla con ejemplos (ex), que usa «Recorda»');
+    if(!(p.leccio||[]).some(x=>!x.t&&(x.ex?.length||x.w)))err(p.id,'la lección no tiene ninguna pantalla con ejemplos (ex o w), que usa «Recorda»');
     if(!(p.resum||[]).some(x=>x.h))err(p.id,'el resumen no tiene títulos (h)')}
   const usadas=new Set(d.preguntes.map(q=>q.fig).filter(Boolean));
   for(const k of Object.keys(d.figures||{}))if(!usadas.has(k))console.log('  · figura sin usar:',k);
