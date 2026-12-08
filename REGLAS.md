@@ -65,7 +65,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 - **Tipos de pregunta permitidos:**
   - `test`: 3-4 opciones, que salen desordenadas.
   - `vf`: verdadero o falso.
-  - `num`: para cálculos.
+  - `num`: para cálculos. Si escribe el número con texto o unidades detrás («150llapis», «150 kg»), vale si es el único número de la respuesta.
 - **Nunca preguntas de autoevaluación** («¿la sabías?»): tiene que demostrar que lo sabe. El validador rechaza el tipo `fitxa`.
 - **Cantidad:**
   - Unas 10-15 preguntas por parte.
@@ -106,6 +106,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 ### Examen final
 
 - El **examen final** se desbloquea cuando ha hecho **todas las lecciones** y cada parte está lista: con su **mini-examen hecho** o con **todas sus preguntas contestadas**. No hace falta contestar todo: lo que no haya visto sale después en el repaso.
+- **Si ya ha hecho el examen final alguna vez**, queda desbloqueado para siempre.
 - **Lo que falta se dice en pasos, nunca en preguntas** («et falten 1 lliçó i 2 mini-exàmens», no «faltan 21 preguntas»): desanima menos. Debajo de Practicar y al acabar cada tanda sale la barra 🏆 hacia el examen.
 
 ### Examen

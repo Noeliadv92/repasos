@@ -385,6 +385,8 @@ const miniBtn=(p,pri)=>`<button class="minib${pri?' big':''}" data-a="mini" data
    las que no haya visto salen luego en el repaso). Lo que falta se cuenta en pasos: lecciones y mini-exámenes. */
 function examSteps(){const d=TD[S.tema],ps=d.parts.filter(p=>partQs(p.id).length),ld=p=>!p.leccio?.length||!!P[lk(p.id)]?.done;
   const lec=ps.filter(p=>p.leccio?.length&&!ld(p)).length,mini=ps.filter(p=>miniBest(p.id)==null&&!partQs(p.id).every(q=>P[q.id])).length /* una parte está lista con su mini-examen o con todas sus preguntas hechas */,tot=ps.filter(p=>p.leccio?.length).length+ps.length;
+  /* Si ya ha hecho el examen final alguna vez, queda desbloqueado para siempre */
+  if((SES[S.tema]||[]).some(s=>s.m==='exam'))return{lec:0,mini:0,left:0,tot};
   return{lec,mini,left:lec+mini,tot}}
 const nTxt=(n,a,b)=>n===1?'1 '+a:n+' '+b;
 function stepsTxt(e){return [e.lec?nTxt(e.lec,'lliçó','lliçons'):'',e.mini?nTxt(e.mini,'mini-examen','mini-exàmens'):''].filter(Boolean).join(' i ')}
@@ -407,7 +409,9 @@ const numStr=q=>`${q.a}${q.u?' '+q.u:''}`;
 const norm=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ');
 function numOk(q,r){const as=[q.a,...(q.alt||[])];const n=x=>{const v=String(x).replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return /^-?\d+(\.\d+)?$/.test(v)?parseFloat(v):null};
   const rv=n(String(r).replace(new RegExp('\\s*'+(q.u||'@@').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i'),''));
-  return as.some(a=>{const av=n(a);return av!=null&&rv!=null?Math.abs(av-rv)<1e-9:norm(a)===norm(r)})}
+  /* Si escribe el número con texto o unidades detrás («150llapic», «150 llapis»), vale el número si es el único que hay */
+  let rv2=rv;if(rv2==null){const m=String(r).match(/\d(?:[\d.,]|\s(?=\d{3}\b))*/g)||[];if(m.length===1)rv2=n(m[0].replace(/[.,]$/,''))}
+  return as.some(a=>{const av=n(a);return av!=null&&rv2!=null?Math.abs(av-rv2)<1e-9:norm(a)===norm(r)})}
 function answerText(q){const L=VF[TD[S.tema].lang]||VF.es;return q.t==='num'?`${numStr(q)}. ${q.e||''}`:q.t==='fitxa'?q.a:q.t==='vf'?`${q.c?L[0]:L[1]}. ${q.e||''}`:`${q.o[q.c]}. ${q.e||''}`}
 
 function qView(){
