@@ -120,12 +120,6 @@
      "p": "L'any 79 dC, el volcà Vesuvi va entrar en erupció i la ciutat de Pompeia va quedar colgada de cendra en un sol dia. La gent no va morir per la lava, sinó pels gasos calents, el fum i la cendra."
     },
     {
-     "t": "vf",
-     "q": "La lava del volcà va arribar a Pompeia.",
-     "c": false,
-     "e": "La lava no hi va arribar: van ser els gasos calents, el fum i la cendra."
-    },
-    {
      "i": "🎁",
      "h": "Què ens van deixar?",
      "ex": [
@@ -233,17 +227,6 @@
       "Torre d'assalt → assaltar les muralles",
       "Ballesta → llançar fletxes molt ràpid"
      ]
-    },
-    {
-     "t": "test",
-     "q": "Quina màquina servia per a enderrocar portes?",
-     "o": [
-      "L'ariet",
-      "La catapulta",
-      "La ballesta"
-     ],
-     "c": 0,
-     "e": "L'ariet enderrocava portes i trencava murs."
     }
    ]
   },
@@ -349,12 +332,6 @@
       "Insulae → edificis on vivien moltes famílies humils"
      ],
      "p": "Les insulae eren barates i perilloses. Els més pobres vivien als pisos més alts."
-    },
-    {
-     "t": "vf",
-     "q": "A les insulae vivien les famílies riques.",
-     "c": false,
-     "e": "Els rics vivien a la domus. A les insulae vivien famílies humils."
     }
    ]
   },
@@ -456,12 +433,6 @@
      "p": "Les dones romanes no podien votar ni ocupar càrrecs públics. Depenien del pare i, quan es casaven, del marit. Les vestals cuidaven el foc sagrat de la deessa Vesta."
     },
     {
-     "t": "vf",
-     "q": "Les dones romanes podien votar.",
-     "c": false,
-     "e": "No podien votar ni ocupar càrrecs públics."
-    },
-    {
      "i": "👘",
      "h": "La roba",
      "ex": [
@@ -494,17 +465,6 @@
       "Dijous → Júpiter",
       "Divendres → Venus"
      ]
-    },
-    {
-     "t": "test",
-     "q": "De quin déu ve el nom de dimarts?",
-     "o": [
-      "Mart",
-      "Mercuri",
-      "Júpiter"
-     ],
-     "c": 0,
-     "e": "Martis dies: el dia de Mart."
     },
     {
      "i": "🪙",
@@ -598,17 +558,6 @@
       "Ceres → espigues i torxa",
       "Mart → casc, escut i llança"
      ]
-    },
-    {
-     "t": "test",
-     "q": "Quina deessa porta un mussol?",
-     "o": [
-      "Minerva",
-      "Diana",
-      "Ceres"
-     ],
-     "c": 0,
-     "e": "Minerva, deessa de la saviesa, porta un mussol."
     },
     {
      "i": "🏛️",
