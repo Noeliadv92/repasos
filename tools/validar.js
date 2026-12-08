@@ -1,0 +1,35 @@
+// Uso: node tools/validar.js            -> valida todos los temas de temes/index.json
+// Comprueba estructura, ids, partes, figuras y respuestas de cada pregunta.
+const fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..');
+const idx=JSON.parse(fs.readFileSync(path.join(root,'temes/index.json'),'utf8'));
+let errores=0;const err=(t,m)=>{errores++;console.log('  ✗',t,m)};
+const ids=new Set();
+for(const t of idx){
+  let d;try{d=JSON.parse(fs.readFileSync(path.join(root,t.fitxer),'utf8'))}catch(e){err(t.id,'JSON inválido: '+e.message);continue}
+  if(d.id!==t.id)err(t.id,'id distinto en index.json');
+  const parts=new Set(d.parts.map(p=>p.id));
+  for(const p of d.parts){if(!p.titol)err(p.id,'parte sin título');if(!Array.isArray(p.resum)||!p.resum.length)err(p.id,'parte sin resumen')}
+  const porParte={};
+  for(const q of d.preguntes){
+    if(ids.has(q.id))err(q.id,'id repetido');ids.add(q.id);
+    if(!parts.has(q.part))err(q.id,'parte inexistente '+q.part);
+    porParte[q.part]=(porParte[q.part]||0)+1;
+    if(!q.q)err(q.id,'sin enunciado');
+    if(q.fig&&!(d.figures||{})[q.fig])err(q.id,'figura inexistente '+q.fig);
+    if(q.t==='test'){
+      if(!Array.isArray(q.o)||q.o.length<3)err(q.id,'pocas opciones');
+      else if(new Set(q.o.map(x=>x.trim().toLowerCase())).size!==q.o.length)err(q.id,'opciones repetidas');
+      if(!Number.isInteger(q.c)||q.c<0||q.c>=(q.o||[]).length)err(q.id,'respuesta correcta fuera de rango');
+    }else if(q.t==='vf'){if(typeof q.c!=='boolean')err(q.id,'vf sin true/false')}
+    else if(q.t==='fitxa'){if(!q.a)err(q.id,'tarjeta sin respuesta')}
+    else if(q.t==='num'){if(q.a==null||q.a==='')err(q.id,'numérica sin respuesta');else if(typeof q.a==='string'&&q.a.includes('.')&&!/^\d{1,3}(\.\d{3})+$/.test(q.a))err(q.id,'usa coma para decimales')}
+    else err(q.id,'tipo desconocido '+q.t);
+  }
+  for(const [k,s] of Object.entries(d.figures||{})){if(!s.startsWith('<svg')||!s.includes("xmlns"))err(k,'figura SVG mal formada');if(/<script|on\w+=/i.test(s))err(k,'figura con código')}
+  for(const p of parts)if(!porParte[p])err(p,'parte sin preguntas');
+  const usadas=new Set(d.preguntes.map(q=>q.fig).filter(Boolean));
+  for(const k of Object.keys(d.figures||{}))if(!usadas.has(k))console.log('  · figura sin usar:',k);
+  console.log(`${t.id}: ${d.parts.length} partes, ${d.preguntes.length} preguntas (${Object.entries(porParte).map(([k,v])=>k+':'+v).join(' ')}), ${usadas.size} figuras`);
+}
+console.log(errores?`${errores} errores`:'OK, sin errores');process.exit(errores?1:0);

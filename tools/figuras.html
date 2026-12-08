@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Figuras</title>
+<style>body{font:14px sans-serif;background:#eee;margin:10px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}div{background:#fff;padding:6px}img{width:100%}</style></head>
+<body><div class="g" id="g"></div><script>
+// Uso: abrir /tools/figuras.html#romans con el servidor local para revisar todos los dibujos de un tema.
+(async()=>{const id=location.hash.slice(1)||'romans';const ix=await (await fetch('../temes/index.json')).json();const e=ix.find(x=>x.id===id);const d=await (await fetch('../'+(e?e.fitxer:'temes/'+id+'.json'))).json();
+document.getElementById('g').innerHTML=Object.entries(d.figures||{}).map(([k,s])=>`<div><b>${k}</b><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}"></div>`).join('')})();
+</script></body></html>

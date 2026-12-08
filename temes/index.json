@@ -1,0 +1,6 @@
+[
+{"id":"romans","asig":"Coneixement del medi","titol":"Els romans","lang":"va","fitxer":"temes/coneixement-del-medi/romans.json"},
+{"id":"mates-tema1","asig":"Matemàtiques","titol":"Tema 1 · Els números","lang":"va","fitxer":"temes/matematiques/tema1.json"},
+{"id":"mates-tema2","asig":"Matemàtiques","titol":"Tema 2 · Sumes i restes","lang":"va","fitxer":"temes/matematiques/tema2.json"},
+{"id":"mates-tema3","asig":"Matemàtiques","titol":"Tema 3 · La multiplicació","lang":"va","fitxer":"temes/matematiques/tema3.json"}
+]
