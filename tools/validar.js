@@ -40,6 +40,9 @@ for(const t of idx){
   if(d.parts.length>5)err(t.id,'más de 5 partes: no cabe en 1 hora');
   if(enUso.length>45)err(t.id,enUso.length+' preguntas en uso: como mucho 45 (pasa el resto a reserva)');
   for(const [k,v] of Object.entries(uso))if(v>10)err(k,v+' preguntas en uso: como mucho 10 por parte');
+  for(const p of d.parts){if((uso[p.id]||0)<4)err(p.id,(uso[p.id]||0)+' preguntas en uso: hacen falta al menos 4 (2 para el examen inicial)');
+    if(!(p.leccio||[]).some(x=>!x.t&&x.ex?.length))err(p.id,'la lección no tiene ninguna pantalla con ejemplos (ex), que usa «Recorda»');
+    if(!(p.resum||[]).some(x=>x.h))err(p.id,'el resumen no tiene títulos (h)')}
   const usadas=new Set(d.preguntes.map(q=>q.fig).filter(Boolean));
   for(const k of Object.keys(d.figures||{}))if(!usadas.has(k))console.log('  · figura sin usar:',k);
   console.log(`${t.id}: ${d.parts.length} partes, ${d.preguntes.length} preguntas (${Object.entries(porParte).map(([k,v])=>k+':'+v).join(' ')}), ${usadas.size} figuras · en uso ${enUso.length}`);
