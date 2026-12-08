@@ -8,14 +8,19 @@ const {ev}=require('./exemples.js');
 function cuentas(id,t){for(const m of String(t).matchAll(/[\d.()×+−\s]+(?:=[\d.()×+−\s]+)+/g)){const core=m[0].replace(/[\s.]+$/,''),rest=String(t).slice(m.index+core.length),pre=String(t).slice(0,m.index);if(/^\s*\p{L}/u.test(rest)||/\p{L}$/u.test(pre))continue;const ps=core.split('=').map(x=>x.trim());if(ps.some(x=>!/^[\d(].*[\d)]$|^\d$/.test(x)))continue;let v;try{v=ps.map(ev)}catch(e){continue}if(v.some(x=>x!==v[0]))err(id,'cuenta que no cuadra: '+m[0].trim())}}
 /* Ejemplo resuelto: operación, pasos y resultado (si no es una estimación, con fi) */
 function wOk(id,w){if(!w.op||!Array.isArray(w.pasos)||!w.pasos.length)return err(id,'ejemplo sin operación o sin pasos');if(!w.fi&&ev(w.op)!==ev(w.res))err(id,'ejemplo mal calculado: '+w.op+' ≠ '+w.res);[w.op,w.fi,...w.pasos].forEach(t=>cuentas(id,t))}
+/* Formato de los ejemplos (REGLAS §2 «Ejemplos resueltos»): un cálculo de varios pasos no va en una sola línea con flechas;
+   va como ejemplo resuelto «w» (operación, pasos numerados y resultado). Así no vuelve a pasar lo de «4 × 4 = 16, + 1 = 17 → 1.748». */
+function formato(id,t){t=String(t);const n=(t.match(/=/g)||[]).length,fl=(t.match(/→/g)||[]).length,cal=/\d\s*[×+−]\s*\d/.test(t);
+  if(/=\s*[\d.]+\s*,\s*[+−×]/.test(t)||(cal&&(n>=3||(fl>=1&&n>=1)))||(/\d/.test(t)&&fl>=2)||(fl>=1&&/\d\s*[<>=]\s*\d/.test(t)))
+    err(id,'cálculo de varios pasos en una línea: pásalo a ejemplo resuelto (w) → «'+t.slice(0,60)+'»')}
 let errores=0;const err=(t,m)=>{errores++;console.log('  ✗',t,m)};
 const ids=new Set();
 for(const t of idx){
   let d;try{d=JSON.parse(fs.readFileSync(path.join(root,t.fitxer),'utf8'))}catch(e){err(t.id,'JSON inválido: '+e.message);continue}
   if(d.id!==t.id)err(t.id,'id distinto en index.json');
   const parts=new Set(d.parts.map(p=>p.id));
-  for(const p of d.parts){for(const b of p.resum||[]){if(b.w)wOk(p.id+' resumen',b.w);[b.p,...(b.li||[])].forEach(t=>t&&cuentas(p.id+' resumen',t))}
-    for(const x of p.leccio||[]){[].concat(x.w||[]).forEach(w=>wOk(p.id+' lección',w));[x.p,...(x.ex||[])].forEach(t=>t&&cuentas(p.id+' lección',t))}}
+  for(const p of d.parts){for(const b of p.resum||[]){if(b.w)wOk(p.id+' resumen',b.w);[b.p,...(b.li||[])].forEach(t=>t&&(cuentas(p.id+' resumen',t),formato(p.id+' resumen',t)))}
+    for(const x of p.leccio||[]){[].concat(x.w||[]).forEach(w=>wOk(p.id+' lección',w));[x.p,...(x.ex||[])].forEach(t=>t&&(cuentas(p.id+' lección',t),formato(p.id+' lección',t)))}}
   for(const p of d.parts){if(!p.titol)err(p.id,'parte sin título');if(!Array.isArray(p.resum)||!p.resum.length)err(p.id,'parte sin resumen')}
   const porParte={};
   for(const q of d.preguntes){

@@ -54,7 +54,7 @@ const L={
   {t:'num',q:'Quantes unitats són 1 DM?',a:'10.000',e:'1 DM = 10.000 U.'},
   {i:'🧩',h:'Descompondre',ex:['15.368 = 1 DM + 5 UM + 3 C + 6 D + 8 U','= 10.000 + 5.000 + 300 + 60 + 8']},
   {t:'test',q:'En 15.368, quina és la xifra de les UM?',o:['5','1','3'],c:0,e:'1 DM, 5 UM, 3 C, 6 D, 8 U.'},
-  {i:'⚖️',h:'Comparar números',p:"Si tenen les mateixes xifres, compara d'esquerra a dreta: la primera xifra diferent decideix. Si un número té més xifres, és major.",ex:['Més xifres → és major: 26.780 > 5.690'],w:{op:'34.920 o 34.532?',pasos:['Desenes de miler: 3 i 3. Són iguals, seguim.','Unitats de miler: 4 i 4. Són iguals, seguim.','Centenes: 9 i 5. 9 és major: ja ho sabem!'],res:'',fi:'34.920 > 34.532'}},
+  {i:'⚖️',h:'Comparar números',p:"Si tenen les mateixes xifres, compara d'esquerra a dreta: la primera xifra diferent decideix. Si un número té més xifres, és major.",ex:['Si té més xifres, és major: 26.780 > 5.690'],w:{op:'34.920 o 34.532?',pasos:['Desenes de miler: 3 i 3. Són iguals, seguim.','Unitats de miler: 4 i 4. Són iguals, seguim.','Centenes: 9 i 5. 9 és major: ja ho sabem!'],res:'',fi:'34.920 > 34.532'}},
   {t:'vf',q:'8.999 és major que 10.000.',c:false,e:'10.000 té cinc xifres i 8.999 en té quatre: 10.000 és major.'}],
  n2:[
   {i:'🎯',h:'Aproximar',p:'Mira la xifra que hi ha just a la dreta de la posició on aproximes.',ex:['A les desenes → mira les unitats','A les centenes → mira les desenes','Als milers → mira les centenes']},
