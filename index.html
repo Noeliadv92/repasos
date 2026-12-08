@@ -470,6 +470,19 @@ function lesDone(){const R=S.run;P[lk(R.les.part)]={...(P[lk(R.les.part)]||{}),d
 const isOk=(q,r)=>q.t==='num'?numOk(q,r):r===q.c;
 document.addEventListener('submit',e=>{if(e.target.matches('[data-code]')){e.preventDefault();const v=$('#codigo').value.trim().toLowerCase().replace(/s+/g,'');if(v.length<6){$('#code-msg').textContent='Aquest codi és molt curt. Revisa’l.';return}code=v;try{localStorage.setItem('repas-codigo',v)}catch(x){}render();sbStart();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
 
+/* Estadísticas al acabar el examen final: aciertos por parte (lo bueno primero), qué repasar y comparación con exámenes anteriores */
+function examStats(R,ix){const d=TD[S.tema],rows=[];
+  for(const p of d.parts){const k=ix.filter(i=>R.qs[i].part===p.id);if(!k.length)continue;const ok=k.filter(i=>R.okv[i]).length;rows.push({p,ok,n:k.length,pc:Math.round(100*ok/k.length)})}
+  const good=rows.filter(x=>x.pc>=70).sort((a,b)=>b.pc-a.pc),bad=rows.filter(x=>x.pc<70).sort((a,b)=>a.pc-b.pc);
+  const row=(x,w)=>`<div class="brow" title="${x.ok} de ${x.n} bé"><span>${w?'🔎':'💪'} ${esc(x.p.titol)} <span class="n">· ${x.ok} de ${x.n}</span></span>${pcBar(x.pc,w)}</div>`;
+  const prev=(SES[S.tema]||[]).filter(s=>s.m==='exam'&&s.n&&s!==SES[S.tema].at(-1)).map(s=>Math.round(100*s.ok/s.n)/10),best=prev.length?Math.max(...prev):null;
+  const nota=ix.length?Math.round(100*ix.filter(i=>R.okv[i]).length/ix.length)/10:0;
+  const cmp=best==null?'':nota>best?`<p class="msg">⭐ La teua millor nota en aquest tema! Abans: ${fmtN(best)}</p>`:`<p class="msg">La teua millor nota en aquest tema: ${fmtN(best)}</p>`;
+  const rep=bad.length?bad:rows.filter(x=>x.ok<x.n);
+  return `<section class="card"><h2>Les teues estadístiques</h2>${cmp}
+  ${good.length?`<h3>El que millor se te dona 💪</h3>${good.map(x=>row(x,0)).join('')}`:''}
+  ${bad.length?`<h3>El que més et costa 🔎</h3>${bad.map(x=>row(x,1)).join('')}`:''}
+  ${rep.length?`<h3>Què has de repassar</h3><ul class="weak">${rep.map(x=>`<li>📖 «${esc(x.p.titol)}»: ${(x.p.resum||[]).filter(r=>r.h).map(r=>esc(r.h)).join(' · ')}</li>`).join('')}</ul>`:'<p class="msg">✅ Ho tens tot bé. Molt bé!</p>'}</section>`}
 function endView(){
   const R=S.run,ix=R.qs.map((q,i)=>i).filter(i=>!R.qs[i].L),n=ix.length||1,ok=ix.filter(i=>R.okv[i]).length,lo=R.lok||0,ln=lo+(R.lko||0),nota=Math.round(100*(ok+0.5*lo)/(n+0.5*ln))/10;
   if(!R.logged){R.logged=true;(SES[S.tema]??=[]).push({t:Date.now(),m:R.mode,...(R.part?{part:R.part}:{}),ok,n,...(ln?{lo,ln}:{})});mark(S.tema)}
@@ -478,6 +491,7 @@ function endView(){
   const mp=R.mode==='mini'&&TD[S.tema].parts.find(p=>p.id===R.part),nx=false;
   let h=`<article class="sheet" style="text-align:center">${mp?`<p class="mstars" aria-label="Estreles">${stars(nota)||'💪'}</p><p class="msg">Mini-examen · ${esc(mp.titol)}</p>`:''}<p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bé${ln?` · lliçó: ${lo} de ${ln} (compten mig punt)`:''}</p>
   ${nx?`<p class="hand">${R.qs.some(q=>q.part===nx.id&&!q.L&&(P[q.id]?.ok||0)+(P[q.id]?.ko||0)===1)?(partDone(nx)?`🎉 Has acabat «${esc(nx.titol)}»!`:`🎉 Mini-examen desbloquejat!`):'⭐ Tens un mini-examen pendent'}</p>${miniBtn(nx,1)}`:''}${R.mode==='test'?goalBar():''}<div class="acts" style="justify-content:center">${R.mode==='test'&&(plan().np||plan().qs.length)?`<button class="${nx?'':'pri'}" data-a="more">▶ Continuar practicant</button>`:''}${mp?`<button class="pri" data-a="mini" data-p="${esc(mp.id)}">🔁 Tornar a fer-lo${nota<9?' i guanyar estreles':''}</button>`:''}${bad.length?`<button class="${R.mode==='test'||mp?'':'pri'}" data-a="redo">${bad.length===1?'Repetir l’errada':`Repetir les ${bad.length} errades`}</button>`:''}<button data-a="quit">Tornar al tema</button></div></article>`;
+  if(R.mode==='exam')h+=examStats(R,ix);
   if(R.mode==='exam'||R.mode==='mini')h+=`<section class="card"><h2>Correcció</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bé':'Malament'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;
   else if(bad.length)h+=`<section class="card"><h2>Per a repassar</h2>${bad.map(q=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${esc(q.q)}</b><p>${esc(answerText(q))}</p></div>`).join('')}</section>`;
   return h}

@@ -122,7 +122,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
 - 15 preguntas, repartidas entre las partes según su tamaño.
 - Solo preguntas actuales: nunca las de reserva, aunque ya las haya contestado. Lo mismo en el repaso de Practicar y en «El que més falle».
 - **Corrección en cada pregunta**, en el momento.
-- Al final, la nota, la corrección completa y el botón para repetir los fallos.
+- Al final, la nota, **«Les teues estadístiques»** (aciertos por parte en este examen: lo que mejor se le da primero, en verde, y lo que más le cuesta, en naranja; qué conceptos repasar; comparación con su mejor nota anterior), la corrección completa y el botón para repetir los fallos.
 
 ### Lo que más fallo
 
