@@ -22,7 +22,7 @@ for(const t of idx){
       else if(new Set(q.o.map(x=>x.trim().toLowerCase())).size!==q.o.length)err(q.id,'opciones repetidas');
       if(!Number.isInteger(q.c)||q.c<0||q.c>=(q.o||[]).length)err(q.id,'respuesta correcta fuera de rango');
     }else if(q.t==='vf'){if(typeof q.c!=='boolean')err(q.id,'vf sin true/false')}
-    else if(q.t==='fitxa'){if(!q.a)err(q.id,'tarjeta sin respuesta')}
+    else if(q.t==='fitxa')err(q.id,'no usar fitxa («¿la sabías?»): convertir en test, vf o num');
     else if(q.t==='num'){if(q.a==null||q.a==='')err(q.id,'numérica sin respuesta');else if(typeof q.a==='string'&&q.a.includes('.')&&!/^\d{1,3}(\.\d{3})+$/.test(q.a))err(q.id,'usa coma para decimales')}
     else err(q.id,'tipo desconocido '+q.t);
   }

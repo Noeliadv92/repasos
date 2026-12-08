@@ -853,23 +853,41 @@
   {
    "id": "r1-16",
    "part": "r1",
-   "t": "fitxa",
+   "t": "test",
    "q": "Què volen dir aC i dC?",
-   "a": "aC = abans de Crist. dC = després de Crist."
+   "o": [
+    "aC = abans de Crist; dC = després de Crist",
+    "aC = any de Crist; dC = dia de Crist",
+    "aC = després de Crist; dC = abans de Crist"
+   ],
+   "c": 0,
+   "e": "aC = abans de Crist. dC = després de Crist."
   },
   {
    "id": "r1-17",
    "part": "r1",
-   "t": "fitxa",
-   "q": "Digues tres coses que ens van deixar els romans.",
-   "a": "La llengua (el llatí, d'on ve el valencià), els números romans, les calçades i molts costums."
+   "t": "test",
+   "q": "Quines d'aquestes coses ens van deixar els romans?",
+   "o": [
+    "El llatí, els números romans i les calçades",
+    "El llatí, la televisió i les calçades",
+    "Els números romans, els avions i els ordinadors"
+   ],
+   "c": 0,
+   "e": "La llengua (el llatí, d'on ve el valencià), els números romans, les calçades i molts costums."
   },
   {
    "id": "r1-18",
    "part": "r1",
-   "t": "fitxa",
-   "q": "Conta la llegenda de Ròmul i Rem en poques paraules.",
-   "a": "Eren bessons abandonats en una cistella al riu. Una lloba els va cuidar i un pastor els va criar. De grans van voler construir una ciutat, es van barallar pel lloc i Ròmul va fundar Roma i en va ser el primer rei."
+   "t": "test",
+   "q": "Què conta la llegenda de Ròmul i Rem?",
+   "o": [
+    "Eren bessons abandonats al riu; una lloba els va cuidar i Ròmul va fundar Roma",
+    "Eren dos germans que van arribar per mar i van fundar Roma junts",
+    "Eren dos reis que van trobar una lloba i la van portar a Roma"
+   ],
+   "c": 0,
+   "e": "Eren bessons abandonats en una cistella al riu. Una lloba els va cuidar i un pastor els va criar. De grans van voler construir una ciutat, es van barallar pel lloc i Ròmul va fundar Roma i en va ser el primer rei."
   },
   {
    "id": "r2-01",
@@ -1068,16 +1086,28 @@
   {
    "id": "r2-15",
    "part": "r2",
-   "t": "fitxa",
+   "t": "test",
    "q": "Per què els romans van poder conquistar tants territoris?",
-   "a": "Perquè tenien un gran exèrcit, amb legionaris que s'entrenaven durament, i màquines de guerra per a atacar ciutats."
+   "o": [
+    "Perquè tenien un gran exèrcit ben entrenat i màquines de guerra",
+    "Perquè els altres pobles els regalaven les seues terres",
+    "Perquè tenien molts vaixells però no tenien soldats"
+   ],
+   "c": 0,
+   "e": "Perquè tenien un gran exèrcit, amb legionaris que s'entrenaven durament, i màquines de guerra per a atacar ciutats."
   },
   {
    "id": "r2-16",
    "part": "r2",
-   "t": "fitxa",
-   "q": "Digues les quatre màquines de guerra i per a què servien.",
-   "a": "Ariet: enderrocar portes i murs. Catapulta: llançar projectils. Torre d'assalt: assaltar muralles. Ballesta: llançar fletxes amb molta velocitat."
+   "t": "test",
+   "q": "Quina parella és correcta?",
+   "o": [
+    "Catapulta: llançar projectils, com pedres",
+    "Ariet: llançar fletxes",
+    "Ballesta: enderrocar portes"
+   ],
+   "c": 0,
+   "e": "Ariet: enderrocar portes i murs. Catapulta: llançar projectils. Torre d'assalt: assaltar muralles. Ballesta: llançar fletxes amb molta velocitat."
   },
   {
    "id": "r3-01",
@@ -1635,9 +1665,15 @@
   {
    "id": "r4-21",
    "part": "r4",
-   "t": "fitxa",
-   "q": "Explica els tres grups de la societat romana.",
-   "a": "Patricis: lliures i rics. Plebeus: lliures; artesans, comerciants i llauradors. Esclaus: propietat d'un amo; treballaven al camp, a les cases i a les mines."
+   "t": "test",
+   "q": "Quin grup de la societat romana eren persones lliures i riques?",
+   "o": [
+    "Els patricis",
+    "Els plebeus",
+    "Els esclaus"
+   ],
+   "c": 0,
+   "e": "Patricis: lliures i rics. Plebeus: lliures; artesans, comerciants i llauradors. Esclaus: propietat d'un amo; treballaven al camp, a les cases i a les mines."
   },
   {
    "id": "r5-01",
@@ -1934,9 +1970,15 @@
   {
    "id": "r5-22",
    "part": "r5",
-   "t": "fitxa",
-   "q": "Digues quatre déus romans i de què era cadascun.",
-   "a": "Júpiter: cel i tro, rei dels déus. Juno: matrimoni. Minerva: saviesa. Diana: caça. Neptú: mar. Ceres: agricultura. Mart: guerra."
+   "t": "test",
+   "q": "Quina parella és correcta?",
+   "o": [
+    "Ceres: deessa de l'agricultura",
+    "Neptú: déu de la guerra",
+    "Minerva: deessa de la caça"
+   ],
+   "c": 0,
+   "e": "Júpiter: cel i tro, rei dels déus. Juno: matrimoni. Minerva: saviesa. Diana: caça. Neptú: mar. Ceres: agricultura. Mart: guerra."
   }
  ]
 }

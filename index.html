@@ -157,9 +157,12 @@ const failed=id=>P[id]?.last===0;
 /* ---------- Lo que más cuesta: estadísticas de fallos ---------- */
 const weak=id=>{const p=P[id];return !!p&&(p.last===0||((p.ko||0)>0&&(p.st||0)<2))};
 function acc(list){let ok=0,ko=0;for(const q of list){const p=P[q.id];if(p){ok+=p.ok||0;ko+=p.ko||0}}return{ok,ko,n:ok+ko,pc:ok+ko?Math.round(100*ok/(ok+ko)):100}}
-function partErr(t,pid){const d=TD[t];if(!d)return 0;const a=acc(d.preguntes.filter(q=>q.part===pid));return a.n?a.ko/a.n:0}
-function weakParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)continue;for(const p of d.parts){const a=acc(d.preguntes.filter(q=>q.part===p.id));if(a.n>=4&&a.pc<85)out.push({t,d,p,a})}}return out.sort((x,y)=>x.a.pc-y.a.pc)}
-function strongParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)continue;for(const p of d.parts){const l=d.preguntes.filter(q=>q.part===p.id),a=acc(l);if(a.n>=4&&a.pc>=80)out.push({t,d,p,a,k:l.filter(q=>known(q.id)).length})}}return out.sort((x,y)=>y.a.pc-x.a.pc||y.a.ok-x.a.ok)}
+/* Las preguntas de la lección cuentan medio punto */
+function accPart(t,pid){const d=TD[t],a=acc(d.preguntes.filter(q=>q.part===pid)),l=P['L:'+t+':'+pid]||{},lo=l.ok||0,lx=l.ko||0,w=a.n+0.5*(lo+lx);
+  return{ok:a.ok+lo,ko:a.ko+lx,n:a.n+lo+lx,pc:w?Math.round(100*(a.ok+0.5*lo)/w):100}}
+function partErr(t,pid){const d=TD[t];if(!d)return 0;const a=accPart(t,pid);return a.n?a.ko/a.n:0}
+function weakParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)continue;for(const p of d.parts){const a=accPart(t,p.id);if(a.n>=4&&a.pc<85)out.push({t,d,p,a})}}return out.sort((x,y)=>x.a.pc-y.a.pc)}
+function strongParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)continue;for(const p of d.parts){const l=d.preguntes.filter(q=>q.part===p.id),a=accPart(t,p.id);if(a.n>=4&&a.pc>=80)out.push({t,d,p,a,k:l.filter(q=>known(q.id)).length})}}return out.sort((x,y)=>y.a.pc-x.a.pc||y.a.ok-x.a.ok)}
 function weakQs(list){const sc=q=>{const p=P[q.id];return (p.ko||0)*2-(p.ok||0)+(p.last===0?2:0)};return list.filter(q=>weak(q.id)).sort((a,b)=>sc(b)-sc(a))}
 function prog(list){const n=list.length,k=list.filter(q=>known(q.id)).length,a=list.filter(q=>(P[q.id]?.ok||0)>=1).length;return{n,k,a,pc:n?Math.round(100*k/n):0,pa:n?Math.round(100*a/n):0}}
 /* Barra con dos capas: claro = acertadas al menos una vez; oscuro = dominadas (2 seguidas) */
@@ -332,7 +335,7 @@ function qView(){
 /* ---------- Lecciones (al empezar cada parte en Practicar) ---------- */
 function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x.id===q.L),V=VF[d.lang]||VF.es;
   if(!R.les||R.les.i!==R.i)R.les={i:R.i,part:q.L,steps:[...p.leccio],j:0,r:null,again:new Set(),ord:{}};
-  const Ls=R.les,x=Ls.steps[Ls.j],done=!!P[lk(q.L)];
+  const Ls=R.les,x=Ls.steps[Ls.j],done=!!P[lk(q.L)]?.done;
   let h=`<div class="ldots">${Ls.steps.map((_,k)=>`<i class="${k<Ls.j?'on':k===Ls.j?'cur':''}"></i>`).join('')}</div><div class="top"><span>Lección · ${esc(p.titol)}</span><span>${done?'<button class="ghost" data-a="lskip">Saltar</button> ':''}<button class="ghost" data-a="quit">Salir</button></span></div><article class="sheet les" lang="${esc(d.lang)}">`;
   if(!x.t){const fg=x.fig&&d.figures?.[x.fig];
     h+=`${x.i?`<div class="emo" aria-hidden="true">${x.i}</div>`:''}<h2>${esc(x.h)}</h2>${fg?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fg)}" alt="Gràfic"></figure>`:''}${x.p?`<p class="lp">${esc(x.p)}</p>`:''}${x.ex?`<div class="ex">${x.ex.map(l=>`<div>${esc(l)}</div>`).join('')}</div>`:''}
@@ -346,17 +349,20 @@ function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x
       <div class="acts" style="margin-top:16px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'¡A practicar!'}</button></div>`}}
   return h+'</article>'}
 function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[Ls.j];Ls.r=r;Ls.rq=false;
-  if(!isOk(x,r)&&!Ls.again.has(x)){Ls.again.add(x);Ls.steps.push(x);Ls.rq=true}render();$('#lnext')?.focus()}
-function lesDone(){const R=S.run;P[lk(R.les.part)]={done:1,t:Date.now()};mark(S.tema);R.les=null;R.i++;render();scrollTo({top:0})}
+  const ok=isOk(x,r);
+  if(!Ls.seen)Ls.seen=new Set();if(!Ls.seen.has(x)){Ls.seen.add(x);const R=S.run,k=lk(Ls.part),v={...(P[k]||{})};
+    if(ok){v.ok=(v.ok||0)+1;R.lok=(R.lok||0)+1}else{v.ko=(v.ko||0)+1;R.lko=(R.lko||0)+1}v.t=Date.now();P[k]=v;mark(S.tema)}
+  if(!ok&&!Ls.again.has(x)){Ls.again.add(x);Ls.steps.push(x);Ls.rq=true}render();$('#lnext')?.focus()}
+function lesDone(){const R=S.run;P[lk(R.les.part)]={...(P[lk(R.les.part)]||{}),done:1,t:Date.now()};mark(S.tema);R.les=null;R.i++;render();scrollTo({top:0})}
 const isOk=(q,r)=>q.t==='num'?numOk(q,r):r===q.c;
 document.addEventListener('submit',e=>{if(e.target.matches('[data-code]')){e.preventDefault();const v=$('#codigo').value.trim().toLowerCase().replace(/s+/g,'');if(v.length<6){$('#code-msg').textContent='Ese código es muy corto. Revísalo.';return}code=v;try{localStorage.setItem('repas-codigo',v)}catch(x){}render();sbStart();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
 
 function endView(){
-  const R=S.run,ix=R.qs.map((q,i)=>i).filter(i=>!R.qs[i].L),n=ix.length||1,ok=ix.filter(i=>R.okv[i]).length,nota=Math.round(100*ok/n)/10;
-  if(!R.logged){R.logged=true;(SES[S.tema]??=[]).push({t:Date.now(),m:R.mode,ok,n});mark(S.tema)}
+  const R=S.run,ix=R.qs.map((q,i)=>i).filter(i=>!R.qs[i].L),n=ix.length||1,ok=ix.filter(i=>R.okv[i]).length,lo=R.lok||0,ln=lo+(R.lko||0),nota=Math.round(100*(ok+0.5*lo)/(n+0.5*ln))/10;
+  if(!R.logged){R.logged=true;(SES[S.tema]??=[]).push({t:Date.now(),m:R.mode,ok,n,...(ln?{lo,ln}:{})});mark(S.tema)}
   const bad=ix.filter(i=>!R.okv[i]).map(i=>R.qs[i]);
   const say=nota>=9?'¡Te lo sabes genial!':nota>=7?'Muy bien, ya casi lo tienes.':nota>=5?'Vas bien. Repasa los fallos.':'Toca repasar un poco más. ¡Tú puedes!';
-  let h=`<article class="sheet" style="text-align:center"><p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bien</p>
+  let h=`<article class="sheet" style="text-align:center"><p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bien${ln?` · lección: ${lo} de ${ln} (cuentan medio punto)`:''}</p>
   <div class="acts" style="justify-content:center">${bad.length?`<button class="pri" data-a="redo">Repetir los ${bad.length} fallos</button>`:''}<button data-a="quit">Volver al tema</button></div></article>`;
   if(R.mode==='exam')h+=`<section class="card"><h2>Corrección del examen</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bien':'Mal'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;
   else if(bad.length)h+=`<section class="card"><h2>Para repasar</h2>${bad.map(q=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${esc(q.q)}</b><p>${esc(answerText(q))}</p></div>`).join('')}</section>`;
@@ -371,7 +377,7 @@ function inOrder(list,n){const s=nextIdx(list),out=[];for(let k=0;k<Math.min(n,l
 const pending=list=>list.filter(q=>!P[q.id]).length;
 const lk=pid=>'L:'+S.tema+':'+pid;
 function withLessons(qs,list){const d=TD[S.tema],out=[];qs.forEach((q,k)=>{const p=d.parts.find(x=>x.id===q.part);
-  if(p?.leccio?.length&&(list.find(x=>x.part===q.part)===q||(k===0&&!P[lk(q.part)])))out.push({L:q.part});out.push(q)});return out}
+  if(p?.leccio?.length&&(list.find(x=>x.part===q.part)===q||(k===0&&!P[lk(q.part)]?.done)))out.push({L:q.part});out.push(q)});return out}
 function start(mode,list){
   if(!list.length)return;
   const qs=mode==='test'?withLessons(inOrder(list,10),list):mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,20));
