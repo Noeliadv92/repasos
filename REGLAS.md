@@ -87,7 +87,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 - **Pruebas:** antes de publicar un cambio en Practicar, simular el recorrido completo de cada tema desde cero (tanda tras tanda hasta desbloquear el examen final, haciendo los mini-exámenes) y comprobar: sin atascos, sin preguntas repetidas en una tanda, nunca dos seguidas de la misma parte, mini-exámenes repartidos.
 - Arriba del botón, **«🗺️ Tu camino»** enseña cada parte: hecha ✅, «Te toca ahora» 👉 o lección pendiente, con cuántas preguntas lleva.
 - Al acabar una tanda, **«▶ Seguir practicando»** prepara la siguiente.
-- Nunca repite una pregunta dentro de la misma tanda.
+- **Una pregunta nunca sale dos veces el mismo día**, ni en la misma tanda ni en otra, ni en los mini-exámenes. Las falladas vuelven otro día (repaso) o si ella elige «El que més falle». Cuando ya ha visto todo lo del día, el botón dice «🌙 Per avui, fet!».
 - **Nunca dos preguntas seguidas de la misma parte** (más ameno, tipo Duolingo): las partes se van alternando y se reparten por igual. Por ejemplo: multiplicar, estimar, propiedades, operaciones, gráficos...
 - **La lección de cada parte** sale antes de su primera pregunta.
 - **Las preguntas de la lección cuentan medio punto:** en la nota de la tanda y en el % de aciertos de la parte. Solo cuenta el primer intento.

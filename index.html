@@ -49,6 +49,7 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--blue)}
 /* Botones del tema: gruesos y con relieve, tipo Duolingo */
 button.go{width:100%;justify-content:flex-start;gap:16px;padding:16px 18px;margin:4px 0 16px;border:0;border-radius:20px;text-align:left;color:#fff;
   background:linear-gradient(180deg,#4fc46f,#2f9e57);box-shadow:0 6px 0 #227a42;transition:transform .08s,box-shadow .08s}
+button.go:disabled{background:linear-gradient(180deg,#8f9bd6,#6f7cc2);box-shadow:0 6px 0 #56619f;cursor:default;opacity:1}.go:disabled .gi{color:#56619f}
 button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5px);box-shadow:0 1px 0 #227a42}
 .go .gi{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;color:#2f9e57;display:grid;place-items:center;font-size:26px;padding-left:4px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .go .gt{display:flex;flex-direction:column;gap:3px;min-width:0}.go b{font-size:24px;line-height:1.1;font-weight:800}.go small{font-size:14px;font-weight:500;opacity:.95;line-height:1.3}
@@ -347,7 +348,7 @@ function temaView(){
   const sel=core(d.preguntes),nf=d.preguntes.filter(q=>weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,np=examSteps().left,pl=plan();
   const what=pl.np?`Lliçó «${esc(pl.np.titol)}» i ${pl.qs.length} preguntes`:pl.left?`${pl.qs.length} preguntes: ${pl.nw} ${pl.nw===1?'nova':'noves'} i ${pl.rv} de repàs`:`Repàs de ${pl.qs.length} preguntes.${examSteps().left?'':' Ja pots fer l’examen final!'}`;
   return `<p class="crumb"><a href="#inicio">Inici</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
-  <button class="go" data-a="test"><span class="gi" aria-hidden="true">▶</span><span class="gt"><b>Practicar</b><small>${what}</small></span></button>
+  ${pl.np||pl.qs.length?`<button class="go" data-a="test"><span class="gi" aria-hidden="true">▶</span><span class="gt"><b>Practicar</b><small>${what}</small></span></button>`:`<button class="go" disabled><span class="gi" aria-hidden="true">🌙</span><span class="gt"><b>Per avui, fet!</b><small>Ja has vist totes les preguntes avui. Demà en tindràs de repàs.</small></span></button>`}
   ${miniPending()?miniBtn(miniPending(),1):''}${goalBar()}
   <div class="modes">
     <button class="m-res" data-a="resum"><span class="mi" aria-hidden="true">📖</span><b>Llegir el resum</b><small>Per a repassar la teoria</small></button>
@@ -368,12 +369,17 @@ const stars=n=>n>=9?'⭐⭐⭐':n>=7?'⭐⭐':n>=5?'⭐':'';
 function miniReady(p){const l=partQs(p.id);return (!p.leccio?.length||!!P[lk(p.id)]?.done)&&l.length>0&&l.filter(q=>P[q.id]).length>=Math.ceil(l.length/2)}
 function miniPending(){return TD[S.tema].parts.find(p=>miniReady(p)&&miniBest(p.id)==null)||null}
 /* Preguntas del mini-examen: primero las que aún no ha visto (así cuentan para lo que falta), luego las que más le cuestan */
-function miniQs(pid){const l=partQs(pid),nw=shuffle(l.filter(q=>!P[q.id])).slice(0,MINI_N);return [...nw,...pick(l.filter(q=>P[q.id]),MINI_N-nw.length)]}
+/* Una pregunta no se repite el mismo día (ni en Practicar ni en los mini-exámenes); las falladas vuelven otro día o en «El que més falle» */
+const today=id=>!!P[id]?.t&&dayKey(P[id].t)===dayKey(Date.now());
+function miniQs(pid){const l=partQs(pid),nw=shuffle(l.filter(q=>!P[q.id])).slice(0,MINI_N),old=l.filter(q=>P[q.id]&&!today(q.id));
+  let out=[...nw,...pick(old,MINI_N-nw.length)];
+  if(out.length<3)out=[...out,...l.filter(q=>today(q.id)).sort((a,b)=>P[a.id].t-P[b.id].t).slice(0,3-out.length)]; /* como mínimo 3: las más antiguas de hoy */
+  return out}
 /* Examen final: 20 preguntas repartidas por partes según su tamaño; cada parte con el mini-examen aprobado (5 o más) pone la mitad */
 function examQs(){const d=TD[S.tema],all=pool().filter(q=>q.t!=='fitxa'),out=[];
   for(const p of d.parts){const l=all.filter(q=>q.part===p.id);if(!l.length)continue;let k=Math.max(1,Math.round(20*l.length/all.length));if((miniBest(p.id)??0)>=5)k=Math.max(1,Math.ceil(k/2));out.push(...pick(l,k))}
   return out}
-const miniBtn=(p,pri)=>`<button class="minib${pri?' big':''}" data-a="mini" data-p="${esc(p.id)}"><span class="mbi" aria-hidden="true">⭐</span><span><b>Mini-examen</b><small>«${esc(p.titol)}» · ${MINI_N} preguntes</small></span></button>`;
+const miniBtn=(p,pri)=>`<button class="minib${pri?' big':''}" data-a="mini" data-p="${esc(p.id)}"><span class="mbi" aria-hidden="true">⭐</span><span><b>Mini-examen</b><small>«${esc(p.titol)}» · ${miniQs(p.id).length} preguntes</small></span></button>`;
 /* Lo que falta para el examen se dice en tandas, no en preguntas (21 preguntas desaniman; «3 tandes» no) */
 /* El examen final se desbloquea con las lecciones y el mini-examen de cada parte (no hace falta contestar todas las preguntas:
    las que no haya visto salen luego en el repaso). Lo que falta se cuenta en pasos: lecciones y mini-exámenes. */
@@ -463,7 +469,7 @@ function endView(){
   const say=nota>=9?'Te’l saps genial!':nota>=7?'Molt bé, ja quasi ho tens.':nota>=5?'Vas bé. Repassa les errades.':'Toca repassar un poc més. Tu pots!';
   const mp=R.mode==='mini'&&TD[S.tema].parts.find(p=>p.id===R.part),nx=R.mode==='test'&&miniPending();
   let h=`<article class="sheet" style="text-align:center">${mp?`<p class="mstars" aria-label="Estreles">${stars(nota)||'💪'}</p><p class="msg">Mini-examen · ${esc(mp.titol)}</p>`:''}<p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bé${ln?` · lliçó: ${lo} de ${ln} (compten mig punt)`:''}</p>
-  ${nx?`<p class="hand">${R.qs.some(q=>q.part===nx.id&&!q.L&&(P[q.id]?.ok||0)+(P[q.id]?.ko||0)===1)?(partDone(nx)?`🎉 Has acabat «${esc(nx.titol)}»!`:`🎉 Mini-examen desbloquejat!`):'⭐ Tens un mini-examen pendent'}</p>${miniBtn(nx,1)}`:''}${R.mode==='test'?goalBar():''}<div class="acts" style="justify-content:center">${R.mode==='test'?`<button class="${nx?'':'pri'}" data-a="more">▶ Continuar practicant</button>`:''}${mp?`<button class="pri" data-a="mini" data-p="${esc(mp.id)}">🔁 Tornar a fer-lo${nota<9?' i guanyar estreles':''}</button>`:''}${bad.length?`<button class="${R.mode==='test'||mp?'':'pri'}" data-a="redo">${bad.length===1?'Repetir l’errada':`Repetir les ${bad.length} errades`}</button>`:''}<button data-a="quit">Tornar al tema</button></div></article>`;
+  ${nx?`<p class="hand">${R.qs.some(q=>q.part===nx.id&&!q.L&&(P[q.id]?.ok||0)+(P[q.id]?.ko||0)===1)?(partDone(nx)?`🎉 Has acabat «${esc(nx.titol)}»!`:`🎉 Mini-examen desbloquejat!`):'⭐ Tens un mini-examen pendent'}</p>${miniBtn(nx,1)}`:''}${R.mode==='test'?goalBar():''}<div class="acts" style="justify-content:center">${R.mode==='test'&&(plan().np||plan().qs.length)?`<button class="${nx?'':'pri'}" data-a="more">▶ Continuar practicant</button>`:''}${mp?`<button class="pri" data-a="mini" data-p="${esc(mp.id)}">🔁 Tornar a fer-lo${nota<9?' i guanyar estreles':''}</button>`:''}${bad.length?`<button class="${R.mode==='test'||mp?'':'pri'}" data-a="redo">${bad.length===1?'Repetir l’errada':`Repetir les ${bad.length} errades`}</button>`:''}<button data-a="quit">Tornar al tema</button></div></article>`;
   if(R.mode==='exam'||R.mode==='mini')h+=`<section class="card"><h2>Correcció</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bé':'Malament'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;
   else if(bad.length)h+=`<section class="card"><h2>Per a repassar</h2>${bad.map(q=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${esc(q.q)}</b><p>${esc(answerText(q))}</p></div>`).join('')}</section>`;
   return h}
@@ -497,7 +503,7 @@ function plan(){const d=TD[S.tema],all=core(d.preguntes),parts=d.parts.filter(p=
   const half=Math.ceil(SES_N/2),order=[...(np?[np]:[]),...parts.filter(p=>p!==np&&open.has(p.id))],nw=[];
   for(const p of order){if(nw.length>=NEW_MAX)break;nw.push(...fresh.filter(q=>q.part===p.id).slice(0,Math.min(half,NEW_MAX-nw.length)))}
   const used=new Set(nw.map(q=>q.id));
-  const by=(a,b)=>(P[a.id]?.t||0)-(P[b.id]?.t||0),rest=all.filter(q=>P[q.id]&&!used.has(q.id));
+  const by=(a,b)=>(P[a.id]?.t||0)-(P[b.id]?.t||0),rest=all.filter(q=>P[q.id]&&!used.has(q.id)&&!today(q.id));
   const cand=[...weakQs(rest),...rest.filter(q=>!weak(q.id)&&!known(q.id)).sort(by),...rest.filter(q=>known(q.id)).sort(by)];
   const rv=spread(cand,SES_N-nw.length,nw);
   const left=all.filter(q=>!P[q.id]).length;
@@ -510,6 +516,7 @@ function withLessons(qs,list){const d=TD[S.tema],out=[];qs.forEach((q,k)=>{const
   if(p?.leccio?.length&&(list.find(x=>x.part===q.part)===q||(k===0&&!P[lk(q.part)]?.done)))out.push({L:q.part});out.push(q)});return out}
 function start(mode,list,part){
   if(!list.length&&mode!=='test')return;
+  if(mode==='test'){const p0=plan();if(!p0.np&&!p0.qs.length)return}
   const pl=mode==='test'?plan():null;
   const qs=mode==='test'?[...(pl.np?[{L:pl.np.id}]:[]),...pl.qs]:mode==='cards'||mode==='fails'||mode==='exam'?shuffle(list):mode==='mini'?shuffle(list):shuffle(pick(list,20));
   S.run={mode,part,qs,i:0,res:[],okv:[],open:false,ord:qs.map(q=>q.t==='test'?shuffle(q.o.map((_,i)=>i)):null)};render();scrollTo({top:0})}
