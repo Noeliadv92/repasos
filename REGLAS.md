@@ -121,6 +121,8 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
 ### Examen final
 
 - **Siempre abierto**: se puede hacer en cualquier momento. Lo normal es hacerlo después de practicar lo que falló en el examen inicial.
+- **Tema sabido = 8 o más en el examen final.** Sale «🎉 Tema sabut!» y queda así en el tema y en la barra 🏆.
+- **Con menos de un 8**, sale «Encara no està sabut» con las partes en las que ha fallado alguna pregunta: se practican (lección + tanda) y se repite el examen final. El último examen (inicial o final) es el que decide qué partes faltan.
 - La barra 🏆 dice cuántas partes le faltan por practicar, nunca cuántas preguntas.
 
 ### Examen
