@@ -6,8 +6,8 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 ## 1. Objetivo
 
 - **Cada tema se repasa en una sola sesión de 1 hora como máximo, el día antes del examen del cole.** No es un repaso de varios días.
-  - Lecciones: unos 15 minutos (unos 3 por parte).
-  - Practicar: unos 30 minutos.
+  - Examen inicial: unos 7 minutos (2 preguntas por parte).
+  - Lecciones y práctica, solo de las partes que falla: unos 8 minutos por parte (máximo unos 40).
   - Examen final: unos 10 minutos.
   - Repetir los errores del examen: unos 5 minutos.
 - **Medidas reales (diciembre 2026):** unos 40 segundos por pregunta y unos 3 minutos por lección.
@@ -86,17 +86,24 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
 
 ## 4. Cómo funcionan los modos
 
+### Examen inicial
+
+- **Cada tema empieza con un examen inicial:** 2 preguntas de cada parte (unos 7 minutos), corregidas al momento.
+- **Parte con las 2 bien → «Ja la saps» ✅:** no hace falta practicarla.
+- **Parte con algún fallo → se practica:** su lección (se puede saltar si ya la había hecho) y una tanda con sus preguntas.
+- Al acabar sale «Què practicaràs»: lo que ya sabe (verde) y lo que va a practicar (naranja), con el tiempo que le llevará.
+- Para repetir el diagnóstico más adelante, se hace otro examen inicial (cuenta el último).
+
 ### Practicar
 
-- **Es automático:** solo hay un botón «▶ Practicar», arriba del todo del tema (lo primero que se ve): verde, grande y con relieve, tipo Duolingo. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle; 🔒 si están bloqueadas) y luego «El teu camí». No se eligen partes.
-- **Camino fijo, parte a parte** (`plan()` en index.html):
-  - La parte que toca es la primera que no está hecha (lección y todas sus preguntas).
-  - Si no ha hecho su lección, la tanda empieza por **esa lección**.
-  - Luego **todas las preguntas de esa parte** que no ha hecho (hasta 8), en su orden.
-  - Entre ellas, **hasta 2 de las que ha fallado antes**, de cualquier parte. Si no ha fallado nada, la tanda es más corta.
+- **Es automático:** solo hay un botón grande, arriba del todo del tema: «▶ Examen inicial» si aún no lo ha hecho y «▶ Practicar» después. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle) y luego «El teu camí». No se eligen partes.
+- **Solo las partes que falló en el examen inicial**, por orden (`plan()` en index.html):
+  - La tanda empieza por la **lección** de esa parte.
+  - Luego **todas sus preguntas** (hasta 8), en su orden.
+  - Entre ellas, **hasta 2 de las que ha fallado antes**, de cualquier parte.
 - **Las falladas vuelven en la tanda siguiente, el mismo día.** No hay repaso de días siguientes.
-- Cuando ha hecho todas las partes, Practicar sigue disponible como repaso libre: primero lo que falla y luego lo que no domina.
-- **Pruebas:** antes de publicar un cambio en Practicar, simular el recorrido completo de cada tema desde cero (tanda tras tanda hasta desbloquear el examen final) y comprobar: sin atascos, sin preguntas repetidas en una tanda, una tanda por parte y cabe en 1 hora.
+- Cuando ha practicado todas las partes que fallaba, Practicar sigue disponible como repaso libre.
+- **Pruebas:** antes de publicar un cambio en Practicar, simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar: sin atascos, sin preguntas repetidas en una tanda, una tanda por parte y cabe en 1 hora.
 - Arriba del botón, **«🗺️ El teu camí»** enseña cada parte: hecha ✅, «Ara et toca» 👉 o lección pendiente, con cuántas preguntas lleva.
 - Al acabar una tanda, **«▶ Continuar practicant»** prepara la siguiente.
 - **La lección de cada parte** sale antes de sus preguntas.
@@ -113,9 +120,8 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
 
 ### Examen final
 
-- El **examen final** se desbloquea cuando ha hecho **todas las partes** (lección y todas sus preguntas).
-- **Si ya ha hecho el examen final alguna vez**, queda desbloqueado para siempre.
-- **Lo que falta se dice en partes, nunca en preguntas** («et falten 2 parts», no «faltan 21 preguntas»): desanima menos. Debajo de Practicar y al acabar cada tanda sale la barra 🏆 hacia el examen.
+- **Siempre abierto**: se puede hacer en cualquier momento. Lo normal es hacerlo después de practicar lo que falló en el examen inicial.
+- La barra 🏆 dice cuántas partes le faltan por practicar, nunca cuántas preguntas.
 
 ### Examen
 
