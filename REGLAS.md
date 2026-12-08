@@ -21,7 +21,13 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
 - **Como máximo 5 partes.** Si los apuntes dan para más, se juntan partes.
 - **Unas 8 preguntas en uso por parte y 30-40 por tema** (nunca más de 45). Las demás que se escriban van a reserva.
 - **Lección de 3-4 pantallas y 2-3 preguntas de comprobación** por parte.
-- `node tools/validar.js` avisa si un tema o una parte se pasa.
+- **Cada parte con al menos 4 preguntas en uso**: 2 salen en el examen inicial y el resto se practica.
+- **Cada lección con al menos una pantalla con ejemplos (`ex`)**: es lo que sale en «💡 Recorda» cuando una pregunta se falla 3 veces.
+- **Cada parte con títulos (`h`) en el resumen**: son los conceptos que salen en «Què has de repassar» al acabar el examen final.
+- **Preguntas `num` con unidades**: la unidad va en `u` («kg», «€»); la respuesta vale aunque la niña escriba texto o unidades detrás.
+- **Lo demás es automático en la app y vale para todos los temas** (sección 4): examen inicial de 2 preguntas por parte, práctica solo de las partes falladas, examen final de 15 siempre abierto con estadísticas, tema sabido con 8 o más, «Recorda» tras 3 fallos.
+- `node tools/validar.js` comprueba todo esto y avisa si un tema o una parte se pasa o se queda corto.
+- **Al publicar un tema nuevo**: en el artefacto de Claude y en `main` de GitHub (app del móvil), comprobando el progreso antes y después.
 
 ## 2. Diseño
 
