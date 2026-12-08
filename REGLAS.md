@@ -95,9 +95,13 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 - Sale como botón amarillo debajo de Practicar, en «El teu camí» y al acabar la tanda en la que se termina la parte («🎉 Has acabat…»). Se puede repetir; en el camino se ve la mejor nota.
 - Es un premio a mitad de camino: no hace falta para el examen final.
 
-### Examen final y «Lo que más fallo»
+### «Lo que más fallo» (El que més falle)
 
-- Están **bloqueados hasta haber contestado todas las preguntas en uso** del tema.
+- **Siempre disponible** en cuanto haya algún fallo: repasar errores nunca se bloquea. Si no hay nada que repasar, sale ✅ «Res pendent».
+
+### Examen final
+
+- El **examen final** está **bloqueado hasta haber contestado todas las preguntas en uso** del tema.
 - **Lo que falta se dice en tandas, nunca en preguntas** («Et queden 3 tandes», no «faltan 21»): desanima menos. Debajo de Practicar y al acabar cada tanda sale la barra 🏆 hacia el examen.
 
 ### Examen

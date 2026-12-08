@@ -351,7 +351,7 @@ function temaView(){
   <div class="modes">
     <button class="m-res" data-a="resum"><span class="mi" aria-hidden="true">📖</span><b>Llegir el resum</b><small>Per a repassar la teoria</small></button>
     <button class="m-exam" data-a="exam" ${np?'disabled':''}><span class="mi" aria-hidden="true">${np?'🔒':'📝'}</span><b>Examen final</b><small>${np?lockMsg(np):Math.min(20,nq)+' preguntes, nota al final'}</small></button>
-    <button class="m-fail" data-a="fails" ${nf&&!np?'':'disabled'}><span class="mi" aria-hidden="true">${np?'🔒':'🎯'}</span><b>El que més falle</b><small>${np?lockMsg(np):nf?Math.min(15,nf)+' preguntes per a afermar':'Res pendent'}</small></button>
+    <button class="m-fail" data-a="fails" ${nf?'':'disabled'}><span class="mi" aria-hidden="true">${nf?'🎯':'✅'}</span><b>El que més falle</b><small>${nf?Math.min(15,nf)+' preguntes per a afermar':'Res pendent'}</small></button>
   </div></section>
   <section class="card"><p class="lk">🗺️ El teu camí</p><div class="path">${pl.parts.map((p,i)=>{const l=core(d.preguntes.filter(q=>q.part===p.id)),done=pl.ldone(p)&&l.every(q=>P[q.id]),cur=p===pl.np;
     return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${cur?'Ara et toca · ':pl.ldone(p)?'':'Lliçó pendent · '}${l.filter(q=>P[q.id]).length} de ${l.length} preguntes fetes</small><span class="mini"><i style="width:${Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span>${partDone(p)?(miniBest(p.id)==null?`<button class="stepx go2" data-a="mini" data-p="${esc(p.id)}">⭐ Mini-examen</button>`:`<button class="stepx" data-a="mini" data-p="${esc(p.id)}" title="Repetir el mini-examen"><span>${stars(miniBest(p.id))||'🔁'}</span><small>Mini-examen: ${fmtN(miniBest(p.id))} · repetir</small></button>`):''}</span></div>`}).join('')}</div></section>
@@ -539,7 +539,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='lnext'){const Ls=R.les;Ls.j++;Ls.r=null;if(Ls.j>=Ls.steps.length)lesDone();else{render();scrollTo({top:0});$('#lnext')?.focus()}}
   else if(a==='lskip')lesDone();
   else if(a==='cards')start('cards',pool());
-  else if(a==='fails'&&!pending(pool()))start('fails',weakQs(TD[S.tema].preguntes.filter(q=>S.parts.has(q.part))).slice(0,15).reverse());
+  else if(a==='fails')start('fails',weakQs(TD[S.tema].preguntes.filter(q=>S.parts.has(q.part))).slice(0,15).reverse());
   else if(a==='pick')answer(+b.dataset.i);
   else if(a==='pickvf')answer(b.dataset.v==='true');
   else if(a==='reveal'){R.open=true;render()}
