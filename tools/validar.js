@@ -35,8 +35,13 @@ for(const t of idx){
     else if(x.t==='test'){if(!Array.isArray(x.o)||x.o.length<3||!Number.isInteger(x.c)||x.c<0||x.c>=x.o.length)err(id,'test mal formado')}
     else if(x.t==='num'){if(!x.a)err(id,'sin respuesta')}else err(id,'tipo desconocido '+x.t)}
   for(const p of parts)if(!porParte[p])err(p,'parte sin preguntas');
+  /* Repaso de 1 hora (REGLAS.md §1): como mucho 5 partes, 10 preguntas en uso por parte y 45 por tema */
+  const enUso=d.preguntes.filter(q=>!q.r),uso={};for(const q of enUso)uso[q.part]=(uso[q.part]||0)+1;
+  if(d.parts.length>5)err(t.id,'más de 5 partes: no cabe en 1 hora');
+  if(enUso.length>45)err(t.id,enUso.length+' preguntas en uso: como mucho 45 (pasa el resto a reserva)');
+  for(const [k,v] of Object.entries(uso))if(v>10)err(k,v+' preguntas en uso: como mucho 10 por parte');
   const usadas=new Set(d.preguntes.map(q=>q.fig).filter(Boolean));
   for(const k of Object.keys(d.figures||{}))if(!usadas.has(k))console.log('  · figura sin usar:',k);
-  console.log(`${t.id}: ${d.parts.length} partes, ${d.preguntes.length} preguntas (${Object.entries(porParte).map(([k,v])=>k+':'+v).join(' ')}), ${usadas.size} figuras`);
+  console.log(`${t.id}: ${d.parts.length} partes, ${d.preguntes.length} preguntas (${Object.entries(porParte).map(([k,v])=>k+':'+v).join(' ')}), ${usadas.size} figuras · en uso ${enUso.length}`);
 }
 console.log(errores?`${errores} errores`:'OK, sin errores');process.exit(errores?1:0);

@@ -5,13 +5,23 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 ## 1. Objetivo
 
-- **Cada tema se estudia y practica en menos de una hora:**
-  - Lecciones: unos 10-15 minutos.
-  - Practicar: unos 30 minutos.
-  - Examen: unos 10 minutos.
+- **Cada tema se repasa en una sola sesión de 1 hora como máximo, el día antes del examen del cole.** No es un repaso de varios días.
+  - Examen inicial: unos 7 minutos (2 preguntas por parte).
+  - Lecciones y práctica, solo de las partes que falla: unos 8 minutos por parte (máximo unos 40).
+  - Examen final: unos 10 minutos.
+  - Repetir los errores del examen: unos 5 minutos.
+- **Medidas reales (diciembre 2026):** unos 40 segundos por pregunta y unos 3 minutos por lección.
 - **Tiene que estar todo lo necesario para el examen**, sin preguntas de más ni repetidas.
 - **Los datos tienen que ser correctos.** Todo el contenido se revisa y cada resultado de mates se calcula.
 - **El progreso no se pierde nunca** (ver sección 5).
+
+### Al crear un tema nuevo (fotos de apuntes)
+
+El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
+- **Como máximo 5 partes.** Si los apuntes dan para más, se juntan partes.
+- **Unas 8 preguntas en uso por parte y 30-40 por tema** (nunca más de 45). Las demás que se escriban van a reserva.
+- **Lección de 3-4 pantallas y 2-3 preguntas de comprobación** por parte.
+- `node tools/validar.js` avisa si un tema o una parte se pasa.
 
 ## 2. Diseño
 
@@ -65,39 +75,44 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 - **Tipos de pregunta permitidos:**
   - `test`: 3-4 opciones, que salen desordenadas.
   - `vf`: verdadero o falso.
-  - `num`: para cálculos.
+  - `num`: para cálculos. Si escribe el número con texto o unidades detrás («150llapis», «150 kg»), vale si es el único número de la respuesta.
 - **Nunca preguntas de autoevaluación** («¿la sabías?»): tiene que demostrar que lo sabe. El validador rechaza el tipo `fitxa`.
 - **Cantidad:**
-  - Unas 10-15 preguntas por parte.
-  - 40-60 en uso por tema.
+  - Unas 8 preguntas en uso por parte (como mucho 10).
+  - 30-40 en uso por tema (como mucho 45), para que quepa en 1 hora.
   - Ningún ejercicio repetido del mismo tipo más de 2-3 veces. Los cálculos largos (multiplicaciones de dos cifras, etc.) cansan mucho: 2-3 por tema como máximo.
 - **Cada concepto del resumen tiene al menos una pregunta** y aparece en la lección.
 - **Cada parte tiene su lección:** 3-5 pantallas y 2-3 preguntas de comprobación.
 
 ## 4. Cómo funcionan los modos
 
+### Examen inicial
+
+- **Cada tema empieza con un examen inicial:** 2 preguntas de cada parte (unos 7 minutos), corregidas al momento.
+- **Parte con las 2 bien → «Ja la saps» ✅:** no hace falta practicarla.
+- **Parte con algún fallo → se practica:** su lección (se puede saltar si ya la había hecho) y una tanda con sus preguntas.
+- Al acabar sale «Què practicaràs»: lo que ya sabe (verde) y lo que va a practicar (naranja), con el tiempo que le llevará.
+- Para repetir el diagnóstico más adelante, se hace otro examen inicial (cuenta el último).
+
 ### Practicar
 
-- **Es automático:** solo hay un botón «▶ Practicar», arriba del todo del tema (lo primero que se ve): verde, grande y con relieve, tipo Duolingo. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle; 🔒 si están bloqueadas) y luego «El teu camí». No se eligen partes; la app programa cada tanda según lo que lleva y lo que falta (`plan()` en index.html):
-  - Si hay una parte con la lección sin hacer, empieza por **esa lección** (las partes van en orden).
-  - Luego **hasta 4 preguntas nuevas**: primero las de la parte que se estrena y después las de las partes ya abiertas **por orden**, para que se vayan terminando una a una (y llegue su mini-examen cada pocas tandas, no todos al final).
-  - **De una misma parte, como mucho la mitad de la tanda (3 de 6)**, contando nuevas y repaso: si no, no se pueden alternar.
-  - El resto, hasta **6 preguntas** (tandas cortas: se acaban antes y se celebra más a menudo), es **repaso**: primero las que falla, luego las que aún no domina y las que hace más tiempo que no ve, repartidas entre todas las partes.
-- Al mezclar, primero la parte a la que le quedan más preguntas: es lo que garantiza que nunca salgan dos seguidas.
-- **Pruebas:** antes de publicar un cambio en Practicar, simular el recorrido completo de cada tema desde cero (tanda tras tanda hasta desbloquear el examen final, haciendo los mini-exámenes) y comprobar: sin atascos, sin preguntas repetidas en una tanda, nunca dos seguidas de la misma parte, mini-exámenes repartidos.
-- Arriba del botón, **«🗺️ Tu camino»** enseña cada parte: hecha ✅, «Te toca ahora» 👉 o lección pendiente, con cuántas preguntas lleva.
-- Al acabar una tanda, **«▶ Seguir practicando»** prepara la siguiente.
-- **Una pregunta nunca sale dos veces el mismo día**, ni en la misma tanda ni en otra, ni en los mini-exámenes. Las falladas vuelven otro día (repaso) o si ella elige «El que més falle». Cuando ya ha visto todo lo del día, el botón dice «🌙 Per avui, fet!».
-- **Nunca dos preguntas seguidas de la misma parte** (más ameno, tipo Duolingo): las partes se van alternando y se reparten por igual. Por ejemplo: multiplicar, estimar, propiedades, operaciones, gráficos...
-- **La lección de cada parte** sale antes de su primera pregunta.
+- **Es automático:** solo hay un botón grande, arriba del todo del tema: «▶ Examen inicial» si aún no lo ha hecho y «▶ Practicar» después. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle) y luego «El teu camí». No se eligen partes.
+- **Solo las partes que falló en el examen inicial**, por orden (`plan()` en index.html):
+  - La tanda empieza por la **lección** de esa parte.
+  - Luego **todas sus preguntas** (hasta 8), en su orden.
+  - Entre ellas, **hasta 2 de las que ha fallado antes**, de cualquier parte.
+- **Las falladas vuelven en la tanda siguiente, el mismo día.** No hay repaso de días siguientes.
+- Cuando ha practicado todas las partes que fallaba, Practicar sigue disponible como repaso libre.
+- **Pruebas:** antes de publicar un cambio en Practicar, simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar: sin atascos, sin preguntas repetidas en una tanda, una tanda por parte y cabe en 1 hora.
+- Arriba del botón, **«🗺️ El teu camí»** enseña cada parte: hecha ✅, «Ara et toca» 👉 o lección pendiente, con cuántas preguntas lleva.
+- Al acabar una tanda, **«▶ Continuar practicant»** prepara la siguiente.
+- **La lección de cada parte** sale antes de sus preguntas.
+- **Si una pregunta ya la ha fallado 3 veces o más**, antes de contestarla sale «💡 Recorda» con los ejemplos de la lección de su parte (sin la respuesta). En el examen final no sale.
 - **Las preguntas de la lección cuentan medio punto:** en la nota de la tanda y en el % de aciertos de la parte. Solo cuenta el primer intento.
 
 ### Mini-examen por parte
 
-- A **mitad de cada parte** (lección hecha y al menos la mitad de sus preguntas contestadas) se desbloquea su **mini-examen**: 5 preguntas solo de esa parte, corregidas al momento, con nota y estrellas (⭐ 5, ⭐⭐ 7, ⭐⭐⭐ 9).
-- El mini-examen pregunta **primero las que aún no ha visto**: así cuenta para lo que falta y el examen final se desbloquea antes.
-- Sale como botón amarillo debajo de Practicar, en «El teu camí» y al acabar la tanda en la que se termina la parte («🎉 Has acabat…»). Se puede repetir; en el camino se ve la mejor nota.
-- No hace falta para el examen final, pero **lo acorta**: el examen final reparte 20 preguntas entre las partes según su tamaño, y cada parte con el mini-examen aprobado (5 o más) pone la mitad. Con todos aprobados, unas 11 preguntas.
+- **Ya no está en el camino** (quitado el 8/12/2026 para que el repaso quepa en 1 hora). El código sigue en index.html pero no se enseña. Las notas de mini-exámenes ya hechos se conservan.
 
 ### «Lo que más fallo» (El que més falle)
 
@@ -105,14 +120,15 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 ### Examen final
 
-- El **examen final** se desbloquea cuando ha hecho **todas las lecciones** y cada parte está lista: con su **mini-examen hecho** o con **todas sus preguntas contestadas**. No hace falta contestar todo: lo que no haya visto sale después en el repaso.
-- **Lo que falta se dice en pasos, nunca en preguntas** («et falten 1 lliçó i 2 mini-exàmens», no «faltan 21 preguntas»): desanima menos. Debajo de Practicar y al acabar cada tanda sale la barra 🏆 hacia el examen.
+- **Siempre abierto**: se puede hacer en cualquier momento. Lo normal es hacerlo después de practicar lo que falló en el examen inicial.
+- La barra 🏆 dice cuántas partes le faltan por practicar, nunca cuántas preguntas.
 
 ### Examen
 
-- 20 preguntas.
+- 15 preguntas, repartidas entre las partes según su tamaño.
+- Solo preguntas actuales: nunca las de reserva, aunque ya las haya contestado. Lo mismo en el repaso de Practicar y en «El que més falle».
 - **Corrección en cada pregunta**, en el momento.
-- Al final, la nota, la corrección completa y el botón para repetir los fallos.
+- Al final, la nota, **«Les teues estadístiques»** (aciertos por parte en este examen: lo que mejor se le da primero, en verde, y lo que más le cuesta, en naranja; qué conceptos repasar; comparación con su mejor nota anterior), la corrección completa y el botón para repetir los fallos.
 
 ### Lo que más fallo
 

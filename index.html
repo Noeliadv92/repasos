@@ -100,7 +100,7 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vf button{min-height:56px;font-size:17px}
 .vf .ok{background:var(--okbg);border-color:var(--ok)}.vf .bad{background:var(--badbg);border-color:var(--bad)}
 .fb{border-radius:12px;padding:14px 16px;margin-top:16px}.fb p{margin:6px 0 0}
-.fb.bien{background:var(--okbg)}.fb.mal{background:var(--badbg)}.fb strong{font-size:18px}.bien strong{color:var(--ok)}.mal strong{color:var(--bad)}
+.fb.bien{background:var(--okbg)}.fb.tip{background:#fff6d6}.fb.tip strong{color:#8a6100}.fb.mal{background:var(--badbg)}.fb strong{font-size:18px}.bien strong{color:var(--ok)}.mal strong{color:var(--bad)}
 .answer{background:color-mix(in srgb,var(--mark) 30%,var(--paper));border-radius:12px;padding:14px 16px;margin:6px 0 14px}
 .score{font-size:clamp(56px,12vw,88px);font-weight:800;line-height:1;color:var(--blue)}
 .hand{font-family:Caveat,cursive;font-size:27px;color:var(--blue);line-height:1.1;margin:0 0 6px}
@@ -259,7 +259,7 @@ function progresoView(){
   const days=new Set(all.map(s=>dayKey(s.t)));
   let ok=0,ko=0;for(const p of Object.values(P)){ok+=p.ok||0;ko+=p.ko||0}
   const dom=Object.values(TD).reduce((s,t)=>s+core(t.preguntes).filter(q=>known(q.id)).length,0);
-  const modes={test:'Practicar',exam:'Examen final',mini:'Mini-examen',cards:'Targetes',fails:'El que més falle'};
+  const modes={test:'Practicar',inicial:'Examen inicial',exam:'Examen final',mini:'Mini-examen',cards:'Targetes',fails:'El que més falle'};
   let h=`<p class="crumb"><a href="#inicio">Inici</a> · El meu progrés</p><section class="card"><h2>El meu progrés</h2><div class="stats">
     <div><i>📅</i><b>${days.size}</b><span>dies estudiant</span></div>
     <div><i>✍️</i><b>${ok+ko}</b><span>respostes</span></div><div><i>🎯</i><b>${ok+ko?Math.round(100*ok/(ok+ko)):0} %</b><span>encerts</span></div><div><i>⭐</i><b>${dom}</b><span>dominades</span></div></div>
@@ -345,18 +345,18 @@ function temaView(){
   if(S.run)return S.run.i>=S.run.qs.length?endView():qView();
   if(S.view==='resum')return resumView();
   S.parts=new Set(d.parts.map(p=>p.id));
-  const sel=core(d.preguntes),nf=d.preguntes.filter(q=>weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,np=examSteps().left,pl=plan();
-  const what=pl.np?`Lliçó «${esc(pl.np.titol)}» i ${pl.qs.length} preguntes`:pl.left?`${pl.qs.length} preguntes: ${pl.nw} ${pl.nw===1?'nova':'noves'} i ${pl.rv} de repàs`:`Repàs de ${pl.qs.length} preguntes.${examSteps().left?'':' Ja pots fer l’examen final!'}`;
+  const sel=core(d.preguntes),nf=d.preguntes.filter(q=>weak(q.id)&&!q.r).length,nq=sel.filter(q=>q.t!=='fitxa').length,np=examSteps().left,pl=plan();
+  const what=pl.ini?'':pl.np?`Lliçó «${esc(pl.np.titol)}» i ${pl.qs.length} preguntes`:pl.left?`${pl.qs.length} preguntes: ${pl.nw} ${pl.nw===1?'nova':'noves'} i ${pl.rv} de repàs`:`Repàs de ${pl.qs.length} preguntes.${examSteps().left?'':' Ja pots fer l’examen final!'}`;
   return `<p class="crumb"><a href="#inicio">Inici</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
-  ${pl.np||pl.qs.length?`<button class="go" data-a="test"><span class="gi" aria-hidden="true">▶</span><span class="gt"><b>Practicar</b><small>${what}</small></span></button>`:`<button class="go" disabled><span class="gi" aria-hidden="true">🌙</span><span class="gt"><b>Per avui, fet!</b><small>Ja has vist totes les preguntes avui. Demà en tindràs de repàs.</small></span></button>`}
-  ${miniPending()?miniBtn(miniPending(),1):''}${goalBar()}
+  ${pl.ini?`<button class="go" data-a="ini"><span class="gi" aria-hidden="true">▶</span><span class="gt"><b>Examen inicial</b><small>${2*pl.parts.length} preguntes · uns ${Math.max(3,Math.round(2*pl.parts.length*0.7))} minuts</small></span></button>`:pl.np||pl.qs.length?`<button class="go" data-a="test"><span class="gi" aria-hidden="true">▶</span><span class="gt"><b>Practicar</b><small>${what}</small></span></button>`:`<button class="go" disabled><span class="gi" aria-hidden="true">🌙</span><span class="gt"><b>Per avui, fet!</b><small>Ja has vist totes les preguntes avui. Demà en tindràs de repàs.</small></span></button>`}
+  ${goalBar()}
   <div class="modes">
     <button class="m-res" data-a="resum"><span class="mi" aria-hidden="true">📖</span><b>Llegir el resum</b><small>Per a repassar la teoria</small></button>
     <button class="m-exam" data-a="exam" ${np?'disabled':''}><span class="mi" aria-hidden="true">${np?'🔒':'📝'}</span><b>Examen final</b><small>${np?lockMsg(np):examQs().length+' preguntes, nota al final'}</small></button>
     <button class="m-fail" data-a="fails" ${nf?'':'disabled'}><span class="mi" aria-hidden="true">${nf?'🎯':'✅'}</span><b>El que més falle</b><small>${nf?(nf===1?'1 pregunta per a afermar':Math.min(15,nf)+' preguntes per a afermar'):'Res pendent'}</small></button>
   </div></section>
-  <section class="card"><p class="lk">🗺️ El teu camí</p><div class="path">${pl.parts.map((p,i)=>{const l=core(d.preguntes.filter(q=>q.part===p.id)),done=pl.ldone(p)&&l.every(q=>P[q.id]),cur=p===pl.np;
-    return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${cur?'Ara et toca · ':pl.ldone(p)?'':'Lliçó pendent · '}${l.filter(q=>P[q.id]).length} de ${l.length} preguntes fetes</small><span class="mini"><i style="width:${Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span>${miniReady(p)?(miniBest(p.id)==null?`<button class="stepx go2" data-a="mini" data-p="${esc(p.id)}">⭐ Mini-examen</button>`:`<button class="stepx" data-a="mini" data-p="${esc(p.id)}" title="Repetir el mini-examen"><span>${stars(miniBest(p.id))||'🔁'}</span><small>Mini-examen: ${fmtN(miniBest(p.id))} · repetir</small></button>`):''}</span></div>`}).join('')}</div></section>
+  <section class="card"><p class="lk">🗺️ El teu camí</p><div class="path">${pl.parts.map((p,i)=>{const l=inUse(p.id),stt=pl.st(p),done=!pl.ini&&stt!=='todo',cur=p===pl.cur;
+    return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${pl.ini?'':stt==='ok'?'Ja la saps (examen inicial) · ':stt==='done'?'Practicada · ':cur?(pl.np?'Ara et toca la lliçó · ':'Ara et toca · '):'Per practicar · '}${l.filter(q=>P[q.id]).length} de ${l.length} preguntes fetes</small><span class="mini"><i style="width:${Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span></span></div>`}).join('')}</div></section>
   ${weakCard(d)}
   <p class="msg" style="text-align:center">Contingut revisat el ${esc(fmtDate(d.revisat))}. Una pregunta està dominada quan l’encertes dues vegades seguides.</p>`}
 /* Mini-examen por parte: al acabar una parte (lección + todas sus preguntas), 5 preguntas de esa parte con nota y estrellas */
@@ -376,21 +376,23 @@ function miniQs(pid){const l=partQs(pid),nw=shuffle(l.filter(q=>!P[q.id])).slice
   if(out.length<3)out=[...out,...l.filter(q=>today(q.id)).sort((a,b)=>P[a.id].t-P[b.id].t).slice(0,3-out.length)]; /* como mínimo 3: las más antiguas de hoy */
   return out}
 /* Examen final: 20 preguntas repartidas por partes según su tamaño; cada parte con el mini-examen aprobado (5 o más) pone la mitad */
-function examQs(){const d=TD[S.tema],all=pool().filter(q=>q.t!=='fitxa'),out=[];
-  for(const p of d.parts){const l=all.filter(q=>q.part===p.id);if(!l.length)continue;let k=Math.max(1,Math.round(20*l.length/all.length));if((miniBest(p.id)??0)>=5)k=Math.max(1,Math.ceil(k/2));out.push(...pick(l,k))}
+function examQs(){const d=TD[S.tema],all=pool().filter(q=>q.t!=='fitxa'&&!q.r),out=[]; /* solo las preguntas actuales, nunca las de reserva */
+  for(const p of d.parts){const l=all.filter(q=>q.part===p.id);if(!l.length)continue;let k=Math.max(1,Math.round(EXAM_N*l.length/all.length));out.push(...pick(l,k))}
   return out}
 const miniBtn=(p,pri)=>`<button class="minib${pri?' big':''}" data-a="mini" data-p="${esc(p.id)}"><span class="mbi" aria-hidden="true">⭐</span><span><b>Mini-examen</b><small>«${esc(p.titol)}» · ${miniQs(p.id).length} preguntes</small></span></button>`;
 /* Lo que falta para el examen se dice en tandas, no en preguntas (21 preguntas desaniman; «3 tandes» no) */
 /* El examen final se desbloquea con las lecciones y el mini-examen de cada parte (no hace falta contestar todas las preguntas:
    las que no haya visto salen luego en el repaso). Lo que falta se cuenta en pasos: lecciones y mini-exámenes. */
-function examSteps(){const d=TD[S.tema],ps=d.parts.filter(p=>partQs(p.id).length),ld=p=>!p.leccio?.length||!!P[lk(p.id)]?.done;
-  const lec=ps.filter(p=>p.leccio?.length&&!ld(p)).length,mini=ps.filter(p=>miniBest(p.id)==null&&!partQs(p.id).every(q=>P[q.id])).length /* una parte está lista con su mini-examen o con todas sus preguntas hechas */,tot=ps.filter(p=>p.leccio?.length).length+ps.length;
-  return{lec,mini,left:lec+mini,tot}}
+function examSteps(){const d=TD[S.tema],ps=d.parts.filter(p=>inUse(p.id).length),ini=lastIni();
+  /* El examen final está siempre abierto; pend = partes que aún hay que practicar después del examen inicial */
+  const pend=ini?ps.filter(p=>partState(p,ini)==='todo').length:ps.length;
+  return{pend,left:0,tot:ps.length,ini:!!ini}}
 const nTxt=(n,a,b)=>n===1?'1 '+a:n+' '+b;
-function stepsTxt(e){return [e.lec?nTxt(e.lec,'lliçó','lliçons'):'',e.mini?nTxt(e.mini,'mini-examen','mini-exàmens'):''].filter(Boolean).join(' i ')}
+function stepsTxt(e){return nTxt(e.pend,'part','parts')}
 const lockMsg=()=>{const e=examSteps();return (e.left===1?'Et falta ':'Et falten ')+stepsTxt(e)};
-function goalBar(){const e=examSteps(),pc=Math.round(100*(e.tot-e.left)/e.tot);
-  return `<div class="goal${e.left?'':' open'}"><span class="gtro" aria-hidden="true">${e.left?'🏆':'🎉'}</span><span class="gtx"><b>${e.left?(e.left===1?`Només et falta ${stepsTxt(e)} per a l’examen final!`:`Per a l’examen final et falten ${stepsTxt(e)}`):'Examen final desbloquejat!'}</b><span class="gbar"><i style="width:${pc}%"></i></span><small>${e.tot-e.left} de ${e.tot} passos fets (lliçons i mini-exàmens)</small></span></div>`}
+function goalBar(){const e=examSteps(),pc=e.ini?Math.round(100*(e.tot-e.pend)/e.tot):0;
+  const t=!e.ini?'Comença per l’examen inicial: així sabrem què has de practicar':e.pend?(e.pend===1?'Només et falta practicar 1 part':`Et falten ${e.pend} parts per practicar`):'Ho tens tot practicat! Fes l’examen final';
+  return `<div class="goal${e.ini&&!e.pend?' open':''}"><span class="gtro" aria-hidden="true">${e.ini&&!e.pend?'🎉':'🏆'}</span><span class="gtx"><b>${t}</b><span class="gbar"><i style="width:${pc}%"></i></span><small>${e.ini?`${e.tot-e.pend} de ${e.tot} parts fetes`:`${e.tot} parts · 2 preguntes de cada una`}</small></span></div>`}
 function fmtDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${+m[3]}/${+m[2]}/${m[1]}`:''}
 
 /* «Concepto: explicación» o «concepto → explicación» se muestra como tarjeta con el concepto destacado */
@@ -407,16 +409,21 @@ const numStr=q=>`${q.a}${q.u?' '+q.u:''}`;
 const norm=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ');
 function numOk(q,r){const as=[q.a,...(q.alt||[])];const n=x=>{const v=String(x).replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return /^-?\d+(\.\d+)?$/.test(v)?parseFloat(v):null};
   const rv=n(String(r).replace(new RegExp('\\s*'+(q.u||'@@').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i'),''));
-  return as.some(a=>{const av=n(a);return av!=null&&rv!=null?Math.abs(av-rv)<1e-9:norm(a)===norm(r)})}
+  /* Si escribe el número con texto o unidades detrás («150llapic», «150 llapis»), vale el número si es el único que hay */
+  let rv2=rv;if(rv2==null){const m=String(r).match(/\d(?:[\d.,]|\s(?=\d{3}\b))*/g)||[];if(m.length===1)rv2=n(m[0].replace(/[.,]$/,''))}
+  return as.some(a=>{const av=n(a);return av!=null&&rv2!=null?Math.abs(av-rv2)<1e-9:norm(a)===norm(r)})}
 function answerText(q){const L=VF[TD[S.tema].lang]||VF.es;return q.t==='num'?`${numStr(q)}. ${q.e||''}`:q.t==='fitxa'?q.a:q.t==='vf'?`${q.c?L[0]:L[1]}. ${q.e||''}`:`${q.o[q.c]}. ${q.e||''}`}
 
 function qView(){
   const R=S.run,q=R.qs[R.i],r=R.res[R.i],d=TD[S.tema],L=VF[d.lang]||VF.es;
   if(q.L)return lessonView();
   const card=R.mode==='cards'||q.t==='fitxa',nr=R.qs.filter(x=>!x.L).length,ri=R.qs.slice(0,R.i).filter(x=>!x.L).length;
-  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen final',mini:'Mini-examen',cards:'Targetes',fails:'El que més falle'}[R.mode]} · ${ri+1} de ${nr}</span><button class="ghost" data-a="quit">Eixir</button></div>
+  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',inicial:'Examen inicial',exam:'Examen final',mini:'Mini-examen',cards:'Targetes',fails:'El que més falle'}[R.mode]} · ${ri+1} de ${nr}</span><button class="ghost" data-a="quit">Eixir</button></div>
   <article class="sheet" lang="${esc(d.lang)}">${figHtml(q)}<h2>${esc(q.q)}</h2>`;
   const show=r!=null;
+  /* Si ya la ha fallado 3 veces o más, antes de contestar ve el recordatorio de la lección de su parte (sin la respuesta) */
+  if(!show&&!card&&R.mode!=='exam'&&R.mode!=='inicial'&&(P[q.id]?.ko||0)>=3){const ex=(d.parts.find(p=>p.id===q.part)?.leccio||[]).filter(x=>!x.t&&x.ex?.length).flatMap(x=>x.ex).slice(0,6);
+    if(ex.length)h+=`<div class="fb tip"><strong>💡 Recorda</strong>${ex.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`}
   if(card){
     if(!R.open)h+=`<div class="acts"><button class="pri" data-a="reveal">Veure la resposta</button></div>`;
     else{h+=`<div class="answer">${esc(answerText(q))}</div>`;
@@ -462,14 +469,35 @@ function lesDone(){const R=S.run;P[lk(R.les.part)]={...(P[lk(R.les.part)]||{}),d
 const isOk=(q,r)=>q.t==='num'?numOk(q,r):r===q.c;
 document.addEventListener('submit',e=>{if(e.target.matches('[data-code]')){e.preventDefault();const v=$('#codigo').value.trim().toLowerCase().replace(/s+/g,'');if(v.length<6){$('#code-msg').textContent='Aquest codi és molt curt. Revisa’l.';return}code=v;try{localStorage.setItem('repas-codigo',v)}catch(x){}render();sbStart();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
 
+/* Resultado del examen inicial: lo que ya sabe (verde) y lo que va a practicar (naranja) */
+function iniResult(){const d=TD[S.tema],ini=lastIni();if(!ini)return '';const T=id=>esc(d.parts.find(p=>p.id===id)?.titol||id);
+  return `<section class="card"><h2>Què practicaràs</h2>${ini.pass.length?`<h3>Ja ho saps 💪</h3><ul class="weak">${ini.pass.map(id=>`<li>✅ ${T(id)}</li>`).join('')}</ul>`:''}
+  ${ini.fail.length?`<h3>Ho practicarem 🔎</h3><ul class="weak">${ini.fail.map(id=>`<li>📖 ${T(id)}</li>`).join('')}</ul><p class="msg">Uns ${ini.fail.length*8} minuts de pràctica i després, l’examen final.</p>`:'<p class="msg">Ho saps tot! Ja pots fer l’examen final.</p>'}
+  <div class="acts" style="justify-content:center">${ini.fail.length?'<button class="pri" data-a="more">▶ Practicar</button>':'<button class="pri" data-a="exam">📝 Examen final</button>'}</div></section>`}
+/* Estadísticas al acabar el examen final: aciertos por parte (lo bueno primero), qué repasar y comparación con exámenes anteriores */
+function examStats(R,ix){const d=TD[S.tema],rows=[];
+  for(const p of d.parts){const k=ix.filter(i=>R.qs[i].part===p.id);if(!k.length)continue;const ok=k.filter(i=>R.okv[i]).length;rows.push({p,ok,n:k.length,pc:Math.round(100*ok/k.length)})}
+  const good=rows.filter(x=>x.pc>=70).sort((a,b)=>b.pc-a.pc),bad=rows.filter(x=>x.pc<70).sort((a,b)=>a.pc-b.pc);
+  const row=(x,w)=>`<div class="brow" title="${x.ok} de ${x.n} bé"><span>${w?'🔎':'💪'} ${esc(x.p.titol)} <span class="n">· ${x.ok} de ${x.n}</span></span>${pcBar(x.pc,w)}</div>`;
+  const prev=(SES[S.tema]||[]).filter(s=>s.m==='exam'&&s.n&&s!==SES[S.tema].at(-1)).map(s=>Math.round(100*s.ok/s.n)/10),best=prev.length?Math.max(...prev):null;
+  const nota=ix.length?Math.round(100*ix.filter(i=>R.okv[i]).length/ix.length)/10:0;
+  const cmp=best==null?'':nota>best?`<p class="msg">⭐ La teua millor nota en aquest tema! Abans: ${fmtN(best)}</p>`:`<p class="msg">La teua millor nota en aquest tema: ${fmtN(best)}</p>`;
+  const rep=bad.length?bad:rows.filter(x=>x.ok<x.n);
+  return `<section class="card"><h2>Les teues estadístiques</h2>${cmp}
+  ${good.length?`<h3>El que millor se te dona 💪</h3>${good.map(x=>row(x,0)).join('')}`:''}
+  ${bad.length?`<h3>El que més et costa 🔎</h3>${bad.map(x=>row(x,1)).join('')}`:''}
+  ${rep.length?`<h3>Què has de repassar</h3><ul class="weak">${rep.map(x=>`<li>📖 «${esc(x.p.titol)}»: ${(x.p.resum||[]).filter(r=>r.h).map(r=>esc(r.h)).join(' · ')}</li>`).join('')}</ul>`:'<p class="msg">✅ Ho tens tot bé. Molt bé!</p>'}</section>`}
 function endView(){
   const R=S.run,ix=R.qs.map((q,i)=>i).filter(i=>!R.qs[i].L),n=ix.length||1,ok=ix.filter(i=>R.okv[i]).length,lo=R.lok||0,ln=lo+(R.lko||0),nota=Math.round(100*(ok+0.5*lo)/(n+0.5*ln))/10;
-  if(!R.logged){R.logged=true;(SES[S.tema]??=[]).push({t:Date.now(),m:R.mode,...(R.part?{part:R.part}:{}),ok,n,...(ln?{lo,ln}:{})});mark(S.tema)}
+  if(!R.logged){R.logged=true;let ex={};if(R.mode==='inicial'){const ps=[...new Set(R.qs.map(q=>q.part))],all=pid=>ix.filter(i=>R.qs[i].part===pid).every(i=>R.okv[i]);ex={pass:ps.filter(all),fail:ps.filter(x=>!all(x))}}
+    (SES[S.tema]??=[]).push({t:Date.now(),m:R.mode,...(R.part?{part:R.part}:{}),ok,n,...(ln?{lo,ln}:{}),...ex});mark(S.tema)}
   const bad=ix.filter(i=>!R.okv[i]).map(i=>R.qs[i]);
-  const say=nota>=9?'Te’l saps genial!':nota>=7?'Molt bé, ja quasi ho tens.':nota>=5?'Vas bé. Repassa les errades.':'Toca repassar un poc més. Tu pots!';
-  const mp=R.mode==='mini'&&TD[S.tema].parts.find(p=>p.id===R.part),nx=R.mode==='test'&&miniPending();
+  const say=R.mode==='inicial'?'Ja sabem què has de practicar!':nota>=9?'Te’l saps genial!':nota>=7?'Molt bé, ja quasi ho tens.':nota>=5?'Vas bé. Repassa les errades.':'Toca repassar un poc més. Tu pots!';
+  const mp=R.mode==='mini'&&TD[S.tema].parts.find(p=>p.id===R.part),nx=false;
   let h=`<article class="sheet" style="text-align:center">${mp?`<p class="mstars" aria-label="Estreles">${stars(nota)||'💪'}</p><p class="msg">Mini-examen · ${esc(mp.titol)}</p>`:''}<p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bé${ln?` · lliçó: ${lo} de ${ln} (compten mig punt)`:''}</p>
   ${nx?`<p class="hand">${R.qs.some(q=>q.part===nx.id&&!q.L&&(P[q.id]?.ok||0)+(P[q.id]?.ko||0)===1)?(partDone(nx)?`🎉 Has acabat «${esc(nx.titol)}»!`:`🎉 Mini-examen desbloquejat!`):'⭐ Tens un mini-examen pendent'}</p>${miniBtn(nx,1)}`:''}${R.mode==='test'?goalBar():''}<div class="acts" style="justify-content:center">${R.mode==='test'&&(plan().np||plan().qs.length)?`<button class="${nx?'':'pri'}" data-a="more">▶ Continuar practicant</button>`:''}${mp?`<button class="pri" data-a="mini" data-p="${esc(mp.id)}">🔁 Tornar a fer-lo${nota<9?' i guanyar estreles':''}</button>`:''}${bad.length?`<button class="${R.mode==='test'||mp?'':'pri'}" data-a="redo">${bad.length===1?'Repetir l’errada':`Repetir les ${bad.length} errades`}</button>`:''}<button data-a="quit">Tornar al tema</button></div></article>`;
+  if(R.mode==='exam')h+=examStats(R,ix);
+  if(R.mode==='inicial')h+=iniResult();
   if(R.mode==='exam'||R.mode==='mini')h+=`<section class="card"><h2>Correcció</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bé':'Malament'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;
   else if(bad.length)h+=`<section class="card"><h2>Per a repassar</h2>${bad.map(q=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${esc(q.q)}</b><p>${esc(answerText(q))}</p></div>`).join('')}</section>`;
   return h}
@@ -490,24 +518,37 @@ function mixParts(list,first){const d=TD[S.tema],g=d.parts.map(p=>list.filter(q=
 /* Plan de «Practicar»: la app decide la tanda según lo hecho y lo que falta (tipo Duolingo).
    1) La lección de la siguiente parte pendiente.  2) Preguntas nuevas (de esa parte y de las ya empezadas), hasta 7.
    3) Repaso hasta 10: primero lo que falla, luego lo no dominado que hace más tiempo que no ve, luego lo dominado más antiguo. */
-const SES_N=6,NEW_MAX=4;
+const SES_N=8,NEW_MAX=8,REV_MAX=2,EXAM_N=15;
 /* Coge n de la lista (ya ordenada por prioridad) repartiendo entre partes: una de cada parte por turnos */
 /* base = las ya elegidas (nuevas): ninguna parte pasa de la mitad de la tanda si hay otras para elegir */
 function spread(cand,n,base=[]){const g=new Map();for(const q of cand){if(!g.has(q.part))g.set(q.part,[]);g.get(q.part).push(q)}const out=[],cnt={},cap=Math.ceil(SES_N/2);for(const q of base)cnt[q.part]=(cnt[q.part]||0)+1;
   for(const capped of [true,false])while(out.length<n){let took=false;for(const [p,x] of g){if(out.length>=n)break;if(x.length&&(!capped||(cnt[p]||0)<cap)){out.push(x.shift());cnt[p]=(cnt[p]||0)+1;took=true}}if(!took)break}return out}
-function plan(){const d=TD[S.tema],all=core(d.preguntes),parts=d.parts.filter(p=>all.some(q=>q.part===p.id));
-  const ldone=p=>!p.leccio?.length||!!P[lk(p.id)]?.done,np=parts.find(p=>!ldone(p))||null;
-  const open=new Set(parts.filter(p=>ldone(p)||p===np).map(p=>p.id)),fresh=practiceOrder(all).filter(q=>!P[q.id]);
-  /* Nuevas: primero la parte que se estrena y luego las partes abiertas por orden (así se van terminando una a una y
-     llegan los mini-exámenes); de cada parte, como mucho la mitad de la tanda, para poder alternarlas. */
-  const half=Math.ceil(SES_N/2),order=[...(np?[np]:[]),...parts.filter(p=>p!==np&&open.has(p.id))],nw=[];
-  for(const p of order){if(nw.length>=NEW_MAX)break;nw.push(...fresh.filter(q=>q.part===p.id).slice(0,Math.min(half,NEW_MAX-nw.length)))}
-  const used=new Set(nw.map(q=>q.id));
-  const by=(a,b)=>(P[a.id]?.t||0)-(P[b.id]?.t||0),rest=all.filter(q=>P[q.id]&&!used.has(q.id)&&!today(q.id));
-  const cand=[...weakQs(rest),...rest.filter(q=>!weak(q.id)&&!known(q.id)).sort(by),...rest.filter(q=>known(q.id)).sort(by)];
-  const rv=spread(cand,SES_N-nw.length,nw);
-  const left=all.filter(q=>!P[q.id]).length;
-  return{np,nw:nw.length,rv:rv.length,qs:mixParts([...nw,...rv],np?.id),left,total:all.length,parts,ldone,blocked:left-fresh.filter(q=>open.has(q.part)).length}}
+/* ---------- Examen inicial: 2 preguntas por parte. Las partes con las 2 bien quedan hechas; las demás se practican ---------- */
+const INI_N=2;
+const inUse=pid=>TD[S.tema].preguntes.filter(q=>q.part===pid&&!q.r&&q.t!=='fitxa');
+function lastIni(){return (SES[S.tema]||[]).filter(s=>s.m==='inicial'&&Array.isArray(s.pass)).at(-1)||null}
+function iniQs(){const d=TD[S.tema],out=[];for(const p of d.parts){const l=inUse(p.id);if(!l.length)continue;
+  const sc=q=>(known(q.id)?2:0)+(P[q.id]?1:0)+Math.random();out.push(...[...l].sort((a,b)=>sc(a)-sc(b)).slice(0,INI_N))}return mixParts(out)}
+/* Estado de una parte después del examen inicial: 'ok' (la sabía), 'done' (practicada después), 'todo' (falta practicarla) */
+function partState(p,ini=lastIni()){if(!ini)return 'todo';if(ini.pass.includes(p.id))return 'ok';
+  const l=inUse(p.id),ld=!p.leccio?.length||(P[lk(p.id)]?.t||0)>=ini.t;
+  return ld&&l.length&&l.every(q=>(P[q.id]?.pt||0)>=ini.t)?'done':'todo'}
+/* Repaso de 1 hora (el día antes del examen del cole): camino fijo parte a parte.
+   Cada parte = su lección + una tanda con sus preguntas (hasta NEW_MAX) + hasta REV_MAX de las falladas antes.
+   Al acabar todas las partes se abre el examen final. Las falladas vuelven en la tanda siguiente, el mismo día. */
+function plan(){const d=TD[S.tema],all=core(d.preguntes),parts=d.parts.filter(p=>inUse(p.id).length),ini=lastIni();
+  const ldone=p=>!p.leccio?.length||!!P[lk(p.id)]?.done;
+  if(!ini)return{ini:true,np:null,cur:null,nw:0,rv:0,qs:[],left:parts.length,total:all.length,parts,ldone,st:()=>'todo'};
+  const st=p=>partState(p,ini),cur=parts.find(p=>st(p)==='todo')||null;
+  /* La lección de una parte que ha fallado sale otra vez (se puede saltar si ya la había hecho) */
+  const np=cur&&cur.leccio?.length&&(P[lk(cur.id)]?.t||0)<ini.t?cur:null;
+  const nw=cur?inUse(cur.id).filter(q=>(P[q.id]?.pt||0)<ini.t).slice(0,NEW_MAX):[];
+  const used=new Set(nw.map(q=>q.id)),by=(a,b)=>(P[a.id]?.t||0)-(P[b.id]?.t||0),rest=all.filter(q=>P[q.id]&&!used.has(q.id)&&!q.r);
+  const rv=cur?weakQs(rest).slice(0,REV_MAX):[...weakQs(rest),...rest.filter(q=>!weak(q.id)&&!known(q.id)).sort(by),...rest.filter(q=>known(q.id)).sort(by)].slice(0,SES_N);
+  const left=parts.filter(p=>st(p)==='todo').length;
+  return{np,cur,nw:nw.length,rv:rv.length,qs:cur?[...mixIn(nw,rv)]:mixParts(rv),left,total:all.length,parts,ldone,st}}
+/* Intercala las de repaso entre las nuevas (no al principio) */
+function mixIn(nw,rv){const out=[...nw],step=Math.max(2,Math.floor(nw.length/(rv.length+1)));rv.forEach((q,k)=>out.splice(Math.min(out.length,(k+1)*step+k),0,q));return out}
 function nextIdx(list){let b=-1,bt=0;list.forEach((q,i)=>{const t=P[q.id]?.pt||0;if(t>bt){bt=t;b=i}});if(b<0){const u=list.findIndex(q=>!P[q.id]);return u<0?0:u}return (b+1)%list.length}
 function inOrder(list,n){const s=nextIdx(list),out=[];for(let k=0;k<Math.min(n,list.length);k++)out.push(list[(s+k)%list.length]);return out}
 const pending=list=>list.filter(q=>!P[q.id]).length;
@@ -518,7 +559,7 @@ function start(mode,list,part){
   if(!list.length&&mode!=='test')return;
   if(mode==='test'){const p0=plan();if(!p0.np&&!p0.qs.length)return}
   const pl=mode==='test'?plan():null;
-  const qs=mode==='test'?[...(pl.np?[{L:pl.np.id}]:[]),...pl.qs]:mode==='cards'||mode==='fails'||mode==='exam'?shuffle(list):mode==='mini'?shuffle(list):shuffle(pick(list,20));
+  const qs=mode==='test'?[...(pl.np?[{L:pl.np.id}]:[]),...pl.qs]:mode==='cards'||mode==='fails'||mode==='exam'?shuffle(list):mode==='mini'?shuffle(list):mode==='inicial'?list:shuffle(pick(list,20));
   S.run={mode,part,qs,i:0,res:[],okv:[],open:false,ord:qs.map(q=>q.t==='test'?shuffle(q.o.map((_,i)=>i)):null)};render();scrollTo({top:0})}
 function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.i]=r;const ok=isOk(q,r);R.okv[R.i]=ok;rec(q,ok);
   render();$('#next')?.focus()}
@@ -557,6 +598,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='practpart'){S.parts=new Set([b.dataset.p]);S.view='tema';start('test',pool())}
   else if(a==='exam'&&examSteps().left)return;
   else if(a==='test')start('test',[]);
+  else if(a==='ini'){S.run=null;start('inicial',iniQs())}
   else if(a==='mini'){S.run=null;start('mini',miniQs(b.dataset.p),b.dataset.p)}
   else if(a==='more'){S.run=null;start('test',[])}
   else if(a==='exam')start('exam',examQs());
@@ -565,7 +607,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='lnext'){const Ls=R.les;Ls.j++;Ls.r=null;if(Ls.j>=Ls.steps.length)lesDone();else{render();scrollTo({top:0});$('#lnext')?.focus()}}
   else if(a==='lskip')lesDone();
   else if(a==='cards')start('cards',pool());
-  else if(a==='fails')start('fails',weakQs(TD[S.tema].preguntes.filter(q=>S.parts.has(q.part))).slice(0,15).reverse());
+  else if(a==='fails')start('fails',weakQs(TD[S.tema].preguntes.filter(q=>S.parts.has(q.part)&&!q.r)).slice(0,15).reverse());
   else if(a==='pick')answer(+b.dataset.i);
   else if(a==='pickvf')answer(b.dataset.v==='true');
   else if(a==='reveal'){R.open=true;render()}
