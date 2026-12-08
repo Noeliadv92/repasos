@@ -681,7 +681,8 @@
     "Una cabra"
    ],
    "c": 0,
-   "e": "Una lloba els va trobar i els donava calor i menjar."
+   "e": "Una lloba els va trobar i els donava calor i menjar.",
+   "r": 1
   },
   {
    "id": "r1-03",
@@ -695,7 +696,8 @@
     "Un sacerdot"
    ],
    "c": 0,
-   "e": "Després de la lloba, un pastor els va trobar i els va criar."
+   "e": "Després de la lloba, un pastor els va trobar i els va criar.",
+   "r": 1
   },
   {
    "id": "r1-04",
@@ -703,7 +705,8 @@
    "t": "vf",
    "q": "Ròmul i Rem eren germans bessons.",
    "c": true,
-   "e": "Sí, eren germans bessons."
+   "e": "Sí, eren germans bessons.",
+   "r": 1
   },
   {
    "id": "r1-05",
@@ -745,7 +748,8 @@
     "Austràlia"
    ],
    "c": 0,
-   "e": "Grècia, Itàlia, Espanya o Portugal formaven part de l'Imperi Romà, al voltant del Mediterrani."
+   "e": "Grècia, Itàlia, Espanya o Portugal formaven part de l'Imperi Romà, al voltant del Mediterrani.",
+   "r": 1
   },
   {
    "id": "r1-08",
@@ -773,7 +777,8 @@
     "Un incendi al bosc"
    ],
    "c": 0,
-   "e": "L'any 79 dC el Vesuvi va entrar en erupció."
+   "e": "L'any 79 dC el Vesuvi va entrar en erupció.",
+   "r": 1
   },
   {
    "id": "r1-10",
@@ -795,7 +800,8 @@
     "Un gladiador"
    ],
    "c": 0,
-   "e": "L'escriptor romà Plini el Jove ho va veure des d'un poble pròxim."
+   "e": "L'escriptor romà Plini el Jove ho va veure des d'un poble pròxim.",
+   "r": 1
   },
   {
    "id": "r1-12",
@@ -833,7 +839,8 @@
     "Van arribar els ibers"
    ],
    "c": 0,
-   "e": "L'any 79 dC el Vesuvi va destruir Pompeia."
+   "e": "L'any 79 dC el Vesuvi va destruir Pompeia.",
+   "r": 1
   },
   {
    "id": "r1-15",
@@ -957,7 +964,8 @@
     "La palissada"
    ],
    "c": 0,
-   "e": "La ballesta llançava fletxes i altres projectils amb molta velocitat."
+   "e": "La ballesta llançava fletxes i altres projectils amb molta velocitat.",
+   "r": 1
   },
   {
    "id": "r2-06",
@@ -985,7 +993,8 @@
     "Per a protegir el campament"
    ],
    "c": 0,
-   "e": "La catapulta llançava projectils, com pedres, contra l'enemic."
+   "e": "La catapulta llançava projectils, com pedres, contra l'enemic.",
+   "r": 1
   },
   {
    "id": "r2-08",
@@ -1021,7 +1030,8 @@
     "Les sandàlies"
    ],
    "c": 0,
-   "e": "La javelina era una llança per a llançar. El pic era una eina per a cavar."
+   "e": "La javelina era una llança per a llançar. El pic era una eina per a cavar.",
+   "r": 1
   },
   {
    "id": "r2-11",
@@ -1094,7 +1104,8 @@
     "Perquè tenien molts vaixells però no tenien soldats"
    ],
    "c": 0,
-   "e": "Perquè tenien un gran exèrcit, amb legionaris que s'entrenaven durament, i màquines de guerra per a atacar ciutats."
+   "e": "Perquè tenien un gran exèrcit, amb legionaris que s'entrenaven durament, i màquines de guerra per a atacar ciutats.",
+   "r": 1
   },
   {
    "id": "r2-16",
@@ -1165,7 +1176,8 @@
     "El podi"
    ],
    "c": 0,
-   "e": "L'orquestra era per al cor i els músics, i tenia seients per a les persones més importants."
+   "e": "L'orquestra era per al cor i els músics, i tenia seients per a les persones més importants.",
+   "r": 1
   },
   {
    "id": "r3-05",
@@ -1180,7 +1192,8 @@
     "Les galeries"
    ],
    "c": 0,
-   "e": "L'escena era on actuaven els actors."
+   "e": "L'escena era on actuaven els actors.",
+   "r": 1
   },
   {
    "id": "r3-06",
@@ -1210,7 +1223,8 @@
    "t": "vf",
    "q": "El circ romà era molt semblant al circ d'ara, amb pallassos i malabars.",
    "c": false,
-   "e": "No s'assembla massa: al circ romà hi havia sobretot curses de carros."
+   "e": "No s'assembla massa: al circ romà hi havia sobretot curses de carros.",
+   "r": 1
   },
   {
    "id": "r3-09",
@@ -1332,7 +1346,8 @@
     "El jardí"
    ],
    "c": 0,
-   "e": "L'arena era la pista de l'amfiteatre."
+   "e": "L'arena era la pista de l'amfiteatre.",
+   "r": 1
   },
   {
    "id": "r4-01",
@@ -1346,7 +1361,8 @@
     "Cinc"
    ],
    "c": 0,
-   "e": "Patricis, plebeus i esclaus."
+   "e": "Patricis, plebeus i esclaus.",
+   "r": 1
   },
   {
    "id": "r4-02",
@@ -1360,7 +1376,8 @@
     "Soldats de l'exèrcit"
    ],
    "c": 0,
-   "e": "Els patricis eren lliures i rics, i portaven roba i joies elegants."
+   "e": "Els patricis eren lliures i rics, i portaven roba i joies elegants.",
+   "r": 1
   },
   {
    "id": "r4-03",
@@ -1396,7 +1413,8 @@
     "Al senat"
    ],
    "c": 0,
-   "e": "Els esclaus treballaven al camp, en el servei domèstic, a les mines..."
+   "e": "Els esclaus treballaven al camp, en el servei domèstic, a les mines...",
+   "r": 1
   },
   {
    "id": "r4-06",
@@ -1411,7 +1429,8 @@
     "Els legionaris"
    ],
    "c": 0,
-   "e": "Dalt de tot estan els patricis, que eren pocs i rics."
+   "e": "Dalt de tot estan els patricis, que eren pocs i rics.",
+   "r": 1
   },
   {
    "id": "r4-07",
@@ -1462,7 +1481,8 @@
    "t": "vf",
    "q": "La roba dels romans mostrava a quin grup social pertanyia cadascú.",
    "c": true,
-   "e": "Sí: els patricis portaven joies i roba elegant."
+   "e": "Sí: els patricis portaven joies i roba elegant.",
+   "r": 1
   },
   {
    "id": "r4-11",
@@ -1504,7 +1524,8 @@
     "De Mercuri"
    ],
    "c": 0,
-   "e": "Iovis és Júpiter: dijous és el dia de Júpiter."
+   "e": "Iovis és Júpiter: dijous és el dia de Júpiter.",
+   "r": 1
   },
   {
    "id": "r4-14",
@@ -1518,7 +1539,8 @@
     "Dia de festa"
    ],
    "c": 0,
-   "e": "Lunae dies és el dia de la Lluna."
+   "e": "Lunae dies és el dia de la Lluna.",
+   "r": 1
   },
   {
    "id": "r4-15",
@@ -1574,7 +1596,8 @@
     "2"
    ],
    "c": 0,
-   "e": "1 denari = 4 sestercis."
+   "e": "1 denari = 4 sestercis.",
+   "r": 1
   },
   {
    "id": "r4-19",
@@ -1652,7 +1675,8 @@
     "De l'exèrcit"
    ],
    "c": 0,
-   "e": "Les dones romanes depenien del pare i, després, del marit."
+   "e": "Les dones romanes depenien del pare i, després, del marit.",
+   "r": 1
   },
   {
    "id": "r4-26",
@@ -1660,7 +1684,8 @@
    "t": "vf",
    "q": "Les dones de famílies pobres també treballaven, per exemple al camp o al mercat.",
    "c": true,
-   "e": "Sí: a més de la casa, moltes treballaven al camp, al mercat, venent o teixint."
+   "e": "Sí: a més de la casa, moltes treballaven al camp, al mercat, venent o teixint.",
+   "r": 1
   },
   {
    "id": "r4-21",
@@ -1799,7 +1824,8 @@
     "Una torxa"
    ],
    "c": 0,
-   "e": "Neptú es representa amb un trident."
+   "e": "Neptú es representa amb un trident.",
+   "r": 1
   },
   {
    "id": "r5-10",
@@ -1827,7 +1853,8 @@
     "Demèter"
    ],
    "c": 0,
-   "e": "Minerva = Atena."
+   "e": "Minerva = Atena.",
+   "r": 1
   },
   {
    "id": "r5-12",
@@ -1849,7 +1876,8 @@
    "t": "vf",
    "q": "Molts déus romans eren déus grecs amb un altre nom.",
    "c": true,
-   "e": "Sí, per exemple Júpiter era el grec Zeus."
+   "e": "Sí, per exemple Júpiter era el grec Zeus.",
+   "r": 1
   },
   {
    "id": "r5-14",
@@ -1864,7 +1892,8 @@
     "Una columna"
    ],
    "c": 0,
-   "e": "El frontó és la part triangular de dalt."
+   "e": "El frontó és la part triangular de dalt.",
+   "r": 1
   },
   {
    "id": "r5-15",
@@ -1909,7 +1938,8 @@
     "La palissada"
    ],
    "c": 0,
-   "e": "Les columnes sostenen la part de dalt del temple."
+   "e": "Les columnes sostenen la part de dalt del temple.",
+   "r": 1
   },
   {
    "id": "r5-18",
@@ -1937,7 +1967,8 @@
     "A Atenes, Grècia"
    ],
    "c": 0,
-   "e": "La Maison Carrée està a la ciutat de Nimes, a França."
+   "e": "La Maison Carrée està a la ciutat de Nimes, a França.",
+   "r": 1
   },
   {
    "id": "r5-20",
@@ -1965,7 +1996,8 @@
     "Tindre molta força"
    ],
    "c": 0,
-   "e": "Els romans eren supersticiosos i consultaven els àugurs abans de decidir."
+   "e": "Els romans eren supersticiosos i consultaven els àugurs abans de decidir.",
+   "r": 1
   },
   {
    "id": "r5-22",
@@ -1978,7 +2010,8 @@
     "Minerva: deessa de la caça"
    ],
    "c": 0,
-   "e": "Júpiter: cel i tro, rei dels déus. Juno: matrimoni. Minerva: saviesa. Diana: caça. Neptú: mar. Ceres: agricultura. Mart: guerra."
+   "e": "Júpiter: cel i tro, rei dels déus. Juno: matrimoni. Minerva: saviesa. Diana: caça. Neptú: mar. Ceres: agricultura. Mart: guerra.",
+   "r": 1
   }
  ]
 }

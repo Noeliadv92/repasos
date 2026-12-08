@@ -320,3 +320,4 @@ t.num('Elionor fa un jersei amb 7 cabdells blaus, 5 grocs i 3 verds. Cada cabdel
 fs.writeFileSync(path.join(OUT,'tema3.json'),JSON.stringify(t,null,0));}
 console.log('fet');
 process.env.LECCIONS_PATCH='1';require('./leccions.js');
+process.env.LECCIONS_PATCH='1';require('./reserva.js');
