@@ -35,7 +35,8 @@ button,.btn{font:600 15px Lexend,sans-serif;min-height:44px;padding:0 18px;borde
 .temes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
 .tema{display:block;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none}
 .tema b{display:block;font-size:20px;line-height:1.2;margin-bottom:6px}
-.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px}.meter{position:relative}.meter i{position:absolute;left:0;top:0;display:block;height:100%;background:var(--ok);border-radius:9px}.meter i.a{background:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px}.weak{padding-left:20px;margin:6px 0 10px}.weak li{margin:8px 0}a.prow{color:inherit;text-decoration:none}
+.meter{position:relative}.meter i{position:absolute;left:0;top:0;display:block;height:100%;background:var(--ok);border-radius:9px}.meter i.a{background:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .parts{display:grid;gap:8px;margin-bottom:16px}
 .part{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600}
 .part:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,transparent)}
@@ -149,6 +150,12 @@ function level(list){const n=list.length;return n?Math.round(5*list.filter(q=>kn
 const dots=l=>`<span class="lvl" aria-label="Nivel ${l} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</span>`;
 const known=id=>(P[id]?.st||0)>=2;
 const failed=id=>P[id]?.last===0;
+/* ---------- Lo que más cuesta: estadísticas de fallos ---------- */
+const weak=id=>{const p=P[id];return !!p&&(p.last===0||((p.ko||0)>0&&(p.st||0)<2))};
+function acc(list){let ok=0,ko=0;for(const q of list){const p=P[q.id];if(p){ok+=p.ok||0;ko+=p.ko||0}}return{ok,ko,n:ok+ko,pc:ok+ko?Math.round(100*ok/(ok+ko)):100}}
+function partErr(t,pid){const d=TD[t];if(!d)return 0;const a=acc(d.preguntes.filter(q=>q.part===pid));return a.n?a.ko/a.n:0}
+function weakParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)continue;for(const p of d.parts){const a=acc(d.preguntes.filter(q=>q.part===p.id));if(a.n>=4&&a.pc<85)out.push({t,d,p,a})}}return out.sort((x,y)=>x.a.pc-y.a.pc)}
+function weakQs(list){const sc=q=>{const p=P[q.id];return (p.ko||0)*2-(p.ok||0)+(p.last===0?2:0)};return list.filter(q=>weak(q.id)).sort((a,b)=>sc(b)-sc(a))}
 function prog(list){const n=list.length,k=list.filter(q=>known(q.id)).length,a=list.filter(q=>(P[q.id]?.ok||0)>=1).length;return{n,k,a,pc:n?Math.round(100*k/n):0,pa:n?Math.round(100*a/n):0}}
 /* Barra con dos capas: claro = acertadas al menos una vez; oscuro = dominadas (2 seguidas) */
 const meter=p=>`<div class="meter"><i class="a" style="width:${p.pa}%"></i><i style="width:${p.pc}%"></i></div><span class="msg">${p.pa} % acertadas · ${p.pc} % dominadas</span>`;
@@ -183,9 +190,11 @@ function progresoView(){
   const days=new Set(all.map(s=>dayKey(s.t)));let streak=0;const d=new Date();
   if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){streak++;d.setDate(d.getDate()-1)}
   const answered=Object.values(P).reduce((s,p)=>s+(p.ok||0)+(p.ko||0),0);
-  const modes={test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Repetir fallos'};
+  const modes={test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Lo que más fallo'};
   let h=`<p class="crumb"><a href="#inicio">Inicio</a> · Mi progreso</p><section class="card"><h2>Mi progreso</h2><div class="stats">
     <div><b>${streak}</b><span>${streak===1?'día seguido':'días seguidos'}</span></div><div><b>${days.size}</b><span>días estudiando</span></div><div><b>${answered}</b><span>respuestas</span></div></div></section>`;
+  const wp=weakParts(IDX.map(t=>t.id)).slice(0,6);
+  if(wp.length)h+=`<section class="card"><h2>Lo que más cuesta</h2><p class="msg">Partes con menos aciertos (al menos 4 respuestas).</p>${wp.map(x=>`<a class="prow" href="#t-${esc(x.t)}"><span>${esc(x.p.titol)}<br><span class="n">${esc(x.d.titol)}</span></span><span class="n">${x.a.pc} % de aciertos · ${x.a.ko} ${x.a.ko===1?'fallo':'fallos'}</span></a>`).join('')}</section>`;
   const order=[...IDX].sort((x,y)=>x.asig.localeCompare(y.asig));let lastA='';
   for(const t of order){const d=TD[t.id];if(!d)continue;
     if(t.asig!==lastA){lastA=t.asig;h+=`<h2 class="asigt" style="--h:${hue(slug(t.asig))}">${esc(t.asig)}</h2>`}
@@ -250,11 +259,15 @@ function upAdd(files){
 function upHold(){if(U.hold&&U.hold.length&&getAsig()&&$('#u-tema').value.trim()){const h=U.hold;U.hold=null;upAdd(h)}}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3000)}
 
+function weakCard(d){const wp=weakParts([d.id]).slice(0,3),wq=weakQs(d.preguntes).slice(0,5);if(!wp.length&&!wq.length)return '';
+  return `<section class="card"><h2>Lo que más te cuesta</h2>${wp.map(x=>`<div class="prow"><span>${esc(x.p.titol)}</span><span class="n">${x.a.pc} % de aciertos</span></div>`).join('')}
+  ${wq.length?`<h3>Preguntas que más fallas</h3><ul class="weak">${wq.map(q=>`<li lang="${esc(d.lang)}">${esc(q.q)}<br><b>${esc(answerText(q))}</b> <span class="n">· ${P[q.id].ko} ${P[q.id].ko===1?'fallo':'fallos'}</span></li>`).join('')}</ul>`:''}
+  <p class="msg">Estas salen más a menudo en «Practicar». En «Lo que más fallo» las repasas todas seguidas.</p></section>`}
 function temaView(){
   const d=TD[S.tema];if(!d)return `<div class="empty">Tema no encontrado. <a href="#inicio">Volver</a></div>`;
   if(S.run)return S.run.i>=S.run.qs.length?endView():qView();
   if(S.view==='resum')return resumView();
-  const sel=d.preguntes.filter(q=>S.parts.has(q.part)),nf=sel.filter(q=>failed(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length;
+  const sel=d.preguntes.filter(q=>S.parts.has(q.part)),nf=sel.filter(q=>weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length;
   return `<p class="crumb"><a href="#inicio">Inicio</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
   <p class="msg">Elige qué partes quieres estudiar.</p><div class="parts">${d.parts.map(p=>{const pr=prog(d.preguntes.filter(q=>q.part===p.id));
     return `<label class="part"><input type="checkbox" data-part="${esc(p.id)}" ${S.parts.has(p.id)?'checked':''}><span>${esc(p.titol)}</span><span class="n">${dots(level(d.preguntes.filter(q=>q.part===p.id)))}<br>${pr.a} acertadas · ${pr.k} dominadas de ${pr.n}</span></label>`}).join('')}</div>
@@ -264,8 +277,9 @@ function temaView(){
     <button class="pri" data-a="test">Practicar<small>${Math.min(10,nq)} preguntas con corrección</small></button>
     <button data-a="cards">Tarjetas<small>Pregunta y respuesta, ${sel.length}</small></button>
     <button data-a="exam">Examen<small>${Math.min(20,nq)} preguntas, nota al final</small></button>
-    <button data-a="fails" ${nf?'':'disabled'}>Repetir fallos<small>${nf?nf+' pendientes':'Ninguno'}</small></button>
+    <button data-a="fails" ${nf?'':'disabled'}>Lo que más fallo<small>${nf?Math.min(15,nf)+' preguntas para afianzar':'Nada pendiente'}</small></button>
   </div>`:'<p class="msg">Marca al menos una parte.</p>'}</section>
+  ${weakCard(d)}
   <p class="msg" style="text-align:center">Contenido revisado el ${esc(fmtDate(d.revisat))}. Una pregunta está dominada cuando se acierta dos veces seguidas.</p>`}
 function fmtDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${+m[3]}/${+m[2]}/${m[1]}`:''}
 
@@ -285,7 +299,7 @@ function answerText(q){const L=VF[TD[S.tema].lang]||VF.es;return q.t==='num'?`${
 function qView(){
   const R=S.run,q=R.qs[R.i],r=R.res[R.i],d=TD[S.tema],L=VF[d.lang]||VF.es;
   const card=R.mode==='cards'||q.t==='fitxa';
-  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Repetir fallos'}[R.mode]} · ${R.i+1} de ${R.qs.length}</span><button class="ghost" data-a="quit">Salir</button></div>
+  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Lo que más fallo'}[R.mode]} · ${R.i+1} de ${R.qs.length}</span><button class="ghost" data-a="quit">Salir</button></div>
   <article class="sheet" lang="${esc(d.lang)}">${figHtml(q)}<h2>${esc(q.q)}</h2>`;
   const show=r!=null&&R.mode!=='exam';
   if(card){
@@ -321,7 +335,7 @@ function endView(){
 
 /* ---------- Lógica ---------- */
 function pool(){return TD[S.tema].preguntes.filter(q=>S.parts.has(q.part))}
-function pick(list,n){return list.map(q=>[(known(q.id)?10:0)-(failed(q.id)?6:0)+Math.random()*8,q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
+function pick(list,n){return list.map(q=>[(known(q.id)?10:0)-(failed(q.id)?6:0)-(weak(q.id)&&!failed(q.id)?3:0)-8*partErr(S.tema,q.part)-(P[q.id]?0:1)+Math.random()*8,q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
 function start(mode,list){
   if(!list.length)return;
   const qs=mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,mode==='exam'?20:10));
@@ -347,7 +361,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='practpart'){S.parts=new Set([b.dataset.p]);S.view='tema';start('test',pool().filter(q=>q.t!=='fitxa'))}
   else if(a==='test'||a==='exam')start(a,pool().filter(q=>q.t!=='fitxa'));
   else if(a==='cards')start('cards',pool());
-  else if(a==='fails')start('fails',pool().filter(q=>failed(q.id)));
+  else if(a==='fails')start('fails',weakQs(pool()).slice(0,15).reverse());
   else if(a==='pick')answer(+b.dataset.i);
   else if(a==='pickvf')answer(b.dataset.v==='true');
   else if(a==='reveal'){R.open=true;render()}
