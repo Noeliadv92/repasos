@@ -91,7 +91,8 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 ### Examen y «Lo que más fallo»
 
-- Están **bloqueados hasta haber contestado todas las preguntas en uso** del tema. El botón dice cuántas faltan.
+- Están **bloqueados hasta haber contestado todas las preguntas en uso** del tema.
+- **Lo que falta se dice en tandas, nunca en preguntas** («Et queden 3 tandes», no «faltan 21»): desanima menos. Debajo de Practicar y al acabar cada tanda sale la barra 🏆 hacia el examen.
 
 ### Examen
 
