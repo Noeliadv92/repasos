@@ -100,7 +100,7 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vf button{min-height:56px;font-size:17px}
 .vf .ok{background:var(--okbg);border-color:var(--ok)}.vf .bad{background:var(--badbg);border-color:var(--bad)}
 .fb{border-radius:12px;padding:14px 16px;margin-top:16px}.fb p{margin:6px 0 0}
-.fb.bien{background:var(--okbg)}.fb.mal{background:var(--badbg)}.fb strong{font-size:18px}.bien strong{color:var(--ok)}.mal strong{color:var(--bad)}
+.fb.bien{background:var(--okbg)}.fb.tip{background:#fff6d6}.fb.tip strong{color:#8a6100}.fb.mal{background:var(--badbg)}.fb strong{font-size:18px}.bien strong{color:var(--ok)}.mal strong{color:var(--bad)}
 .answer{background:color-mix(in srgb,var(--mark) 30%,var(--paper));border-radius:12px;padding:14px 16px;margin:6px 0 14px}
 .score{font-size:clamp(56px,12vw,88px);font-weight:800;line-height:1;color:var(--blue)}
 .hand{font-family:Caveat,cursive;font-size:27px;color:var(--blue);line-height:1.1;margin:0 0 6px}
@@ -345,7 +345,7 @@ function temaView(){
   if(S.run)return S.run.i>=S.run.qs.length?endView():qView();
   if(S.view==='resum')return resumView();
   S.parts=new Set(d.parts.map(p=>p.id));
-  const sel=core(d.preguntes),nf=d.preguntes.filter(q=>weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,np=examSteps().left,pl=plan();
+  const sel=core(d.preguntes),nf=d.preguntes.filter(q=>weak(q.id)&&!q.r).length,nq=sel.filter(q=>q.t!=='fitxa').length,np=examSteps().left,pl=plan();
   const what=pl.np?`Lliçó «${esc(pl.np.titol)}» i ${pl.qs.length} preguntes`:pl.left?`${pl.qs.length} preguntes: ${pl.nw} ${pl.nw===1?'nova':'noves'} i ${pl.rv} de repàs`:`Repàs de ${pl.qs.length} preguntes.${examSteps().left?'':' Ja pots fer l’examen final!'}`;
   return `<p class="crumb"><a href="#inicio">Inici</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
   ${pl.np||pl.qs.length?`<button class="go" data-a="test"><span class="gi" aria-hidden="true">▶</span><span class="gt"><b>Practicar</b><small>${what}</small></span></button>`:`<button class="go" disabled><span class="gi" aria-hidden="true">🌙</span><span class="gt"><b>Per avui, fet!</b><small>Ja has vist totes les preguntes avui. Demà en tindràs de repàs.</small></span></button>`}
@@ -376,7 +376,7 @@ function miniQs(pid){const l=partQs(pid),nw=shuffle(l.filter(q=>!P[q.id])).slice
   if(out.length<3)out=[...out,...l.filter(q=>today(q.id)).sort((a,b)=>P[a.id].t-P[b.id].t).slice(0,3-out.length)]; /* como mínimo 3: las más antiguas de hoy */
   return out}
 /* Examen final: 20 preguntas repartidas por partes según su tamaño; cada parte con el mini-examen aprobado (5 o más) pone la mitad */
-function examQs(){const d=TD[S.tema],all=pool().filter(q=>q.t!=='fitxa'),out=[];
+function examQs(){const d=TD[S.tema],all=pool().filter(q=>q.t!=='fitxa'&&!q.r),out=[]; /* solo las preguntas actuales, nunca las de reserva */
   for(const p of d.parts){const l=all.filter(q=>q.part===p.id);if(!l.length)continue;let k=Math.max(1,Math.round(EXAM_N*l.length/all.length));out.push(...pick(l,k))}
   return out}
 const miniBtn=(p,pri)=>`<button class="minib${pri?' big':''}" data-a="mini" data-p="${esc(p.id)}"><span class="mbi" aria-hidden="true">⭐</span><span><b>Mini-examen</b><small>«${esc(p.titol)}» · ${miniQs(p.id).length} preguntes</small></span></button>`;
@@ -422,6 +422,9 @@ function qView(){
   let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen final',mini:'Mini-examen',cards:'Targetes',fails:'El que més falle'}[R.mode]} · ${ri+1} de ${nr}</span><button class="ghost" data-a="quit">Eixir</button></div>
   <article class="sheet" lang="${esc(d.lang)}">${figHtml(q)}<h2>${esc(q.q)}</h2>`;
   const show=r!=null;
+  /* Si ya la ha fallado 3 veces o más, antes de contestar ve el recordatorio de la lección de su parte (sin la respuesta) */
+  if(!show&&!card&&R.mode!=='exam'&&(P[q.id]?.ko||0)>=3){const ex=(d.parts.find(p=>p.id===q.part)?.leccio||[]).filter(x=>!x.t&&x.ex?.length).flatMap(x=>x.ex).slice(0,6);
+    if(ex.length)h+=`<div class="fb tip"><strong>💡 Recorda</strong>${ex.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`}
   if(card){
     if(!R.open)h+=`<div class="acts"><button class="pri" data-a="reveal">Veure la resposta</button></div>`;
     else{h+=`<div class="answer">${esc(answerText(q))}</div>`;
@@ -507,7 +510,7 @@ function plan(){const d=TD[S.tema],all=core(d.preguntes),parts=d.parts.filter(p=
   const ldone=p=>!p.leccio?.length||!!P[lk(p.id)]?.done;
   const cur=parts.find(p=>!ldone(p)||all.some(q=>q.part===p.id&&!P[q.id]))||null,np=cur&&!ldone(cur)?cur:null;
   const nw=cur?all.filter(q=>q.part===cur.id&&!P[q.id]).slice(0,NEW_MAX):[];
-  const used=new Set(nw.map(q=>q.id)),by=(a,b)=>(P[a.id]?.t||0)-(P[b.id]?.t||0),rest=all.filter(q=>P[q.id]&&!used.has(q.id));
+  const used=new Set(nw.map(q=>q.id)),by=(a,b)=>(P[a.id]?.t||0)-(P[b.id]?.t||0),rest=all.filter(q=>P[q.id]&&!used.has(q.id)&&!q.r);
   /* Con preguntas nuevas: solo las falladas (como mucho REV_MAX). Con todo hecho: repaso libre de lo que falla y lo no dominado. */
   const rv=cur?weakQs(rest).slice(0,REV_MAX):[...weakQs(rest),...rest.filter(q=>!weak(q.id)&&!known(q.id)).sort(by),...rest.filter(q=>known(q.id)).sort(by)].slice(0,SES_N);
   const left=all.filter(q=>!P[q.id]).length;
@@ -571,7 +574,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='lnext'){const Ls=R.les;Ls.j++;Ls.r=null;if(Ls.j>=Ls.steps.length)lesDone();else{render();scrollTo({top:0});$('#lnext')?.focus()}}
   else if(a==='lskip')lesDone();
   else if(a==='cards')start('cards',pool());
-  else if(a==='fails')start('fails',weakQs(TD[S.tema].preguntes.filter(q=>S.parts.has(q.part))).slice(0,15).reverse());
+  else if(a==='fails')start('fails',weakQs(TD[S.tema].preguntes.filter(q=>S.parts.has(q.part)&&!q.r)).slice(0,15).reverse());
   else if(a==='pick')answer(+b.dataset.i);
   else if(a==='pickvf')answer(b.dataset.v==='true');
   else if(a==='reveal'){R.open=true;render()}

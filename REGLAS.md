@@ -100,6 +100,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
 - Arriba del botón, **«🗺️ El teu camí»** enseña cada parte: hecha ✅, «Ara et toca» 👉 o lección pendiente, con cuántas preguntas lleva.
 - Al acabar una tanda, **«▶ Continuar practicant»** prepara la siguiente.
 - **La lección de cada parte** sale antes de sus preguntas.
+- **Si una pregunta ya la ha fallado 3 veces o más**, antes de contestarla sale «💡 Recorda» con los ejemplos de la lección de su parte (sin la respuesta). En el examen final no sale.
 - **Las preguntas de la lección cuentan medio punto:** en la nota de la tanda y en el % de aciertos de la parte. Solo cuenta el primer intento.
 
 ### Mini-examen por parte
@@ -119,6 +120,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
 ### Examen
 
 - 15 preguntas, repartidas entre las partes según su tamaño.
+- Solo preguntas actuales: nunca las de reserva, aunque ya las haya contestado. Lo mismo en el repaso de Practicar y en «El que més falle».
 - **Corrección en cada pregunta**, en el momento.
 - Al final, la nota, la corrección completa y el botón para repetir los fallos.
 
