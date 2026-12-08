@@ -180,7 +180,7 @@ function partErr(t,pid){const d=TD[t];if(!d)return 0;const a=accPart(t,pid);retu
 function weakParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)continue;for(const p of d.parts){const a=accPart(t,p.id);if(a.n>=4&&a.pc<85)out.push({t,d,p,a})}}return out.sort((x,y)=>x.a.pc-y.a.pc)}
 function strongParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)continue;for(const p of d.parts){const l=d.preguntes.filter(q=>q.part===p.id),a=accPart(t,p.id);if(a.n>=4&&a.pc>=80)out.push({t,d,p,a,k:l.filter(q=>known(q.id)).length})}}return out.sort((x,y)=>y.a.pc-x.a.pc||y.a.ok-x.a.ok)}
 function weakQs(list){const sc=q=>{const p=P[q.id];return (p.ko||0)*2-(p.ok||0)+(p.last===0?2:0)};return list.filter(q=>weak(q.id)).sort((a,b)=>sc(b)-sc(a))}
-const core=l=>l.filter(q=>!q.r); // sin las preguntas de reserva
+const core=l=>l.filter(q=>!q.r||P[q.id]); // sin las de reserva, salvo las que ya ha contestado (su trabajo siempre cuenta)
 function prog(list){const n=list.length,k=list.filter(q=>known(q.id)).length,a=list.filter(q=>(P[q.id]?.ok||0)>=1).length;return{n,k,a,pc:n?Math.round(100*k/n):0,pa:n?Math.round(100*a/n):0}}
 /* Barra con dos capas: claro = acertadas al menos una vez; oscuro = dominadas (2 seguidas) */
 const meter=p=>`<div class="meter"><i class="a" style="width:${p.pa}%"></i><i style="width:${p.pc}%"></i></div><span class="msg">${p.pa} % acertadas · ${p.pc} % dominadas</span>`;
