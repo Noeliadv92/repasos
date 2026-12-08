@@ -80,8 +80,11 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 - **Es automático:** solo hay un botón «▶ Practicar», arriba del todo del tema (lo primero que se ve): verde, grande y con relieve, tipo Duolingo. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle; 🔒 si están bloqueadas) y luego «El teu camí». No se eligen partes; la app programa cada tanda según lo que lleva y lo que falta (`plan()` en index.html):
   - Si hay una parte con la lección sin hacer, empieza por **esa lección** (las partes van en orden).
-  - Luego **hasta 7 preguntas nuevas** (primero las de la parte que toca, después las de partes ya abiertas).
+  - Luego **hasta 8 preguntas nuevas**: primero las de la parte que se estrena y después las de las partes ya abiertas **por orden**, para que se vayan terminando una a una (y llegue su mini-examen cada pocas tandas, no todos al final).
+  - **De una misma parte, como mucho la mitad de la tanda (5 de 10)**, contando nuevas y repaso: si no, no se pueden alternar.
   - El resto, hasta **10 preguntas**, es **repaso**: primero las que falla, luego las que aún no domina y las que hace más tiempo que no ve, repartidas entre todas las partes.
+- Al mezclar, primero la parte a la que le quedan más preguntas: es lo que garantiza que nunca salgan dos seguidas.
+- **Pruebas:** antes de publicar un cambio en Practicar, simular el recorrido completo de cada tema desde cero (tanda tras tanda hasta desbloquear el examen final, haciendo los mini-exámenes) y comprobar: sin atascos, sin preguntas repetidas en una tanda, nunca dos seguidas de la misma parte, mini-exámenes repartidos.
 - Arriba del botón, **«🗺️ Tu camino»** enseña cada parte: hecha ✅, «Te toca ahora» 👉 o lección pendiente, con cuántas preguntas lleva.
 - Al acabar una tanda, **«▶ Seguir practicando»** prepara la siguiente.
 - Nunca repite una pregunta dentro de la misma tanda.
