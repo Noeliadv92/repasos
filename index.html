@@ -343,7 +343,7 @@ function qView(){
   const card=R.mode==='cards'||q.t==='fitxa',nr=R.qs.filter(x=>!x.L).length,ri=R.qs.slice(0,R.i).filter(x=>!x.L).length;
   let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Lo que más fallo'}[R.mode]} · ${ri+1} de ${nr}</span><button class="ghost" data-a="quit">Salir</button></div>
   <article class="sheet" lang="${esc(d.lang)}">${figHtml(q)}<h2>${esc(q.q)}</h2>`;
-  const show=r!=null&&R.mode!=='exam';
+  const show=r!=null;
   if(card){
     if(!R.open)h+=`<div class="acts"><button class="pri" data-a="reveal">Ver la respuesta</button></div>`;
     else{h+=`<div class="answer">${esc(answerText(q))}</div>`;
@@ -359,7 +359,7 @@ function qView(){
       return `<li><button class="${c}" data-a="pick" data-i="${oi}" ${r!=null?'disabled':''}><span class="l">${'ABCDEF'[k]}</span><span>${esc(q.o[oi])}</span></button></li>`}).join('')}</ol>`}
   if(show&&!card){const ok=isOk(q,r);
     h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'¡Bien!':'No es correcto'}</strong>${ok?'':`<p><b>Respuesta correcta:</b> ${esc(q.t==='num'?numStr(q):q.t==='vf'?(q.c?L[0]:L[1]):q.o[q.c])}</p>`}${q.e?`<p>${esc(q.e)}</p>`:''}</div>`}
-  if(r!=null&&R.mode!=='exam')h+=`<div class="acts" style="margin-top:16px"><button class="pri" data-a="next" id="next">${R.i+1<R.qs.length?(R.qs[R.i+1].L?'Siguiente: nueva lección':'Siguiente'):'Ver resultado'}</button></div>`;
+  if(r!=null)h+=`<div class="acts" style="margin-top:16px"><button class="pri" data-a="next" id="next">${R.i+1<R.qs.length?(R.qs[R.i+1].L?'Siguiente: nueva lección':'Siguiente'):'Ver resultado'}</button></div>`;
   return h+`</article>`}
 /* ---------- Lecciones (al empezar cada parte en Practicar) ---------- */
 function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x.id===q.L),V=VF[d.lang]||VF.es;
@@ -412,7 +412,7 @@ function start(mode,list){
   const qs=mode==='test'?withLessons(inOrder(list,10),list):mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,20));
   S.run={mode,qs,i:0,res:[],okv:[],open:false,ord:qs.map(q=>q.t==='test'?shuffle(q.o.map((_,i)=>i)):null)};render();scrollTo({top:0})}
 function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.i]=r;const ok=isOk(q,r);R.okv[R.i]=ok;rec(q,ok);
-  if(R.mode==='exam'){R.i++;}render();if(R.mode!=='exam')$('#next')?.focus()}
+  render();$('#next')?.focus()}
 
 function codeView(){return `<section class="card"><h2>¡Hola!</h2><p>Escribe tu código para guardar tu progreso. Te lo da tu madre o tu padre.</p>
   <form data-code class="numf"><input id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: luna-1234" aria-label="Código"><button class="pri">Entrar</button></form><p class="msg" id="code-msg"></p></section>`}
