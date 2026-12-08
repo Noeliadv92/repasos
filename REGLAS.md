@@ -78,15 +78,20 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 ### Practicar
 
-- Incluye todas las preguntas del tema en uso.
-- Van **en orden, sin repetir**. Cada tanda de 10 sigue donde se quedó la anterior y, después de la última, vuelve a la primera.
+- **Es automático:** solo hay un botón «▶ Practicar». No se eligen partes; la app programa cada tanda según lo que lleva y lo que falta (`plan()` en index.html):
+  - Si hay una parte con la lección sin hacer, empieza por **esa lección** (las partes van en orden).
+  - Luego **hasta 7 preguntas nuevas** (primero las de la parte que toca, después las de partes ya abiertas).
+  - El resto, hasta **10 preguntas**, es **repaso**: primero las que falla, luego las que aún no domina y las que hace más tiempo que no ve, repartidas entre todas las partes.
+- Arriba del botón, **«🗺️ Tu camino»** enseña cada parte: hecha ✅, «Te toca ahora» 👉 o lección pendiente, con cuántas preguntas lleva.
+- Al acabar una tanda, **«▶ Seguir practicando»** prepara la siguiente.
+- Nunca repite una pregunta dentro de la misma tanda.
 - **Nunca dos preguntas seguidas de la misma parte** (más ameno, tipo Duolingo): las partes se van alternando y se reparten por igual. Por ejemplo: multiplicar, estimar, propiedades, operaciones, gráficos...
 - **La lección de cada parte** sale antes de su primera pregunta.
 - **Las preguntas de la lección cuentan medio punto:** en la nota de la tanda y en el % de aciertos de la parte. Solo cuenta el primer intento.
 
 ### Examen y «Lo que más fallo»
 
-- Están **bloqueados hasta haber contestado todas las preguntas en uso** de las partes elegidas. El botón dice cuántas faltan.
+- Están **bloqueados hasta haber contestado todas las preguntas en uso** del tema. El botón dice cuántas faltan.
 
 ### Examen
 

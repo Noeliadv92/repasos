@@ -42,6 +42,11 @@ button,.btn{font:600 15px Lexend,sans-serif;min-height:44px;padding:0 18px;borde
 .part:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,transparent)}
 .part span.n{font-weight:400;font-size:13px;color:var(--soft);white-space:nowrap}
 input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--blue)}
+.path{display:grid;gap:8px;margin:6px 0 14px}.step{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.step .si{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1.5px solid var(--line);font-weight:800}
+.step>span:last-child{flex:1;min-width:0}.step small{display:block;font-size:12px;color:var(--soft);margin:2px 0 5px}.step.cur{background:#fff8dc;outline:2px solid #e8c96a}.step.ok .si{border-color:transparent;background:transparent}
+.mini{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.mini i{display:block;height:100%;background:var(--ok);border-radius:9px}
+button.go{width:100%;font-size:20px;padding:16px;margin-bottom:12px;flex-direction:column}button.go small{display:block;font-size:14px;font-weight:400;opacity:.9}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
 .modes button{flex-direction:column;min-height:76px;padding:10px;line-height:1.25}.modes small{font-weight:400;font-size:13px;color:var(--soft)}
 .modes .pri small{color:inherit;opacity:.85}
@@ -316,17 +321,18 @@ function temaView(){
   const d=TD[S.tema];if(!d)return `<div class="empty">Tema no encontrado. <a href="#inicio">Volver</a></div>`;
   if(S.run)return S.run.i>=S.run.qs.length?endView():qView();
   if(S.view==='resum')return resumView();
-  const sel=core(d.preguntes.filter(q=>S.parts.has(q.part))),nf=d.preguntes.filter(q=>S.parts.has(q.part)&&weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,na=sel.length,np=pending(sel),ps=nextIdx(practiceOrder(sel));
+  S.parts=new Set(d.parts.map(p=>p.id));
+  const sel=core(d.preguntes),nf=d.preguntes.filter(q=>weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,np=pending(sel),pl=plan();
+  const what=pl.np?`Lección «${esc(pl.np.titol)}» y ${pl.qs.length} preguntas`:pl.left?`${pl.qs.length} preguntas: ${pl.nw} nuevas y ${pl.rv} de repaso`:`Repaso de ${pl.qs.length} preguntas. ¡Ya puedes hacer el examen!`;
   return `<p class="crumb"><a href="#inicio">Inicio</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
-  <p class="msg">Elige qué partes quieres estudiar.</p><div class="parts">${d.parts.map(p=>{const pr=prog(core(d.preguntes.filter(q=>q.part===p.id)));
-    return `<label class="part"><input type="checkbox" data-part="${esc(p.id)}" ${S.parts.has(p.id)?'checked':''}><span>${esc(p.titol)}</span><span class="n">${dots(level(core(d.preguntes.filter(q=>q.part===p.id))))}<br>${pr.a} acertadas · ${pr.k} dominadas de ${pr.n}</span></label>`}).join('')}</div>
-  <div class="acts" style="margin-bottom:14px"><button class="ghost" data-a="allparts">${S.parts.size===d.parts.length?'Quitar todas':'Marcar todas'}</button></div>
-  ${sel.length?`<div class="modes">
-    <button data-a="resum">Leer el resumen<small>Para estudiar antes</small></button>
-    <button class="pri" data-a="test">Practicar<small>${na>10?`Preguntas ${ps+1} a ${(ps+10-1)%na+1} de ${na}`:na+' preguntas'}, en orden</small></button>
+  <p class="lk">🗺️ Tu camino</p><div class="path">${pl.parts.map((p,i)=>{const l=core(d.preguntes.filter(q=>q.part===p.id)),done=pl.ldone(p)&&l.every(q=>P[q.id]),cur=p===pl.np;
+    return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${cur?'Te toca ahora · ':pl.ldone(p)?'':'Lección pendiente · '}${l.filter(q=>P[q.id]).length} de ${l.length} preguntas hechas</small><span class="mini"><i style="width:${Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span></span></div>`}).join('')}</div>
+  <button class="pri go" data-a="test">▶ Practicar<small>${what}</small></button>
+  <div class="modes">
+    <button data-a="resum">Leer el resumen<small>Para repasar la teoría</small></button>
     <button data-a="exam" ${np?'disabled':''}>Examen<small>${np?lockMsg(np):Math.min(20,nq)+' preguntas, nota al final'}</small></button>
     <button data-a="fails" ${nf&&!np?'':'disabled'}>Lo que más fallo<small>${np?lockMsg(np):nf?Math.min(15,nf)+' preguntas para afianzar':'Nada pendiente'}</small></button>
-  </div>`:'<p class="msg">Marca al menos una parte.</p>'}</section>
+  </div></section>
   ${weakCard(d)}
   <p class="msg" style="text-align:center">Contenido revisado el ${esc(fmtDate(d.revisat))}. Una pregunta está dominada cuando se acierta dos veces seguidas.</p>`}
 const lockMsg=n=>`Antes practica todas: ${n===1?'falta 1':'faltan '+n}`;
@@ -339,7 +345,7 @@ function blocks(bs){let n=0;return bs.map(b=>b.h?`<h3 class="rh"><span class="nu
 const chips=bs=>{const h=bs.filter(b=>b.h);return h.length>1?`<p class="lk">💡 Conceptos clave</p><div class="chips">${h.map((b,i)=>`<span><b>${i+1}</b> ${esc(b.h)}</span>`).join('')}</div>`:''};
 function resumView(){const d=TD[S.tema];
   return `<div class="top"><button class="ghost" data-a="back">← Volver al tema</button></div>`+d.parts.filter(p=>S.parts.has(p.id)).map(p=>`<section class="card resum" lang="${esc(d.lang)}"><h2>${esc(p.titol)}</h2>${chips(p.resum)}${blocks(p.resum)}
-  <div class="acts" style="margin-top:12px"><button class="pri" data-a="practpart" data-p="${esc(p.id)}">Practicar esta parte</button></div></section>`).join('')}
+  <div class="acts" style="margin-top:12px"><button data-a="back">← Volver al tema</button></div></section>`).join('')}
 
 function figHtml(q){const f=q.fig&&TD[S.tema].figures?.[q.fig];return f?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(f)}" alt="Dibujo de la pregunta"></figure>`:''}
 const numStr=q=>`${q.a}${q.u?' '+q.u:''}`;
@@ -407,7 +413,7 @@ function endView(){
   const bad=ix.filter(i=>!R.okv[i]).map(i=>R.qs[i]);
   const say=nota>=9?'¡Te lo sabes genial!':nota>=7?'Muy bien, ya casi lo tienes.':nota>=5?'Vas bien. Repasa los fallos.':'Toca repasar un poco más. ¡Tú puedes!';
   let h=`<article class="sheet" style="text-align:center"><p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bien${ln?` · lección: ${lo} de ${ln} (cuentan medio punto)`:''}</p>
-  <div class="acts" style="justify-content:center">${bad.length?`<button class="pri" data-a="redo">Repetir los ${bad.length} fallos</button>`:''}<button data-a="quit">Volver al tema</button></div></article>`;
+  <div class="acts" style="justify-content:center">${R.mode==='test'?'<button class="pri" data-a="more">▶ Seguir practicando</button>':''}${bad.length?`<button class="${R.mode==='test'?'':'pri'}" data-a="redo">Repetir los ${bad.length} fallos</button>`:''}<button data-a="quit">Volver al tema</button></div></article>`;
   if(R.mode==='exam')h+=`<section class="card"><h2>Corrección del examen</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bien':'Mal'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;
   else if(bad.length)h+=`<section class="card"><h2>Para repasar</h2>${bad.map(q=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${esc(q.q)}</b><p>${esc(answerText(q))}</p></div>`).join('')}</section>`;
   return h}
@@ -421,6 +427,26 @@ function pick(list,n){return list.map(q=>[(known(q.id)?10:0)-(failed(q.id)?6:0)-
 function practiceOrder(list){const d=TD[S.tema],g=d.parts.map(p=>list.filter(q=>q.part===p.id)).filter(a=>a.length),u=g.map(()=>0),out=[];let last=-1;
   for(let n=0;n<list.length;n++){let b=-1,br=-1;g.forEach((a,k)=>{if(u[k]>=a.length||(k===last&&g.some((x,j)=>j!==k&&u[j]<x.length)))return;const r=(a.length-u[k])/a.length;if(r>br){br=r;b=k}});
     out.push(g[b][u[b]++]);last=b}return out}
+/* Mezcla una lista sin dos seguidas de la misma parte (manteniendo el orden dentro de cada parte); first = parte que va primero */
+function mixParts(list,first){const d=TD[S.tema],g=d.parts.map(p=>list.filter(q=>q.part===p.id)).filter(a=>a.length),u=g.map(()=>0),out=[];let last=-1;
+  for(let n=0;n<list.length;n++){let b=-1,br=-1;g.forEach((a,k)=>{if(u[k]>=a.length||(k===last&&g.some((x,j)=>j!==k&&u[j]<x.length)))return;
+      const r=(n===0&&first&&a[0].part===first?9:0)+(a.length-u[k])/a.length;if(r>br){br=r;b=k}});out.push(g[b][u[b]++]);last=b}return out}
+/* Plan de «Practicar»: la app decide la tanda según lo hecho y lo que falta (tipo Duolingo).
+   1) La lección de la siguiente parte pendiente.  2) Preguntas nuevas (de esa parte y de las ya empezadas), hasta 7.
+   3) Repaso hasta 10: primero lo que falla, luego lo no dominado que hace más tiempo que no ve, luego lo dominado más antiguo. */
+const SES_N=10,NEW_MAX=7;
+/* Coge n de la lista (ya ordenada por prioridad) repartiendo entre partes: una de cada parte por turnos */
+function spread(cand,n){const g=new Map();for(const q of cand){if(!g.has(q.part))g.set(q.part,[]);g.get(q.part).push(q)}const out=[];
+  while(out.length<n&&[...g.values()].some(x=>x.length))for(const x of g.values()){if(out.length>=n)break;if(x.length)out.push(x.shift())}return out}
+function plan(){const d=TD[S.tema],all=core(d.preguntes),parts=d.parts.filter(p=>all.some(q=>q.part===p.id));
+  const ldone=p=>!p.leccio?.length||!!P[lk(p.id)]?.done,np=parts.find(p=>!ldone(p))||null;
+  const open=new Set(parts.filter(p=>ldone(p)||p===np).map(p=>p.id)),fresh=practiceOrder(all).filter(q=>!P[q.id]);
+  const nw=[...(np?fresh.filter(q=>q.part===np.id):[]),...fresh.filter(q=>open.has(q.part)&&(!np||q.part!==np.id))].slice(0,NEW_MAX),used=new Set(nw.map(q=>q.id));
+  const by=(a,b)=>(P[a.id]?.t||0)-(P[b.id]?.t||0),rest=all.filter(q=>P[q.id]&&!used.has(q.id));
+  const cand=[...weakQs(rest),...rest.filter(q=>!weak(q.id)&&!known(q.id)).sort(by),...rest.filter(q=>known(q.id)).sort(by)];
+  const rv=spread(cand,SES_N-nw.length);
+  const left=all.filter(q=>!P[q.id]).length;
+  return{np,nw:nw.length,rv:rv.length,qs:mixParts([...nw,...rv],np?.id),left,total:all.length,parts,ldone,blocked:left-fresh.filter(q=>open.has(q.part)).length}}
 function nextIdx(list){let b=-1,bt=0;list.forEach((q,i)=>{const t=P[q.id]?.pt||0;if(t>bt){bt=t;b=i}});if(b<0){const u=list.findIndex(q=>!P[q.id]);return u<0?0:u}return (b+1)%list.length}
 function inOrder(list,n){const s=nextIdx(list),out=[];for(let k=0;k<Math.min(n,list.length);k++)out.push(list[(s+k)%list.length]);return out}
 const pending=list=>list.filter(q=>!P[q.id]).length;
@@ -428,9 +454,9 @@ const lk=pid=>'L:'+S.tema+':'+pid;
 function withLessons(qs,list){const d=TD[S.tema],out=[];qs.forEach((q,k)=>{const p=d.parts.find(x=>x.id===q.part);
   if(p?.leccio?.length&&(list.find(x=>x.part===q.part)===q||(k===0&&!P[lk(q.part)]?.done)))out.push({L:q.part});out.push(q)});return out}
 function start(mode,list){
-  if(!list.length)return;
-  const po=mode==='test'?practiceOrder(list):null;
-  const qs=mode==='test'?withLessons(inOrder(po,10),po):mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,20));
+  if(!list.length&&mode!=='test')return;
+  const pl=mode==='test'?plan():null;
+  const qs=mode==='test'?[...(pl.np?[{L:pl.np.id}]:[]),...pl.qs]:mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,20));
   S.run={mode,qs,i:0,res:[],okv:[],open:false,ord:qs.map(q=>q.t==='test'?shuffle(q.o.map((_,i)=>i)):null)};render();scrollTo({top:0})}
 function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.i]=r;const ok=isOk(q,r);R.okv[R.i]=ok;rec(q,ok);
   render();$('#next')?.focus()}
@@ -466,7 +492,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='back'){S.view='tema';render();scrollTo({top:0})}
   else if(a==='practpart'){S.parts=new Set([b.dataset.p]);S.view='tema';start('test',pool())}
   else if(a==='exam'&&pending(pool()))return;
-  else if(a==='test')start('test',pool());
+  else if(a==='test')start('test',[]);
+  else if(a==='more'){S.run=null;start('test',[])}
   else if(a==='exam')start('exam',pool().filter(q=>q.t!=='fitxa'));
   else if(a==='lpick')lAns(+b.dataset.i);
   else if(a==='lvf')lAns(b.dataset.v==='true');
