@@ -431,7 +431,21 @@ function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.
 
 function codeView(){return `<section class="card"><h2>¡Hola!</h2><p>Escribe tu código para guardar tu progreso. Te lo da tu madre o tu padre.</p>
   <form data-code class="numf"><input id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: luna-1234" aria-label="Código"><button class="pri">Entrar</button></form><p class="msg" id="code-msg"></p></section>`}
-function render(){
+/* ---------- La tanda en curso se guarda: si la página se recarga (p. ej. al publicar una versión nueva) sigue donde estaba ---------- */
+const RUN_KEY='repas-tanda';
+function saveRun(){try{const R=S.run;if(!R||!S.tema){localStorage.removeItem(RUN_KEY);return}
+  let les=null;if(R.les){const p=TD[S.tema].parts.find(x=>x.id===R.les.part),ix=x=>x.intro?-1:p.leccio.indexOf(x);
+    les={i:R.les.i,part:R.les.part,j:R.les.j,r:R.les.r,rq:!!R.les.rq,st:R.les.steps.map(ix),ag:[...R.les.again].map(ix),sn:[...(R.les.seen||[])].map(ix),ord:R.les.ord}}
+  localStorage.setItem(RUN_KEY,JSON.stringify({v:1,at:Date.now(),tema:S.tema,parts:[...S.parts],mode:R.mode,qs:R.qs.map(q=>q.L?{L:q.L}:q.id),i:R.i,res:R.res,okv:R.okv,open:!!R.open,ord:R.ord,lok:R.lok||0,lko:R.lko||0,logged:!!R.logged,les}))}catch(e){}}
+function loadRun(){try{const v=JSON.parse(localStorage.getItem(RUN_KEY)||'null');
+  if(!v||v.v!==1||Date.now()-v.at>6*36e5||location.hash!=='#t-'+v.tema||!TD[v.tema])return;
+  const d=TD[v.tema],byId=new Map(d.preguntes.map(q=>[q.id,q])),qs=v.qs.map(x=>typeof x==='string'?byId.get(x):x);if(qs.some(q=>!q))return;
+  const R={mode:v.mode,qs,i:v.i,res:v.res||[],okv:v.okv||[],open:v.open,ord:v.ord||qs.map(()=>null),lok:v.lok,lko:v.lko,logged:v.logged};
+  if(v.les){const p=d.parts.find(x=>x.id===v.les.part),g=k=>k===-1?{intro:1}:p?.leccio?.[k],st=(v.les.st||[]).map(g);
+    if(p&&st.length&&st.every(Boolean))R.les={i:v.les.i,part:v.les.part,steps:st,j:Math.min(v.les.j,st.length-1),r:v.les.r,rq:v.les.rq,again:new Set((v.les.ag||[]).map(g)),seen:new Set((v.les.sn||[]).map(g)),ord:v.les.ord||{}}}
+  S.tema=v.tema;S.parts=new Set(v.parts);S.view='tema';S.run=R}catch(e){}}
+function render(){render0();saveRun()}
+function render0(){
   const h=location.hash.slice(1);
   if(APP&&SB_URL&&!code){$('#main').innerHTML=codeView();return}
   if(h.startsWith('t-')&&TD[h.slice(2)]){if(S.tema!==h.slice(2)){S.tema=h.slice(2);S.parts=new Set(TD[S.tema].parts.map(p=>p.id));S.run=null;S.view='tema'}$('#main').innerHTML=temaView()}
@@ -506,7 +520,7 @@ async function boot(){
     await Promise.all(IDX.map(async t=>{try{TD[t.id]=await (await fetch(t.fitxer)).json()}catch(e){}}));
     for(const t of Object.values(TD)){for(const q of t.preguntes)QT[q.id]=t.id;for(const p of t.parts)QT['L:'+t.id+':'+p.id]=t.id}}
   catch(e){$('#main').innerHTML='<p class="msg">No se pudieron cargar los temas. Vuelve a abrir la página.</p>';return}
-  render();cloud()}
+  loadRun();render();cloud()}
 boot();
 }
 </script></body></html>
