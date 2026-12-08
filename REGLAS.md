@@ -78,7 +78,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 ### Practicar
 
-- **Es automático:** solo hay un botón «▶ Practicar», arriba del todo del tema (lo primero que se ve; debajo, «El teu camí»). No se eligen partes; la app programa cada tanda según lo que lleva y lo que falta (`plan()` en index.html):
+- **Es automático:** solo hay un botón «▶ Practicar», arriba del todo del tema (lo primero que se ve): verde, grande y con relieve, tipo Duolingo. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle; 🔒 si están bloqueadas) y luego «El teu camí». No se eligen partes; la app programa cada tanda según lo que lleva y lo que falta (`plan()` en index.html):
   - Si hay una parte con la lección sin hacer, empieza por **esa lección** (las partes van en orden).
   - Luego **hasta 7 preguntas nuevas** (primero las de la parte que toca, después las de partes ya abiertas).
   - El resto, hasta **10 preguntas**, es **repaso**: primero las que falla, luego las que aún no domina y las que hace más tiempo que no ve, repartidas entre todas las partes.
