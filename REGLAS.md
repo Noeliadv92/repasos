@@ -46,6 +46,15 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo:
 - Los gráficos, rectas, tablas y figuras de los apuntes se redibujan como SVG.
 - Los dibujos no llevan palabras que den la respuesta.
 
+### Ejemplos resueltos (cálculos)
+
+- **Todo cálculo de ejemplo va como ejemplo resuelto (`w`)**, en el resumen, en la lección y en «Recorda»: la operación arriba, la cuenta en columna si es una multiplicación, los pasos numerados (1, 2, 3) con frases cortas y el resultado final en verde («437 × 4 = **1.748**»).
+- **Multiplicaciones en columna:** cada paso tiene un color, y las cifras que salen de ese paso y las que «me'n porte» van del mismo color, para que se vea de dónde sale cada cifra. Por dos cifras: las dos filas y el buit a la dreta.
+- **Las multiplicaciones se generan con `tools/exemples.js`** (resultados calculados). Los demás ejemplos se escriben con `X.pas()`, que comprueba el resultado.
+- **Si falla una multiplicación**, la corrección enseña el ejemplo resuelto de esa misma cuenta.
+- **Nunca cadenas de flechas o cálculos en una sola línea** («4 × 4 = 16, + 1 = 17 → 1.748»): se parten en pasos.
+- `validar.js` comprueba que cada «A = B» de los textos cuadra.
+
 ### Resumen («Leer el resumen»)
 
 - **Arriba, los «Conceptos clave»:** etiquetas numeradas, una por cada título (`h`) de la parte.

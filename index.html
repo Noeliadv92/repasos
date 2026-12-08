@@ -82,6 +82,14 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.chips span{background:#eaf6ef;border-radius:999px;padding:5px 12px;font-size:14px}.chips b{color:#1b7f50;margin-right:2px}
 .lintro{display:grid;gap:8px;margin:10px 0}.lintro>div{display:flex;gap:12px;align-items:center;background:#f3f6ff;border-radius:12px;padding:10px 12px;font-weight:600;font-size:17px}.lintro .ie{font-size:28px}.lintro small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
 .les .ex .tk{font-size:16px}
+.wex{background:#fff;border:2px solid #f0d77c;border-radius:16px;padding:12px 14px;margin:10px 0;display:grid;gap:10px;max-width:520px}
+.wop{font-size:24px;font-weight:800;text-align:center;letter-spacing:.5px;color:var(--ink)}.wop small{display:block;font-size:12px;font-weight:600;color:var(--soft);letter-spacing:0;text-transform:uppercase}
+.wcol{display:grid;grid-template-columns:repeat(var(--w),1.05em);justify-content:center;font:700 28px/1.25 ui-monospace,Menlo,Consolas,monospace;margin:0 auto;background:#fffdf3;border-radius:12px;padding:6px 16px}
+.wcol span{text-align:center}.wcol .cr{font-size:15px;line-height:1;align-self:end;padding-bottom:2px}.wcol .ln{grid-column:1/-1;border-top:3px solid var(--ink);margin:2px 0}.wcol .gap{border:2px dashed #b9bfd3;border-radius:5px;margin:4px 3px}
+.wst{list-style:none;margin:0;padding:0!important;display:grid;gap:6px;max-width:none!important}.wst li{display:flex;gap:10px;align-items:flex-start;font-size:16px;font-weight:500;line-height:1.4;margin:0!important}
+.wst .n{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:1px}
+.wres{background:#e2f5ea;border-radius:12px;padding:8px 12px;font-size:20px;font-weight:600;text-align:center;color:#14532d}.wres b{font-size:24px;font-weight:800;color:#1b7f50}
+.wst .nw{white-space:nowrap}.les .wex{margin-top:12px}.fb .wex{margin-top:10px}
 .sheet{position:relative;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);border:1px solid var(--line);border-radius:16px;padding:24px clamp(16px,3vw,28px) 24px clamp(40px,7vw,64px);margin-bottom:18px}
 .sheet::before{content:"";position:absolute;left:clamp(26px,5vw,44px);top:0;bottom:0;width:2px;background:var(--margin)}
 .sheet h2{font-size:clamp(20px,3vw,25px);line-height:1.3}
@@ -396,9 +404,27 @@ function goalBar(){const e=examSteps(),pc=e.ini?Math.round(100*(e.tot-e.pend)/e.
 function fmtDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${+m[3]}/${+m[2]}/${m[1]}`:''}
 
 /* «Concepto: explicación» o «concepto → explicación» se muestra como tarjeta con el concepto destacado */
-function termLine(l){const m=/^([^:→]{1,60}?)\s*(→|:)\s+(.+)$/.exec(l);return m?`<span class="tk">${esc(m[1])}</span> <span>${esc(m[3])}</span>`:`<span>${esc(l)}</span>`}
+function termLine(l){const m=/^([^:→\d]{1,60}?)\s*(→|:)\s+(.+)$/.exec(l);return m?`<span class="tk">${esc(m[1])}</span> <span>${esc(m[3])}</span>`:`<span>${esc(l)}</span>`}
+/* Ejemplos resueltos («w»): operación arriba, cuenta en columna, pasos numerados y resultado destacado.
+   Cada paso tiene un color; en la columna, las cifras que salen de ese paso (y lo que «me'n porte») van del mismo color. */
+const WC=['#2a5bd7','#e8730c','#1b9e55','#9b3fc4','#d1366b','#0e8a9e'];
+function colHtml(a,b){const A=String(a),B=String(b),R=String(a*b),cell=(t,c,k='')=>`<span${k?` class="${k}"`:''}${c?` style="color:${c}"`:''}>${t}</span>`;let rows=[],W;
+  const row=cs=>rows.push(cs),line=()=>rows.push('ln');
+  if(B.length===1){const d=A.split('').reverse().map(Number),car=[0];let c=0;d.forEach((x,k)=>{const t=b*x+c;c=k===d.length-1?0:Math.floor(t/10);car.push(c)});
+    W=Math.max(R.length,A.length+1)+1;
+    row(d.map((_,k)=>car[k]&&k>0?cell(car[k],WC[k-1],'cr'):cell('','','cr')));
+    row(d.map((x,k)=>cell(x,WC[k])));row([cell(b),cell('×')]);line();
+    row(R.split('').reverse().map((x,k)=>cell(x,WC[Math.min(k,d.length-1)])))}
+  else{const u=b%10,dd=Math.floor(b/10),P1=String(a*u),P2=String(a*dd);W=Math.max(R.length,P2.length+1,A.length,B.length)+1;
+    row(A.split('').reverse().map(x=>cell(x)));row([cell(u,WC[0]),cell(dd,WC[1]),cell('×')]);line();
+    row(P1.split('').reverse().map(x=>cell(x,WC[0])));row([cell('','','gap'),...P2.split('').reverse().map(x=>cell(x,WC[1])),cell('+')]);line();
+    row(R.split('').reverse().map(x=>cell(x,WC[2])))}
+  return `<div class="wcol" style="--w:${W}" aria-hidden="true">${rows.map(r=>r==='ln'?'<span class="ln"></span>':[...Array(W-r.length).fill('<span></span>'),...r.reverse()].join('')).join('')}</div>`}
+function wHtml(w){if(!w)return '';const col=w.col&&w.col[1]<100?colHtml(w.col[0],w.col[1]):'';
+  return `<div class="wex"><div class="wop"><small>Exemple</small>${esc(w.op)}</div>${col}<ol class="wst">${(w.pasos||[]).map((p,i)=>`<li><span class="n" style="background:${WC[i%WC.length]}">${i+1}</span><span>${esc(p).replace(/[\d.()]+(?: [×+−=] [\d.()]+)+/g,m=>`<span class="nw">${m}</span>`)}</span></li>`).join('')}</ol><div class="wres">${w.fi?esc(w.fi):`${esc(w.op)} = <b>${esc(w.res)}</b>`}</div></div>`}
+const wList=x=>[].concat(x?.w||[]);
 const isEx=t=>/→|\d\s*[=×+−]\s*\d/.test(t);
-function blocks(bs){let n=0;return bs.map(b=>b.h?`<h3 class="rh"><span class="num">${++n}</span>${esc(b.h)}</h3>`:b.p?(isEx(b.p)?`<p class="exbox">${esc(b.p)}</p>`:`<p class="fact">${termLine(b.p)}</p>`):b.li?`<ul class="tcards">${b.li.map(x=>`<li>${termLine(x)}</li>`).join('')}</ul>`:'').join('')}
+function blocks(bs){let n=0;return bs.map(b=>b.w?wHtml(b.w):b.h?`<h3 class="rh"><span class="num">${++n}</span>${esc(b.h)}</h3>`:b.p?(isEx(b.p)?`<p class="exbox">${esc(b.p)}</p>`:`<p class="fact">${termLine(b.p)}</p>`):b.li?`<ul class="tcards">${b.li.map(x=>`<li>${termLine(x)}</li>`).join('')}</ul>`:'').join('')}
 const chips=bs=>{const h=bs.filter(b=>b.h);return h.length>1?`<p class="lk">💡 Conceptes clau</p><div class="chips">${h.map((b,i)=>`<span><b>${i+1}</b> ${esc(b.h)}</span>`).join('')}</div>`:''};
 function resumView(){const d=TD[S.tema];
   return `<div class="top"><button class="ghost" data-a="back">← Tornar al tema</button></div>`+d.parts.filter(p=>S.parts.has(p.id)).map(p=>`<section class="card resum" lang="${esc(d.lang)}"><h2>${esc(p.titol)}</h2>${chips(p.resum)}${blocks(p.resum)}
@@ -422,8 +448,8 @@ function qView(){
   <article class="sheet" lang="${esc(d.lang)}">${figHtml(q)}<h2>${esc(q.q)}</h2>`;
   const show=r!=null;
   /* Si ya la ha fallado 3 veces o más, antes de contestar ve el recordatorio de la lección de su parte (sin la respuesta) */
-  if(!show&&!card&&R.mode!=='exam'&&R.mode!=='inicial'&&(P[q.id]?.ko||0)>=3){const ex=(d.parts.find(p=>p.id===q.part)?.leccio||[]).filter(x=>!x.t&&x.ex?.length).flatMap(x=>x.ex).slice(0,6);
-    if(ex.length)h+=`<div class="fb tip"><strong>💡 Recorda</strong>${ex.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`}
+  if(!show&&!card&&R.mode!=='exam'&&R.mode!=='inicial'&&(P[q.id]?.ko||0)>=3){const li=(d.parts.find(p=>p.id===q.part)?.leccio||[]).filter(x=>!x.t),ex=li.filter(x=>x.ex?.length).flatMap(x=>x.ex).slice(0,6),ws=li.flatMap(wList).slice(0,2);
+    if(ex.length||ws.length)h+=`<div class="fb tip"><strong>💡 Recorda</strong>${ex.map(x=>`<p>${esc(x)}</p>`).join('')}${ws.map(wHtml).join('')}</div>`}
   if(card){
     if(!R.open)h+=`<div class="acts"><button class="pri" data-a="reveal">Veure la resposta</button></div>`;
     else{h+=`<div class="answer">${esc(answerText(q))}</div>`;
@@ -438,7 +464,7 @@ function qView(){
     h+=`<ol class="opts">${ord.map((oi,k)=>{let c='';if(show){if(oi===q.c)c='ok';else if(oi===r)c='bad'}
       return `<li><button class="${c}" data-a="pick" data-i="${oi}" ${r!=null?'disabled':''}><span class="l">${'ABCDEF'[k]}</span><span>${esc(q.o[oi])}</span></button></li>`}).join('')}</ol>`}
   if(show&&!card){const ok=isOk(q,r);
-    h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'Molt bé!':'No és correcte'}</strong>${ok?'':`<p><b>Resposta correcta:</b> ${esc(q.t==='num'?numStr(q):q.t==='vf'?(q.c?L[0]:L[1]):q.o[q.c])}</p>`}${q.e?`<p>${esc(q.e)}</p>`:''}</div>`}
+    h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'Molt bé!':'No és correcte'}</strong>${ok?'':`<p><b>Resposta correcta:</b> ${esc(q.t==='num'?numStr(q):q.t==='vf'?(q.c?L[0]:L[1]):q.o[q.c])}</p>`}${!ok&&q.w?wHtml(q.w):q.e?`<p>${esc(q.e)}</p>`:''}</div>`}
   if(r!=null)h+=`<div class="acts" style="margin-top:16px"><button class="pri" data-a="next" id="next">${R.i+1<R.qs.length?(R.qs[R.i+1].L?'Següent: lliçó nova':'Següent'):'Veure el resultat'}</button></div>`;
   return h+`</article>`}
 /* ---------- Lecciones (al empezar cada parte en Practicar) ---------- */
@@ -450,7 +476,7 @@ function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x
   if(x.intro)h+=`<div class="emo" aria-hidden="true">🎯</div><h2>En aquesta lliçó aprendràs</h2><div class="lintro">${infos.map((y,k)=>`<div><span class="ie">${y.i||'📌'}</span><span><small>Concepte ${k+1}</small>${esc(y.h)}</span></div>`).join('')}</div>${nck?`<p class="msg">I contestaràs ${nck} ${nck===1?'pregunta fàcil':'preguntes fàcils'} per a comprovar que ho has entés. Cada una val mig punt.</p>`:''}
     <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">Comencem!</button></div>`;
   else if(!x.t){const fg=x.fig&&d.figures?.[x.fig],ci=infos.indexOf(x);
-    h+=`${x.i?`<div class="emo" aria-hidden="true">${x.i}</div>`:''}${ci>=0&&infos.length>1?`<p class="lk">💡 Concepte ${ci+1} de ${infos.length}</p>`:''}<h2>${esc(x.h)}</h2>${fg?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fg)}" alt="Gràfic"></figure>`:''}${x.p?`<p class="lp">${esc(x.p)}</p>`:''}${x.ex?`<div class="ex">${x.ex.map(l=>`<div>${termLine(l)}</div>`).join('')}</div>`:''}
+    h+=`${x.i?`<div class="emo" aria-hidden="true">${x.i}</div>`:''}${ci>=0&&infos.length>1?`<p class="lk">💡 Concepte ${ci+1} de ${infos.length}</p>`:''}<h2>${esc(x.h)}</h2>${fg?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fg)}" alt="Gràfic"></figure>`:''}${x.p?`<p class="lp">${esc(x.p)}</p>`:''}${x.ex?`<div class="ex">${x.ex.map(l=>`<div>${termLine(l)}</div>`).join('')}</div>`:''}${wList(x).map(wHtml).join('')}
     <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'A practicar!'}</button></div>`}
   else{const r=Ls.r,sh=r!=null;h+=`<p class="lk">✏️ Comprova si ho has entés</p><h2>${esc(x.q)}</h2>`;
     if(x.t==='vf')h+=`<div class="vf">${[true,false].map((v,i)=>`<button class="${sh?(v===x.c?'ok':r===v?'bad':''):''}" data-a="lvf" data-v="${v}" ${sh?'disabled':''}>${V[i]}</button>`).join('')}</div>`;

@@ -3,6 +3,7 @@
 //        pregunta {t:'vf', q, c:true|false, e} · {t:'test', q, o:[...], c:índice, e} · {t:'num', q, a:'1.234', e}
 // Uso: node tools/leccions.js   (gen-mates.js también lo ejecuta al final). Escribe part.leccio en cada tema.
 const fs=require('fs'),path=require('path');
+const X=require('./exemples.js');
 const L={
 'romans':{
  r1:[
@@ -53,12 +54,12 @@ const L={
   {t:'num',q:'Quantes unitats són 1 DM?',a:'10.000',e:'1 DM = 10.000 U.'},
   {i:'🧩',h:'Descompondre',ex:['15.368 = 1 DM + 5 UM + 3 C + 6 D + 8 U','= 10.000 + 5.000 + 300 + 60 + 8']},
   {t:'test',q:'En 15.368, quina és la xifra de les UM?',o:['5','1','3'],c:0,e:'1 DM, 5 UM, 3 C, 6 D, 8 U.'},
-  {i:'⚖️',h:'Comparar números',p:"Si tenen les mateixes xifres, compara d'esquerra a dreta: la primera xifra diferent decideix. Si un número té més xifres, és major.",ex:['34.920 > 34.532 perquè 9 > 5','26.780 > 5.690']},
+  {i:'⚖️',h:'Comparar números',p:"Si tenen les mateixes xifres, compara d'esquerra a dreta: la primera xifra diferent decideix. Si un número té més xifres, és major.",ex:['Més xifres → és major: 26.780 > 5.690'],w:{op:'34.920 o 34.532?',pasos:['Desenes de miler: 3 i 3. Són iguals, seguim.','Unitats de miler: 4 i 4. Són iguals, seguim.','Centenes: 9 i 5. 9 és major: ja ho sabem!'],res:'',fi:'34.920 > 34.532'}},
   {t:'vf',q:'8.999 és major que 10.000.',c:false,e:'10.000 té cinc xifres i 8.999 en té quatre: 10.000 és major.'}],
  n2:[
   {i:'🎯',h:'Aproximar',p:'Mira la xifra que hi ha just a la dreta de la posició on aproximes.',ex:['A les desenes → mira les unitats','A les centenes → mira les desenes','Als milers → mira les centenes']},
   {t:'test',q:'Per a aproximar a les centenes, quina xifra mirem?',o:['La de les desenes','La de les unitats','La de les centenes'],c:0,e:'A les centenes mirem la xifra de les desenes.'},
-  {i:'⬆️',h:'Baixar o pujar',ex:['0, 1, 2, 3, 4 → baixem','5, 6, 7, 8, 9 → pugem'],p:'74 → 70 · 379 → 400 · 2.578 → 3.000'},
+  {i:'⬆️',h:'Baixar o pujar',ex:['0, 1, 2, 3, 4 → baixem','5, 6, 7, 8, 9 → pugem'],w:{op:'379 a les centenes',pasos:['379 està entre 300 i 400.','Mira la xifra de les desenes: 7.','7 és 5 o més: pugem.'],res:'',fi:'379 → 400'}},
   {t:'num',q:'Aproxima 46 a les desenes.',a:'50',e:'6 és 5 o més: pugem a 50.'},
   {t:'num',q:'Aproxima 5.628 a les centenes.',a:'5.600',e:'Mirem les desenes: 2 < 5, baixem a 5.600.'}],
  n3:[
@@ -79,20 +80,20 @@ const L={
   {i:'🔄',h:'Propietat commutativa',p:"Si canvies l'ordre dels sumands, el resultat no canvia.",ex:['5 + 3 = 3 + 5 = 8']},
   {t:'vf',q:'12 + 7 = 7 + 12',c:true,e:'Les dues sumes donen 19.'},
   {i:'🧺',h:'Propietat associativa',p:"Si agrupes els sumands d'una altra manera, el resultat no canvia.",ex:['(2 + 4) + 1 = 2 + (4 + 1) = 7']},
-  {i:'⚡',h:'Per a què serveixen?',p:'Per a calcular més ràpid: busca números que facen desenes.',ex:['6 + 5 + 4 = 6 + 4 + 5 = 10 + 5 = 15']},
+  {i:'⚡',h:'Per a què serveixen?',p:'Per a calcular més ràpid: busca números que facen desenes.',w:X.pas('6 + 5 + 4',['Canvia l\'ordre: 6 + 4 + 5.','6 + 4 = 10.','10 + 5 = 15.'],'15')},
   {t:'num',q:'Calcula de pressa: 7 + 9 + 3',a:'19',e:'7 + 3 = 10; 10 + 9 = 19.'},
   {i:'⚠️',h:'I la resta?',p:'La resta NO compleix aquestes propietats.',ex:['24 − 15 no és igual que 15 − 24']},
   {t:'vf',q:'En la resta també podem canviar l\'ordre: 9 − 5 = 5 − 9',c:false,e:'9 − 5 = 4, però 5 − 9 no es pot fer amb aquests números.'}],
  s2:[
   {i:'🪜',h:'Els passos',ex:['1r Les operacions dins dels parèntesis',"2n Sumes i restes d'esquerra a dreta"]},
   {t:'test',q:'Què calculem primer en 9 − (1 + 6)?',o:['1 + 6','9 − 1',"Res especial: d'esquerra a dreta"],c:0,e:'Primer el parèntesi: 1 + 6 = 7; després 9 − 7 = 2.'},
-  {i:'👀',h:'Compte amb els parèntesis!',ex:['9 − 1 + 6 = 8 + 6 = 14','9 − (1 + 6) = 9 − 7 = 2']},
+  {i:'👀',h:'Compte amb els parèntesis!',w:[X.pas('9 − 1 + 6',['No hi ha parèntesis: d\'esquerra a dreta.','9 − 1 = 8.','8 + 6 = 14.'],'14'),X.pas('9 − (1 + 6)',['Primer el parèntesi: 1 + 6 = 7.','Després: 9 − 7 = 2.'],'2')]},
   {t:'num',q:'Calcula: 10 − (3 + 2)',a:'5',e:'10 − 5 = 5.'},
   {t:'num',q:'Calcula: 10 − 3 + 2',a:'9',e:"D'esquerra a dreta: 10 − 3 = 7; 7 + 2 = 9."}],
  s3:[
-  {i:'🤏',h:'Estimar',p:'Estimar és calcular un resultat aproximat: aproximem cada número i després sumem o restem.',ex:['128 + 302 → 100 + 300 = 400','2.740 − 1.265 → 3.000 − 1.000 = 2.000']},
+  {i:'🤏',h:'Estimar',p:'Estimar és calcular un resultat aproximat: aproximem cada número i després sumem o restem.',w:X.pas('128 + 302',['Aproxima a les centenes: 128 → 100 i 302 → 300.','Suma: 100 + 300 = 400.'],'400','Resultat aproximat: 400')},
   {t:'num',q:'Estima a les centenes: 412 + 289',a:'700',e:'412 → 400; 289 → 300; 400 + 300 = 700.'},
-  {i:'📏',h:'Números amb diferents xifres',p:'Mira el número més curt i aproxima tots dos a la seua xifra més gran.',ex:['3.214 + 785 → 3.200 + 800 = 4.000']},
+  {i:'📏',h:'Números amb diferents xifres',p:'Mira el número més curt i aproxima tots dos a la seua xifra més gran.',w:X.pas('3.214 + 785',['El més curt és 785: la seua xifra més gran són les centenes.','Aproxima tots dos a les centenes: 3.214 → 3.200 i 785 → 800.','Suma: 3.200 + 800 = 4.000.'],'4.000','Resultat aproximat: 4.000')},
   {t:'test',q:'Per a estimar 5.430 + 260, a quina posició aproximem?',o:['A les centenes','Als milers','A les desenes'],c:0,e:'260 té tres xifres: aproximem a les centenes. 5.400 + 300 = 5.700.'}],
  s4:[
   {i:'📈',h:'Gràfics lineals',fig:'plantes',p:'Uneixen punts amb una línia per a veure com canvia una cosa amb el temps.',ex:['1. Busca el dia a baix','2. Puja fins al punt',"3. Mira a l'esquerra quin número marca"]},
@@ -103,30 +104,30 @@ const L={
  x1:[
   {i:'✖️',h:'Els termes',ex:['437 × 4 = 1.748','Factors: 437 i 4','Producte: 1.748']},
   {t:'test',q:'En 6 × 8 = 48, què és el 48?',o:['El producte','Un factor','La suma'],c:0,e:'6 i 8 són els factors; 48 és el producte.'},
-  {i:'🧮',h:'Per una xifra',p:'Multiplica les unitats, les desenes, les centenes... i suma el que portes.',ex:['4 × 7 = 28 → escric 8, porte 2','4 × 3 = 12, + 2 = 14 → escric 4, porte 1','4 × 4 = 16, + 1 = 17 → 1.748']},
+  {i:'🧮',h:'Per una xifra',p:'Comença per les unitats i ves cap a l\'esquerra. Si et dona 10 o més, escriu les unitats i porta les desenes a la xifra següent.',w:X.mul(437,4)},
   {t:'num',q:'Calcula: 213 × 3',a:'639',e:'3 × 3 = 9; 3 × 1 = 3; 3 × 2 = 6 → 639.'},
-  {i:'✌️',h:'Per dues xifres',ex:['384 × 6 = 2.304','384 × 5 = 1.920 → corregut un lloc: 19.200','2.304 + 19.200 = 21.504']},
+  {i:'✌️',h:'Per dues xifres',p:'Fes dues multiplicacions per una xifra i suma-les.',w:X.mul(384,56)},
   {t:'vf',q:"Quan multipliquem per la xifra de les desenes, escrivim el resultat corregut un lloc a l'esquerra.",c:true,e:'Deixem un buit a la dreta, perquè són desenes.'},
-  {i:'0️⃣',h:'Zeros al final',p:'Multiplica sense els zeros i afig-los al final.',ex:['418 × 50 → 418 × 5 = 2.090 → 20.900']},
+  {i:'0️⃣',h:'Zeros al final',p:'Multiplica sense els zeros i afig-los al final.',w:X.mul(418,50)},
   {t:'num',q:'Calcula: 12 × 30',a:'360',e:'12 × 3 = 36 → 360.'}],
  x2:[
-  {i:'🤏',h:'Estimar un producte',p:'Aproxima el factor gran i multiplica.',ex:['2.841 × 3 → 3.000 × 3 = 9.000']},
+  {i:'🤏',h:'Estimar un producte',p:'Aproxima el factor gran i multiplica.',w:X.pas('2.841 × 3',['Aproxima el factor gran: 2.841 → 3.000.','Multiplica: 3.000 × 3 = 9.000.'],'9.000','Resultat aproximat: 9.000')},
   {t:'num',q:'Estima: 4.120 × 2',a:'8.000',e:'4.120 → 4.000; 4.000 × 2 = 8.000.'},
-  {i:'0️⃣',h:'Compte amb els zeros!',ex:['7.000 × 8 → 7 × 8 = 56 → 56.000','5.000 × 3 → 5 × 3 = 15 → 15.000']},
+  {i:'0️⃣',h:'Compte amb els zeros!',ex:['5.000 × 3 = 15.000 (no 25.000)'],w:X.mul(7000,8)},
   {t:'test',q:'Quant és 6.000 × 4?',o:['24.000','2.400','240.000'],c:0,e:'6 × 4 = 24 i afegim els tres zeros: 24.000.'},
   {t:'num',q:'Quant és 9.000 × 3?',a:'27.000',e:'9 × 3 = 27 → 27.000.'}],
  x3:[
   {i:'🔄',h:'Commutativa',p:"L'ordre dels factors no canvia el producte.",ex:['5 × 4 = 4 × 5 = 20']},
   {t:'vf',q:'7 × 3 = 3 × 7',c:true,e:'Les dues donen 21.'},
   {i:'🧺',h:'Associativa',p:"Si agrupes tres factors d'una altra manera, el resultat no canvia.",ex:['2 × (3 × 6) = (2 × 3) × 6 = 36']},
-  {i:'🎁',h:'Distributiva',p:'Multiplicar per una suma és multiplicar per cada sumand i després sumar.',ex:['8 × (5 + 2) = 8 × 5 + 8 × 2','= 40 + 16 = 56']},
+  {i:'🎁',h:'Distributiva',p:'Multiplicar per una suma és multiplicar per cada sumand i després sumar.',w:X.pas('8 × (5 + 2)',['Multiplica el 8 per cada número: 8 × 5 = 40 i 8 × 2 = 16.','Suma: 40 + 16 = 56.'],'56')},
   {t:'test',q:'Quina és igual a 3 × (4 + 2)?',o:['3 × 4 + 3 × 2','3 × 4 + 2','3 + 4 × 2'],c:0,e:'Multipliquem el 3 per cada sumand: 12 + 6 = 18.'},
-  {i:'⚠️',h:'Primer el parèntesi',ex:['8 × (15 − 6) = 8 × 9 = 72']},
+  {i:'⚠️',h:'Primer el parèntesi',w:X.pas('8 × (15 − 6)',['Primer el parèntesi: 15 − 6 = 9.','Després: 8 × 9 = 72.'],'72')},
   {t:'num',q:'Calcula: 5 × (10 − 4)',a:'30',e:'10 − 4 = 6; 5 × 6 = 30.'}],
  x4:[
   {i:'🪜',h:"L'ordre",ex:['1r Els parèntesis','2n Les multiplicacions',"3r Les sumes i les restes, d'esquerra a dreta"]},
   {t:'test',q:'En 2 + 3 × 4, què calculem primer?',o:['3 × 4','2 + 3','4 + 2'],c:0,e:'Les multiplicacions van abans que les sumes.'},
-  {i:'📝',h:'Exemples',ex:['9 × 3 − 4 × 6 = 27 − 24 = 3','8 + 5 − 3 × 4 = 8 + 5 − 12 = 1','8 + (5 − 3) × 4 = 8 + 2 × 4 = 16']},
+  {i:'📝',h:'Compte amb els parèntesis!',w:[X.pas('8 + 5 − 3 × 4',['Primer la multiplicació: 3 × 4 = 12. Queda 8 + 5 − 12.','Sumes i restes d\'esquerra a dreta: 8 + 5 = 13 i 13 − 12 = 1.'],'1'),X.pas('8 + (5 − 3) × 4',['Primer el parèntesi: 5 − 3 = 2. Queda 8 + 2 × 4.','Després la multiplicació: 2 × 4 = 8. Queda 8 + 8.','Al final la suma: 8 + 8 = 16.'],'16')]},
   {t:'num',q:'Calcula: 2 + 3 × 4',a:'14',e:'3 × 4 = 12; 2 + 12 = 14.'},
   {t:'num',q:'Calcula: (2 + 3) × 4',a:'20',e:'2 + 3 = 5; 5 × 4 = 20.'}],
  x5:[
