@@ -80,7 +80,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 - Incluye todas las preguntas del tema en uso.
 - Van **en orden, sin repetir**. Cada tanda de 10 sigue donde se quedó la anterior y, después de la última, vuelve a la primera.
-- **Las partes se mezclan:** como mucho 3 preguntas seguidas de la misma parte, para que no se canse. Ejemplo: 3 de multiplicar, 3 de estimar, 3 de propiedades... y vuelta a empezar.
+- **Nunca dos preguntas seguidas de la misma parte** (más ameno, tipo Duolingo): las partes se van alternando y se reparten por igual. Por ejemplo: multiplicar, estimar, propiedades, operaciones, gráficos...
 - **La lección de cada parte** sale antes de su primera pregunta.
 - **Las preguntas de la lección cuentan medio punto:** en la nota de la tanda y en el % de aciertos de la parte. Solo cuenta el primer intento.
 

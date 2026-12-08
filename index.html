@@ -416,9 +416,11 @@ function endView(){
 function pool(){return core(TD[S.tema].preguntes.filter(q=>S.parts.has(q.part)))}
 function pick(list,n){return list.map(q=>[(known(q.id)?10:0)-(failed(q.id)?6:0)-(weak(q.id)&&!failed(q.id)?3:0)-8*partErr(S.tema,q.part)-(P[q.id]?0:1)+Math.random()*8,q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
 /* Practicar: las preguntas van en orden; sigue después de la última practicada y al acabar vuelve a la primera */
-/* Orden de Practicar: partes mezcladas, como mucho 3 seguidas de la misma parte (para no cansar), sin repetir ni saltar ninguna */
-function practiceOrder(list){const d=TD[S.tema],g=d.parts.map(p=>list.filter(q=>q.part===p.id)).filter(a=>a.length),out=[];
-  for(let k=0;g.some(a=>a.length>k);k+=3)for(const a of g)out.push(...a.slice(k,k+3));return out}
+/* Orden de Practicar: nunca dos preguntas seguidas de la misma parte (más ameno, tipo Duolingo), repartidas de forma uniforme,
+   sin repetir ni saltar ninguna. Dentro de cada parte se mantiene su orden. */
+function practiceOrder(list){const d=TD[S.tema],g=d.parts.map(p=>list.filter(q=>q.part===p.id)).filter(a=>a.length),u=g.map(()=>0),out=[];let last=-1;
+  for(let n=0;n<list.length;n++){let b=-1,br=-1;g.forEach((a,k)=>{if(u[k]>=a.length||(k===last&&g.some((x,j)=>j!==k&&u[j]<x.length)))return;const r=(a.length-u[k])/a.length;if(r>br){br=r;b=k}});
+    out.push(g[b][u[b]++]);last=b}return out}
 function nextIdx(list){let b=-1,bt=0;list.forEach((q,i)=>{const t=P[q.id]?.pt||0;if(t>bt){bt=t;b=i}});if(b<0){const u=list.findIndex(q=>!P[q.id]);return u<0?0:u}return (b+1)%list.length}
 function inOrder(list,n){const s=nextIdx(list),out=[];for(let k=0;k<Math.min(n,list.length);k++)out.push(list[(s+k)%list.length]);return out}
 const pending=list=>list.filter(q=>!P[q.id]).length;
