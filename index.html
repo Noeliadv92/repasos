@@ -316,7 +316,7 @@ function temaView(){
   const d=TD[S.tema];if(!d)return `<div class="empty">Tema no encontrado. <a href="#inicio">Volver</a></div>`;
   if(S.run)return S.run.i>=S.run.qs.length?endView():qView();
   if(S.view==='resum')return resumView();
-  const sel=core(d.preguntes.filter(q=>S.parts.has(q.part))),nf=d.preguntes.filter(q=>S.parts.has(q.part)&&weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,na=sel.length,np=pending(sel),ps=nextIdx(sel);
+  const sel=core(d.preguntes.filter(q=>S.parts.has(q.part))),nf=d.preguntes.filter(q=>S.parts.has(q.part)&&weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,na=sel.length,np=pending(sel),ps=nextIdx(practiceOrder(sel));
   return `<p class="crumb"><a href="#inicio">Inicio</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
   <p class="msg">Elige qué partes quieres estudiar.</p><div class="parts">${d.parts.map(p=>{const pr=prog(core(d.preguntes.filter(q=>q.part===p.id)));
     return `<label class="part"><input type="checkbox" data-part="${esc(p.id)}" ${S.parts.has(p.id)?'checked':''}><span>${esc(p.titol)}</span><span class="n">${dots(level(core(d.preguntes.filter(q=>q.part===p.id))))}<br>${pr.a} acertadas · ${pr.k} dominadas de ${pr.n}</span></label>`}).join('')}</div>
@@ -416,6 +416,9 @@ function endView(){
 function pool(){return core(TD[S.tema].preguntes.filter(q=>S.parts.has(q.part)))}
 function pick(list,n){return list.map(q=>[(known(q.id)?10:0)-(failed(q.id)?6:0)-(weak(q.id)&&!failed(q.id)?3:0)-8*partErr(S.tema,q.part)-(P[q.id]?0:1)+Math.random()*8,q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
 /* Practicar: las preguntas van en orden; sigue después de la última practicada y al acabar vuelve a la primera */
+/* Orden de Practicar: partes mezcladas, como mucho 3 seguidas de la misma parte (para no cansar), sin repetir ni saltar ninguna */
+function practiceOrder(list){const d=TD[S.tema],g=d.parts.map(p=>list.filter(q=>q.part===p.id)).filter(a=>a.length),out=[];
+  for(let k=0;g.some(a=>a.length>k);k+=3)for(const a of g)out.push(...a.slice(k,k+3));return out}
 function nextIdx(list){let b=-1,bt=0;list.forEach((q,i)=>{const t=P[q.id]?.pt||0;if(t>bt){bt=t;b=i}});if(b<0){const u=list.findIndex(q=>!P[q.id]);return u<0?0:u}return (b+1)%list.length}
 function inOrder(list,n){const s=nextIdx(list),out=[];for(let k=0;k<Math.min(n,list.length);k++)out.push(list[(s+k)%list.length]);return out}
 const pending=list=>list.filter(q=>!P[q.id]).length;
@@ -424,7 +427,8 @@ function withLessons(qs,list){const d=TD[S.tema],out=[];qs.forEach((q,k)=>{const
   if(p?.leccio?.length&&(list.find(x=>x.part===q.part)===q||(k===0&&!P[lk(q.part)]?.done)))out.push({L:q.part});out.push(q)});return out}
 function start(mode,list){
   if(!list.length)return;
-  const qs=mode==='test'?withLessons(inOrder(list,10),list):mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,20));
+  const po=mode==='test'?practiceOrder(list):null;
+  const qs=mode==='test'?withLessons(inOrder(po,10),po):mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,20));
   S.run={mode,qs,i:0,res:[],okv:[],open:false,ord:qs.map(q=>q.t==='test'?shuffle(q.o.map((_,i)=>i)):null)};render();scrollTo({top:0})}
 function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.i]=r;const ok=isOk(q,r);R.okv[R.i]=ok;rec(q,ok);
   render();$('#next')?.focus()}

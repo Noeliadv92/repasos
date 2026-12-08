@@ -70,7 +70,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 - **Cantidad:**
   - Unas 10-15 preguntas por parte.
   - 40-60 en uso por tema.
-  - Ningún ejercicio repetido del mismo tipo más de 2-3 veces.
+  - Ningún ejercicio repetido del mismo tipo más de 2-3 veces. Los cálculos largos (multiplicaciones de dos cifras, etc.) cansan mucho: 2-3 por tema como máximo.
 - **Cada concepto del resumen tiene al menos una pregunta** y aparece en la lección.
 - **Cada parte tiene su lección:** 3-5 pantallas y 2-3 preguntas de comprobación.
 
@@ -80,6 +80,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 - Incluye todas las preguntas del tema en uso.
 - Van **en orden, sin repetir**. Cada tanda de 10 sigue donde se quedó la anterior y, después de la última, vuelve a la primera.
+- **Las partes se mezclan:** como mucho 3 preguntas seguidas de la misma parte, para que no se canse. Ejemplo: 3 de multiplicar, 3 de estimar, 3 de propiedades... y vuelta a empezar.
 - **La lección de cada parte** sale antes de su primera pregunta.
 - **Las preguntas de la lección cuentan medio punto:** en la nota de la tanda y en el % de aciertos de la parte. Solo cuenta el primer intento.
 
