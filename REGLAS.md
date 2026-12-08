@@ -21,7 +21,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 - **Visual antes que texto.** Emojis o dibujos, tarjetas, barras y recuadros para los ejemplos.
 - **Nada de párrafos largos.**
 - **Idiomas:**
-  - La interfaz está en castellano.
+  - **Todo en el mismo idioma: la interfaz está en valenciano (AVL)**, como los temas. Nunca mezclar castellano y valenciano en pantalla.
   - El contenido va en el idioma de la asignatura: valenciano normativo (AVL), castellano o inglés.
 - **Todo lo visual es común a todas las asignaturas.** Se genera a partir de los datos, no a mano tema por tema.
 
@@ -78,7 +78,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 ### Practicar
 
-- **Es automático:** solo hay un botón «▶ Practicar». No se eligen partes; la app programa cada tanda según lo que lleva y lo que falta (`plan()` en index.html):
+- **Es automático:** solo hay un botón «▶ Practicar», arriba del todo del tema (lo primero que se ve; debajo, «El teu camí»). No se eligen partes; la app programa cada tanda según lo que lleva y lo que falta (`plan()` en index.html):
   - Si hay una parte con la lección sin hacer, empieza por **esa lección** (las partes van en orden).
   - Luego **hasta 7 preguntas nuevas** (primero las de la parte que toca, después las de partes ya abiertas).
   - El resto, hasta **10 preguntas**, es **repaso**: primero las que falla, luego las que aún no domina y las que hace más tiempo que no ve, repartidas entre todas las partes.

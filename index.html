@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Temas de estudio</title>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temes d’estudi</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Repasos"><meta name="theme-color" content="#2643b5">
 <meta name="claude:search" content="Página de estudio con temas revisados por asignatura: un resumen para leer y preguntas comprobadas de tipo test, verdadero o falso, tarjetas de memoria y examen, algunas con dibujos numerados. Guarda al momento cada respuesta, el nivel de cada parte y el historial de sesiones, y permite subir fotos de los apuntes de un tema nuevo para que se prepare. Aspecto de cuaderno de rayas con cabecera azul, como unas fichas de repaso o un cuestionario de autoevaluación.">
@@ -125,8 +125,8 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600;
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}.spin{animation-duration:3s}}
 @media(max-width:600px){.vf{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="wrap"><a href="#inicio"><h1>Temas de estudio</h1></a><p class="sub">Resúmenes y preguntas revisadas para preparar los exámenes.</p><p class="save" id="save" data-s="local">Cargando…</p></div></header>
-<main><div class="wrap" id="main"><p class="msg">Cargando temas…</p></div></main>
+<header><div class="wrap"><a href="#inicio"><h1>Temes d’estudi</h1></a><p class="sub">Resums i preguntes revisades per a preparar els exàmens.</p><p class="save" id="save" data-s="local">Carregant…</p></div></header>
+<main><div class="wrap" id="main"><p class="msg">Carregant temes…</p></div></main>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -159,7 +159,7 @@ function lsGet(){try{const v=JSON.parse(localStorage.getItem('temas-progreso-v2'
 function lsSet(){try{localStorage.setItem('temas-progreso-v2',JSON.stringify({p:P,ses:SES}))}catch(e){}}
 function mergeP(src){for(const k in src||{}){const a=P[k],b=src[k];if(b&&(!a||(b.t||0)>(a.t||0)))P[k]=b}}
 function mergeSes(t,arr){const m=new Map((SES[t]||[]).map(s=>[s.t,s]));for(const s of arr||[])m.set(s.t,s);SES[t]=[...m.values()].sort((a,b)=>a.t-b.t)}
-function setSave(s){const e=$('#save');if(!e)return;e.dataset.s=s;e.textContent={ok:'Progreso guardado',saving:'Guardando…',error:'Sin conexión: se guardará en cuanto vuelva',local:'Progreso guardado en este dispositivo'}[s]}
+function setSave(s){const e=$('#save');if(!e)return;e.dataset.s=s;e.textContent={ok:'Progrés guardat',saving:'Guardant…',error:'Sense connexió: es guardarà quan torne',local:'Progrés guardat en aquest dispositiu'}[s]}
 function mark(t){if(t)dirty.add(t);lsSet();if(db)flush();else if(sbOn())sbPush();else setSave('local')}
 async function flush(){
   if(!db||saving||!dirty.size)return;saving=true;setSave('saving');
@@ -172,7 +172,7 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')
 addEventListener('pagehide',()=>{lsSet();flush();if(sbOn()){clearTimeout(sbT);sbSend(true)}});
 function rec(q,ok){const p={...(P[q.id]||{ok:0,ko:0,st:0})};if(ok){p.ok++;p.st++}else{p.ko++;p.st=0}p.last=ok?1:0;p.t=Date.now();if(S.run?.mode==='test')p.pt=p.t;P[q.id]=p;mark(QT[q.id])}
 function level(list){const n=list.length;return n?Math.round(5*list.filter(q=>known(q.id)).length/n):0}
-const dots=l=>`<span class="lvl" aria-label="Nivel ${l} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</span>`;
+const dots=l=>`<span class="lvl" aria-label="Nivell ${l} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</span>`;
 const known=id=>(P[id]?.st||0)>=2;
 const failed=id=>P[id]?.last===0;
 /* ---------- Lo que más cuesta: estadísticas de fallos ---------- */
@@ -187,8 +187,8 @@ function strongParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)c
 function weakQs(list){const sc=q=>{const p=P[q.id];return (p.ko||0)*2-(p.ok||0)+(p.last===0?2:0)};return list.filter(q=>weak(q.id)).sort((a,b)=>sc(b)-sc(a))}
 const core=l=>l.filter(q=>!q.r||P[q.id]); // sin las de reserva, salvo las que ya ha contestado (su trabajo siempre cuenta)
 function prog(list){const n=list.length,k=list.filter(q=>known(q.id)).length,a=list.filter(q=>(P[q.id]?.ok||0)>=1).length;return{n,k,a,pc:n?Math.round(100*k/n):0,pa:n?Math.round(100*a/n):0}}
-/* Barra con dos capas: claro = acertadas al menos una vez; oscuro = dominadas (2 seguidas) */
-const meter=p=>`<div class="meter"><i class="a" style="width:${p.pa}%"></i><i style="width:${p.pc}%"></i></div><span class="msg">${p.pa} % acertadas · ${p.pc} % dominadas</span>`;
+/* Barra con dos capas: claro = encertades al menos una vez; oscuro = dominades (2 seguidas) */
+const meter=p=>`<div class="meter"><i class="a" style="width:${p.pa}%"></i><i style="width:${p.pc}%"></i></div><span class="msg">${p.pa} % encertades · ${p.pc} % dominades</span>`;
 
 /* ---------- Vistas ---------- */
 const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -197,94 +197,94 @@ const ASIG_LANG={'castellano':'es','english':'en','ingles':'en','angles':'en'};
 const HUES=['#2f8f5b','#d0632a','#2643b5','#b8336a','#7a5cc4','#1f8a9c','#a8780f'];
 function asigs(){const m=new Map();for(const t of IDX)m.set(slug(t.asig),t.asig);for(const u of U.list)if(u.asig&&!m.has(slug(u.asig)))m.set(slug(u.asig),u.asig);return[...m.entries()].map(([id,name])=>({id,name}))}
 const hue=id=>HUES[[...id].reduce((s,c)=>s+c.charCodeAt(0),0)%HUES.length];
-function pendCards(list){return list.length?`<h3>En preparación</h3><div class="temes">${list.map(u=>`<button class="tema" data-a="openup" data-id="${esc(u.id)}"><b>${esc(u.tema)}</b><span class="msg">${(u.fotos||[]).length} fotos</span><span class="state">${u.estado==='pendiente'?'Enviado: Claude lo está preparando':'Sin enviar: toca para seguir'}</span></button>`).join('')}</div>`:''}
+function pendCards(list){return list.length?`<h3>En preparació</h3><div class="temes">${list.map(u=>`<button class="tema" data-a="openup" data-id="${esc(u.id)}"><b>${esc(u.tema)}</b><span class="msg">${(u.fotos||[]).length} fotos</span><span class="state">${u.estado==='pendiente'?'Enviat: Claude l’està preparant':'Sense enviar: toca per a continuar'}</span></button>`).join('')}</div>`:''}
 function home(){
   const A=asigs();
-  let h=A.length?`<h2>Asignaturas</h2><div class="temes">${A.map(a=>{const ts=IDX.filter(t=>slug(t.asig)===a.id&&TD[t.id]),qs=ts.flatMap(t=>core(TD[t.id].preguntes)),p=prog(qs),np=U.list.filter(u=>slug(u.asig)===a.id&&u.estado!=='listo').length;
-    return `<a class="tema asig" style="--h:${hue(a.id)}" href="#a-${esc(a.id)}"><b>${esc(a.name)}</b><span class="msg">${ts.length} ${ts.length===1?'tema':'temas'}${np?` · ${np} en preparación`:''}</span>${qs.length?`${meter(p)}`:''}</a>`}).join('')}</div>`
-    :`<div class="empty"><p class="hand">Todavía no hay asignaturas</p><p>Empieza subiendo las fotos de un tema.</p></div>`;
-  return h+`<div class="acts" style="margin-top:28px"><a class="btn" href="#progreso">Ver mi progreso</a>${APP?'':'<button data-a="newup">Subir fotos de un tema nuevo</button>'}</div>`}
+  let h=A.length?`<h2>Assignatures</h2><div class="temes">${A.map(a=>{const ts=IDX.filter(t=>slug(t.asig)===a.id&&TD[t.id]),qs=ts.flatMap(t=>core(TD[t.id].preguntes)),p=prog(qs),np=U.list.filter(u=>slug(u.asig)===a.id&&u.estado!=='listo').length;
+    return `<a class="tema asig" style="--h:${hue(a.id)}" href="#a-${esc(a.id)}"><b>${esc(a.name)}</b><span class="msg">${ts.length} ${ts.length===1?'tema':'temes'}${np?` · ${np} en preparació`:''}</span>${qs.length?`${meter(p)}`:''}</a>`}).join('')}</div>`
+    :`<div class="empty"><p class="hand">Encara no hi ha assignatures</p><p>Comença pujant les fotos d’un tema.</p></div>`;
+  return h+`<div class="acts" style="margin-top:28px"><a class="btn" href="#progreso">Veure el meu progrés</a>${APP?'':'<button data-a="newup">Pujar fotos d’un tema nou</button>'}</div>`}
 function asigView(id){
-  const a=asigs().find(x=>x.id===id);if(!a)return `<div class="empty">Asignatura no encontrada. <a href="#inicio">Volver</a></div>`;
+  const a=asigs().find(x=>x.id===id);if(!a)return `<div class="empty">Assignatura no trobada. <a href="#inicio">Tornar</a></div>`;
   const ts=IDX.filter(t=>slug(t.asig)===id&&TD[t.id]),pend=U.list.filter(u=>slug(u.asig)===id&&u.estado!=='listo').sort((x,y)=>y.creado-x.creado);
-  return `<p class="crumb"><a href="#inicio">Inicio</a> · ${esc(a.name)}</p><h2 class="asigt" style="--h:${hue(id)}">${esc(a.name)}</h2>
+  return `<p class="crumb"><a href="#inicio">Inici</a> · ${esc(a.name)}</p><h2 class="asigt" style="--h:${hue(id)}">${esc(a.name)}</h2>
   ${ts.length?`<div class="temes">${ts.map(t=>{const d=TD[t.id],p=prog(core(d.preguntes));
-    return `<a class="tema" href="#t-${esc(t.id)}"><b>${esc(d.titol)}</b><span class="msg">${d.parts.length} partes · ${p.n} preguntas</span>${meter(p)}</a>`}).join('')}</div>`:'<p class="msg">Todavía no hay temas preparados en esta asignatura.</p>'}
+    return `<a class="tema" href="#t-${esc(t.id)}"><b>${esc(d.titol)}</b><span class="msg">${d.parts.length} parts · ${p.n} preguntes</span>${meter(p)}</a>`}).join('')}</div>`:'<p class="msg">Encara no hi ha temes preparats en aquesta assignatura.</p>'}
   ${pendCards(pend)}
-  ${APP?'':`<div class="acts" style="margin-top:24px"><button data-a="newup" data-asig="${esc(a.name)}">Subir fotos de un tema de ${esc(a.name)}</button></div>`}`}
+  ${APP?'':`<div class="acts" style="margin-top:24px"><button data-a="newup" data-asig="${esc(a.name)}">Pujar fotos d’un tema de ${esc(a.name)}</button></div>`}`}
 
-/* ---------- Mi progreso ---------- */
+/* ---------- El meu progrés ---------- */
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 /* ---------- Gráficos de progreso ---------- */
 const fmtN=n=>String(n).replace('.',',');
 const pcBar=(pc,w)=>`<span class="hb${w?' w':''}" aria-hidden="true"><i style="width:${pc}%"></i></span><b class="hbv">${pc} %</b>`;
-const brow=(x,link,w)=>`<${link?`a href="#t-${esc(x.t)}"`:'div'} class="brow" title="${x.a.ok} bien · ${x.a.ko} ${x.a.ko===1?'fallo':'fallos'}"><span>${w?'🔎':'💪'} ${esc(x.p.titol)}${link?`<br><span class="n">${esc(x.d.titol)}</span>`:''}</span>${pcBar(x.a.pc,w)}</${link?'a':'div'}>`;
+const brow=(x,link,w)=>`<${link?`a href="#t-${esc(x.t)}"`:'div'} class="brow" title="${x.a.ok} bé · ${x.a.ko} ${x.a.ko===1?'errada':'errades'}"><span>${w?'🔎':'💪'} ${esc(x.p.titol)}${link?`<br><span class="n">${esc(x.d.titol)}</span>`:''}</span>${pcBar(x.a.pc,w)}</${link?'a':'div'}>`;
 function dayBars(all){const D=[],now=new Date();for(let k=13;k>=0;k--){const d=new Date(now);d.setDate(d.getDate()-k);D.push({k:dayKey(d),d,n:0})}
   const m=new Map(D.map(x=>[x.k,x]));for(const s of all){const x=m.get(dayKey(s.t));if(x)x.n+=(s.n||0)+(s.ln||0)}
   const max=Math.max(1,...D.map(x=>x.n)),tot=D.reduce((a,x)=>a+x.n,0);
-  return `<div class="days" role="img" aria-label="Preguntas contestadas en los últimos 14 días: ${tot}">${D.map((x,i)=>`<div class="dcol${i===13?' hoy':''}" title="${x.d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'})}: ${x.n} preguntas"><span class="dv">${x.n&&(x.n===max||i===13)?x.n:''}</span><span class="bw"><i style="height:${x.n?Math.max(5,Math.round(100*x.n/max)):0}%"></i></span><span class="dl">${i===13?'hoy':'DLMXJVS'[x.d.getDay()]}</span></div>`).join('')}</div>`}
+  return `<div class="days" role="img" aria-label="Preguntes contestades en els últims 14 dies: ${tot}">${D.map((x,i)=>`<div class="dcol${i===13?' hoy':''}" title="${x.d.toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'short'})}: ${x.n} preguntes"><span class="dv">${x.n&&(x.n===max||i===13)?x.n:''}</span><span class="bw"><i style="height:${x.n?Math.max(5,Math.round(100*x.n/max)):0}%"></i></span><span class="dl">${i===13?'hui':['dg','dl','dt','dc','dj','dv','ds'][x.d.getDay()]}</span></div>`).join('')}</div>`}
 function examChart(t){const ex=(SES[t]||[]).filter(s=>s.m==='exam'&&s.n).slice(-10);if(!ex.length)return '';
   const W=340,H=118,x0=26,x1=W-24,y=v=>14+(10-v)*9,xs=i=>ex.length===1?(x0+x1)/2:x0+22+i*(x1-x0-44)/(ex.length-1),v=ex.map(s=>Math.round(100*s.ok/s.n)/10);
   const best=Math.max(...v),bi=v.lastIndexOf(best),li=v.length-1;
   let g='';for(const n of [0,5,10])g+=`<line x1="${x0}" x2="${x1}" y1="${y(n)}" y2="${y(n)}" class="g${n===5?' g5':''}"/><text x="${x0-7}" y="${y(n)+4}" class="ax">${n}</text>`;
   g+=`<polyline points="${v.map((n,i)=>xs(i)+','+y(n)).join(' ')}" class="ln"/>`;
-  g+=v.map((n,i)=>`<circle cx="${xs(i)}" cy="${y(n)}" r="5.5" class="dt"><title>Examen del ${new Date(ex[i].t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}: ${fmtN(n)}</title></circle>`).join('');
+  g+=v.map((n,i)=>`<circle cx="${xs(i)}" cy="${y(n)}" r="5.5" class="dt"><title>Examen del ${new Date(ex[i].t).toLocaleDateString('ca-ES',{day:'numeric',month:'short'})}: ${fmtN(n)}</title></circle>`).join('');
   for(const i of new Set([bi,li]))g+=`<text x="${xs(i)}" y="${v[i]>8.6?y(v[i])+20:y(v[i])-10}" class="lb">${fmtN(v[i])}${i===bi&&ex.length>1?' ⭐':''}</text>`;
-  return `<h3>Notas de examen</h3><svg viewBox="0 0 ${W} ${H}" class="exch" role="img" aria-label="Notas de los exámenes, de más antiguo a más reciente: ${v.map(fmtN).join('; ')}">${g}</svg>`}
+  return `<h3>Notes d’examen</h3><svg viewBox="0 0 ${W} ${H}" class="exch" role="img" aria-label="Notes dels exàmens, del més antic al més recent: ${v.map(fmtN).join('; ')}">${g}</svg>`}
 function progresoView(){
   const all=Object.entries(SES).flatMap(([t,a])=>a.map(s=>({...s,tema:t}))).sort((a,b)=>b.t-a.t);
   const days=new Set(all.map(s=>dayKey(s.t)));
   let ok=0,ko=0;for(const p of Object.values(P)){ok+=p.ok||0;ko+=p.ko||0}
   const dom=Object.values(TD).reduce((s,t)=>s+core(t.preguntes).filter(q=>known(q.id)).length,0);
-  const modes={test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Lo que más fallo'};
-  let h=`<p class="crumb"><a href="#inicio">Inicio</a> · Mi progreso</p><section class="card"><h2>Mi progreso</h2><div class="stats">
-    <div><i>📅</i><b>${days.size}</b><span>días estudiando</span></div>
-    <div><i>✍️</i><b>${ok+ko}</b><span>respuestas</span></div><div><i>🎯</i><b>${ok+ko?Math.round(100*ok/(ok+ko)):0} %</b><span>aciertos</span></div><div><i>⭐</i><b>${dom}</b><span>dominadas</span></div></div>
-    <h3>Últimos 14 días</h3>${dayBars(all)}</section>`;
+  const modes={test:'Practicar',exam:'Examen',cards:'Targetes',fails:'El que més falle'};
+  let h=`<p class="crumb"><a href="#inicio">Inici</a> · El meu progrés</p><section class="card"><h2>El meu progrés</h2><div class="stats">
+    <div><i>📅</i><b>${days.size}</b><span>dies estudiant</span></div>
+    <div><i>✍️</i><b>${ok+ko}</b><span>respostes</span></div><div><i>🎯</i><b>${ok+ko?Math.round(100*ok/(ok+ko)):0} %</b><span>encerts</span></div><div><i>⭐</i><b>${dom}</b><span>dominades</span></div></div>
+    <h3>Últims 14 dies</h3>${dayBars(all)}</section>`;
   const sp=strongParts(IDX.map(t=>t.id)).slice(0,6),wp=weakParts(IDX.map(t=>t.id)).slice(0,6);
-  if(sp.length)h+=`<section class="card good"><h2>Lo que mejor se le da 💪</h2><p class="msg">% de aciertos de cada parte (al menos 4 respuestas).</p>${sp.map(x=>brow(x,1)).join('')}</section>`;
-  if(wp.length)h+=`<section class="card"><h2>Lo que más cuesta 🔎</h2><p class="msg">% de aciertos de cada parte (al menos 4 respuestas).</p>${wp.map(x=>brow(x,1,1)).join('')}</section>`;
+  if(sp.length)h+=`<section class="card good"><h2>El que millor se li dona 💪</h2><p class="msg">% d’encerts de cada part (almenys 4 respostes).</p>${sp.map(x=>brow(x,1)).join('')}</section>`;
+  if(wp.length)h+=`<section class="card"><h2>El que més costa 🔎</h2><p class="msg">% d’encerts de cada part (almenys 4 respostes).</p>${wp.map(x=>brow(x,1,1)).join('')}</section>`;
   const order=[...IDX].sort((x,y)=>x.asig.localeCompare(y.asig));let lastA='';
   for(const t of order){const d=TD[t.id];if(!d)continue;
     if(t.asig!==lastA){lastA=t.asig;h+=`<h2 class="asigt" style="--h:${hue(slug(t.asig))}">${esc(t.asig)}</h2>`}
     const tot=prog(core(d.preguntes));
     h+=`<section class="card"><h2>${esc(d.titol)}</h2>${meter(tot)}<div class="pgrid">${d.parts.map(p=>{const pr=prog(core(d.preguntes.filter(q=>q.part===p.id)));
-      return `<div class="pcell" title="${pr.a} acertadas · ${pr.k} dominadas de ${pr.n}"><span>${esc(p.titol)}</span><div class="meter"><i class="a" style="width:${pr.pa}%"></i><i style="width:${pr.pc}%"></i></div><span class="n">${pr.a} acertadas · ${pr.k} dominadas de ${pr.n}</span></div>`}).join('')}</div>`;
+      return `<div class="pcell" title="${pr.a} encertades · ${pr.k} dominades de ${pr.n}"><span>${esc(p.titol)}</span><div class="meter"><i class="a" style="width:${pr.pa}%"></i><i style="width:${pr.pc}%"></i></div><span class="n">${pr.a} encertades · ${pr.k} dominades de ${pr.n}</span></div>`}).join('')}</div>`;
     h+=examChart(t.id);
     const ss=(SES[t.id]||[]).slice(-5).reverse();
-    h+=ss.length?`<h3>Últimas sesiones</h3><table class="ses"><tbody>${ss.map(s=>`<tr><td>${new Date(s.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</td><td>${modes[s.m]||esc(s.m)}</td><td class="num">${s.ok} de ${s.n}</td><td class="num"><b>${fmtN(Math.round(100*(s.ok+0.5*(s.lo||0))/(s.n+0.5*(s.ln||0)))/10)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="msg">Todavía no hay sesiones de este tema.</p>';
+    h+=ss.length?`<h3>Últimes sessions</h3><table class="ses"><tbody>${ss.map(s=>`<tr><td>${new Date(s.t).toLocaleDateString('ca-ES',{day:'numeric',month:'short'})}</td><td>${modes[s.m]||esc(s.m)}</td><td class="num">${s.ok} de ${s.n}</td><td class="num"><b>${fmtN(Math.round(100*(s.ok+0.5*(s.lo||0))/(s.n+0.5*(s.ln||0)))/10)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="msg">Encara no hi ha sessions d’aquest tema.</p>';
     h+=`</section>`}
-  if(sbOn())h+=`<p class="msg" style="margin-top:24px">Código de sincronización: <b>${esc(code)}</b>. Con este código recuperas tu progreso en otro móvil.</p>`;
+  if(sbOn())h+=`<p class="msg" style="margin-top:24px">Codi de sincronització: <b>${esc(code)}</b>. Amb aquest codi recuperes el teu progrés en un altre mòbil.</p>`;
   return h}
 
-/* ---------- Subir fotos ---------- */
+/* ---------- Pujar fotos ---------- */
 const UP_PATH=()=>'data/users/'+me+'/lists/subidas';
 let upChain=Promise.resolve();
 function upSave(u){const i=U.list.findIndex(x=>x.id===u.id);if(i<0)U.list.push(u);else U.list[i]=u;
-  const copy=JSON.parse(JSON.stringify(u));upChain=upChain.then(()=>db.collection(UP_PATH()).doc(u.id).set(copy)).catch(()=>toast('No se pudo guardar. Revisa la conexión.'))}
+  const copy=JSON.parse(JSON.stringify(u));upChain=upChain.then(()=>db.collection(UP_PATH()).doc(u.id).set(copy)).catch(()=>toast('No s’ha pogut guardar. Revisa la connexió.'))}
 const curUp=()=>U.list.find(x=>x.id===U.cur);
 function uploadView(){
-  if(!U.ready)return `<p class="msg">Preparando la subida…</p>`;
-  if(!db||!assets)return `<div class="card"><h2>Subir fotos</h2><p>Para subir fotos, abre esta página en Claude (claude.ai o la app) con tu cuenta.</p><a class="btn" href="#inicio">Volver</a></div>`;
+  if(!U.ready)return `<p class="msg">Preparant la pujada…</p>`;
+  if(!db||!assets)return `<div class="card"><h2>Pujar fotos</h2><p>Per a pujar fotos, obri aquesta pàgina en Claude (claude.ai o l’app) amb el teu compte.</p><a class="btn" href="#inicio">Tornar</a></div>`;
   const u=curUp()||{},f=U.form;
   const cur=u.asig??f.asig,known=[...new Map([...BASE_ASIG,...asigs().map(a=>a.name)].map(n=>[slug(n),n])).values()];
   const isNew=f.newAsig||(cur&&!known.some(n=>slug(n)===slug(cur)));
-  return `<p class="crumb"><a href="#inicio">Inicio</a> · Subir fotos</p><section class="card"><h2>${u.id?'Seguir con «'+esc(u.tema)+'»':'Tema nuevo'}</h2>
-  <div class="row2"><label>Asignatura<select id="u-asel"><option value="" ${!cur&&!isNew?'selected':''} disabled>Elige…</option>${known.map(n=>`<option ${!isNew&&slug(n)===slug(cur)?'selected':''}>${esc(n)}</option>`).join('')}<option value="__new" ${isNew?'selected':''}>Otra asignatura…</option></select></label>
-  <label id="u-newwrap" ${isNew?'':'hidden'}>Nombre de la asignatura<input id="u-asig" value="${esc(isNew?cur:'')}" placeholder="Ej.: Música"></label>
-  <label>Nombre del tema<input id="u-tema" value="${esc(u.tema??f.tema)}" placeholder="Ej.: Tema 4 · Les fraccions"></label>
+  return `<p class="crumb"><a href="#inicio">Inici</a> · Pujar fotos</p><section class="card"><h2>${u.id?'Continuar amb «'+esc(u.tema)+'»':'Tema nou'}</h2>
+  <div class="row2"><label>Assignatura<select id="u-asel"><option value="" ${!cur&&!isNew?'selected':''} disabled>Tria…</option>${known.map(n=>`<option ${!isNew&&slug(n)===slug(cur)?'selected':''}>${esc(n)}</option>`).join('')}<option value="__new" ${isNew?'selected':''}>Una altra assignatura…</option></select></label>
+  <label id="u-newwrap" ${isNew?'':'hidden'}>Nom de l’assignatura<input id="u-asig" value="${esc(isNew?cur:'')}" placeholder="Ex.: Música"></label>
+  <label>Nom del tema<input id="u-tema" value="${esc(u.tema??f.tema)}" placeholder="Ex.: Tema 4 · Les fraccions"></label>
   <label>Idioma<select id="u-lang">${[['va','Valencià'],['es','Castellano'],['en','English']].map(([k,t])=>`<option value="${k}" ${(u.lang??f.lang)===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
-  <label class="drop"><b>Elegir o hacer fotos</b><span>En iPhone, elige de 10 en 10 (si son muchas, la galería se atasca). Cuando empiecen a leerse, vuelve a pulsar aquí y elige las siguientes: todas se juntan en el mismo tema y en orden. Mejor una página por foto, recta y con buena luz.</span><input type="file" id="u-img" accept="image/*" multiple></label>
+  <label class="drop"><b>Triar o fer fotos</b><span>En iPhone, tria-les de 10 en 10 (si són moltes, la galeria s’embossa). Quan comencen a llegir-se, torna a prémer ací i tria les següents: totes s’ajunten en el mateix tema i en ordre. Millor una pàgina per foto, recta i amb bona llum.</span><input type="file" id="u-img" accept="image/*" multiple></label>
   <div id="u-box"></div></section>`}
 function drawUp(){const box=$('#u-box');if(!box)return;const u=curUp()||{fotos:[]};
-  const st={wait:'En cola',read:'Subiendo…',err:'Error · tocar para reintentar'};
+  const st={wait:'En cua',read:'Pujant…',err:'Error · toca per a tornar-ho a provar'};
   const done=[...(u.fotos||[])].sort((a,b)=>a.n-b.n),busy=U.queue.filter(q=>q.st!=='ok');
   const left=busy.filter(q=>q.st!=='err').length,err=busy.length-left;
-  box.innerHTML=(U.hold&&U.hold.length?`<p class="msg need" id="u-need">Has elegido ${U.hold.length} fotos. Para empezar a subirlas, elige la asignatura y escribe el nombre del tema arriba.</p>`:'')+(done.length||busy.length?`<div class="grid">${done.map(p=>`<div class="th ok"><img src="/_blob/${encodeURIComponent(p.id)}" alt="Foto ${p.n}"><button class="x" data-a="rmfoto" data-id="${esc(p.id)}" aria-label="Quitar foto ${p.n}">×</button><i>Guardada</i></div>`).join('')}${busy.map(q=>`<button class="th ${q.st}" data-a="retry" data-id="${q.id}"><img src="${q.thumb}" alt="Foto en espera"><i>${st[q.st]}</i></button>`).join('')}</div>`:'')+
-  `<p class="msg">${left?`<span class="spin"></span> Subiendo fotos: quedan ${left}. Puedes seguir añadiendo más.`:done.length?`${done.length} fotos guardadas.${err?` ${err} con error: tócalas para reintentar.`:''}`:'Todavía no hay fotos.'}</p>
-  ${done.length?`<details><summary>Ver el texto leído</summary><div class="ocr">${done.map(p=>`<p><b>Foto ${p.n}</b><br>${esc(p.txt)}</p>`).join('')}</div></details>`:''}
-  <div class="acts" style="margin-top:14px"><button class="pri" data-a="sendup" ${!done.length||left?'disabled':''}>${u.estado==='pendiente'?'Volver a enviar':'Enviar a revisar'}</button><a class="btn ghost" href="#inicio">Volver</a></div>
-  ${u.estado==='pendiente'?'<p class="msg">Ya está enviado. Avisa a Claude en el chat para que lo prepare.</p>':''}`}
+  box.innerHTML=(U.hold&&U.hold.length?`<p class="msg need" id="u-need">Has triat ${U.hold.length} fotos. Per a començar a pujar-les, tria l’assignatura i escriu el nom del tema a dalt.</p>`:'')+(done.length||busy.length?`<div class="grid">${done.map(p=>`<div class="th ok"><img src="/_blob/${encodeURIComponent(p.id)}" alt="Foto ${p.n}"><button class="x" data-a="rmfoto" data-id="${esc(p.id)}" aria-label="Llevar foto ${p.n}">×</button><i>Guardada</i></div>`).join('')}${busy.map(q=>`<button class="th ${q.st}" data-a="retry" data-id="${q.id}"><img src="${q.thumb}" alt="Foto en espera"><i>${st[q.st]}</i></button>`).join('')}</div>`:'')+
+  `<p class="msg">${left?`<span class="spin"></span> Pujant fotos: en queden ${left}. Pots continuar afegint-ne més.`:done.length?`${done.length} fotos guardades.${err?` ${err} amb error: toca-les per a tornar-ho a provar.`:''}`:'Encara no hi ha fotos.'}</p>
+  ${done.length?`<details><summary>Veure el text llegit</summary><div class="ocr">${done.map(p=>`<p><b>Foto ${p.n}</b><br>${esc(p.txt)}</p>`).join('')}</div></details>`:''}
+  <div class="acts" style="margin-top:14px"><button class="pri" data-a="sendup" ${!done.length||left?'disabled':''}>${u.estado==='pendiente'?'Tornar a enviar':'Enviar a revisar'}</button><a class="btn ghost" href="#inicio">Tornar</a></div>
+  ${u.estado==='pendiente'?'<p class="msg">Ja està enviat. Avisa Claude en el xat perquè el prepare.</p>':''}`}
 function getAsig(){const s=$('#u-asel');return s?(s.value==='__new'?$('#u-asig').value.trim():s.value):''}
 function upMeta(){const u=curUp();if(!u)return;u.asig=getAsig()||u.asig;u.tema=$('#u-tema').value.trim();u.lang=$('#u-lang').value;upSave(u)}
 async function upShrink(file){try{const b=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(b.width,b.height));const c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||file),'image/jpeg',.85))}catch(e){return file}}
@@ -312,42 +312,42 @@ function upHold(){if(U.hold&&U.hold.length&&getAsig()&&$('#u-tema').value.trim()
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3000)}
 
 function weakCard(d){const sp=strongParts([d.id]).slice(0,3),wp=weakParts([d.id]).slice(0,3),wq=weakQs(d.preguntes).slice(0,5);
-  const good=sp.length?`<section class="card good"><h2>Lo que mejor se te da 💪</h2>${sp.map(x=>brow(x)).join('')}<p class="msg">¡Esto ya lo tienes! Sigue así.</p></section>`:'';
+  const good=sp.length?`<section class="card good"><h2>El que millor se te dona 💪</h2>${sp.map(x=>brow(x)).join('')}<p class="msg">Això ja ho tens! Continua així.</p></section>`:'';
   if(!wp.length&&!wq.length)return good;
-  return good+`<section class="card"><h2>Lo que más te cuesta 🔎</h2>${wp.map(x=>brow(x,0,1)).join('')}
-  ${wq.length?`<h3>Preguntas que más fallas</h3><ul class="weak">${wq.map(q=>`<li lang="${esc(d.lang)}">${esc(q.q)}<br><b>${esc(answerText(q))}</b> <span class="n">· ${P[q.id].ko} ${P[q.id].ko===1?'fallo':'fallos'}</span></li>`).join('')}</ul>`:''}
-  <p class="msg">En «Lo que más fallo» las repasas todas seguidas.</p></section>`}
+  return good+`<section class="card"><h2>El que més et costa 🔎</h2>${wp.map(x=>brow(x,0,1)).join('')}
+  ${wq.length?`<h3>Preguntes que més falles</h3><ul class="weak">${wq.map(q=>`<li lang="${esc(d.lang)}">${esc(q.q)}<br><b>${esc(answerText(q))}</b> <span class="n">· ${P[q.id].ko} ${P[q.id].ko===1?'errada':'errades'}</span></li>`).join('')}</ul>`:''}
+  <p class="msg">En «El que més falle» les repasses totes seguides.</p></section>`}
 function temaView(){
-  const d=TD[S.tema];if(!d)return `<div class="empty">Tema no encontrado. <a href="#inicio">Volver</a></div>`;
+  const d=TD[S.tema];if(!d)return `<div class="empty">Tema no trobat. <a href="#inicio">Tornar</a></div>`;
   if(S.run)return S.run.i>=S.run.qs.length?endView():qView();
   if(S.view==='resum')return resumView();
   S.parts=new Set(d.parts.map(p=>p.id));
   const sel=core(d.preguntes),nf=d.preguntes.filter(q=>weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,np=pending(sel),pl=plan();
-  const what=pl.np?`Lección «${esc(pl.np.titol)}» y ${pl.qs.length} preguntas`:pl.left?`${pl.qs.length} preguntas: ${pl.nw} nuevas y ${pl.rv} de repaso`:`Repaso de ${pl.qs.length} preguntas. ¡Ya puedes hacer el examen!`;
-  return `<p class="crumb"><a href="#inicio">Inicio</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
-  <p class="lk">🗺️ Tu camino</p><div class="path">${pl.parts.map((p,i)=>{const l=core(d.preguntes.filter(q=>q.part===p.id)),done=pl.ldone(p)&&l.every(q=>P[q.id]),cur=p===pl.np;
-    return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${cur?'Te toca ahora · ':pl.ldone(p)?'':'Lección pendiente · '}${l.filter(q=>P[q.id]).length} de ${l.length} preguntas hechas</small><span class="mini"><i style="width:${Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span></span></div>`}).join('')}</div>
+  const what=pl.np?`Lliçó «${esc(pl.np.titol)}» i ${pl.qs.length} preguntes`:pl.left?`${pl.qs.length} preguntes: ${pl.nw} noves i ${pl.rv} de repàs`:`Repàs de ${pl.qs.length} preguntes. Ja pots fer l’examen!`;
+  return `<p class="crumb"><a href="#inicio">Inici</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
   <button class="pri go" data-a="test">▶ Practicar<small>${what}</small></button>
   <div class="modes">
-    <button data-a="resum">Leer el resumen<small>Para repasar la teoría</small></button>
-    <button data-a="exam" ${np?'disabled':''}>Examen<small>${np?lockMsg(np):Math.min(20,nq)+' preguntas, nota al final'}</small></button>
-    <button data-a="fails" ${nf&&!np?'':'disabled'}>Lo que más fallo<small>${np?lockMsg(np):nf?Math.min(15,nf)+' preguntas para afianzar':'Nada pendiente'}</small></button>
+    <button data-a="resum">Llegir el resum<small>Per a repassar la teoria</small></button>
+    <button data-a="exam" ${np?'disabled':''}>Examen<small>${np?lockMsg(np):Math.min(20,nq)+' preguntes, nota al final'}</small></button>
+    <button data-a="fails" ${nf&&!np?'':'disabled'}>El que més falle<small>${np?lockMsg(np):nf?Math.min(15,nf)+' preguntes per a afermar':'Res pendent'}</small></button>
   </div></section>
+  <section class="card"><p class="lk">🗺️ El teu camí</p><div class="path">${pl.parts.map((p,i)=>{const l=core(d.preguntes.filter(q=>q.part===p.id)),done=pl.ldone(p)&&l.every(q=>P[q.id]),cur=p===pl.np;
+    return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${cur?'Ara et toca · ':pl.ldone(p)?'':'Lliçó pendent · '}${l.filter(q=>P[q.id]).length} de ${l.length} preguntes fetes</small><span class="mini"><i style="width:${Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span></span></div>`}).join('')}</div></section>
   ${weakCard(d)}
-  <p class="msg" style="text-align:center">Contenido revisado el ${esc(fmtDate(d.revisat))}. Una pregunta está dominada cuando se acierta dos veces seguidas.</p>`}
-const lockMsg=n=>`Antes practica todas: ${n===1?'falta 1':'faltan '+n}`;
+  <p class="msg" style="text-align:center">Contingut revisat el ${esc(fmtDate(d.revisat))}. Una pregunta està dominada quan l’encertes dues vegades seguides.</p>`}
+const lockMsg=n=>`Abans practica-les totes: ${n===1?'en falta 1':'en falten '+n}`;
 function fmtDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${+m[3]}/${+m[2]}/${m[1]}`:''}
 
 /* «Concepto: explicación» o «concepto → explicación» se muestra como tarjeta con el concepto destacado */
 function termLine(l){const m=/^([^:→]{1,60}?)\s*(→|:)\s+(.+)$/.exec(l);return m?`<span class="tk">${esc(m[1])}</span> <span>${esc(m[3])}</span>`:`<span>${esc(l)}</span>`}
 const isEx=t=>/→|\d\s*[=×+−]\s*\d/.test(t);
 function blocks(bs){let n=0;return bs.map(b=>b.h?`<h3 class="rh"><span class="num">${++n}</span>${esc(b.h)}</h3>`:b.p?(isEx(b.p)?`<p class="exbox">${esc(b.p)}</p>`:`<p class="fact">${termLine(b.p)}</p>`):b.li?`<ul class="tcards">${b.li.map(x=>`<li>${termLine(x)}</li>`).join('')}</ul>`:'').join('')}
-const chips=bs=>{const h=bs.filter(b=>b.h);return h.length>1?`<p class="lk">💡 Conceptos clave</p><div class="chips">${h.map((b,i)=>`<span><b>${i+1}</b> ${esc(b.h)}</span>`).join('')}</div>`:''};
+const chips=bs=>{const h=bs.filter(b=>b.h);return h.length>1?`<p class="lk">💡 Conceptes clau</p><div class="chips">${h.map((b,i)=>`<span><b>${i+1}</b> ${esc(b.h)}</span>`).join('')}</div>`:''};
 function resumView(){const d=TD[S.tema];
-  return `<div class="top"><button class="ghost" data-a="back">← Volver al tema</button></div>`+d.parts.filter(p=>S.parts.has(p.id)).map(p=>`<section class="card resum" lang="${esc(d.lang)}"><h2>${esc(p.titol)}</h2>${chips(p.resum)}${blocks(p.resum)}
-  <div class="acts" style="margin-top:12px"><button data-a="back">← Volver al tema</button></div></section>`).join('')}
+  return `<div class="top"><button class="ghost" data-a="back">← Tornar al tema</button></div>`+d.parts.filter(p=>S.parts.has(p.id)).map(p=>`<section class="card resum" lang="${esc(d.lang)}"><h2>${esc(p.titol)}</h2>${chips(p.resum)}${blocks(p.resum)}
+  <div class="acts" style="margin-top:12px"><button data-a="back">← Tornar al tema</button></div></section>`).join('')}
 
-function figHtml(q){const f=q.fig&&TD[S.tema].figures?.[q.fig];return f?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(f)}" alt="Dibujo de la pregunta"></figure>`:''}
+function figHtml(q){const f=q.fig&&TD[S.tema].figures?.[q.fig];return f?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(f)}" alt="Dibuix de la pregunta"></figure>`:''}
 const numStr=q=>`${q.a}${q.u?' '+q.u:''}`;
 const norm=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ');
 function numOk(q,r){const as=[q.a,...(q.alt||[])];const n=x=>{const v=String(x).replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return /^-?\d+(\.\d+)?$/.test(v)?parseFloat(v):null};
@@ -359,16 +359,16 @@ function qView(){
   const R=S.run,q=R.qs[R.i],r=R.res[R.i],d=TD[S.tema],L=VF[d.lang]||VF.es;
   if(q.L)return lessonView();
   const card=R.mode==='cards'||q.t==='fitxa',nr=R.qs.filter(x=>!x.L).length,ri=R.qs.slice(0,R.i).filter(x=>!x.L).length;
-  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Lo que más fallo'}[R.mode]} · ${ri+1} de ${nr}</span><button class="ghost" data-a="quit">Salir</button></div>
+  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen',cards:'Targetes',fails:'El que més falle'}[R.mode]} · ${ri+1} de ${nr}</span><button class="ghost" data-a="quit">Eixir</button></div>
   <article class="sheet" lang="${esc(d.lang)}">${figHtml(q)}<h2>${esc(q.q)}</h2>`;
   const show=r!=null;
   if(card){
-    if(!R.open)h+=`<div class="acts"><button class="pri" data-a="reveal">Ver la respuesta</button></div>`;
+    if(!R.open)h+=`<div class="acts"><button class="pri" data-a="reveal">Veure la resposta</button></div>`;
     else{h+=`<div class="answer">${esc(answerText(q))}</div>`;
-      h+=r==null?`<p class="msg">¿La sabías?</p><div class="acts"><button data-a="self" data-v="1">Sí, la sabía</button><button data-a="self" data-v="0">No la sabía</button></div>`:''}
+      h+=r==null?`<p class="msg">La sabies?</p><div class="acts"><button data-a="self" data-v="1">Sí, la sabia</button><button data-a="self" data-v="0">No la sabia</button></div>`:''}
   }else if(q.t==='num'){
-    h+=r==null?`<form class="numf" data-num><input id="num" inputmode="decimal" autocomplete="off" placeholder="Escribe el resultado" aria-label="Resultado">${q.u?`<span class="unit">${esc(q.u)}</span>`:''}<button class="pri">Comprobar</button></form>`
-      :`<p class="numr ${show?(isOk(q,r)?'ok':'bad'):''}">Tu respuesta: <b>${esc(r)}</b>${q.u&&!new RegExp(q.u.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i').test(r)?' '+esc(q.u):''}</p>`;
+    h+=r==null?`<form class="numf" data-num><input id="num" inputmode="decimal" autocomplete="off" placeholder="Escriu el resultat" aria-label="Resultat">${q.u?`<span class="unit">${esc(q.u)}</span>`:''}<button class="pri">Comprovar</button></form>`
+      :`<p class="numr ${show?(isOk(q,r)?'ok':'bad'):''}">La teua resposta: <b>${esc(r)}</b>${q.u&&!new RegExp(q.u.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i').test(r)?' '+esc(q.u):''}</p>`;
   }else if(q.t==='vf'){
     h+=`<div class="vf">${[true,false].map((v,i)=>{let c='';if(show){if(v===q.c)c='ok';else if(r===v)c='bad'}return `<button class="${c}" data-a="pickvf" data-v="${v}" ${r!=null?'disabled':''}>${L[i]}</button>`}).join('')}</div>`;
   }else{
@@ -376,27 +376,27 @@ function qView(){
     h+=`<ol class="opts">${ord.map((oi,k)=>{let c='';if(show){if(oi===q.c)c='ok';else if(oi===r)c='bad'}
       return `<li><button class="${c}" data-a="pick" data-i="${oi}" ${r!=null?'disabled':''}><span class="l">${'ABCDEF'[k]}</span><span>${esc(q.o[oi])}</span></button></li>`}).join('')}</ol>`}
   if(show&&!card){const ok=isOk(q,r);
-    h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'¡Bien!':'No es correcto'}</strong>${ok?'':`<p><b>Respuesta correcta:</b> ${esc(q.t==='num'?numStr(q):q.t==='vf'?(q.c?L[0]:L[1]):q.o[q.c])}</p>`}${q.e?`<p>${esc(q.e)}</p>`:''}</div>`}
-  if(r!=null)h+=`<div class="acts" style="margin-top:16px"><button class="pri" data-a="next" id="next">${R.i+1<R.qs.length?(R.qs[R.i+1].L?'Siguiente: nueva lección':'Siguiente'):'Ver resultado'}</button></div>`;
+    h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'Molt bé!':'No és correcte'}</strong>${ok?'':`<p><b>Resposta correcta:</b> ${esc(q.t==='num'?numStr(q):q.t==='vf'?(q.c?L[0]:L[1]):q.o[q.c])}</p>`}${q.e?`<p>${esc(q.e)}</p>`:''}</div>`}
+  if(r!=null)h+=`<div class="acts" style="margin-top:16px"><button class="pri" data-a="next" id="next">${R.i+1<R.qs.length?(R.qs[R.i+1].L?'Següent: lliçó nova':'Següent'):'Veure el resultat'}</button></div>`;
   return h+`</article>`}
 /* ---------- Lecciones (al empezar cada parte en Practicar) ---------- */
 function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x.id===q.L),V=VF[d.lang]||VF.es;
   const infos=p.leccio.filter(x=>!x.t),nck=p.leccio.length-infos.length;
   if(!R.les||R.les.i!==R.i)R.les={i:R.i,part:q.L,steps:[...(infos.length>1?[{intro:1}]:[]),...p.leccio],j:0,r:null,again:new Set(),ord:{}};
   const Ls=R.les,x=Ls.steps[Ls.j],done=!!P[lk(q.L)]?.done;
-  let h=`<div class="ldots">${Ls.steps.map((_,k)=>`<i class="${k<Ls.j?'on':k===Ls.j?'cur':''}"></i>`).join('')}</div><div class="top"><span>Lección · ${esc(p.titol)}</span><span>${done?'<button class="ghost" data-a="lskip">Saltar</button> ':''}<button class="ghost" data-a="quit">Salir</button></span></div><article class="sheet les" lang="${esc(d.lang)}">`;
-  if(x.intro)h+=`<div class="emo" aria-hidden="true">🎯</div><h2>En esta lección vas a aprender</h2><div class="lintro">${infos.map((y,k)=>`<div><span class="ie">${y.i||'📌'}</span><span><small>Concepto ${k+1}</small>${esc(y.h)}</span></div>`).join('')}</div>${nck?`<p class="msg">Y contestarás ${nck} ${nck===1?'pregunta fácil':'preguntas fáciles'} para comprobar que lo has entendido. Cada una vale medio punto.</p>`:''}
-    <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">¡Empezamos!</button></div>`;
+  let h=`<div class="ldots">${Ls.steps.map((_,k)=>`<i class="${k<Ls.j?'on':k===Ls.j?'cur':''}"></i>`).join('')}</div><div class="top"><span>Lliçó · ${esc(p.titol)}</span><span>${done?'<button class="ghost" data-a="lskip">Saltar</button> ':''}<button class="ghost" data-a="quit">Eixir</button></span></div><article class="sheet les" lang="${esc(d.lang)}">`;
+  if(x.intro)h+=`<div class="emo" aria-hidden="true">🎯</div><h2>En aquesta lliçó aprendràs</h2><div class="lintro">${infos.map((y,k)=>`<div><span class="ie">${y.i||'📌'}</span><span><small>Concepte ${k+1}</small>${esc(y.h)}</span></div>`).join('')}</div>${nck?`<p class="msg">I contestaràs ${nck} ${nck===1?'pregunta fàcil':'preguntes fàcils'} per a comprovar que ho has entés. Cada una val mig punt.</p>`:''}
+    <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">Comencem!</button></div>`;
   else if(!x.t){const fg=x.fig&&d.figures?.[x.fig],ci=infos.indexOf(x);
-    h+=`${x.i?`<div class="emo" aria-hidden="true">${x.i}</div>`:''}${ci>=0&&infos.length>1?`<p class="lk">💡 Concepto ${ci+1} de ${infos.length}</p>`:''}<h2>${esc(x.h)}</h2>${fg?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fg)}" alt="Gràfic"></figure>`:''}${x.p?`<p class="lp">${esc(x.p)}</p>`:''}${x.ex?`<div class="ex">${x.ex.map(l=>`<div>${termLine(l)}</div>`).join('')}</div>`:''}
-    <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'¡A practicar!'}</button></div>`}
-  else{const r=Ls.r,sh=r!=null;h+=`<p class="lk">✏️ Comprueba si lo has entendido</p><h2>${esc(x.q)}</h2>`;
+    h+=`${x.i?`<div class="emo" aria-hidden="true">${x.i}</div>`:''}${ci>=0&&infos.length>1?`<p class="lk">💡 Concepte ${ci+1} de ${infos.length}</p>`:''}<h2>${esc(x.h)}</h2>${fg?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fg)}" alt="Gràfic"></figure>`:''}${x.p?`<p class="lp">${esc(x.p)}</p>`:''}${x.ex?`<div class="ex">${x.ex.map(l=>`<div>${termLine(l)}</div>`).join('')}</div>`:''}
+    <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'A practicar!'}</button></div>`}
+  else{const r=Ls.r,sh=r!=null;h+=`<p class="lk">✏️ Comprova si ho has entés</p><h2>${esc(x.q)}</h2>`;
     if(x.t==='vf')h+=`<div class="vf">${[true,false].map((v,i)=>`<button class="${sh?(v===x.c?'ok':r===v?'bad':''):''}" data-a="lvf" data-v="${v}" ${sh?'disabled':''}>${V[i]}</button>`).join('')}</div>`;
     else if(x.t==='test'){const ord=Ls.ord[Ls.j]??=shuffle(x.o.map((_,i)=>i));
       h+=`<ol class="opts">${ord.map((oi,k)=>`<li><button class="${sh?(oi===x.c?'ok':oi===r?'bad':''):''}" data-a="lpick" data-i="${oi}" ${sh?'disabled':''}><span class="l">${'ABCDEF'[k]}</span><span>${esc(x.o[oi])}</span></button></li>`).join('')}</ol>`}
-    else h+=sh?`<p class="numr ${isOk(x,r)?'ok':'bad'}">Tu respuesta: <b>${esc(r)}</b></p>`:`<form class="numf" data-lnum><input id="lnum" inputmode="decimal" autocomplete="off" placeholder="Escribe el resultado" aria-label="Resultado"><button class="pri">Comprobar</button></form>`;
-    if(sh){const ok=isOk(x,r);h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'¡Bien!':'Casi. Fíjate:'}</strong>${ok?'':`<p><b>Respuesta correcta:</b> ${esc(x.t==='num'?x.a:x.t==='vf'?(x.c?V[0]:V[1]):x.o[x.c])}</p>`}${x.e?`<p>${esc(x.e)}</p>`:''}${Ls.rq?'<p><i>Te la volveré a preguntar al final de la lección.</i></p>':''}</div>
-      <div class="acts" style="margin-top:16px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'¡A practicar!'}</button></div>`}}
+    else h+=sh?`<p class="numr ${isOk(x,r)?'ok':'bad'}">La teua resposta: <b>${esc(r)}</b></p>`:`<form class="numf" data-lnum><input id="lnum" inputmode="decimal" autocomplete="off" placeholder="Escriu el resultat" aria-label="Resultat"><button class="pri">Comprovar</button></form>`;
+    if(sh){const ok=isOk(x,r);h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'Molt bé!':'Quasi. Fixa’t:'}</strong>${ok?'':`<p><b>Resposta correcta:</b> ${esc(x.t==='num'?x.a:x.t==='vf'?(x.c?V[0]:V[1]):x.o[x.c])}</p>`}${x.e?`<p>${esc(x.e)}</p>`:''}${Ls.rq?'<p><i>Te la tornaré a preguntar al final de la lliçó.</i></p>':''}</div>
+      <div class="acts" style="margin-top:16px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'A practicar!'}</button></div>`}}
   return h+'</article>'}
 function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[Ls.j];Ls.r=r;Ls.rq=false;
   const ok=isOk(x,r);
@@ -405,17 +405,17 @@ function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[
   if(!ok&&!Ls.again.has(x)){Ls.again.add(x);Ls.steps.push(x);Ls.rq=true}render();$('#lnext')?.focus()}
 function lesDone(){const R=S.run;P[lk(R.les.part)]={...(P[lk(R.les.part)]||{}),done:1,t:Date.now()};mark(S.tema);R.les=null;R.i++;render();scrollTo({top:0})}
 const isOk=(q,r)=>q.t==='num'?numOk(q,r):r===q.c;
-document.addEventListener('submit',e=>{if(e.target.matches('[data-code]')){e.preventDefault();const v=$('#codigo').value.trim().toLowerCase().replace(/s+/g,'');if(v.length<6){$('#code-msg').textContent='Ese código es muy corto. Revísalo.';return}code=v;try{localStorage.setItem('repas-codigo',v)}catch(x){}render();sbStart();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
+document.addEventListener('submit',e=>{if(e.target.matches('[data-code]')){e.preventDefault();const v=$('#codigo').value.trim().toLowerCase().replace(/s+/g,'');if(v.length<6){$('#code-msg').textContent='Aquest codi és molt curt. Revisa’l.';return}code=v;try{localStorage.setItem('repas-codigo',v)}catch(x){}render();sbStart();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
 
 function endView(){
   const R=S.run,ix=R.qs.map((q,i)=>i).filter(i=>!R.qs[i].L),n=ix.length||1,ok=ix.filter(i=>R.okv[i]).length,lo=R.lok||0,ln=lo+(R.lko||0),nota=Math.round(100*(ok+0.5*lo)/(n+0.5*ln))/10;
   if(!R.logged){R.logged=true;(SES[S.tema]??=[]).push({t:Date.now(),m:R.mode,ok,n,...(ln?{lo,ln}:{})});mark(S.tema)}
   const bad=ix.filter(i=>!R.okv[i]).map(i=>R.qs[i]);
-  const say=nota>=9?'¡Te lo sabes genial!':nota>=7?'Muy bien, ya casi lo tienes.':nota>=5?'Vas bien. Repasa los fallos.':'Toca repasar un poco más. ¡Tú puedes!';
-  let h=`<article class="sheet" style="text-align:center"><p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bien${ln?` · lección: ${lo} de ${ln} (cuentan medio punto)`:''}</p>
-  <div class="acts" style="justify-content:center">${R.mode==='test'?'<button class="pri" data-a="more">▶ Seguir practicando</button>':''}${bad.length?`<button class="${R.mode==='test'?'':'pri'}" data-a="redo">Repetir los ${bad.length} fallos</button>`:''}<button data-a="quit">Volver al tema</button></div></article>`;
-  if(R.mode==='exam')h+=`<section class="card"><h2>Corrección del examen</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bien':'Mal'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;
-  else if(bad.length)h+=`<section class="card"><h2>Para repasar</h2>${bad.map(q=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${esc(q.q)}</b><p>${esc(answerText(q))}</p></div>`).join('')}</section>`;
+  const say=nota>=9?'Te’l saps genial!':nota>=7?'Molt bé, ja quasi ho tens.':nota>=5?'Vas bé. Repassa les errades.':'Toca repassar un poc més. Tu pots!';
+  let h=`<article class="sheet" style="text-align:center"><p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bé${ln?` · lliçó: ${lo} de ${ln} (compten mig punt)`:''}</p>
+  <div class="acts" style="justify-content:center">${R.mode==='test'?'<button class="pri" data-a="more">▶ Continuar practicant</button>':''}${bad.length?`<button class="${R.mode==='test'?'':'pri'}" data-a="redo">Repetir les ${bad.length} errades</button>`:''}<button data-a="quit">Tornar al tema</button></div></article>`;
+  if(R.mode==='exam')h+=`<section class="card"><h2>Correcció de l’examen</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bé':'Malament'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;
+  else if(bad.length)h+=`<section class="card"><h2>Per a repassar</h2>${bad.map(q=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${esc(q.q)}</b><p>${esc(answerText(q))}</p></div>`).join('')}</section>`;
   return h}
 
 /* ---------- Lógica ---------- */
@@ -461,8 +461,8 @@ function start(mode,list){
 function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.i]=r;const ok=isOk(q,r);R.okv[R.i]=ok;rec(q,ok);
   render();$('#next')?.focus()}
 
-function codeView(){return `<section class="card"><h2>¡Hola!</h2><p>Escribe tu código para guardar tu progreso. Te lo da tu madre o tu padre.</p>
-  <form data-code class="numf"><input id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: luna-1234" aria-label="Código"><button class="pri">Entrar</button></form><p class="msg" id="code-msg"></p></section>`}
+function codeView(){return `<section class="card"><h2>Hola!</h2><p>Escriu el teu codi per a guardar el teu progrés. Te’l dona ta mare o ton pare.</p>
+  <form data-code class="numf"><input id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex.: luna-1234" aria-label="Codi"><button class="pri">Entrar</button></form><p class="msg" id="code-msg"></p></section>`}
 /* ---------- La tanda en curso se guarda: si la página se recarga (p. ej. al publicar una versión nueva) sigue donde estaba ---------- */
 const RUN_KEY='repas-tanda';
 function saveRun(){try{const R=S.run;if(!R||!S.tema){localStorage.removeItem(RUN_KEY);return}
@@ -510,9 +510,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='quit'){S.run=null;S.view='tema';render();scrollTo({top:0})}
   else if(a==='newup'){U.cur=null;const as=b.dataset.asig||'';U.form={asig:as,tema:'',lang:ASIG_LANG[slug(as)]||'va'};location.hash='#subir';render()}
   else if(a==='openup'){U.cur=b.dataset.id;location.hash='#subir';render()}
-  else if(a==='rmfoto'){const u=curUp();if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Quitar?';b.classList.add('sure');return}u.fotos=u.fotos.filter(p=>p.id!==b.dataset.id);upSave(u);drawUp()}
+  else if(a==='rmfoto'){const u=curUp();if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Llevar?';b.classList.add('sure');return}u.fotos=u.fotos.filter(p=>p.id!==b.dataset.id);upSave(u);drawUp()}
   else if(a==='retry'){const q=U.queue.find(x=>x.id===b.dataset.id);if(q&&q.st==='err'){q.st='wait';drawUp();upPump()}}
-  else if(a==='sendup'){const u=curUp();if(!u)return;upMeta();u.estado='pendiente';u.enviado=Date.now();upSave(u);U.queue=U.queue.filter(q=>q.st!=='ok');U.cur=null;location.hash='#a-'+slug(u.asig);render();toast('Enviado. Avisa a Claude en el chat para que prepare el tema.')}
+  else if(a==='sendup'){const u=curUp();if(!u)return;upMeta();u.estado='pendiente';u.enviado=Date.now();upSave(u);U.queue=U.queue.filter(q=>q.st!=='ok');U.cur=null;location.hash='#a-'+slug(u.asig);render();toast('Enviat. Avisa Claude en el xat perquè prepare el tema.')}
 });
 let metaT;document.addEventListener('input',e=>{if(['u-asig','u-tema'].includes(e.target.id)){U.form[e.target.id.slice(2)]=e.target.value;clearTimeout(metaT);metaT=setTimeout(()=>{upMeta();upHold()},800)}});
 document.addEventListener('change',e=>{const t=e.target;
@@ -552,7 +552,7 @@ async function boot(){
   try{IDX=await (await fetch('temes/index.json')).json();
     await Promise.all(IDX.map(async t=>{try{TD[t.id]=await (await fetch(t.fitxer)).json()}catch(e){}}));
     for(const t of Object.values(TD)){for(const q of t.preguntes)QT[q.id]=t.id;for(const p of t.parts)QT['L:'+t.id+':'+p.id]=t.id}}
-  catch(e){$('#main').innerHTML='<p class="msg">No se pudieron cargar los temas. Vuelve a abrir la página.</p>';return}
+  catch(e){$('#main').innerHTML='<p class="msg">No s’han pogut carregar els temes. Torna a obrir la pàgina.</p>';return}
   loadRun();render();cloud()}
 boot();
 }
