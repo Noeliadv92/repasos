@@ -720,7 +720,8 @@
     "Mar de Roma"
    ],
    "c": 0,
-   "e": "Mare Nostrum vol dir «el nostre mar»."
+   "e": "Mare Nostrum vol dir «el nostre mar».",
+   "r": 1
   },
   {
    "id": "r1-06",
@@ -809,7 +810,8 @@
    "t": "vf",
    "q": "Pompeia va desaparéixer en només un dia.",
    "c": true,
-   "e": "Sí, en només un dia, l'any 79 dC."
+   "e": "Sí, en només un dia, l'any 79 dC.",
+   "r": 1
   },
   {
    "id": "r1-13",
@@ -855,7 +857,8 @@
     "Ròmul va ser rei"
    ],
    "c": 0,
-   "e": "L'any 476 dC s'acaba l'Imperi Romà."
+   "e": "L'any 476 dC s'acaba l'Imperi Romà.",
+   "r": 1
   },
   {
    "id": "r1-16",
@@ -936,7 +939,8 @@
     "Uns 60.000"
    ],
    "c": 0,
-   "e": "Cada legió tenia uns 6.000 homes."
+   "e": "Cada legió tenia uns 6.000 homes.",
+   "r": 1
   },
   {
    "id": "r2-04",
@@ -1061,7 +1065,8 @@
     "Un carrer"
    ],
    "c": 0,
-   "e": "El fossat era una rasa al voltant del campament per a protegir-lo."
+   "e": "El fossat era una rasa al voltant del campament per a protegir-lo.",
+   "r": 1
   },
   {
    "id": "r2-13",
@@ -1076,7 +1081,8 @@
     "Les tendes"
    ],
    "c": 0,
-   "e": "La palissada era una tanca de troncs de fusta."
+   "e": "La palissada era una tanca de troncs de fusta.",
+   "r": 1
   },
   {
    "id": "r2-14",
@@ -1091,7 +1097,8 @@
     "La torre d'assalt"
    ],
    "c": 0,
-   "e": "El campament tenia dos carrers principals que s'encreuaven al mig."
+   "e": "El campament tenia dos carrers principals que s'encreuaven al mig.",
+   "r": 1
   },
   {
    "id": "r2-15",
@@ -1146,7 +1153,8 @@
     "Per a ballar millor"
    ],
    "c": 0,
-   "e": "Portaven màscares i calçat amb plataforma per a paréixer més alts."
+   "e": "Portaven màscares i calçat amb plataforma per a paréixer més alts.",
+   "r": 1
   },
   {
    "id": "r3-03",
@@ -1215,7 +1223,8 @@
    "t": "vf",
    "q": "Les curses de carros del circ eren perilloses.",
    "c": true,
-   "e": "Sí, perquè els carros anaven molt ràpid i podien bolcar i xocar."
+   "e": "Sí, perquè els carros anaven molt ràpid i podien bolcar i xocar.",
+   "r": 1
   },
   {
    "id": "r3-08",
@@ -1268,7 +1277,8 @@
     "Ningú, estava prohibit"
    ],
    "c": 0,
-   "e": "Les persones riques seien més a prop de la pista i les humils, més amunt."
+   "e": "Les persones riques seien més a prop de la pista i les humils, més amunt.",
+   "r": 1
   },
   {
    "id": "r3-12",
@@ -1282,7 +1292,8 @@
     "Llibres i màscares"
    ],
    "c": 0,
-   "e": "Es guardaven animals i decorats, i uns elevadors els pujaven a la pista per sorpresa."
+   "e": "Es guardaven animals i decorats, i uns elevadors els pujaven a la pista per sorpresa.",
+   "r": 1
   },
   {
    "id": "r3-13",
@@ -1332,7 +1343,8 @@
    "t": "vf",
    "q": "A les insulae, les persones més pobres vivien als pisos més baixos.",
    "c": false,
-   "e": "Vivien als pisos més alts, que eren els més incòmodes i insegurs."
+   "e": "Vivien als pisos més alts, que eren els més incòmodes i insegurs.",
+   "r": 1
   },
   {
    "id": "r3-17",
@@ -1445,7 +1457,8 @@
     "Els àugurs"
    ],
    "c": 0,
-   "e": "A baix de tot estan els esclaus, que no eren lliures."
+   "e": "A baix de tot estan els esclaus, que no eren lliures.",
+   "r": 1
   },
   {
    "id": "r4-08",
@@ -1473,7 +1486,8 @@
     "Una moneda"
    ],
    "c": 0,
-   "e": "La stola era el vestit llarg de les dones."
+   "e": "La stola era el vestit llarg de les dones.",
+   "r": 1
   },
   {
    "id": "r4-10",
@@ -1554,7 +1568,8 @@
     "Dimecres i dijous"
    ],
    "c": 0,
-   "e": "Dissabte i diumenge no venen de Saturni dies ni de Solis dies."
+   "e": "Dissabte i diumenge no venen de Saturni dies ni de Solis dies.",
+   "r": 1
   },
   {
    "id": "r4-16",
@@ -1568,7 +1583,8 @@
     "Arribar tard a un lloc"
    ],
    "c": 0,
-   "e": "In fraganti és enxampar algú en el moment en què fa una cosa que no toca."
+   "e": "In fraganti és enxampar algú en el moment en què fa una cosa que no toca.",
+   "r": 1
   },
   {
    "id": "r4-17",
@@ -1611,7 +1627,8 @@
     "50"
    ],
    "c": 0,
-   "e": "1 auri = 100 sestercis (25 denaris × 4 sestercis)."
+   "e": "1 auri = 100 sestercis (25 denaris × 4 sestercis).",
+   "r": 1
   },
   {
    "id": "r4-20",
@@ -1625,7 +1642,8 @@
     "50"
    ],
    "c": 0,
-   "e": "Cada denari val 4 sestercis: 2 × 4 = 8."
+   "e": "Cada denari val 4 sestercis: 2 × 4 = 8.",
+   "r": 1
   },
   {
    "id": "r4-22",
@@ -1661,7 +1679,8 @@
     "Que feia ploure"
    ],
    "c": 0,
-   "e": "Creien que, mentre el foc estiguera encés, Roma estaria segura."
+   "e": "Creien que, mentre el foc estiguera encés, Roma estaria segura.",
+   "r": 1
   },
   {
    "id": "r4-25",
@@ -1698,7 +1717,8 @@
     "Els esclaus"
    ],
    "c": 0,
-   "e": "Patricis: lliures i rics. Plebeus: lliures; artesans, comerciants i llauradors. Esclaus: propietat d'un amo; treballaven al camp, a les cases i a les mines."
+   "e": "Patricis: lliures i rics. Plebeus: lliures; artesans, comerciants i llauradors. Esclaus: propietat d'un amo; treballaven al camp, a les cases i a les mines.",
+   "r": 1
   },
   {
    "id": "r5-01",
@@ -1754,7 +1774,8 @@
     "De la caça"
    ],
    "c": 0,
-   "e": "Mart era el déu de la guerra; es representava com un soldat."
+   "e": "Mart era el déu de la guerra; es representava com un soldat.",
+   "r": 1
   },
   {
    "id": "r5-05",
@@ -1782,7 +1803,8 @@
     "Del matrimoni"
    ],
    "c": 0,
-   "e": "Ceres era la deessa de l'agricultura, amb espigues i una torxa."
+   "e": "Ceres era la deessa de l'agricultura, amb espigues i una torxa.",
+   "r": 1
   },
   {
    "id": "r5-07",
@@ -1810,7 +1832,8 @@
     "Del mar"
    ],
    "c": 0,
-   "e": "Juno era la deessa del matrimoni; apareix amb un paó i una magrana."
+   "e": "Juno era la deessa del matrimoni; apareix amb un paó i una magrana.",
+   "r": 1
   },
   {
    "id": "r5-09",
@@ -1839,7 +1862,8 @@
     "Hera"
    ],
    "c": 0,
-   "e": "Júpiter = Zeus."
+   "e": "Júpiter = Zeus.",
+   "r": 1
   },
   {
    "id": "r5-11",
@@ -1868,7 +1892,8 @@
     "Àrtemis"
    ],
    "c": 0,
-   "e": "Mart = Ares."
+   "e": "Mart = Ares.",
+   "r": 1
   },
   {
    "id": "r5-13",
@@ -1923,7 +1948,8 @@
     "Les grades"
    ],
    "c": 0,
-   "e": "L'escalinata són les escales per a pujar al temple."
+   "e": "L'escalinata són les escales per a pujar al temple.",
+   "r": 1
   },
   {
    "id": "r5-17",
