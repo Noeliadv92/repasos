@@ -94,9 +94,10 @@ Si una regla cambia, se actualiza aquí en el mismo cambio.
 
 ### Mini-examen por parte
 
-- Al **terminar una parte** del camino (lección hecha y todas sus preguntas contestadas) se desbloquea su **mini-examen**: 5 preguntas solo de esa parte, corregidas al momento, con nota y estrellas (⭐ 5, ⭐⭐ 7, ⭐⭐⭐ 9).
+- A **mitad de cada parte** (lección hecha y al menos la mitad de sus preguntas contestadas) se desbloquea su **mini-examen**: 5 preguntas solo de esa parte, corregidas al momento, con nota y estrellas (⭐ 5, ⭐⭐ 7, ⭐⭐⭐ 9).
+- El mini-examen pregunta **primero las que aún no ha visto**: así cuenta para lo que falta y el examen final se desbloquea antes.
 - Sale como botón amarillo debajo de Practicar, en «El teu camí» y al acabar la tanda en la que se termina la parte («🎉 Has acabat…»). Se puede repetir; en el camino se ve la mejor nota.
-- Es un premio a mitad de camino: no hace falta para el examen final.
+- No hace falta para el examen final, pero **lo acorta**: el examen final reparte 20 preguntas entre las partes según su tamaño, y cada parte con el mini-examen aprobado (5 o más) pone la mitad. Con todos aprobados, unas 11 preguntas.
 
 ### «Lo que más fallo» (El que més falle)
 
