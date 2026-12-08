@@ -35,7 +35,7 @@ button,.btn{font:600 15px Lexend,sans-serif;min-height:44px;padding:0 18px;borde
 .temes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
 .tema{display:block;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none}
 .tema b{display:block;font-size:20px;line-height:1.2;margin-bottom:6px}
-.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px}.meter i{display:block;height:100%;background:var(--ok)}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px}.meter{position:relative}.meter i{position:absolute;left:0;top:0;display:block;height:100%;background:var(--ok);border-radius:9px}.meter i.a{background:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .parts{display:grid;gap:8px;margin-bottom:16px}
 .part{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600}
 .part:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,transparent)}
@@ -149,7 +149,9 @@ function level(list){const n=list.length;return n?Math.round(5*list.filter(q=>kn
 const dots=l=>`<span class="lvl" aria-label="Nivel ${l} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</span>`;
 const known=id=>(P[id]?.st||0)>=2;
 const failed=id=>P[id]?.last===0;
-function prog(list){const n=list.length,k=list.filter(q=>known(q.id)).length;return{n,k,pc:n?Math.round(100*k/n):0}}
+function prog(list){const n=list.length,k=list.filter(q=>known(q.id)).length,a=list.filter(q=>(P[q.id]?.ok||0)>=1).length;return{n,k,a,pc:n?Math.round(100*k/n):0,pa:n?Math.round(100*a/n):0}}
+/* Barra con dos capas: claro = acertadas al menos una vez; oscuro = dominadas (2 seguidas) */
+const meter=p=>`<div class="meter"><i class="a" style="width:${p.pa}%"></i><i style="width:${p.pc}%"></i></div><span class="msg">${p.pa} % acertadas · ${p.pc} % dominadas</span>`;
 
 /* ---------- Vistas ---------- */
 const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -162,7 +164,7 @@ function pendCards(list){return list.length?`<h3>En preparación</h3><div class=
 function home(){
   const A=asigs();
   let h=A.length?`<h2>Asignaturas</h2><div class="temes">${A.map(a=>{const ts=IDX.filter(t=>slug(t.asig)===a.id&&TD[t.id]),qs=ts.flatMap(t=>TD[t.id].preguntes),p=prog(qs),np=U.list.filter(u=>slug(u.asig)===a.id&&u.estado!=='listo').length;
-    return `<a class="tema asig" style="--h:${hue(a.id)}" href="#a-${esc(a.id)}"><b>${esc(a.name)}</b><span class="msg">${ts.length} ${ts.length===1?'tema':'temas'}${np?` · ${np} en preparación`:''}</span>${qs.length?`<div class="meter"><i style="width:${p.pc}%"></i></div><span class="msg">${p.pc} % dominado</span>`:''}</a>`}).join('')}</div>`
+    return `<a class="tema asig" style="--h:${hue(a.id)}" href="#a-${esc(a.id)}"><b>${esc(a.name)}</b><span class="msg">${ts.length} ${ts.length===1?'tema':'temas'}${np?` · ${np} en preparación`:''}</span>${qs.length?`${meter(p)}`:''}</a>`}).join('')}</div>`
     :`<div class="empty"><p class="hand">Todavía no hay asignaturas</p><p>Empieza subiendo las fotos de un tema.</p></div>`;
   return h+`<div class="acts" style="margin-top:28px"><a class="btn" href="#progreso">Ver mi progreso</a>${APP?'':'<button data-a="newup">Subir fotos de un tema nuevo</button>'}</div>`}
 function asigView(id){
@@ -170,7 +172,7 @@ function asigView(id){
   const ts=IDX.filter(t=>slug(t.asig)===id&&TD[t.id]),pend=U.list.filter(u=>slug(u.asig)===id&&u.estado!=='listo').sort((x,y)=>y.creado-x.creado);
   return `<p class="crumb"><a href="#inicio">Inicio</a> · ${esc(a.name)}</p><h2 class="asigt" style="--h:${hue(id)}">${esc(a.name)}</h2>
   ${ts.length?`<div class="temes">${ts.map(t=>{const d=TD[t.id],p=prog(d.preguntes);
-    return `<a class="tema" href="#t-${esc(t.id)}"><b>${esc(d.titol)}</b><span class="msg">${d.parts.length} partes · ${p.n} preguntas</span><div class="meter"><i style="width:${p.pc}%"></i></div><span class="msg">${p.pc} % dominado</span></a>`}).join('')}</div>`:'<p class="msg">Todavía no hay temas preparados en esta asignatura.</p>'}
+    return `<a class="tema" href="#t-${esc(t.id)}"><b>${esc(d.titol)}</b><span class="msg">${d.parts.length} partes · ${p.n} preguntas</span>${meter(p)}</a>`}).join('')}</div>`:'<p class="msg">Todavía no hay temas preparados en esta asignatura.</p>'}
   ${pendCards(pend)}
   ${APP?'':`<div class="acts" style="margin-top:24px"><button data-a="newup" data-asig="${esc(a.name)}">Subir fotos de un tema de ${esc(a.name)}</button></div>`}`}
 
@@ -187,7 +189,7 @@ function progresoView(){
   const order=[...IDX].sort((x,y)=>x.asig.localeCompare(y.asig));let lastA='';
   for(const t of order){const d=TD[t.id];if(!d)continue;
     if(t.asig!==lastA){lastA=t.asig;h+=`<h2 class="asigt" style="--h:${hue(slug(t.asig))}">${esc(t.asig)}</h2>`}
-    h+=`<section class="card"><h2>${esc(d.titol)}</h2>${d.parts.map(p=>{const l=d.preguntes.filter(q=>q.part===p.id),pr=prog(l);return `<div class="prow"><span>${esc(p.titol)}</span>${dots(level(l))}<span class="n">${pr.k}/${pr.n}</span></div>`}).join('')}`;
+    h+=`<section class="card"><h2>${esc(d.titol)}</h2>${d.parts.map(p=>{const l=d.preguntes.filter(q=>q.part===p.id),pr=prog(l);return `<div class="prow"><span>${esc(p.titol)}</span>${dots(level(l))}<span class="n">${pr.a} bien · ${pr.k} dominadas de ${pr.n}</span></div>`}).join('')}`;
     const ss=(SES[t.id]||[]).slice(-12).reverse();
     h+=ss.length?`<h3>Últimas sesiones</h3><table class="ses"><tbody>${ss.map(s=>`<tr><td>${new Date(s.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</td><td>${modes[s.m]||esc(s.m)}</td><td class="num">${s.ok} de ${s.n}</td><td class="num"><b>${String(Math.round(100*s.ok/s.n)/10).replace('.',',')}</b></td></tr>`).join('')}</tbody></table>`:'<p class="msg">Todavía no hay sesiones de este tema.</p>';
     h+=`</section>`}
@@ -255,7 +257,7 @@ function temaView(){
   const sel=d.preguntes.filter(q=>S.parts.has(q.part)),nf=sel.filter(q=>failed(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length;
   return `<p class="crumb"><a href="#inicio">Inicio</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
   <p class="msg">Elige qué partes quieres estudiar.</p><div class="parts">${d.parts.map(p=>{const pr=prog(d.preguntes.filter(q=>q.part===p.id));
-    return `<label class="part"><input type="checkbox" data-part="${esc(p.id)}" ${S.parts.has(p.id)?'checked':''}><span>${esc(p.titol)}</span><span class="n">${dots(level(d.preguntes.filter(q=>q.part===p.id)))}<br>${pr.k}/${pr.n} dominadas</span></label>`}).join('')}</div>
+    return `<label class="part"><input type="checkbox" data-part="${esc(p.id)}" ${S.parts.has(p.id)?'checked':''}><span>${esc(p.titol)}</span><span class="n">${dots(level(d.preguntes.filter(q=>q.part===p.id)))}<br>${pr.a} acertadas · ${pr.k} dominadas de ${pr.n}</span></label>`}).join('')}</div>
   <div class="acts" style="margin-bottom:14px"><button class="ghost" data-a="allparts">${S.parts.size===d.parts.length?'Quitar todas':'Marcar todas'}</button></div>
   ${sel.length?`<div class="modes">
     <button data-a="resum">Leer el resumen<small>Para estudiar antes</small></button>
