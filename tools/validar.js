@@ -27,6 +27,13 @@ for(const t of idx){
     else err(q.id,'tipo desconocido '+q.t);
   }
   for(const [k,s] of Object.entries(d.figures||{})){if(!s.startsWith('<svg')||!s.includes("xmlns"))err(k,'figura SVG mal formada');if(/<script|on\w+=/i.test(s))err(k,'figura con código')}
+  for(const p of d.parts)for(const [i,x] of (p.leccio||[]).entries()){const id=p.id+' lección paso '+(i+1);
+    if(x.fig&&!(d.figures||{})[x.fig])err(id,'figura inexistente '+x.fig);
+    if(!x.t){if(!x.h)err(id,'info sin título');continue}
+    if(!x.q)err(id,'sin enunciado');
+    if(x.t==='vf'){if(typeof x.c!=='boolean')err(id,'vf sin true/false')}
+    else if(x.t==='test'){if(!Array.isArray(x.o)||x.o.length<3||!Number.isInteger(x.c)||x.c<0||x.c>=x.o.length)err(id,'test mal formado')}
+    else if(x.t==='num'){if(!x.a)err(id,'sin respuesta')}else err(id,'tipo desconocido '+x.t)}
   for(const p of parts)if(!porParte[p])err(p,'parte sin preguntas');
   const usadas=new Set(d.preguntes.map(q=>q.fig).filter(Boolean));
   for(const k of Object.keys(d.figures||{}))if(!usadas.has(k))console.log('  · figura sin usar:',k);

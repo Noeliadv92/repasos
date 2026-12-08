@@ -58,6 +58,10 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--blue)}
 .opts button{width:100%;justify-content:flex-start;text-align:left;padding:10px 14px;min-height:52px;font-weight:400;line-height:1.4}
 .opts .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:800;font-size:14px}
 .opts .ok{background:var(--okbg);border-color:var(--ok)}.opts .bad{background:var(--badbg);border-color:var(--bad)}
+.ldots{display:flex;gap:5px;margin-bottom:10px}.ldots i{flex:1;height:8px;border-radius:9px;background:var(--line)}.ldots i.on{background:var(--ok)}.ldots i.cur{background:var(--blue)}
+.les .emo{font-size:52px;line-height:1;margin:4px 0 10px}.les .lp{font-size:18px;line-height:1.55}.les .lk{color:var(--blue);font-weight:700;margin:0 0 6px}
+.les .ex{background:#fff8dc;border:2px dashed #e8c96a;border-radius:14px;padding:12px 16px;margin-top:12px;font-size:18px;font-weight:600;display:grid;gap:6px}
+.card.good{background:color-mix(in srgb,var(--okbg) 60%,#fff)}
 .vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vf button{min-height:56px;font-size:17px}
 .vf .ok{background:var(--okbg);border-color:var(--ok)}.vf .bad{background:var(--badbg);border-color:var(--bad)}
 .fb{border-radius:12px;padding:14px 16px;margin-top:16px}.fb p{margin:6px 0 0}
@@ -155,6 +159,7 @@ const weak=id=>{const p=P[id];return !!p&&(p.last===0||((p.ko||0)>0&&(p.st||0)<2
 function acc(list){let ok=0,ko=0;for(const q of list){const p=P[q.id];if(p){ok+=p.ok||0;ko+=p.ko||0}}return{ok,ko,n:ok+ko,pc:ok+ko?Math.round(100*ok/(ok+ko)):100}}
 function partErr(t,pid){const d=TD[t];if(!d)return 0;const a=acc(d.preguntes.filter(q=>q.part===pid));return a.n?a.ko/a.n:0}
 function weakParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)continue;for(const p of d.parts){const a=acc(d.preguntes.filter(q=>q.part===p.id));if(a.n>=4&&a.pc<85)out.push({t,d,p,a})}}return out.sort((x,y)=>x.a.pc-y.a.pc)}
+function strongParts(ids){const out=[];for(const t of ids){const d=TD[t];if(!d)continue;for(const p of d.parts){const l=d.preguntes.filter(q=>q.part===p.id),a=acc(l);if(a.n>=4&&a.pc>=80)out.push({t,d,p,a,k:l.filter(q=>known(q.id)).length})}}return out.sort((x,y)=>y.a.pc-x.a.pc||y.a.ok-x.a.ok)}
 function weakQs(list){const sc=q=>{const p=P[q.id];return (p.ko||0)*2-(p.ok||0)+(p.last===0?2:0)};return list.filter(q=>weak(q.id)).sort((a,b)=>sc(b)-sc(a))}
 function prog(list){const n=list.length,k=list.filter(q=>known(q.id)).length,a=list.filter(q=>(P[q.id]?.ok||0)>=1).length;return{n,k,a,pc:n?Math.round(100*k/n):0,pa:n?Math.round(100*a/n):0}}
 /* Barra con dos capas: claro = acertadas al menos una vez; oscuro = dominadas (2 seguidas) */
@@ -193,6 +198,8 @@ function progresoView(){
   const modes={test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Lo que más fallo'};
   let h=`<p class="crumb"><a href="#inicio">Inicio</a> · Mi progreso</p><section class="card"><h2>Mi progreso</h2><div class="stats">
     <div><b>${streak}</b><span>${streak===1?'día seguido':'días seguidos'}</span></div><div><b>${days.size}</b><span>días estudiando</span></div><div><b>${answered}</b><span>respuestas</span></div></div></section>`;
+  const sp=strongParts(IDX.map(t=>t.id)).slice(0,6);
+  if(sp.length)h+=`<section class="card good"><h2>Lo que mejor se le da 💪</h2><p class="msg">Partes con más aciertos (al menos 4 respuestas).</p>${sp.map(x=>`<a class="prow" href="#t-${esc(x.t)}"><span>${esc(x.p.titol)}<br><span class="n">${esc(x.d.titol)}</span></span><span class="n">${x.a.pc} % de aciertos${x.k?' · '+x.k+' dominadas':''}</span></a>`).join('')}</section>`;
   const wp=weakParts(IDX.map(t=>t.id)).slice(0,6);
   if(wp.length)h+=`<section class="card"><h2>Lo que más cuesta</h2><p class="msg">Partes con menos aciertos (al menos 4 respuestas).</p>${wp.map(x=>`<a class="prow" href="#t-${esc(x.t)}"><span>${esc(x.p.titol)}<br><span class="n">${esc(x.d.titol)}</span></span><span class="n">${x.a.pc} % de aciertos · ${x.a.ko} ${x.a.ko===1?'fallo':'fallos'}</span></a>`).join('')}</section>`;
   const order=[...IDX].sort((x,y)=>x.asig.localeCompare(y.asig));let lastA='';
@@ -259,23 +266,24 @@ function upAdd(files){
 function upHold(){if(U.hold&&U.hold.length&&getAsig()&&$('#u-tema').value.trim()){const h=U.hold;U.hold=null;upAdd(h)}}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3000)}
 
-function weakCard(d){const wp=weakParts([d.id]).slice(0,3),wq=weakQs(d.preguntes).slice(0,5);if(!wp.length&&!wq.length)return '';
-  return `<section class="card"><h2>Lo que más te cuesta</h2>${wp.map(x=>`<div class="prow"><span>${esc(x.p.titol)}</span><span class="n">${x.a.pc} % de aciertos</span></div>`).join('')}
+function weakCard(d){const sp=strongParts([d.id]).slice(0,3),wp=weakParts([d.id]).slice(0,3),wq=weakQs(d.preguntes).slice(0,5);
+  const good=sp.length?`<section class="card good"><h2>Lo que mejor se te da 💪</h2>${sp.map(x=>`<div class="prow"><span>${esc(x.p.titol)}</span><span class="n">${x.a.pc} % de aciertos${x.k?' · '+x.k+' dominadas':''}</span></div>`).join('')}<p class="msg">¡Esto ya lo tienes! Sigue así.</p></section>`:'';
+  if(!wp.length&&!wq.length)return good;
+  return good+`<section class="card"><h2>Lo que más te cuesta</h2>${wp.map(x=>`<div class="prow"><span>${esc(x.p.titol)}</span><span class="n">${x.a.pc} % de aciertos</span></div>`).join('')}
   ${wq.length?`<h3>Preguntas que más fallas</h3><ul class="weak">${wq.map(q=>`<li lang="${esc(d.lang)}">${esc(q.q)}<br><b>${esc(answerText(q))}</b> <span class="n">· ${P[q.id].ko} ${P[q.id].ko===1?'fallo':'fallos'}</span></li>`).join('')}</ul>`:''}
   <p class="msg">En «Lo que más fallo» las repasas todas seguidas.</p></section>`}
 function temaView(){
   const d=TD[S.tema];if(!d)return `<div class="empty">Tema no encontrado. <a href="#inicio">Volver</a></div>`;
   if(S.run)return S.run.i>=S.run.qs.length?endView():qView();
   if(S.view==='resum')return resumView();
-  const sel=d.preguntes.filter(q=>S.parts.has(q.part)),nf=sel.filter(q=>weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,np=pending(sel),ps=nextIdx(sel.filter(q=>q.t!=='fitxa'));
+  const sel=d.preguntes.filter(q=>S.parts.has(q.part)),nf=sel.filter(q=>weak(q.id)).length,nq=sel.filter(q=>q.t!=='fitxa').length,na=sel.length,np=pending(sel),ps=nextIdx(sel);
   return `<p class="crumb"><a href="#inicio">Inicio</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
   <p class="msg">Elige qué partes quieres estudiar.</p><div class="parts">${d.parts.map(p=>{const pr=prog(d.preguntes.filter(q=>q.part===p.id));
     return `<label class="part"><input type="checkbox" data-part="${esc(p.id)}" ${S.parts.has(p.id)?'checked':''}><span>${esc(p.titol)}</span><span class="n">${dots(level(d.preguntes.filter(q=>q.part===p.id)))}<br>${pr.a} acertadas · ${pr.k} dominadas de ${pr.n}</span></label>`}).join('')}</div>
   <div class="acts" style="margin-bottom:14px"><button class="ghost" data-a="allparts">${S.parts.size===d.parts.length?'Quitar todas':'Marcar todas'}</button></div>
   ${sel.length?`<div class="modes">
     <button data-a="resum">Leer el resumen<small>Para estudiar antes</small></button>
-    <button class="pri" data-a="test">Practicar<small>${nq>10?`Preguntas ${ps+1} a ${(ps+Math.min(10,nq)-1)%nq+1} de ${nq}`:nq+' preguntas'}, en orden</small></button>
-    <button data-a="cards">Tarjetas<small>Pregunta y respuesta, ${sel.length}</small></button>
+    <button class="pri" data-a="test">Practicar<small>${na>10?`Preguntas ${ps+1} a ${(ps+10-1)%na+1} de ${na}`:na+' preguntas'}, en orden</small></button>
     <button data-a="exam" ${np?'disabled':''}>Examen<small>${np?lockMsg(np):Math.min(20,nq)+' preguntas, nota al final'}</small></button>
     <button data-a="fails" ${nf&&!np?'':'disabled'}>Lo que más fallo<small>${np?lockMsg(np):nf?Math.min(15,nf)+' preguntas para afianzar':'Nada pendiente'}</small></button>
   </div>`:'<p class="msg">Marca al menos una parte.</p>'}</section>
@@ -299,8 +307,9 @@ function answerText(q){const L=VF[TD[S.tema].lang]||VF.es;return q.t==='num'?`${
 
 function qView(){
   const R=S.run,q=R.qs[R.i],r=R.res[R.i],d=TD[S.tema],L=VF[d.lang]||VF.es;
-  const card=R.mode==='cards'||q.t==='fitxa';
-  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Lo que más fallo'}[R.mode]} · ${R.i+1} de ${R.qs.length}</span><button class="ghost" data-a="quit">Salir</button></div>
+  if(q.L)return lessonView();
+  const card=R.mode==='cards'||q.t==='fitxa',nr=R.qs.filter(x=>!x.L).length,ri=R.qs.slice(0,R.i).filter(x=>!x.L).length;
+  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${{test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Lo que más fallo'}[R.mode]} · ${ri+1} de ${nr}</span><button class="ghost" data-a="quit">Salir</button></div>
   <article class="sheet" lang="${esc(d.lang)}">${figHtml(q)}<h2>${esc(q.q)}</h2>`;
   const show=r!=null&&R.mode!=='exam';
   if(card){
@@ -318,15 +327,34 @@ function qView(){
       return `<li><button class="${c}" data-a="pick" data-i="${oi}" ${r!=null?'disabled':''}><span class="l">${'ABCDEF'[k]}</span><span>${esc(q.o[oi])}</span></button></li>`}).join('')}</ol>`}
   if(show&&!card){const ok=isOk(q,r);
     h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'¡Bien!':'No es correcto'}</strong>${ok?'':`<p><b>Respuesta correcta:</b> ${esc(q.t==='num'?numStr(q):q.t==='vf'?(q.c?L[0]:L[1]):q.o[q.c])}</p>`}${q.e?`<p>${esc(q.e)}</p>`:''}</div>`}
-  if(r!=null&&R.mode!=='exam')h+=`<div class="acts" style="margin-top:16px"><button class="pri" data-a="next" id="next">${R.i+1<R.qs.length?'Siguiente':'Ver resultado'}</button></div>`;
+  if(r!=null&&R.mode!=='exam')h+=`<div class="acts" style="margin-top:16px"><button class="pri" data-a="next" id="next">${R.i+1<R.qs.length?(R.qs[R.i+1].L?'Siguiente: nueva lección':'Siguiente'):'Ver resultado'}</button></div>`;
   return h+`</article>`}
+/* ---------- Lecciones (al empezar cada parte en Practicar) ---------- */
+function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x.id===q.L),V=VF[d.lang]||VF.es;
+  if(!R.les||R.les.i!==R.i)R.les={i:R.i,part:q.L,steps:[...p.leccio],j:0,r:null,again:new Set(),ord:{}};
+  const Ls=R.les,x=Ls.steps[Ls.j],done=!!P[lk(q.L)];
+  let h=`<div class="ldots">${Ls.steps.map((_,k)=>`<i class="${k<Ls.j?'on':k===Ls.j?'cur':''}"></i>`).join('')}</div><div class="top"><span>Lección · ${esc(p.titol)}</span><span>${done?'<button class="ghost" data-a="lskip">Saltar</button> ':''}<button class="ghost" data-a="quit">Salir</button></span></div><article class="sheet les" lang="${esc(d.lang)}">`;
+  if(!x.t){const fg=x.fig&&d.figures?.[x.fig];
+    h+=`${x.i?`<div class="emo" aria-hidden="true">${x.i}</div>`:''}<h2>${esc(x.h)}</h2>${fg?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fg)}" alt="Gràfic"></figure>`:''}${x.p?`<p class="lp">${esc(x.p)}</p>`:''}${x.ex?`<div class="ex">${x.ex.map(l=>`<div>${esc(l)}</div>`).join('')}</div>`:''}
+    <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'¡A practicar!'}</button></div>`}
+  else{const r=Ls.r,sh=r!=null;h+=`<p class="lk">✏️ Comprueba si lo has entendido</p><h2>${esc(x.q)}</h2>`;
+    if(x.t==='vf')h+=`<div class="vf">${[true,false].map((v,i)=>`<button class="${sh?(v===x.c?'ok':r===v?'bad':''):''}" data-a="lvf" data-v="${v}" ${sh?'disabled':''}>${V[i]}</button>`).join('')}</div>`;
+    else if(x.t==='test'){const ord=Ls.ord[Ls.j]??=shuffle(x.o.map((_,i)=>i));
+      h+=`<ol class="opts">${ord.map((oi,k)=>`<li><button class="${sh?(oi===x.c?'ok':oi===r?'bad':''):''}" data-a="lpick" data-i="${oi}" ${sh?'disabled':''}><span class="l">${'ABCDEF'[k]}</span><span>${esc(x.o[oi])}</span></button></li>`).join('')}</ol>`}
+    else h+=sh?`<p class="numr ${isOk(x,r)?'ok':'bad'}">Tu respuesta: <b>${esc(r)}</b></p>`:`<form class="numf" data-lnum><input id="lnum" inputmode="decimal" autocomplete="off" placeholder="Escribe el resultado" aria-label="Resultado"><button class="pri">Comprobar</button></form>`;
+    if(sh){const ok=isOk(x,r);h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'¡Bien!':'Casi. Fíjate:'}</strong>${ok?'':`<p><b>Respuesta correcta:</b> ${esc(x.t==='num'?x.a:x.t==='vf'?(x.c?V[0]:V[1]):x.o[x.c])}</p>`}${x.e?`<p>${esc(x.e)}</p>`:''}${Ls.rq?'<p><i>Te la volveré a preguntar al final de la lección.</i></p>':''}</div>
+      <div class="acts" style="margin-top:16px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'¡A practicar!'}</button></div>`}}
+  return h+'</article>'}
+function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[Ls.j];Ls.r=r;Ls.rq=false;
+  if(!isOk(x,r)&&!Ls.again.has(x)){Ls.again.add(x);Ls.steps.push(x);Ls.rq=true}render();$('#lnext')?.focus()}
+function lesDone(){const R=S.run;P[lk(R.les.part)]={done:1,t:Date.now()};mark(S.tema);R.les=null;R.i++;render();scrollTo({top:0})}
 const isOk=(q,r)=>q.t==='num'?numOk(q,r):r===q.c;
-document.addEventListener('submit',e=>{if(e.target.matches('[data-code]')){e.preventDefault();const v=$('#codigo').value.trim().toLowerCase().replace(/s+/g,'');if(v.length<6){$('#code-msg').textContent='Ese código es muy corto. Revísalo.';return}code=v;try{localStorage.setItem('repas-codigo',v)}catch(x){}render();sbStart();return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
+document.addEventListener('submit',e=>{if(e.target.matches('[data-code]')){e.preventDefault();const v=$('#codigo').value.trim().toLowerCase().replace(/s+/g,'');if(v.length<6){$('#code-msg').textContent='Ese código es muy corto. Revísalo.';return}code=v;try{localStorage.setItem('repas-codigo',v)}catch(x){}render();sbStart();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
 
 function endView(){
-  const R=S.run,n=R.qs.length,ok=R.qs.filter((q,i)=>R.okv[i]).length,nota=Math.round(100*ok/n)/10;
+  const R=S.run,ix=R.qs.map((q,i)=>i).filter(i=>!R.qs[i].L),n=ix.length||1,ok=ix.filter(i=>R.okv[i]).length,nota=Math.round(100*ok/n)/10;
   if(!R.logged){R.logged=true;(SES[S.tema]??=[]).push({t:Date.now(),m:R.mode,ok,n});mark(S.tema)}
-  const bad=R.qs.filter((q,i)=>!R.okv[i]);
+  const bad=ix.filter(i=>!R.okv[i]).map(i=>R.qs[i]);
   const say=nota>=9?'¡Te lo sabes genial!':nota>=7?'Muy bien, ya casi lo tienes.':nota>=5?'Vas bien. Repasa los fallos.':'Toca repasar un poco más. ¡Tú puedes!';
   let h=`<article class="sheet" style="text-align:center"><p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bien</p>
   <div class="acts" style="justify-content:center">${bad.length?`<button class="pri" data-a="redo">Repetir los ${bad.length} fallos</button>`:''}<button data-a="quit">Volver al tema</button></div></article>`;
@@ -340,10 +368,13 @@ function pick(list,n){return list.map(q=>[(known(q.id)?10:0)-(failed(q.id)?6:0)-
 /* Practicar: las preguntas van en orden; sigue después de la última practicada y al acabar vuelve a la primera */
 function nextIdx(list){let b=-1,bt=0;list.forEach((q,i)=>{const t=P[q.id]?.pt||0;if(t>bt){bt=t;b=i}});if(b<0){const u=list.findIndex(q=>!P[q.id]);return u<0?0:u}return (b+1)%list.length}
 function inOrder(list,n){const s=nextIdx(list),out=[];for(let k=0;k<Math.min(n,list.length);k++)out.push(list[(s+k)%list.length]);return out}
-const pending=list=>list.filter(q=>q.t!=='fitxa'&&!P[q.id]).length;
+const pending=list=>list.filter(q=>!P[q.id]).length;
+const lk=pid=>'L:'+S.tema+':'+pid;
+function withLessons(qs,list){const d=TD[S.tema],out=[];qs.forEach((q,k)=>{const p=d.parts.find(x=>x.id===q.part);
+  if(p?.leccio?.length&&(list.find(x=>x.part===q.part)===q||(k===0&&!P[lk(q.part)])))out.push({L:q.part});out.push(q)});return out}
 function start(mode,list){
   if(!list.length)return;
-  const qs=mode==='test'?inOrder(list,10):mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,20));
+  const qs=mode==='test'?withLessons(inOrder(list,10),list):mode==='cards'||mode==='fails'?shuffle(list):shuffle(pick(list,20));
   S.run={mode,qs,i:0,res:[],okv:[],open:false,ord:qs.map(q=>q.t==='test'?shuffle(q.o.map((_,i)=>i)):null)};render();scrollTo({top:0})}
 function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.i]=r;const ok=isOk(q,r);R.okv[R.i]=ok;rec(q,ok);
   if(R.mode==='exam'){R.i++;}render();if(R.mode!=='exam')$('#next')?.focus()}
@@ -363,9 +394,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='allparts'){S.parts=S.parts.size===d.parts.length?new Set():new Set(d.parts.map(p=>p.id));render()}
   else if(a==='resum'){S.view='resum';render();scrollTo({top:0})}
   else if(a==='back'){S.view='tema';render();scrollTo({top:0})}
-  else if(a==='practpart'){S.parts=new Set([b.dataset.p]);S.view='tema';start('test',pool().filter(q=>q.t!=='fitxa'))}
+  else if(a==='practpart'){S.parts=new Set([b.dataset.p]);S.view='tema';start('test',pool())}
   else if(a==='exam'&&pending(pool()))return;
-  else if(a==='test'||a==='exam')start(a,pool().filter(q=>q.t!=='fitxa'));
+  else if(a==='test')start('test',pool());
+  else if(a==='exam')start('exam',pool().filter(q=>q.t!=='fitxa'));
+  else if(a==='lpick')lAns(+b.dataset.i);
+  else if(a==='lvf')lAns(b.dataset.v==='true');
+  else if(a==='lnext'){const Ls=R.les;Ls.j++;Ls.r=null;if(Ls.j>=Ls.steps.length)lesDone();else{render();scrollTo({top:0});$('#lnext')?.focus()}}
+  else if(a==='lskip')lesDone();
   else if(a==='cards')start('cards',pool());
   else if(a==='fails'&&!pending(pool()))start('fails',weakQs(pool()).slice(0,15).reverse());
   else if(a==='pick')answer(+b.dataset.i);
@@ -373,7 +409,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='reveal'){R.open=true;render()}
   else if(a==='self'){const q=R.qs[R.i],ok=b.dataset.v==='1';R.res[R.i]=ok;R.okv[R.i]=ok;rec(q,ok);R.i++;R.open=false;render()}
   else if(a==='next'){R.i++;R.open=false;render();scrollTo({top:0})}
-  else if(a==='redo'){const bad=R.qs.filter((q,i)=>!R.okv[i]);start(R.mode==='cards'?'cards':'fails',bad)}
+  else if(a==='redo'){const bad=R.qs.filter((q,i)=>!q.L&&!R.okv[i]);start(R.mode==='cards'?'cards':'fails',bad)}
   else if(a==='quit'){S.run=null;S.view='tema';render();scrollTo({top:0})}
   else if(a==='newup'){U.cur=null;const as=b.dataset.asig||'';U.form={asig:as,tema:'',lang:ASIG_LANG[slug(as)]||'va'};location.hash='#subir';render()}
   else if(a==='openup'){U.cur=b.dataset.id;location.hash='#subir';render()}
@@ -418,7 +454,7 @@ async function boot(){
   const L=lsGet();P=L.p||{};SES=L.ses||{};
   try{IDX=await (await fetch('temes/index.json')).json();
     await Promise.all(IDX.map(async t=>{try{TD[t.id]=await (await fetch(t.fitxer)).json()}catch(e){}}));
-    for(const t of Object.values(TD))for(const q of t.preguntes)QT[q.id]=t.id}
+    for(const t of Object.values(TD)){for(const q of t.preguntes)QT[q.id]=t.id;for(const p of t.parts)QT['L:'+t.id+':'+p.id]=t.id}}
   catch(e){$('#main').innerHTML='<p class="msg">No se pudieron cargar los temas. Vuelve a abrir la página.</p>';return}
   render();cloud()}
 boot();

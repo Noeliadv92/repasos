@@ -319,3 +319,4 @@ t.num('Un forn ha cuit 275 fogasses: 128 multicereals i 89 de sègol. Quantes s�
 t.num('Elionor fa un jersei amb 7 cabdells blaus, 5 grocs i 3 verds. Cada cabdell pesa 50 g. Quants grams pesa el jersei?',(7+5+3)*50,'(7 + 5 + 3) × 50 = 15 × 50 = 750 g',{u:'g'});
 fs.writeFileSync(path.join(OUT,'tema3.json'),JSON.stringify(t,null,0));}
 console.log('fet');
+process.env.LECCIONS_PATCH='1';require('./leccions.js');

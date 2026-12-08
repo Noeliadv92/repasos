@@ -1,187 +1,1942 @@
 {
-"id":"romans",
-"asig":"Coneixement del medi",
-"titol":"Els romans",
-"lang":"va",
-"revisat":"2026-12-08",
-"parts":[
-{"id":"r1","titol":"Orígens, Imperi i Pompeia","resum":[
-{"h":"L'antiga Roma"},
-{"p":"La història de l'antiga Roma va des de la fundació de la ciutat de Roma, l'any 753 aC, fins a la fi de l'Imperi Romà, l'any 476 dC."},
-{"p":"aC vol dir «abans de Crist» i dC vol dir «després de Crist»."},
-{"p":"L'Imperi Romà era molt extens i estava al voltant del mar Mediterrani, que els romans anomenaven Mare Nostrum («el nostre mar»)."},
-{"p":"Alguns països actuals que formaven part de l'Imperi Romà: Itàlia, Espanya, Portugal, Grècia, Àustria, Bèlgica, Bulgària, Croàcia, Eslovènia, Hongria, Andorra, Bòsnia i Hercegovina, una part d'Alemanya i la Ciutat del Vaticà."},
-{"p":"Abans que arribaren els romans, a la nostra terra hi vivien els ibers."},
-{"h":"Ròmul i Rem: la llegenda de la fundació de Roma"},
-{"li":["Ròmul i Rem eren germans bessons.","Quan eren menuts, els van abandonar en una cistella al riu.","Una lloba els va trobar i els va cuidar: els donava calor i menjar.","Després, un pastor els va trobar i els va criar com si foren els seus fills.","De grans, van decidir construir una ciutat, però no es posaven d'acord sobre el lloc i es van enfadar.","Segons la llegenda, Ròmul va guanyar la disputa, va fundar la ciutat de Roma i en va ser el primer rei."]},
-{"h":"Què va passar a Pompeia?"},
-{"p":"Pompeia era una ciutat romana prop del volcà Vesuvi. L'any 79 dC, el Vesuvi va entrar en erupció i la ciutat va desaparéixer en només un dia."},
-{"li":["La cendra, el fum i els gasos calents del volcà van omplir l'aire i no es podia respirar.","La lava no va arribar a Pompeia: la gent va morir pels gasos calents, el fum i la cendra.","La ciutat va quedar colgada davall d'una capa molt gruixuda de cendra i pedres volcàniques.","L'escriptor romà Plini el Jove ho va veure des d'un poble pròxim i ho va contar per escrit."]},
-{"h":"Què ens van deixar els romans?"},
-{"li":["La llengua: el llatí, d'on ve el valencià.","Els números romans.","Ciutats amb edificis bells, connectades per calçades (camins de pedra).","Molts costums."]}
-]},
-{"id":"r2","titol":"L'exèrcit romà","resum":[
-{"h":"Els legionaris"},
-{"p":"Els romans tenien un gran exèrcit que els va permetre conquistar territoris molt extensos. Els soldats s'anomenaven legionaris i s'agrupaven en legions. Cada legió tenia uns 6.000 homes. Els legionaris s'entrenaven durament."},
-{"p":"L'equip del legionari: casc, armadura, escut, espasa, daga, javelina (una llança per a llançar), gambera (protegia la cama), sandàlies, motxilla i pic (una eina per a cavar)."},
-{"h":"El campament romà"},
-{"p":"Quan arribaven a un lloc, els legionaris construïen un campament seguint sempre el mateix model. Tenia dos carrers principals que s'encreuaven al mig."},
-{"li":["Fossat: una rasa al voltant del campament per a protegir-lo.","Palissada: una tanca de troncs de fusta.","Torres de vigilància.","Tendes dels legionaris i tendes dels oficials."]},
-{"h":"Les màquines de guerra"},
-{"p":"Per a atacar una ciutat o una fortificació, els legionaris construïen màquines d'assalt:"},
-{"li":["Ariet: per a enderrocar portes i trencar murs.","Catapulta: per a llançar projectils (com pedres) contra l'enemic.","Torre d'assalt: per a assaltar les muralles i altres construccions enemigues.","Ballesta: per a llançar fletxes i altres projectils amb molta velocitat."]}
-]},
-{"id":"r3","titol":"Construccions, espectacles i cases","resum":[
-{"h":"El teatre"},
-{"p":"Als teatres romans es representaven tragèdies i comèdies. Els actors portaven màscares i un calçat amb plataforma per a paréixer més alts."},
-{"li":["Escena: on actuaven els actors.","Orquestra: per al cor i els músics; també hi havia seients per a les persones més importants.","Grades: on seia el públic per veure la representació."]},
-{"h":"El circ"},
-{"p":"En el circ romà es feien curses de carros, simulacres de batalles, exhibicions i acrobàcies amb cavalls. Les curses eren perilloses perquè els carros anaven molt ràpid i podien bolcar i xocar. Als romans els agradaven molt perquè eren emocionants. El circ d'ara (equilibristes, malabars, màgia...) no s'assembla massa al circ romà."},
-{"h":"L'amfiteatre"},
-{"li":["Tenia forma ovalada o circular.","Al centre hi havia l'arena, la pista coberta d'arena fina.","La gent seia a les grades, al voltant de la pista: les persones riques més a prop i les humils més amunt.","Davall de l'arena hi havia les galeries subterrànies, on es guardaven animals i decorats. Uns elevadors els pujaven a la pista perquè aparegueren per sorpresa.","S'hi feien combats de gladiadors. Els gladiadors s'entrenaven en escoles especials. Molts eren persones esclavitzades o presoneres i no lluitaven per voluntat pròpia. Alguns podien aconseguir la llibertat."]},
-{"h":"Les cases"},
-{"p":"Domus: les cases grans amb pati dels romans rics. Parts: vestíbul, pati, estany, menjador, dormitori, cuina, despatx, jardí i botiga."},
-{"p":"Insulae: edificis on vivien moltes famílies humils. Es construïen amb materials barats i sense molta planificació, i eren perillosos. Les persones més pobres vivien als pisos més alts, que eren els més incòmodes i insegurs."}
-]},
-{"id":"r4","titol":"Societat, roba, llengua i diners","resum":[
-{"h":"La societat romana"},
-{"li":["Patricis: persones lliures i riques. Portaven roba i joies elegants.","Plebeus: persones lliures. Eren artesans, comerciants i llauradors.","Esclaus: eren propietat d'un amo. Treballaven al camp, en el servei domèstic, a les mines..."]},
-{"h":"La vida de les dones"},
-{"li":["Les dones romanes no podien votar ni ocupar càrrecs públics.","Una dona depenia primer del seu pare i, quan es casava, del seu marit.","Moltes s'ocupaven de la casa i de la família. Les dones de famílies pobres també treballaven: al camp, al mercat, venent o teixint.","Les dones dels patricis portaven joies i vestits elegants.","Les esclaves servien els amos i feien les tasques de la casa.","Les vestals eren sacerdotesses que cuidaven el foc sagrat de la deessa Vesta. Els romans creien que, mentre aquell foc estiguera encés, Roma estaria segura."]},
-{"h":"La roba"},
-{"p":"Túnica, toga (dels homes), stola (vestit llarg de les dones), palla (mantell de les dones) i sandàlies. La roba mostrava les diferències entre els grups socials: els patricis portaven joies i anaven molt ben vestits."},
-{"h":"La llengua"},
-{"p":"Els romans parlaven llatí. La nostra llengua ve del llatí, per això entendríem algunes paraules."},
-{"p":"Cinc dies de la setmana prenen el nom dels astres i déus romans:"},
-{"li":["Dilluns: Lunae dies (dia de la Lluna).","Dimarts: Martis dies (dia de Mart).","Dimecres: Mercurii dies (dia de Mercuri).","Dijous: Iovis dies (dia de Júpiter).","Divendres: Veneris dies (dia de Venus)."]},
-{"p":"Dissabte i diumenge no prenen el nom d'aquesta llista (Saturni dies i Solis dies)."},
-{"p":"Expressions llatines que encara usem: etcètera («i la resta», per no haver de dir-ho tot) i in fraganti (enxampar algú just quan fa una cosa que no toca)."},
-{"h":"Els diners"},
-{"li":["1 auri = 25 denaris","1 auri = 100 sestercis","1 denari = 4 sestercis"]},
-{"p":"Exemple: amb 2 auris i 3 denaris tenim 53 denaris. Si gastem 6 denaris, ens en sobren 47."}
-]},
-{"id":"r5","titol":"Déus, temples i àugurs","resum":[
-{"h":"Els déus"},
-{"p":"Els romans eren politeistes: creien en molts déus. Molts eren déus grecs amb un altre nom."},
-{"li":["Júpiter (grec Zeus): déu del cel i del tro, rei dels déus. Amb un raig i un ceptre; a vegades com un bou o una àguila.","Juno (grec Hera): deessa del matrimoni. Amb diadema, un paó i una magrana.","Minerva (grec Atena): deessa de la saviesa, les arts i els oficis. Amb un mussol, casc i escut.","Diana (grec Àrtemis): deessa de la caça i dels boscos. Amb un cérvol, arc i fletxes.","Neptú (grec Posidó): déu del mar, de les aigües i dels terratrèmols. Amb un trident.","Ceres (grec Demèter): deessa de l'agricultura. Amb espigues de cereal i una torxa encesa.","Mart (grec Ares): déu de la guerra. Com un soldat, amb casc, escut i llança."]},
-{"h":"Els temples"},
-{"p":"Els romans construïen temples en honor als seus déus i allí els feien ofrenes. Parts: podi (la base alta), escalinata (les escales), columnes i frontó (la part triangular de dalt)."},
-{"p":"La Maison Carrée, a la ciutat de Nimes (França), és un dels temples romans més ben conservats."},
-{"h":"Els àugurs"},
-{"p":"Els romans eren supersticiosos: creien que algunes coses o senyals porten bona o mala sort. Abans de prendre una decisió important consultaven els àugurs, sacerdots que feien prediccions observant el vol de les aus i altres senyals del cel."}
-]}
-],
-"figures":{
-"temps":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 170' font-family='Arial,sans-serif'><rect width='400' height='170' fill='#fff'/><line x1='20' y1='90' x2='370' y2='90' stroke='#1a2140' stroke-width='4'/><polygon points='370,82 386,90 370,98' fill='#1a2140'/><line x1='175' y1='76' x2='175' y2='104' stroke='#1a2140' stroke-width='2' stroke-dasharray='4 3'/><text x='175' y='122' font-size='13' text-anchor='middle' fill='#555'>any 1</text><text x='95' y='158' font-size='13' text-anchor='middle' fill='#555'>abans de Crist (aC)</text><text x='290' y='158' font-size='13' text-anchor='middle' fill='#555'>després de Crist (dC)</text><g fill='#2643b5'><circle cx='60' cy='90' r='8'/><circle cx='240' cy='90' r='8'/><circle cx='345' cy='90' r='8'/></g><g font-size='15' font-weight='bold' text-anchor='middle' fill='#1a2140'><text x='60' y='122'>753 aC</text><text x='240' y='122'>79 dC</text><text x='345' y='122'>476 dC</text></g><g><circle cx='60' cy='45' r='15' fill='#2643b5'/><circle cx='240' cy='45' r='15' fill='#2643b5'/><circle cx='345' cy='45' r='15' fill='#2643b5'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='60' y='51'>1</text><text x='240' y='51'>2</text><text x='345' y='51'>3</text></g></svg>",
-"temple":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' font-family='Arial,sans-serif'><rect width='400' height='300' fill='#fff'/><polygon points='80,92 200,30 320,92' fill='#efe6cf' stroke='#5a4a2a' stroke-width='3'/><rect x='76' y='92' width='248' height='16' fill='#e4d8b8' stroke='#5a4a2a' stroke-width='3'/><g fill='#f6f0e0' stroke='#5a4a2a' stroke-width='2.5'><rect x='90' y='108' width='20' height='92'/><rect x='130' y='108' width='20' height='92'/><rect x='170' y='108' width='20' height='92'/><rect x='210' y='108' width='20' height='92'/><rect x='250' y='108' width='20' height='92'/><rect x='290' y='108' width='20' height='92'/></g><rect x='60' y='200' width='280' height='52' fill='#d8cba8' stroke='#5a4a2a' stroke-width='3'/><g fill='#eadfc2' stroke='#5a4a2a' stroke-width='2'><rect x='140' y='200' width='120' height='13'/><rect x='134' y='213' width='132' height='13'/><rect x='128' y='226' width='144' height='13'/><rect x='122' y='239' width='156' height='13'/></g><line x1='30' y1='252' x2='370' y2='252' stroke='#5a4a2a' stroke-width='2'/><g stroke='#2643b5' stroke-width='2'><line x1='350' y1='150' x2='312' y2='150'/><line x1='38' y1='226' x2='60' y2='226'/><line x1='200' y1='272' x2='200' y2='252'/></g><g fill='#2643b5'><circle cx='200' cy='70' r='15'/><circle cx='364' cy='150' r='15'/><circle cx='26' cy='226' r='15'/><circle cx='200' cy='282' r='15'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='200' y='76'>1</text><text x='364' y='156'>2</text><text x='26' y='232'>3</text><text x='200' y='288'>4</text></g></svg>",
-"teatre":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' font-family='Arial,sans-serif'><rect width='400' height='260' fill='#fff'/><path d='M30,200 A170,170 0 0 1 370,200 L280,200 A80,80 0 0 0 120,200 Z' fill='#e4d8b8' stroke='#5a4a2a' stroke-width='3'/><g fill='none' stroke='#5a4a2a' stroke-width='1.5'><path d='M90,200 A110,110 0 0 1 310,200'/><path d='M60,200 A140,140 0 0 1 340,200'/></g><path d='M120,200 A80,80 0 0 1 280,200 Z' fill='#f6efdc' stroke='#5a4a2a' stroke-width='3'/><rect x='30' y='200' width='340' height='34' fill='#c9b48a' stroke='#5a4a2a' stroke-width='3'/><g fill='#2643b5'><circle cx='200' cy='62' r='15'/><circle cx='200' cy='162' r='15'/><circle cx='200' cy='217' r='15'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='200' y='68'>1</text><text x='200' y='168'>2</text><text x='200' y='223'>3</text></g></svg>",
-"amfiteatre":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 280' font-family='Arial,sans-serif'><rect width='400' height='280' fill='#fff'/><ellipse cx='200' cy='140' rx='185' ry='125' fill='#e4d8b8' stroke='#5a4a2a' stroke-width='3'/><g fill='none' stroke='#5a4a2a' stroke-width='1.5'><ellipse cx='200' cy='140' rx='155' ry='103'/><ellipse cx='200' cy='140' rx='125' ry='81'/></g><ellipse cx='200' cy='140' rx='95' ry='58' fill='#f3dca5' stroke='#5a4a2a' stroke-width='3'/><g fill='#2643b5'><circle cx='200' cy='140' r='15'/><circle cx='200' cy='46' r='15'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='200' y='146'>1</text><text x='200' y='52'>2</text></g></svg>",
-"campament":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 320' font-family='Arial,sans-serif'><rect width='420' height='320' fill='#fff'/><rect x='40' y='30' width='340' height='260' fill='none' stroke='#9bc4e2' stroke-width='14'/><rect x='62' y='52' width='296' height='216' fill='#eef2e0' stroke='#7a4b20' stroke-width='6' stroke-dasharray='7 3'/><rect x='62' y='150' width='296' height='20' fill='#d8d0c0'/><rect x='200' y='52' width='20' height='216' fill='#d8d0c0'/><g fill='#fff8e6' stroke='#7a4b20' stroke-width='1.5'><rect x='85' y='72' width='26' height='16'/><rect x='125' y='72' width='26' height='16'/><rect x='85' y='105' width='26' height='16'/><rect x='125' y='105' width='26' height='16'/><rect x='265' y='72' width='26' height='16'/><rect x='305' y='72' width='26' height='16'/><rect x='265' y='105' width='26' height='16'/><rect x='305' y='105' width='26' height='16'/><rect x='85' y='195' width='26' height='16'/><rect x='125' y='195' width='26' height='16'/><rect x='85' y='228' width='26' height='16'/><rect x='125' y='228' width='26' height='16'/><rect x='265' y='195' width='26' height='16'/><rect x='305' y='195' width='26' height='16'/><rect x='265' y='228' width='26' height='16'/><rect x='305' y='228' width='26' height='16'/></g><g fill='#a8743c' stroke='#5a3a18' stroke-width='1.5'><rect x='54' y='44' width='16' height='16'/><rect x='350' y='44' width='16' height='16'/><rect x='54' y='260' width='16' height='16'/><rect x='350' y='260' width='16' height='16'/></g><g stroke='#2643b5' stroke-width='2'><line x1='388' y1='24' x2='366' y2='46'/><line x1='28' y1='96' x2='40' y2='96'/><line x1='28' y1='230' x2='62' y2='230'/></g><g fill='#2643b5'><circle cx='398' cy='16' r='14'/><circle cx='16' cy='96' r='14'/><circle cx='16' cy='230' r='14'/><circle cx='210' cy='160' r='14'/></g><g font-size='16' font-weight='bold' text-anchor='middle' fill='#fff'><text x='398' y='22'>1</text><text x='16' y='102'>2</text><text x='16' y='236'>3</text><text x='210' y='166'>4</text></g></svg>",
-"piramide":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 280' font-family='Arial,sans-serif'><rect width='400' height='280' fill='#fff'/><polygon points='200,20 360,260 40,260' fill='#f1e7cc' stroke='#5a4a2a' stroke-width='3'/><polygon points='200,20 253,100 147,100' fill='#e6c86e' stroke='#5a4a2a' stroke-width='3'/><polygon points='147,100 253,100 307,180 93,180' fill='#d9cfb4' stroke='#5a4a2a' stroke-width='3'/><g fill='#2643b5'><circle cx='200' cy='72' r='15'/><circle cx='200' cy='142' r='15'/><circle cx='200' cy='222' r='15'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='200' y='78'>1</text><text x='200' y='148'>2</text><text x='200' y='228'>3</text></g></svg>"
-},
-"preguntes":[
-{"id":"r1-01","part":"r1","t":"test","q":"Segons la llegenda, qui va fundar la ciutat de Roma?","o":["Ròmul","Rem","Júpiter","Plini el Jove"],"c":0,"e":"Ròmul va guanyar la disputa amb el seu germà bessó Rem, va fundar Roma i en va ser el primer rei."},
-{"id":"r1-02","part":"r1","t":"test","q":"Quin animal va cuidar Ròmul i Rem quan eren menuts?","o":["Una lloba","Una àguila","Una ossa","Una cabra"],"c":0,"e":"Una lloba els va trobar i els donava calor i menjar."},
-{"id":"r1-03","part":"r1","t":"test","q":"Qui va criar Ròmul i Rem com si foren els seus fills?","o":["Un pastor","Un rei","Un legionari","Un sacerdot"],"c":0,"e":"Després de la lloba, un pastor els va trobar i els va criar."},
-{"id":"r1-04","part":"r1","t":"vf","q":"Ròmul i Rem eren germans bessons.","c":true,"e":"Sí, eren germans bessons."},
-{"id":"r1-05","part":"r1","t":"test","q":"Com anomenaven els romans el mar Mediterrani?","o":["Mare Nostrum","Mare Magnum","Mar Imperial","Mar de Roma"],"c":0,"e":"Mare Nostrum vol dir «el nostre mar»."},
-{"id":"r1-06","part":"r1","t":"test","q":"Qui vivia a la nostra terra abans que arribaren els romans?","o":["Els ibers","Els vikings","Els egipcis","Els grecs de l'Olimp"],"c":0,"e":"Abans dels romans, a la nostra terra hi vivien els ibers."},
-{"id":"r1-07","part":"r1","t":"test","q":"Quin d'aquests països actuals formava part de l'Imperi Romà?","o":["Grècia","Japó","Mèxic","Austràlia"],"c":0,"e":"Grècia, Itàlia, Espanya o Portugal formaven part de l'Imperi Romà, al voltant del Mediterrani."},
-{"id":"r1-08","part":"r1","t":"test","q":"Com es diu el volcà que va destruir Pompeia?","o":["El Vesuvi","L'Etna","El Teide","L'Olimp"],"c":0,"e":"Pompeia estava prop del volcà Vesuvi."},
-{"id":"r1-09","part":"r1","t":"test","q":"Quina catàstrofe natural va destruir Pompeia?","o":["Una erupció volcànica","Un terratrèmol","Una inundació","Un incendi al bosc"],"c":0,"e":"L'any 79 dC el Vesuvi va entrar en erupció."},
-{"id":"r1-10","part":"r1","t":"vf","q":"La lava del volcà va arribar a Pompeia i va ser el que va matar la gent.","c":false,"e":"La lava no va arribar a Pompeia. La gent va morir pels gasos calents, el fum i la cendra."},
-{"id":"r1-11","part":"r1","t":"test","q":"Qui va veure el que va passar a Pompeia i ho va contar per escrit?","o":["Plini el Jove","Ròmul","Neptú","Un gladiador"],"c":0,"e":"L'escriptor romà Plini el Jove ho va veure des d'un poble pròxim."},
-{"id":"r1-12","part":"r1","t":"vf","q":"Pompeia va desaparéixer en només un dia.","c":true,"e":"Sí, en només un dia, l'any 79 dC."},
-{"id":"r1-13","part":"r1","t":"test","fig":"temps","q":"En aquesta línia del temps, què va passar en el punt 1 (753 aC)?","o":["Es va fundar Roma","Va desaparéixer Pompeia","Es va acabar l'Imperi Romà","Va nàixer Plini el Jove"],"c":0,"e":"L'any 753 aC es va fundar Roma."},
-{"id":"r1-14","part":"r1","t":"test","fig":"temps","q":"En aquesta línia del temps, què va passar en el punt 2 (79 dC)?","o":["Va desaparéixer Pompeia","Es va fundar Roma","Es va acabar l'Imperi Romà","Van arribar els ibers"],"c":0,"e":"L'any 79 dC el Vesuvi va destruir Pompeia."},
-{"id":"r1-15","part":"r1","t":"test","fig":"temps","q":"En aquesta línia del temps, què va passar en el punt 3 (476 dC)?","o":["Es va acabar l'Imperi Romà","Es va fundar Roma","Va desaparéixer Pompeia","Ròmul va ser rei"],"c":0,"e":"L'any 476 dC s'acaba l'Imperi Romà."},
-{"id":"r1-16","part":"r1","t":"fitxa","q":"Què volen dir aC i dC?","a":"aC = abans de Crist. dC = després de Crist."},
-{"id":"r1-17","part":"r1","t":"fitxa","q":"Digues tres coses que ens van deixar els romans.","a":"La llengua (el llatí, d'on ve el valencià), els números romans, les calçades i molts costums."},
-{"id":"r1-18","part":"r1","t":"fitxa","q":"Conta la llegenda de Ròmul i Rem en poques paraules.","a":"Eren bessons abandonats en una cistella al riu. Una lloba els va cuidar i un pastor els va criar. De grans van voler construir una ciutat, es van barallar pel lloc i Ròmul va fundar Roma i en va ser el primer rei."},
-
-{"id":"r2-01","part":"r2","t":"test","q":"Com s'anomenaven els soldats romans?","o":["Legionaris","Gladiadors","Patricis","Àugurs"],"c":0,"e":"Els soldats romans eren els legionaris."},
-{"id":"r2-02","part":"r2","t":"test","q":"En què s'agrupaven els legionaris?","o":["En legions","En insulae","En tribus","En domus"],"c":0,"e":"Els legionaris s'agrupaven en legions."},
-{"id":"r2-03","part":"r2","t":"test","q":"Quants homes tenia, més o menys, una legió?","o":["Uns 6.000","Uns 60","Uns 600","Uns 60.000"],"c":0,"e":"Cada legió tenia uns 6.000 homes."},
-{"id":"r2-04","part":"r2","t":"test","q":"Per a què servia l'ariet?","o":["Per a enderrocar portes i trencar murs","Per a llançar fletxes","Per a pujar a les muralles","Per a cavar el fossat"],"c":0,"e":"L'ariet servia per a enderrocar portes i trencar murs."},
-{"id":"r2-05","part":"r2","t":"test","q":"Quina màquina servia per a llançar fletxes i projectils amb molta velocitat?","o":["La ballesta","L'ariet","La torre d'assalt","La palissada"],"c":0,"e":"La ballesta llançava fletxes i altres projectils amb molta velocitat."},
-{"id":"r2-06","part":"r2","t":"test","q":"Per a què servia la torre d'assalt?","o":["Per a assaltar les muralles enemigues","Per a vigilar el campament","Per a guardar el menjar","Per a llançar pedres de lluny"],"c":0,"e":"La torre d'assalt servia per a assaltar les muralles i altres construccions enemigues."},
-{"id":"r2-07","part":"r2","t":"test","q":"Per a què servia la catapulta?","o":["Per a llançar projectils contra l'enemic","Per a trencar portes colpejant-les","Per a creuar rius","Per a protegir el campament"],"c":0,"e":"La catapulta llançava projectils, com pedres, contra l'enemic."},
-{"id":"r2-08","part":"r2","t":"vf","q":"Els legionaris construïen cada campament d'una manera diferent.","c":false,"e":"No: sempre seguien el mateix model."},
-{"id":"r2-09","part":"r2","t":"test","q":"Quina peça de l'equip del legionari protegia la cama?","o":["La gambera","El casc","L'escut","La daga"],"c":0,"e":"La gambera protegia la cama."},
-{"id":"r2-10","part":"r2","t":"test","q":"Quina d'aquestes coses era una arma del legionari?","o":["La javelina","La motxilla","El pic","Les sandàlies"],"c":0,"e":"La javelina era una llança per a llançar. El pic era una eina per a cavar."},
-{"id":"r2-11","part":"r2","t":"test","fig":"campament","q":"En el dibuix del campament, què és el número 1?","o":["Una torre de vigilància","Una tenda d'oficials","Una catapulta","Un temple"],"c":0,"e":"A les cantonades del campament hi havia torres de vigilància."},
-{"id":"r2-12","part":"r2","t":"test","fig":"campament","q":"En el dibuix del campament, què és el número 2, la franja blava de fora?","o":["El fossat","La palissada","Un riu","Un carrer"],"c":0,"e":"El fossat era una rasa al voltant del campament per a protegir-lo."},
-{"id":"r2-13","part":"r2","t":"test","fig":"campament","q":"En el dibuix del campament, què és el número 3, la tanca marró?","o":["La palissada","El fossat","Una muralla de pedra","Les tendes"],"c":0,"e":"La palissada era una tanca de troncs de fusta."},
-{"id":"r2-14","part":"r2","t":"test","fig":"campament","q":"En el dibuix del campament, què és el número 4?","o":["El lloc on s'encreuen els dos carrers principals","L'arena","El fossat","La torre d'assalt"],"c":0,"e":"El campament tenia dos carrers principals que s'encreuaven al mig."},
-{"id":"r2-15","part":"r2","t":"fitxa","q":"Per què els romans van poder conquistar tants territoris?","a":"Perquè tenien un gran exèrcit, amb legionaris que s'entrenaven durament, i màquines de guerra per a atacar ciutats."},
-{"id":"r2-16","part":"r2","t":"fitxa","q":"Digues les quatre màquines de guerra i per a què servien.","a":"Ariet: enderrocar portes i murs. Catapulta: llançar projectils. Torre d'assalt: assaltar muralles. Ballesta: llançar fletxes amb molta velocitat."},
-
-{"id":"r3-01","part":"r3","t":"test","q":"Què es representava als teatres romans?","o":["Tragèdies i comèdies","Curses de carros","Combats de gladiadors","Ofrenes als déus"],"c":0,"e":"Als teatres es representaven tragèdies i comèdies."},
-{"id":"r3-02","part":"r3","t":"test","q":"Per què els actors romans portaven calçat amb plataforma?","o":["Per a paréixer més alts","Per a córrer més","Per a no passar fred","Per a ballar millor"],"c":0,"e":"Portaven màscares i calçat amb plataforma per a paréixer més alts."},
-{"id":"r3-03","part":"r3","t":"test","fig":"teatre","q":"En el dibuix del teatre, què és el número 1?","o":["Les grades","L'escena","L'orquestra","L'arena"],"c":0,"e":"Les grades eren on seia el públic."},
-{"id":"r3-04","part":"r3","t":"test","fig":"teatre","q":"En el dibuix del teatre, què és el número 2?","o":["L'orquestra","L'escena","Les grades","El podi"],"c":0,"e":"L'orquestra era per al cor i els músics, i tenia seients per a les persones més importants."},
-{"id":"r3-05","part":"r3","t":"test","fig":"teatre","q":"En el dibuix del teatre, què és el número 3?","o":["L'escena","L'orquestra","Les grades","Les galeries"],"c":0,"e":"L'escena era on actuaven els actors."},
-{"id":"r3-06","part":"r3","t":"test","q":"Què es feia al circ romà?","o":["Curses de carros","Tragèdies i comèdies","Ofrenes als déus","Mercats de menjar"],"c":0,"e":"Al circ es feien curses de carros, simulacres de batalles, exhibicions i acrobàcies amb cavalls."},
-{"id":"r3-07","part":"r3","t":"vf","q":"Les curses de carros del circ eren perilloses.","c":true,"e":"Sí, perquè els carros anaven molt ràpid i podien bolcar i xocar."},
-{"id":"r3-08","part":"r3","t":"vf","q":"El circ romà era molt semblant al circ d'ara, amb pallassos i malabars.","c":false,"e":"No s'assembla massa: al circ romà hi havia sobretot curses de carros."},
-{"id":"r3-09","part":"r3","t":"test","q":"Quina forma tenia l'amfiteatre romà?","o":["Ovalada o circular","Triangular","Quadrada","De mitja lluna"],"c":0,"e":"L'amfiteatre tenia forma ovalada o circular."},
-{"id":"r3-10","part":"r3","t":"test","fig":"amfiteatre","q":"En el dibuix de l'amfiteatre, com es diu la part del número 1?","o":["L'arena","L'escena","L'orquestra","El pati"],"c":0,"e":"Al centre hi havia l'arena, la pista coberta d'arena fina."},
-{"id":"r3-11","part":"r3","t":"test","fig":"amfiteatre","q":"En el dibuix de l'amfiteatre, qui seia més a prop del número 1?","o":["Les persones riques","Les persones humils","Els esclaus","Ningú, estava prohibit"],"c":0,"e":"Les persones riques seien més a prop de la pista i les humils, més amunt."},
-{"id":"r3-12","part":"r3","t":"test","q":"Què es guardava a les galeries subterrànies de l'amfiteatre?","o":["Animals i decorats","Armes i monedes","Menjar i aigua","Llibres i màscares"],"c":0,"e":"Es guardaven animals i decorats, i uns elevadors els pujaven a la pista per sorpresa."},
-{"id":"r3-13","part":"r3","t":"test","q":"Qui eren molts dels gladiadors?","o":["Persones esclavitzades o presoneres","Patricis rics","Sacerdots","Actors de teatre"],"c":0,"e":"Molts eren persones esclavitzades o presoneres i no lluitaven per voluntat pròpia."},
-{"id":"r3-14","part":"r3","t":"test","q":"On vivien els romans rics?","o":["En una domus","En una insula","En un campament","En un temple"],"c":0,"e":"Els rics vivien en cases grans amb pati anomenades domus."},
-{"id":"r3-15","part":"r3","t":"test","q":"Com s'anomenaven els edificis on vivien moltes famílies humils?","o":["Insulae","Domus","Termes","Amfiteatres"],"c":0,"e":"Les insulae eren edificis de materials barats on vivien moltes famílies."},
-{"id":"r3-16","part":"r3","t":"vf","q":"A les insulae, les persones més pobres vivien als pisos més baixos.","c":false,"e":"Vivien als pisos més alts, que eren els més incòmodes i insegurs."},
-{"id":"r3-17","part":"r3","t":"test","q":"Quina d'aquestes parts NO era d'una domus?","o":["L'arena","El pati","El vestíbul","El jardí"],"c":0,"e":"L'arena era la pista de l'amfiteatre."},
-
-{"id":"r4-01","part":"r4","t":"test","q":"En quants grups es dividia la societat romana?","o":["Tres","Dos","Quatre","Cinc"],"c":0,"e":"Patricis, plebeus i esclaus."},
-{"id":"r4-02","part":"r4","t":"test","q":"Qui eren els patricis?","o":["Persones lliures i riques","Artesans i llauradors","Persones que eren propietat d'un amo","Soldats de l'exèrcit"],"c":0,"e":"Els patricis eren lliures i rics, i portaven roba i joies elegants."},
-{"id":"r4-03","part":"r4","t":"test","q":"Qui eren els plebeus?","o":["Persones lliures: artesans, comerciants i llauradors","Les persones més riques","Persones que eren propietat d'un amo","Els sacerdots"],"c":0,"e":"Els plebeus eren lliures i eren artesans, comerciants i llauradors."},
-{"id":"r4-04","part":"r4","t":"vf","q":"Els esclaus eren persones lliures.","c":false,"e":"No: els esclaus eren propietat d'un amo."},
-{"id":"r4-05","part":"r4","t":"test","q":"On treballaven els esclaus?","o":["Al camp, al servei domèstic i a les mines","Al teatre com a actors","Al temple com a àugurs","Al senat"],"c":0,"e":"Els esclaus treballaven al camp, en el servei domèstic, a les mines..."},
-{"id":"r4-06","part":"r4","t":"test","fig":"piramide","q":"En aquesta piràmide de la societat romana, qui són el número 1, a dalt de tot?","o":["Els patricis","Els plebeus","Els esclaus","Els legionaris"],"c":0,"e":"Dalt de tot estan els patricis, que eren pocs i rics."},
-{"id":"r4-07","part":"r4","t":"test","fig":"piramide","q":"En aquesta piràmide de la societat romana, qui són el número 3, a baix de tot?","o":["Els esclaus","Els patricis","Els plebeus","Els àugurs"],"c":0,"e":"A baix de tot estan els esclaus, que no eren lliures."},
-{"id":"r4-08","part":"r4","t":"test","q":"Quina peça de roba portaven els homes romans?","o":["La toga","La stola","La palla","La gambera"],"c":0,"e":"La toga la portaven els homes. La stola i la palla eren de les dones."},
-{"id":"r4-09","part":"r4","t":"test","q":"Què era la stola?","o":["Un vestit llarg de dona","Un casc de soldat","Una sandàlia","Una moneda"],"c":0,"e":"La stola era el vestit llarg de les dones."},
-{"id":"r4-10","part":"r4","t":"vf","q":"La roba dels romans mostrava a quin grup social pertanyia cadascú.","c":true,"e":"Sí: els patricis portaven joies i roba elegant."},
-{"id":"r4-11","part":"r4","t":"test","q":"Quina llengua parlaven els romans?","o":["El llatí","El grec","L'iber","L'italià"],"c":0,"e":"Els romans parlaven llatí, i la nostra llengua ve del llatí."},
-{"id":"r4-12","part":"r4","t":"test","q":"De quin déu ve el nom de «dimarts»?","o":["Mart","Mercuri","Júpiter","Neptú"],"c":0,"e":"Dimarts ve de Martis dies, el dia de Mart."},
-{"id":"r4-13","part":"r4","t":"test","q":"«Dijous» ve de «Iovis dies». De qui era el dia?","o":["De Júpiter","De Juno","De la Lluna","De Mercuri"],"c":0,"e":"Iovis és Júpiter: dijous és el dia de Júpiter."},
-{"id":"r4-14","part":"r4","t":"test","q":"«Dilluns» ve de «Lunae dies». Què vol dir?","o":["Dia de la Lluna","Dia del Sol","Dia de Mart","Dia de festa"],"c":0,"e":"Lunae dies és el dia de la Lluna."},
-{"id":"r4-15","part":"r4","t":"test","q":"Quins dos dies de la setmana NO prenen el nom de la llista llatina d'astres i déus?","o":["Dissabte i diumenge","Dilluns i dimarts","Dijous i divendres","Dimecres i dijous"],"c":0,"e":"Dissabte i diumenge no venen de Saturni dies ni de Solis dies."},
-{"id":"r4-16","part":"r4","t":"test","q":"Què vol dir «in fraganti»?","o":["Enxampar algú just quan fa una cosa que no toca","Fer una cosa molt ràpid","Dir moltes coses seguides","Arribar tard a un lloc"],"c":0,"e":"In fraganti és enxampar algú en el moment en què fa una cosa que no toca."},
-{"id":"r4-17","part":"r4","t":"test","q":"Quants denaris val un auri?","o":["25","4","100","10"],"c":0,"e":"1 auri = 25 denaris."},
-{"id":"r4-18","part":"r4","t":"test","q":"Quants sestercis val un denari?","o":["4","25","100","2"],"c":0,"e":"1 denari = 4 sestercis."},
-{"id":"r4-19","part":"r4","t":"test","q":"Quants sestercis val un auri?","o":["100","25","4","50"],"c":0,"e":"1 auri = 100 sestercis (25 denaris × 4 sestercis)."},
-{"id":"r4-20","part":"r4","t":"test","q":"Si tens 2 denaris, quants sestercis tens?","o":["8","6","4","50"],"c":0,"e":"Cada denari val 4 sestercis: 2 × 4 = 8."},
-{"id":"r4-22","part":"r4","t":"vf","q":"Les dones romanes podien votar.","c":false,"e":"No: les dones romanes no podien votar ni ocupar càrrecs públics."},
-{"id":"r4-23","part":"r4","t":"test","q":"Qui eren les vestals?","o":["Sacerdotesses que cuidaven el foc sagrat de la deessa Vesta","Dones que lluitaven a l'amfiteatre","Les esposes dels legionaris","Les comerciants del mercat"],"c":0,"e":"Les vestals cuidaven el foc sagrat de Vesta."},
-{"id":"r4-24","part":"r4","t":"test","q":"Què creien els romans sobre el foc sagrat que cuidaven les vestals?","o":["Que mentre estiguera encés, Roma estaria segura","Que curava les malalties","Que servia per a cuinar per a tota la ciutat","Que feia ploure"],"c":0,"e":"Creien que, mentre el foc estiguera encés, Roma estaria segura."},
-{"id":"r4-25","part":"r4","t":"test","q":"De qui depenia una dona romana?","o":["Primer del pare i, quan es casava, del marit","De ningú: era totalment lliure","Dels àugurs","De l'exèrcit"],"c":0,"e":"Les dones romanes depenien del pare i, després, del marit."},
-{"id":"r4-26","part":"r4","t":"vf","q":"Les dones de famílies pobres també treballaven, per exemple al camp o al mercat.","c":true,"e":"Sí: a més de la casa, moltes treballaven al camp, al mercat, venent o teixint."},
-{"id":"r4-21","part":"r4","t":"fitxa","q":"Explica els tres grups de la societat romana.","a":"Patricis: lliures i rics. Plebeus: lliures; artesans, comerciants i llauradors. Esclaus: propietat d'un amo; treballaven al camp, a les cases i a les mines."},
-
-{"id":"r5-01","part":"r5","t":"test","q":"Què vol dir que els romans eren politeistes?","o":["Que creien en molts déus","Que creien en un sol déu","Que no creien en cap déu","Que eren sacerdots"],"c":0,"e":"Politeista vol dir que creu en molts déus."},
-{"id":"r5-02","part":"r5","t":"test","q":"Qui era el rei dels déus romans?","o":["Júpiter","Mart","Neptú","Ceres"],"c":0,"e":"Júpiter era el déu del cel i del tro i el rei dels déus."},
-{"id":"r5-03","part":"r5","t":"test","q":"De què era déu Neptú?","o":["Del mar, de les aigües i dels terratrèmols","De la guerra","De l'agricultura","Del cel i del tro"],"c":0,"e":"Neptú era el déu del mar, de les aigües i dels terratrèmols, i portava un trident."},
-{"id":"r5-04","part":"r5","t":"test","q":"De què era déu Mart?","o":["De la guerra","Del mar","Del matrimoni","De la caça"],"c":0,"e":"Mart era el déu de la guerra; es representava com un soldat."},
-{"id":"r5-05","part":"r5","t":"test","q":"Quina deessa es representava amb un mussol?","o":["Minerva","Juno","Diana","Ceres"],"c":0,"e":"Minerva, deessa de la saviesa, amb un mussol, casc i escut."},
-{"id":"r5-06","part":"r5","t":"test","q":"De què era deessa Ceres?","o":["De l'agricultura","De la caça","De la guerra","Del matrimoni"],"c":0,"e":"Ceres era la deessa de l'agricultura, amb espigues i una torxa."},
-{"id":"r5-07","part":"r5","t":"test","q":"Quina deessa es representava amb arc, fletxes i un cérvol?","o":["Diana","Minerva","Juno","Ceres"],"c":0,"e":"Diana era la deessa de la caça i dels boscos."},
-{"id":"r5-08","part":"r5","t":"test","q":"De què era deessa Juno?","o":["Del matrimoni","De la saviesa","De l'agricultura","Del mar"],"c":0,"e":"Juno era la deessa del matrimoni; apareix amb un paó i una magrana."},
-{"id":"r5-09","part":"r5","t":"test","q":"Quin objecte porta Neptú?","o":["Un trident","Un raig","Un arc","Una torxa"],"c":0,"e":"Neptú es representa amb un trident."},
-{"id":"r5-10","part":"r5","t":"test","q":"Quin és el nom grec de Júpiter?","o":["Zeus","Ares","Posidó","Hera"],"c":0,"e":"Júpiter = Zeus."},
-{"id":"r5-11","part":"r5","t":"test","q":"Quin és el nom grec de Minerva?","o":["Atena","Hera","Àrtemis","Demèter"],"c":0,"e":"Minerva = Atena."},
-{"id":"r5-12","part":"r5","t":"test","q":"Quin és el nom grec de Mart?","o":["Ares","Zeus","Posidó","Àrtemis"],"c":0,"e":"Mart = Ares."},
-{"id":"r5-13","part":"r5","t":"vf","q":"Molts déus romans eren déus grecs amb un altre nom.","c":true,"e":"Sí, per exemple Júpiter era el grec Zeus."},
-{"id":"r5-14","part":"r5","t":"test","fig":"temple","q":"En el dibuix del temple, què és el número 1?","o":["El frontó","El podi","L'escalinata","Una columna"],"c":0,"e":"El frontó és la part triangular de dalt."},
-{"id":"r5-15","part":"r5","t":"test","fig":"temple","q":"En el dibuix del temple, què és el número 3?","o":["El podi","El frontó","L'escalinata","L'arena"],"c":0,"e":"El podi és la base alta on està el temple."},
-{"id":"r5-16","part":"r5","t":"test","fig":"temple","q":"En el dibuix del temple, què és el número 4?","o":["L'escalinata","El podi","El frontó","Les grades"],"c":0,"e":"L'escalinata són les escales per a pujar al temple."},
-{"id":"r5-17","part":"r5","t":"test","fig":"temple","q":"En el dibuix del temple, què és el número 2?","o":["Les columnes","Les grades","El frontó","La palissada"],"c":0,"e":"Les columnes sostenen la part de dalt del temple."},
-{"id":"r5-18","part":"r5","t":"test","q":"Per a què construïen temples els romans?","o":["Per a honorar els déus i fer-los ofrenes","Per a viure-hi","Per a fer curses de carros","Per a guardar les armes"],"c":0,"e":"Els temples es construïen en honor als déus i allí els feien ofrenes."},
-{"id":"r5-19","part":"r5","t":"test","q":"On està la Maison Carrée, un dels temples romans més ben conservats?","o":["A Nimes, França","A Roma, Itàlia","A València","A Atenes, Grècia"],"c":0,"e":"La Maison Carrée està a la ciutat de Nimes, a França."},
-{"id":"r5-20","part":"r5","t":"test","q":"Qui eren els àugurs?","o":["Sacerdots que feien prediccions mirant el vol de les aus","Soldats que vigilaven el campament","Actors del teatre","Comerciants del mercat"],"c":0,"e":"Els àugurs observaven el vol de les aus i altres senyals del cel per a endevinar."},
-{"id":"r5-21","part":"r5","t":"test","q":"Què vol dir ser supersticiós?","o":["Creure que algunes coses porten bona o mala sort","Creure en molts déus","Saber molt d'història","Tindre molta força"],"c":0,"e":"Els romans eren supersticiosos i consultaven els àugurs abans de decidir."},
-{"id":"r5-22","part":"r5","t":"fitxa","q":"Digues quatre déus romans i de què era cadascun.","a":"Júpiter: cel i tro, rei dels déus. Juno: matrimoni. Minerva: saviesa. Diana: caça. Neptú: mar. Ceres: agricultura. Mart: guerra."}
-]
+ "id": "romans",
+ "asig": "Coneixement del medi",
+ "titol": "Els romans",
+ "lang": "va",
+ "revisat": "2026-12-08",
+ "parts": [
+  {
+   "id": "r1",
+   "titol": "Orígens, Imperi i Pompeia",
+   "resum": [
+    {
+     "h": "L'antiga Roma"
+    },
+    {
+     "p": "La història de l'antiga Roma va des de la fundació de la ciutat de Roma, l'any 753 aC, fins a la fi de l'Imperi Romà, l'any 476 dC."
+    },
+    {
+     "p": "aC vol dir «abans de Crist» i dC vol dir «després de Crist»."
+    },
+    {
+     "p": "L'Imperi Romà era molt extens i estava al voltant del mar Mediterrani, que els romans anomenaven Mare Nostrum («el nostre mar»)."
+    },
+    {
+     "p": "Alguns països actuals que formaven part de l'Imperi Romà: Itàlia, Espanya, Portugal, Grècia, Àustria, Bèlgica, Bulgària, Croàcia, Eslovènia, Hongria, Andorra, Bòsnia i Hercegovina, una part d'Alemanya i la Ciutat del Vaticà."
+    },
+    {
+     "p": "Abans que arribaren els romans, a la nostra terra hi vivien els ibers."
+    },
+    {
+     "h": "Ròmul i Rem: la llegenda de la fundació de Roma"
+    },
+    {
+     "li": [
+      "Ròmul i Rem eren germans bessons.",
+      "Quan eren menuts, els van abandonar en una cistella al riu.",
+      "Una lloba els va trobar i els va cuidar: els donava calor i menjar.",
+      "Després, un pastor els va trobar i els va criar com si foren els seus fills.",
+      "De grans, van decidir construir una ciutat, però no es posaven d'acord sobre el lloc i es van enfadar.",
+      "Segons la llegenda, Ròmul va guanyar la disputa, va fundar la ciutat de Roma i en va ser el primer rei."
+     ]
+    },
+    {
+     "h": "Què va passar a Pompeia?"
+    },
+    {
+     "p": "Pompeia era una ciutat romana prop del volcà Vesuvi. L'any 79 dC, el Vesuvi va entrar en erupció i la ciutat va desaparéixer en només un dia."
+    },
+    {
+     "li": [
+      "La cendra, el fum i els gasos calents del volcà van omplir l'aire i no es podia respirar.",
+      "La lava no va arribar a Pompeia: la gent va morir pels gasos calents, el fum i la cendra.",
+      "La ciutat va quedar colgada davall d'una capa molt gruixuda de cendra i pedres volcàniques.",
+      "L'escriptor romà Plini el Jove ho va veure des d'un poble pròxim i ho va contar per escrit."
+     ]
+    },
+    {
+     "h": "Què ens van deixar els romans?"
+    },
+    {
+     "li": [
+      "La llengua: el llatí, d'on ve el valencià.",
+      "Els números romans.",
+      "Ciutats amb edificis bells, connectades per calçades (camins de pedra).",
+      "Molts costums."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🏛️",
+     "h": "L'antiga Roma",
+     "p": "La història de l'antiga Roma comença l'any 753 aC, quan es funda la ciutat, i acaba l'any 476 dC, amb la fi de l'Imperi Romà.",
+     "ex": [
+      "aC = abans de Crist",
+      "dC = després de Crist"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Què vol dir dC?",
+     "o": [
+      "Després de Crist",
+      "Abans de Crist",
+      "Dia de Crist"
+     ],
+     "c": 0,
+     "e": "aC és «abans de Crist» i dC és «després de Crist»."
+    },
+    {
+     "i": "🌊",
+     "h": "Un imperi molt gran",
+     "p": "L'Imperi Romà estava al voltant del mar Mediterrani, que els romans anomenaven Mare Nostrum, «el nostre mar». Abans que arribaren els romans, a la nostra terra hi vivien els ibers."
+    },
+    {
+     "t": "vf",
+     "q": "Abans que arribaren els romans, a la nostra terra hi vivien els ibers.",
+     "c": true,
+     "e": "Sí: els ibers vivien ací abans dels romans."
+    },
+    {
+     "i": "🐺",
+     "h": "Ròmul i Rem",
+     "p": "Segons la llegenda, dos germans bessons van ser abandonats en una cistella al riu. Una lloba els va cuidar i després un pastor els va criar. De grans, Ròmul va fundar Roma i en va ser el primer rei."
+    },
+    {
+     "t": "test",
+     "q": "Qui va cuidar Ròmul i Rem quan eren menuts?",
+     "o": [
+      "Una lloba",
+      "Un rei",
+      "Una àguila"
+     ],
+     "c": 0,
+     "e": "Una lloba els donava calor i menjar."
+    },
+    {
+     "i": "🌋",
+     "h": "Pompeia",
+     "p": "L'any 79 dC, el volcà Vesuvi va entrar en erupció i la ciutat de Pompeia va quedar colgada de cendra en un sol dia. La gent no va morir per la lava, sinó pels gasos calents, el fum i la cendra."
+    },
+    {
+     "t": "vf",
+     "q": "La lava del volcà va arribar a Pompeia.",
+     "c": false,
+     "e": "La lava no hi va arribar: van ser els gasos calents, el fum i la cendra."
+    },
+    {
+     "i": "🎁",
+     "h": "Què ens van deixar?",
+     "ex": [
+      "El llatí, d'on ve el valencià",
+      "Els números romans",
+      "Ciutats unides per calçades (camins de pedra)",
+      "Molts costums"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "titol": "L'exèrcit romà",
+   "resum": [
+    {
+     "h": "Els legionaris"
+    },
+    {
+     "p": "Els romans tenien un gran exèrcit que els va permetre conquistar territoris molt extensos. Els soldats s'anomenaven legionaris i s'agrupaven en legions. Cada legió tenia uns 6.000 homes. Els legionaris s'entrenaven durament."
+    },
+    {
+     "p": "L'equip del legionari: casc, armadura, escut, espasa, daga, javelina (una llança per a llançar), gambera (protegia la cama), sandàlies, motxilla i pic (una eina per a cavar)."
+    },
+    {
+     "h": "El campament romà"
+    },
+    {
+     "p": "Quan arribaven a un lloc, els legionaris construïen un campament seguint sempre el mateix model. Tenia dos carrers principals que s'encreuaven al mig."
+    },
+    {
+     "li": [
+      "Fossat: una rasa al voltant del campament per a protegir-lo.",
+      "Palissada: una tanca de troncs de fusta.",
+      "Torres de vigilància.",
+      "Tendes dels legionaris i tendes dels oficials."
+     ]
+    },
+    {
+     "h": "Les màquines de guerra"
+    },
+    {
+     "p": "Per a atacar una ciutat o una fortificació, els legionaris construïen màquines d'assalt:"
+    },
+    {
+     "li": [
+      "Ariet: per a enderrocar portes i trencar murs.",
+      "Catapulta: per a llançar projectils (com pedres) contra l'enemic.",
+      "Torre d'assalt: per a assaltar les muralles i altres construccions enemigues.",
+      "Ballesta: per a llançar fletxes i altres projectils amb molta velocitat."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🛡️",
+     "h": "Els legionaris",
+     "p": "Els soldats romans s'anomenaven legionaris. S'agrupaven en legions de uns 6.000 homes i s'entrenaven durament."
+    },
+    {
+     "t": "num",
+     "q": "Quants homes tenia, més o menys, una legió?",
+     "a": "6.000",
+     "e": "Cada legió tenia uns 6.000 homes."
+    },
+    {
+     "i": "⚔️",
+     "h": "L'equip del legionari",
+     "p": "Casc, armadura, escut, espasa, daga, javelina (una llança per a llançar), gambera (protegia la cama), sandàlies, motxilla i pic (una eina per a cavar)."
+    },
+    {
+     "t": "test",
+     "q": "Què és la javelina?",
+     "o": [
+      "Una llança per a llançar",
+      "Una protecció per a la cama",
+      "Una eina per a cavar"
+     ],
+     "c": 0,
+     "e": "La gambera protegia la cama i el pic servia per a cavar."
+    },
+    {
+     "i": "⛺",
+     "h": "El campament",
+     "p": "Sempre el construïen igual: dos carrers principals que s'encreuaven al mig.",
+     "ex": [
+      "Fossat → una rasa al voltant",
+      "Palissada → una tanca de troncs",
+      "Torres de vigilància",
+      "Tendes dels legionaris i dels oficials"
+     ]
+    },
+    {
+     "t": "vf",
+     "q": "La palissada és una tanca de troncs de fusta.",
+     "c": true,
+     "e": "El fossat és la rasa; la palissada, la tanca de troncs."
+    },
+    {
+     "i": "🪨",
+     "h": "Les màquines de guerra",
+     "ex": [
+      "Ariet → enderrocar portes i murs",
+      "Catapulta → llançar pedres",
+      "Torre d'assalt → assaltar les muralles",
+      "Ballesta → llançar fletxes molt ràpid"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Quina màquina servia per a enderrocar portes?",
+     "o": [
+      "L'ariet",
+      "La catapulta",
+      "La ballesta"
+     ],
+     "c": 0,
+     "e": "L'ariet enderrocava portes i trencava murs."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "titol": "Construccions, espectacles i cases",
+   "resum": [
+    {
+     "h": "El teatre"
+    },
+    {
+     "p": "Als teatres romans es representaven tragèdies i comèdies. Els actors portaven màscares i un calçat amb plataforma per a paréixer més alts."
+    },
+    {
+     "li": [
+      "Escena: on actuaven els actors.",
+      "Orquestra: per al cor i els músics; també hi havia seients per a les persones més importants.",
+      "Grades: on seia el públic per veure la representació."
+     ]
+    },
+    {
+     "h": "El circ"
+    },
+    {
+     "p": "En el circ romà es feien curses de carros, simulacres de batalles, exhibicions i acrobàcies amb cavalls. Les curses eren perilloses perquè els carros anaven molt ràpid i podien bolcar i xocar. Als romans els agradaven molt perquè eren emocionants. El circ d'ara (equilibristes, malabars, màgia...) no s'assembla massa al circ romà."
+    },
+    {
+     "h": "L'amfiteatre"
+    },
+    {
+     "li": [
+      "Tenia forma ovalada o circular.",
+      "Al centre hi havia l'arena, la pista coberta d'arena fina.",
+      "La gent seia a les grades, al voltant de la pista: les persones riques més a prop i les humils més amunt.",
+      "Davall de l'arena hi havia les galeries subterrànies, on es guardaven animals i decorats. Uns elevadors els pujaven a la pista perquè aparegueren per sorpresa.",
+      "S'hi feien combats de gladiadors. Els gladiadors s'entrenaven en escoles especials. Molts eren persones esclavitzades o presoneres i no lluitaven per voluntat pròpia. Alguns podien aconseguir la llibertat."
+     ]
+    },
+    {
+     "h": "Les cases"
+    },
+    {
+     "p": "Domus: les cases grans amb pati dels romans rics. Parts: vestíbul, pati, estany, menjador, dormitori, cuina, despatx, jardí i botiga."
+    },
+    {
+     "p": "Insulae: edificis on vivien moltes famílies humils. Es construïen amb materials barats i sense molta planificació, i eren perillosos. Les persones més pobres vivien als pisos més alts, que eren els més incòmodes i insegurs."
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🎭",
+     "h": "El teatre",
+     "p": "Es representaven tragèdies i comèdies. Els actors portaven màscares i un calçat amb plataforma per a paréixer més alts.",
+     "ex": [
+      "Escena → on actuaven els actors",
+      "Orquestra → el cor i els músics",
+      "Grades → on seia el públic"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "On seia el públic al teatre?",
+     "o": [
+      "A les grades",
+      "A l'escena",
+      "A l'orquestra"
+     ],
+     "c": 0,
+     "e": "A l'escena actuaven els actors i a l'orquestra hi havia el cor i els músics."
+    },
+    {
+     "i": "🐎",
+     "h": "El circ",
+     "p": "Al circ romà es feien curses de carros, molt ràpides i perilloses, simulacres de batalles i acrobàcies amb cavalls. No s'assembla al circ d'ara."
+    },
+    {
+     "t": "vf",
+     "q": "Al circ romà hi havia malabaristes i mags, com al circ d'ara.",
+     "c": false,
+     "e": "Al circ romà es feien curses de carros, simulacres de batalles i acrobàcies amb cavalls."
+    },
+    {
+     "i": "🏟️",
+     "h": "L'amfiteatre",
+     "p": "Tenia forma ovalada o circular. Al centre hi havia l'arena i al voltant, les grades. Davall de l'arena hi havia galeries amb animals i decorats. S'hi feien combats de gladiadors."
+    },
+    {
+     "t": "test",
+     "q": "Què es feia a l'amfiteatre?",
+     "o": [
+      "Combats de gladiadors",
+      "Curses de carros",
+      "Comèdies i tragèdies"
+     ],
+     "c": 0,
+     "e": "Les curses eren al circ i les comèdies, al teatre."
+    },
+    {
+     "i": "🏠",
+     "h": "Les cases",
+     "ex": [
+      "Domus → casa gran amb pati dels rics",
+      "Insulae → edificis on vivien moltes famílies humils"
+     ],
+     "p": "Les insulae eren barates i perilloses. Els més pobres vivien als pisos més alts."
+    },
+    {
+     "t": "vf",
+     "q": "A les insulae vivien les famílies riques.",
+     "c": false,
+     "e": "Els rics vivien a la domus. A les insulae vivien famílies humils."
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "titol": "Societat, roba, llengua i diners",
+   "resum": [
+    {
+     "h": "La societat romana"
+    },
+    {
+     "li": [
+      "Patricis: persones lliures i riques. Portaven roba i joies elegants.",
+      "Plebeus: persones lliures. Eren artesans, comerciants i llauradors.",
+      "Esclaus: eren propietat d'un amo. Treballaven al camp, en el servei domèstic, a les mines..."
+     ]
+    },
+    {
+     "h": "La vida de les dones"
+    },
+    {
+     "li": [
+      "Les dones romanes no podien votar ni ocupar càrrecs públics.",
+      "Una dona depenia primer del seu pare i, quan es casava, del seu marit.",
+      "Moltes s'ocupaven de la casa i de la família. Les dones de famílies pobres també treballaven: al camp, al mercat, venent o teixint.",
+      "Les dones dels patricis portaven joies i vestits elegants.",
+      "Les esclaves servien els amos i feien les tasques de la casa.",
+      "Les vestals eren sacerdotesses que cuidaven el foc sagrat de la deessa Vesta. Els romans creien que, mentre aquell foc estiguera encés, Roma estaria segura."
+     ]
+    },
+    {
+     "h": "La roba"
+    },
+    {
+     "p": "Túnica, toga (dels homes), stola (vestit llarg de les dones), palla (mantell de les dones) i sandàlies. La roba mostrava les diferències entre els grups socials: els patricis portaven joies i anaven molt ben vestits."
+    },
+    {
+     "h": "La llengua"
+    },
+    {
+     "p": "Els romans parlaven llatí. La nostra llengua ve del llatí, per això entendríem algunes paraules."
+    },
+    {
+     "p": "Cinc dies de la setmana prenen el nom dels astres i déus romans:"
+    },
+    {
+     "li": [
+      "Dilluns: Lunae dies (dia de la Lluna).",
+      "Dimarts: Martis dies (dia de Mart).",
+      "Dimecres: Mercurii dies (dia de Mercuri).",
+      "Dijous: Iovis dies (dia de Júpiter).",
+      "Divendres: Veneris dies (dia de Venus)."
+     ]
+    },
+    {
+     "p": "Dissabte i diumenge no prenen el nom d'aquesta llista (Saturni dies i Solis dies)."
+    },
+    {
+     "p": "Expressions llatines que encara usem: etcètera («i la resta», per no haver de dir-ho tot) i in fraganti (enxampar algú just quan fa una cosa que no toca)."
+    },
+    {
+     "h": "Els diners"
+    },
+    {
+     "li": [
+      "1 auri = 25 denaris",
+      "1 auri = 100 sestercis",
+      "1 denari = 4 sestercis"
+     ]
+    },
+    {
+     "p": "Exemple: amb 2 auris i 3 denaris tenim 53 denaris. Si gastem 6 denaris, ens en sobren 47."
+    }
+   ],
+   "leccio": [
+    {
+     "i": "👥",
+     "h": "La societat romana",
+     "ex": [
+      "Patricis → lliures i rics",
+      "Plebeus → lliures: artesans, comerciants i llauradors",
+      "Esclaus → eren propietat d'un amo"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Qui eren els plebeus?",
+     "o": [
+      "Persones lliures: artesans, comerciants i llauradors",
+      "Persones lliures i riques",
+      "Persones que eren propietat d'un amo"
+     ],
+     "c": 0,
+     "e": "Els patricis eren els rics i els esclaus eren propietat d'un amo."
+    },
+    {
+     "i": "👩",
+     "h": "Les dones",
+     "p": "Les dones romanes no podien votar ni ocupar càrrecs públics. Depenien del pare i, quan es casaven, del marit. Les vestals cuidaven el foc sagrat de la deessa Vesta."
+    },
+    {
+     "t": "vf",
+     "q": "Les dones romanes podien votar.",
+     "c": false,
+     "e": "No podien votar ni ocupar càrrecs públics."
+    },
+    {
+     "i": "👘",
+     "h": "La roba",
+     "ex": [
+      "Túnica",
+      "Toga → dels homes",
+      "Stola → vestit llarg de les dones",
+      "Palla → mantell de les dones",
+      "Sandàlies"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Què era la stola?",
+     "o": [
+      "El vestit llarg de les dones",
+      "El mantell dels homes",
+      "Un calçat"
+     ],
+     "c": 0,
+     "e": "La stola era el vestit llarg de les dones; la palla, el seu mantell."
+    },
+    {
+     "i": "🗣️",
+     "h": "El llatí",
+     "p": "Els romans parlaven llatí, i el valencià ve del llatí. Cinc dies de la setmana tenen nom romà:",
+     "ex": [
+      "Dilluns → la Lluna",
+      "Dimarts → Mart",
+      "Dimecres → Mercuri",
+      "Dijous → Júpiter",
+      "Divendres → Venus"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "De quin déu ve el nom de dimarts?",
+     "o": [
+      "Mart",
+      "Mercuri",
+      "Júpiter"
+     ],
+     "c": 0,
+     "e": "Martis dies: el dia de Mart."
+    },
+    {
+     "i": "🪙",
+     "h": "Els diners",
+     "ex": [
+      "1 auri = 25 denaris",
+      "1 denari = 4 sestercis",
+      "1 auri = 100 sestercis"
+     ]
+    },
+    {
+     "t": "num",
+     "q": "Quants denaris són 2 auris?",
+     "a": "50",
+     "e": "25 + 25 = 50 denaris."
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "titol": "Déus, temples i àugurs",
+   "resum": [
+    {
+     "h": "Els déus"
+    },
+    {
+     "p": "Els romans eren politeistes: creien en molts déus. Molts eren déus grecs amb un altre nom."
+    },
+    {
+     "li": [
+      "Júpiter (grec Zeus): déu del cel i del tro, rei dels déus. Amb un raig i un ceptre; a vegades com un bou o una àguila.",
+      "Juno (grec Hera): deessa del matrimoni. Amb diadema, un paó i una magrana.",
+      "Minerva (grec Atena): deessa de la saviesa, les arts i els oficis. Amb un mussol, casc i escut.",
+      "Diana (grec Àrtemis): deessa de la caça i dels boscos. Amb un cérvol, arc i fletxes.",
+      "Neptú (grec Posidó): déu del mar, de les aigües i dels terratrèmols. Amb un trident.",
+      "Ceres (grec Demèter): deessa de l'agricultura. Amb espigues de cereal i una torxa encesa.",
+      "Mart (grec Ares): déu de la guerra. Com un soldat, amb casc, escut i llança."
+     ]
+    },
+    {
+     "h": "Els temples"
+    },
+    {
+     "p": "Els romans construïen temples en honor als seus déus i allí els feien ofrenes. Parts: podi (la base alta), escalinata (les escales), columnes i frontó (la part triangular de dalt)."
+    },
+    {
+     "p": "La Maison Carrée, a la ciutat de Nimes (França), és un dels temples romans més ben conservats."
+    },
+    {
+     "h": "Els àugurs"
+    },
+    {
+     "p": "Els romans eren supersticiosos: creien que algunes coses o senyals porten bona o mala sort. Abans de prendre una decisió important consultaven els àugurs, sacerdots que feien prediccions observant el vol de les aus i altres senyals del cel."
+    }
+   ],
+   "leccio": [
+    {
+     "i": "⚡",
+     "h": "Molts déus",
+     "p": "Els romans eren politeistes: creien en molts déus. Molts eren déus grecs amb un altre nom.",
+     "ex": [
+      "Júpiter → cel i tro, rei dels déus",
+      "Juno → matrimoni",
+      "Minerva → saviesa",
+      "Diana → caça i boscos",
+      "Neptú → mar",
+      "Ceres → agricultura",
+      "Mart → guerra"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Qui era el déu del mar?",
+     "o": [
+      "Neptú",
+      "Mart",
+      "Júpiter"
+     ],
+     "c": 0,
+     "e": "Neptú, amb el seu trident."
+    },
+    {
+     "i": "🦉",
+     "h": "Com els reconeixem",
+     "ex": [
+      "Júpiter → raig i ceptre",
+      "Juno → paó i magrana",
+      "Minerva → mussol, casc i escut",
+      "Diana → cérvol, arc i fletxes",
+      "Neptú → trident",
+      "Ceres → espigues i torxa",
+      "Mart → casc, escut i llança"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Quina deessa porta un mussol?",
+     "o": [
+      "Minerva",
+      "Diana",
+      "Ceres"
+     ],
+     "c": 0,
+     "e": "Minerva, deessa de la saviesa, porta un mussol."
+    },
+    {
+     "i": "🏛️",
+     "h": "Els temples",
+     "p": "Allí feien ofrenes als déus.",
+     "ex": [
+      "Podi → la base alta",
+      "Escalinata → les escales",
+      "Columnes",
+      "Frontó → la part triangular de dalt"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Com es diu la part triangular de dalt del temple?",
+     "o": [
+      "Frontó",
+      "Podi",
+      "Escalinata"
+     ],
+     "c": 0,
+     "e": "El podi és la base i l'escalinata, les escales."
+    },
+    {
+     "i": "🐦",
+     "h": "Els àugurs",
+     "p": "Els romans eren supersticiosos. Abans d'una decisió important consultaven els àugurs, sacerdots que observaven el vol de les aus i altres senyals del cel."
+    },
+    {
+     "t": "vf",
+     "q": "Els àugurs feien prediccions mirant el vol de les aus.",
+     "c": true,
+     "e": "Sí, i altres senyals del cel."
+    }
+   ]
+  }
+ ],
+ "figures": {
+  "temps": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 170' font-family='Arial,sans-serif'><rect width='400' height='170' fill='#fff'/><line x1='20' y1='90' x2='370' y2='90' stroke='#1a2140' stroke-width='4'/><polygon points='370,82 386,90 370,98' fill='#1a2140'/><line x1='175' y1='76' x2='175' y2='104' stroke='#1a2140' stroke-width='2' stroke-dasharray='4 3'/><text x='175' y='122' font-size='13' text-anchor='middle' fill='#555'>any 1</text><text x='95' y='158' font-size='13' text-anchor='middle' fill='#555'>abans de Crist (aC)</text><text x='290' y='158' font-size='13' text-anchor='middle' fill='#555'>després de Crist (dC)</text><g fill='#2643b5'><circle cx='60' cy='90' r='8'/><circle cx='240' cy='90' r='8'/><circle cx='345' cy='90' r='8'/></g><g font-size='15' font-weight='bold' text-anchor='middle' fill='#1a2140'><text x='60' y='122'>753 aC</text><text x='240' y='122'>79 dC</text><text x='345' y='122'>476 dC</text></g><g><circle cx='60' cy='45' r='15' fill='#2643b5'/><circle cx='240' cy='45' r='15' fill='#2643b5'/><circle cx='345' cy='45' r='15' fill='#2643b5'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='60' y='51'>1</text><text x='240' y='51'>2</text><text x='345' y='51'>3</text></g></svg>",
+  "temple": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' font-family='Arial,sans-serif'><rect width='400' height='300' fill='#fff'/><polygon points='80,92 200,30 320,92' fill='#efe6cf' stroke='#5a4a2a' stroke-width='3'/><rect x='76' y='92' width='248' height='16' fill='#e4d8b8' stroke='#5a4a2a' stroke-width='3'/><g fill='#f6f0e0' stroke='#5a4a2a' stroke-width='2.5'><rect x='90' y='108' width='20' height='92'/><rect x='130' y='108' width='20' height='92'/><rect x='170' y='108' width='20' height='92'/><rect x='210' y='108' width='20' height='92'/><rect x='250' y='108' width='20' height='92'/><rect x='290' y='108' width='20' height='92'/></g><rect x='60' y='200' width='280' height='52' fill='#d8cba8' stroke='#5a4a2a' stroke-width='3'/><g fill='#eadfc2' stroke='#5a4a2a' stroke-width='2'><rect x='140' y='200' width='120' height='13'/><rect x='134' y='213' width='132' height='13'/><rect x='128' y='226' width='144' height='13'/><rect x='122' y='239' width='156' height='13'/></g><line x1='30' y1='252' x2='370' y2='252' stroke='#5a4a2a' stroke-width='2'/><g stroke='#2643b5' stroke-width='2'><line x1='350' y1='150' x2='312' y2='150'/><line x1='38' y1='226' x2='60' y2='226'/><line x1='200' y1='272' x2='200' y2='252'/></g><g fill='#2643b5'><circle cx='200' cy='70' r='15'/><circle cx='364' cy='150' r='15'/><circle cx='26' cy='226' r='15'/><circle cx='200' cy='282' r='15'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='200' y='76'>1</text><text x='364' y='156'>2</text><text x='26' y='232'>3</text><text x='200' y='288'>4</text></g></svg>",
+  "teatre": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' font-family='Arial,sans-serif'><rect width='400' height='260' fill='#fff'/><path d='M30,200 A170,170 0 0 1 370,200 L280,200 A80,80 0 0 0 120,200 Z' fill='#e4d8b8' stroke='#5a4a2a' stroke-width='3'/><g fill='none' stroke='#5a4a2a' stroke-width='1.5'><path d='M90,200 A110,110 0 0 1 310,200'/><path d='M60,200 A140,140 0 0 1 340,200'/></g><path d='M120,200 A80,80 0 0 1 280,200 Z' fill='#f6efdc' stroke='#5a4a2a' stroke-width='3'/><rect x='30' y='200' width='340' height='34' fill='#c9b48a' stroke='#5a4a2a' stroke-width='3'/><g fill='#2643b5'><circle cx='200' cy='62' r='15'/><circle cx='200' cy='162' r='15'/><circle cx='200' cy='217' r='15'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='200' y='68'>1</text><text x='200' y='168'>2</text><text x='200' y='223'>3</text></g></svg>",
+  "amfiteatre": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 280' font-family='Arial,sans-serif'><rect width='400' height='280' fill='#fff'/><ellipse cx='200' cy='140' rx='185' ry='125' fill='#e4d8b8' stroke='#5a4a2a' stroke-width='3'/><g fill='none' stroke='#5a4a2a' stroke-width='1.5'><ellipse cx='200' cy='140' rx='155' ry='103'/><ellipse cx='200' cy='140' rx='125' ry='81'/></g><ellipse cx='200' cy='140' rx='95' ry='58' fill='#f3dca5' stroke='#5a4a2a' stroke-width='3'/><g fill='#2643b5'><circle cx='200' cy='140' r='15'/><circle cx='200' cy='46' r='15'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='200' y='146'>1</text><text x='200' y='52'>2</text></g></svg>",
+  "campament": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 320' font-family='Arial,sans-serif'><rect width='420' height='320' fill='#fff'/><rect x='40' y='30' width='340' height='260' fill='none' stroke='#9bc4e2' stroke-width='14'/><rect x='62' y='52' width='296' height='216' fill='#eef2e0' stroke='#7a4b20' stroke-width='6' stroke-dasharray='7 3'/><rect x='62' y='150' width='296' height='20' fill='#d8d0c0'/><rect x='200' y='52' width='20' height='216' fill='#d8d0c0'/><g fill='#fff8e6' stroke='#7a4b20' stroke-width='1.5'><rect x='85' y='72' width='26' height='16'/><rect x='125' y='72' width='26' height='16'/><rect x='85' y='105' width='26' height='16'/><rect x='125' y='105' width='26' height='16'/><rect x='265' y='72' width='26' height='16'/><rect x='305' y='72' width='26' height='16'/><rect x='265' y='105' width='26' height='16'/><rect x='305' y='105' width='26' height='16'/><rect x='85' y='195' width='26' height='16'/><rect x='125' y='195' width='26' height='16'/><rect x='85' y='228' width='26' height='16'/><rect x='125' y='228' width='26' height='16'/><rect x='265' y='195' width='26' height='16'/><rect x='305' y='195' width='26' height='16'/><rect x='265' y='228' width='26' height='16'/><rect x='305' y='228' width='26' height='16'/></g><g fill='#a8743c' stroke='#5a3a18' stroke-width='1.5'><rect x='54' y='44' width='16' height='16'/><rect x='350' y='44' width='16' height='16'/><rect x='54' y='260' width='16' height='16'/><rect x='350' y='260' width='16' height='16'/></g><g stroke='#2643b5' stroke-width='2'><line x1='388' y1='24' x2='366' y2='46'/><line x1='28' y1='96' x2='40' y2='96'/><line x1='28' y1='230' x2='62' y2='230'/></g><g fill='#2643b5'><circle cx='398' cy='16' r='14'/><circle cx='16' cy='96' r='14'/><circle cx='16' cy='230' r='14'/><circle cx='210' cy='160' r='14'/></g><g font-size='16' font-weight='bold' text-anchor='middle' fill='#fff'><text x='398' y='22'>1</text><text x='16' y='102'>2</text><text x='16' y='236'>3</text><text x='210' y='166'>4</text></g></svg>",
+  "piramide": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 280' font-family='Arial,sans-serif'><rect width='400' height='280' fill='#fff'/><polygon points='200,20 360,260 40,260' fill='#f1e7cc' stroke='#5a4a2a' stroke-width='3'/><polygon points='200,20 253,100 147,100' fill='#e6c86e' stroke='#5a4a2a' stroke-width='3'/><polygon points='147,100 253,100 307,180 93,180' fill='#d9cfb4' stroke='#5a4a2a' stroke-width='3'/><g fill='#2643b5'><circle cx='200' cy='72' r='15'/><circle cx='200' cy='142' r='15'/><circle cx='200' cy='222' r='15'/></g><g font-size='17' font-weight='bold' text-anchor='middle' fill='#fff'><text x='200' y='78'>1</text><text x='200' y='148'>2</text><text x='200' y='228'>3</text></g></svg>"
+ },
+ "preguntes": [
+  {
+   "id": "r1-01",
+   "part": "r1",
+   "t": "test",
+   "q": "Segons la llegenda, qui va fundar la ciutat de Roma?",
+   "o": [
+    "Ròmul",
+    "Rem",
+    "Júpiter",
+    "Plini el Jove"
+   ],
+   "c": 0,
+   "e": "Ròmul va guanyar la disputa amb el seu germà bessó Rem, va fundar Roma i en va ser el primer rei."
+  },
+  {
+   "id": "r1-02",
+   "part": "r1",
+   "t": "test",
+   "q": "Quin animal va cuidar Ròmul i Rem quan eren menuts?",
+   "o": [
+    "Una lloba",
+    "Una àguila",
+    "Una ossa",
+    "Una cabra"
+   ],
+   "c": 0,
+   "e": "Una lloba els va trobar i els donava calor i menjar."
+  },
+  {
+   "id": "r1-03",
+   "part": "r1",
+   "t": "test",
+   "q": "Qui va criar Ròmul i Rem com si foren els seus fills?",
+   "o": [
+    "Un pastor",
+    "Un rei",
+    "Un legionari",
+    "Un sacerdot"
+   ],
+   "c": 0,
+   "e": "Després de la lloba, un pastor els va trobar i els va criar."
+  },
+  {
+   "id": "r1-04",
+   "part": "r1",
+   "t": "vf",
+   "q": "Ròmul i Rem eren germans bessons.",
+   "c": true,
+   "e": "Sí, eren germans bessons."
+  },
+  {
+   "id": "r1-05",
+   "part": "r1",
+   "t": "test",
+   "q": "Com anomenaven els romans el mar Mediterrani?",
+   "o": [
+    "Mare Nostrum",
+    "Mare Magnum",
+    "Mar Imperial",
+    "Mar de Roma"
+   ],
+   "c": 0,
+   "e": "Mare Nostrum vol dir «el nostre mar»."
+  },
+  {
+   "id": "r1-06",
+   "part": "r1",
+   "t": "test",
+   "q": "Qui vivia a la nostra terra abans que arribaren els romans?",
+   "o": [
+    "Els ibers",
+    "Els vikings",
+    "Els egipcis",
+    "Els grecs de l'Olimp"
+   ],
+   "c": 0,
+   "e": "Abans dels romans, a la nostra terra hi vivien els ibers."
+  },
+  {
+   "id": "r1-07",
+   "part": "r1",
+   "t": "test",
+   "q": "Quin d'aquests països actuals formava part de l'Imperi Romà?",
+   "o": [
+    "Grècia",
+    "Japó",
+    "Mèxic",
+    "Austràlia"
+   ],
+   "c": 0,
+   "e": "Grècia, Itàlia, Espanya o Portugal formaven part de l'Imperi Romà, al voltant del Mediterrani."
+  },
+  {
+   "id": "r1-08",
+   "part": "r1",
+   "t": "test",
+   "q": "Com es diu el volcà que va destruir Pompeia?",
+   "o": [
+    "El Vesuvi",
+    "L'Etna",
+    "El Teide",
+    "L'Olimp"
+   ],
+   "c": 0,
+   "e": "Pompeia estava prop del volcà Vesuvi."
+  },
+  {
+   "id": "r1-09",
+   "part": "r1",
+   "t": "test",
+   "q": "Quina catàstrofe natural va destruir Pompeia?",
+   "o": [
+    "Una erupció volcànica",
+    "Un terratrèmol",
+    "Una inundació",
+    "Un incendi al bosc"
+   ],
+   "c": 0,
+   "e": "L'any 79 dC el Vesuvi va entrar en erupció."
+  },
+  {
+   "id": "r1-10",
+   "part": "r1",
+   "t": "vf",
+   "q": "La lava del volcà va arribar a Pompeia i va ser el que va matar la gent.",
+   "c": false,
+   "e": "La lava no va arribar a Pompeia. La gent va morir pels gasos calents, el fum i la cendra."
+  },
+  {
+   "id": "r1-11",
+   "part": "r1",
+   "t": "test",
+   "q": "Qui va veure el que va passar a Pompeia i ho va contar per escrit?",
+   "o": [
+    "Plini el Jove",
+    "Ròmul",
+    "Neptú",
+    "Un gladiador"
+   ],
+   "c": 0,
+   "e": "L'escriptor romà Plini el Jove ho va veure des d'un poble pròxim."
+  },
+  {
+   "id": "r1-12",
+   "part": "r1",
+   "t": "vf",
+   "q": "Pompeia va desaparéixer en només un dia.",
+   "c": true,
+   "e": "Sí, en només un dia, l'any 79 dC."
+  },
+  {
+   "id": "r1-13",
+   "part": "r1",
+   "t": "test",
+   "fig": "temps",
+   "q": "En aquesta línia del temps, què va passar en el punt 1 (753 aC)?",
+   "o": [
+    "Es va fundar Roma",
+    "Va desaparéixer Pompeia",
+    "Es va acabar l'Imperi Romà",
+    "Va nàixer Plini el Jove"
+   ],
+   "c": 0,
+   "e": "L'any 753 aC es va fundar Roma."
+  },
+  {
+   "id": "r1-14",
+   "part": "r1",
+   "t": "test",
+   "fig": "temps",
+   "q": "En aquesta línia del temps, què va passar en el punt 2 (79 dC)?",
+   "o": [
+    "Va desaparéixer Pompeia",
+    "Es va fundar Roma",
+    "Es va acabar l'Imperi Romà",
+    "Van arribar els ibers"
+   ],
+   "c": 0,
+   "e": "L'any 79 dC el Vesuvi va destruir Pompeia."
+  },
+  {
+   "id": "r1-15",
+   "part": "r1",
+   "t": "test",
+   "fig": "temps",
+   "q": "En aquesta línia del temps, què va passar en el punt 3 (476 dC)?",
+   "o": [
+    "Es va acabar l'Imperi Romà",
+    "Es va fundar Roma",
+    "Va desaparéixer Pompeia",
+    "Ròmul va ser rei"
+   ],
+   "c": 0,
+   "e": "L'any 476 dC s'acaba l'Imperi Romà."
+  },
+  {
+   "id": "r1-16",
+   "part": "r1",
+   "t": "fitxa",
+   "q": "Què volen dir aC i dC?",
+   "a": "aC = abans de Crist. dC = després de Crist."
+  },
+  {
+   "id": "r1-17",
+   "part": "r1",
+   "t": "fitxa",
+   "q": "Digues tres coses que ens van deixar els romans.",
+   "a": "La llengua (el llatí, d'on ve el valencià), els números romans, les calçades i molts costums."
+  },
+  {
+   "id": "r1-18",
+   "part": "r1",
+   "t": "fitxa",
+   "q": "Conta la llegenda de Ròmul i Rem en poques paraules.",
+   "a": "Eren bessons abandonats en una cistella al riu. Una lloba els va cuidar i un pastor els va criar. De grans van voler construir una ciutat, es van barallar pel lloc i Ròmul va fundar Roma i en va ser el primer rei."
+  },
+  {
+   "id": "r2-01",
+   "part": "r2",
+   "t": "test",
+   "q": "Com s'anomenaven els soldats romans?",
+   "o": [
+    "Legionaris",
+    "Gladiadors",
+    "Patricis",
+    "Àugurs"
+   ],
+   "c": 0,
+   "e": "Els soldats romans eren els legionaris."
+  },
+  {
+   "id": "r2-02",
+   "part": "r2",
+   "t": "test",
+   "q": "En què s'agrupaven els legionaris?",
+   "o": [
+    "En legions",
+    "En insulae",
+    "En tribus",
+    "En domus"
+   ],
+   "c": 0,
+   "e": "Els legionaris s'agrupaven en legions."
+  },
+  {
+   "id": "r2-03",
+   "part": "r2",
+   "t": "test",
+   "q": "Quants homes tenia, més o menys, una legió?",
+   "o": [
+    "Uns 6.000",
+    "Uns 60",
+    "Uns 600",
+    "Uns 60.000"
+   ],
+   "c": 0,
+   "e": "Cada legió tenia uns 6.000 homes."
+  },
+  {
+   "id": "r2-04",
+   "part": "r2",
+   "t": "test",
+   "q": "Per a què servia l'ariet?",
+   "o": [
+    "Per a enderrocar portes i trencar murs",
+    "Per a llançar fletxes",
+    "Per a pujar a les muralles",
+    "Per a cavar el fossat"
+   ],
+   "c": 0,
+   "e": "L'ariet servia per a enderrocar portes i trencar murs."
+  },
+  {
+   "id": "r2-05",
+   "part": "r2",
+   "t": "test",
+   "q": "Quina màquina servia per a llançar fletxes i projectils amb molta velocitat?",
+   "o": [
+    "La ballesta",
+    "L'ariet",
+    "La torre d'assalt",
+    "La palissada"
+   ],
+   "c": 0,
+   "e": "La ballesta llançava fletxes i altres projectils amb molta velocitat."
+  },
+  {
+   "id": "r2-06",
+   "part": "r2",
+   "t": "test",
+   "q": "Per a què servia la torre d'assalt?",
+   "o": [
+    "Per a assaltar les muralles enemigues",
+    "Per a vigilar el campament",
+    "Per a guardar el menjar",
+    "Per a llançar pedres de lluny"
+   ],
+   "c": 0,
+   "e": "La torre d'assalt servia per a assaltar les muralles i altres construccions enemigues."
+  },
+  {
+   "id": "r2-07",
+   "part": "r2",
+   "t": "test",
+   "q": "Per a què servia la catapulta?",
+   "o": [
+    "Per a llançar projectils contra l'enemic",
+    "Per a trencar portes colpejant-les",
+    "Per a creuar rius",
+    "Per a protegir el campament"
+   ],
+   "c": 0,
+   "e": "La catapulta llançava projectils, com pedres, contra l'enemic."
+  },
+  {
+   "id": "r2-08",
+   "part": "r2",
+   "t": "vf",
+   "q": "Els legionaris construïen cada campament d'una manera diferent.",
+   "c": false,
+   "e": "No: sempre seguien el mateix model."
+  },
+  {
+   "id": "r2-09",
+   "part": "r2",
+   "t": "test",
+   "q": "Quina peça de l'equip del legionari protegia la cama?",
+   "o": [
+    "La gambera",
+    "El casc",
+    "L'escut",
+    "La daga"
+   ],
+   "c": 0,
+   "e": "La gambera protegia la cama."
+  },
+  {
+   "id": "r2-10",
+   "part": "r2",
+   "t": "test",
+   "q": "Quina d'aquestes coses era una arma del legionari?",
+   "o": [
+    "La javelina",
+    "La motxilla",
+    "El pic",
+    "Les sandàlies"
+   ],
+   "c": 0,
+   "e": "La javelina era una llança per a llançar. El pic era una eina per a cavar."
+  },
+  {
+   "id": "r2-11",
+   "part": "r2",
+   "t": "test",
+   "fig": "campament",
+   "q": "En el dibuix del campament, què és el número 1?",
+   "o": [
+    "Una torre de vigilància",
+    "Una tenda d'oficials",
+    "Una catapulta",
+    "Un temple"
+   ],
+   "c": 0,
+   "e": "A les cantonades del campament hi havia torres de vigilància."
+  },
+  {
+   "id": "r2-12",
+   "part": "r2",
+   "t": "test",
+   "fig": "campament",
+   "q": "En el dibuix del campament, què és el número 2, la franja blava de fora?",
+   "o": [
+    "El fossat",
+    "La palissada",
+    "Un riu",
+    "Un carrer"
+   ],
+   "c": 0,
+   "e": "El fossat era una rasa al voltant del campament per a protegir-lo."
+  },
+  {
+   "id": "r2-13",
+   "part": "r2",
+   "t": "test",
+   "fig": "campament",
+   "q": "En el dibuix del campament, què és el número 3, la tanca marró?",
+   "o": [
+    "La palissada",
+    "El fossat",
+    "Una muralla de pedra",
+    "Les tendes"
+   ],
+   "c": 0,
+   "e": "La palissada era una tanca de troncs de fusta."
+  },
+  {
+   "id": "r2-14",
+   "part": "r2",
+   "t": "test",
+   "fig": "campament",
+   "q": "En el dibuix del campament, què és el número 4?",
+   "o": [
+    "El lloc on s'encreuen els dos carrers principals",
+    "L'arena",
+    "El fossat",
+    "La torre d'assalt"
+   ],
+   "c": 0,
+   "e": "El campament tenia dos carrers principals que s'encreuaven al mig."
+  },
+  {
+   "id": "r2-15",
+   "part": "r2",
+   "t": "fitxa",
+   "q": "Per què els romans van poder conquistar tants territoris?",
+   "a": "Perquè tenien un gran exèrcit, amb legionaris que s'entrenaven durament, i màquines de guerra per a atacar ciutats."
+  },
+  {
+   "id": "r2-16",
+   "part": "r2",
+   "t": "fitxa",
+   "q": "Digues les quatre màquines de guerra i per a què servien.",
+   "a": "Ariet: enderrocar portes i murs. Catapulta: llançar projectils. Torre d'assalt: assaltar muralles. Ballesta: llançar fletxes amb molta velocitat."
+  },
+  {
+   "id": "r3-01",
+   "part": "r3",
+   "t": "test",
+   "q": "Què es representava als teatres romans?",
+   "o": [
+    "Tragèdies i comèdies",
+    "Curses de carros",
+    "Combats de gladiadors",
+    "Ofrenes als déus"
+   ],
+   "c": 0,
+   "e": "Als teatres es representaven tragèdies i comèdies."
+  },
+  {
+   "id": "r3-02",
+   "part": "r3",
+   "t": "test",
+   "q": "Per què els actors romans portaven calçat amb plataforma?",
+   "o": [
+    "Per a paréixer més alts",
+    "Per a córrer més",
+    "Per a no passar fred",
+    "Per a ballar millor"
+   ],
+   "c": 0,
+   "e": "Portaven màscares i calçat amb plataforma per a paréixer més alts."
+  },
+  {
+   "id": "r3-03",
+   "part": "r3",
+   "t": "test",
+   "fig": "teatre",
+   "q": "En el dibuix del teatre, què és el número 1?",
+   "o": [
+    "Les grades",
+    "L'escena",
+    "L'orquestra",
+    "L'arena"
+   ],
+   "c": 0,
+   "e": "Les grades eren on seia el públic."
+  },
+  {
+   "id": "r3-04",
+   "part": "r3",
+   "t": "test",
+   "fig": "teatre",
+   "q": "En el dibuix del teatre, què és el número 2?",
+   "o": [
+    "L'orquestra",
+    "L'escena",
+    "Les grades",
+    "El podi"
+   ],
+   "c": 0,
+   "e": "L'orquestra era per al cor i els músics, i tenia seients per a les persones més importants."
+  },
+  {
+   "id": "r3-05",
+   "part": "r3",
+   "t": "test",
+   "fig": "teatre",
+   "q": "En el dibuix del teatre, què és el número 3?",
+   "o": [
+    "L'escena",
+    "L'orquestra",
+    "Les grades",
+    "Les galeries"
+   ],
+   "c": 0,
+   "e": "L'escena era on actuaven els actors."
+  },
+  {
+   "id": "r3-06",
+   "part": "r3",
+   "t": "test",
+   "q": "Què es feia al circ romà?",
+   "o": [
+    "Curses de carros",
+    "Tragèdies i comèdies",
+    "Ofrenes als déus",
+    "Mercats de menjar"
+   ],
+   "c": 0,
+   "e": "Al circ es feien curses de carros, simulacres de batalles, exhibicions i acrobàcies amb cavalls."
+  },
+  {
+   "id": "r3-07",
+   "part": "r3",
+   "t": "vf",
+   "q": "Les curses de carros del circ eren perilloses.",
+   "c": true,
+   "e": "Sí, perquè els carros anaven molt ràpid i podien bolcar i xocar."
+  },
+  {
+   "id": "r3-08",
+   "part": "r3",
+   "t": "vf",
+   "q": "El circ romà era molt semblant al circ d'ara, amb pallassos i malabars.",
+   "c": false,
+   "e": "No s'assembla massa: al circ romà hi havia sobretot curses de carros."
+  },
+  {
+   "id": "r3-09",
+   "part": "r3",
+   "t": "test",
+   "q": "Quina forma tenia l'amfiteatre romà?",
+   "o": [
+    "Ovalada o circular",
+    "Triangular",
+    "Quadrada",
+    "De mitja lluna"
+   ],
+   "c": 0,
+   "e": "L'amfiteatre tenia forma ovalada o circular."
+  },
+  {
+   "id": "r3-10",
+   "part": "r3",
+   "t": "test",
+   "fig": "amfiteatre",
+   "q": "En el dibuix de l'amfiteatre, com es diu la part del número 1?",
+   "o": [
+    "L'arena",
+    "L'escena",
+    "L'orquestra",
+    "El pati"
+   ],
+   "c": 0,
+   "e": "Al centre hi havia l'arena, la pista coberta d'arena fina."
+  },
+  {
+   "id": "r3-11",
+   "part": "r3",
+   "t": "test",
+   "fig": "amfiteatre",
+   "q": "En el dibuix de l'amfiteatre, qui seia més a prop del número 1?",
+   "o": [
+    "Les persones riques",
+    "Les persones humils",
+    "Els esclaus",
+    "Ningú, estava prohibit"
+   ],
+   "c": 0,
+   "e": "Les persones riques seien més a prop de la pista i les humils, més amunt."
+  },
+  {
+   "id": "r3-12",
+   "part": "r3",
+   "t": "test",
+   "q": "Què es guardava a les galeries subterrànies de l'amfiteatre?",
+   "o": [
+    "Animals i decorats",
+    "Armes i monedes",
+    "Menjar i aigua",
+    "Llibres i màscares"
+   ],
+   "c": 0,
+   "e": "Es guardaven animals i decorats, i uns elevadors els pujaven a la pista per sorpresa."
+  },
+  {
+   "id": "r3-13",
+   "part": "r3",
+   "t": "test",
+   "q": "Qui eren molts dels gladiadors?",
+   "o": [
+    "Persones esclavitzades o presoneres",
+    "Patricis rics",
+    "Sacerdots",
+    "Actors de teatre"
+   ],
+   "c": 0,
+   "e": "Molts eren persones esclavitzades o presoneres i no lluitaven per voluntat pròpia."
+  },
+  {
+   "id": "r3-14",
+   "part": "r3",
+   "t": "test",
+   "q": "On vivien els romans rics?",
+   "o": [
+    "En una domus",
+    "En una insula",
+    "En un campament",
+    "En un temple"
+   ],
+   "c": 0,
+   "e": "Els rics vivien en cases grans amb pati anomenades domus."
+  },
+  {
+   "id": "r3-15",
+   "part": "r3",
+   "t": "test",
+   "q": "Com s'anomenaven els edificis on vivien moltes famílies humils?",
+   "o": [
+    "Insulae",
+    "Domus",
+    "Termes",
+    "Amfiteatres"
+   ],
+   "c": 0,
+   "e": "Les insulae eren edificis de materials barats on vivien moltes famílies."
+  },
+  {
+   "id": "r3-16",
+   "part": "r3",
+   "t": "vf",
+   "q": "A les insulae, les persones més pobres vivien als pisos més baixos.",
+   "c": false,
+   "e": "Vivien als pisos més alts, que eren els més incòmodes i insegurs."
+  },
+  {
+   "id": "r3-17",
+   "part": "r3",
+   "t": "test",
+   "q": "Quina d'aquestes parts NO era d'una domus?",
+   "o": [
+    "L'arena",
+    "El pati",
+    "El vestíbul",
+    "El jardí"
+   ],
+   "c": 0,
+   "e": "L'arena era la pista de l'amfiteatre."
+  },
+  {
+   "id": "r4-01",
+   "part": "r4",
+   "t": "test",
+   "q": "En quants grups es dividia la societat romana?",
+   "o": [
+    "Tres",
+    "Dos",
+    "Quatre",
+    "Cinc"
+   ],
+   "c": 0,
+   "e": "Patricis, plebeus i esclaus."
+  },
+  {
+   "id": "r4-02",
+   "part": "r4",
+   "t": "test",
+   "q": "Qui eren els patricis?",
+   "o": [
+    "Persones lliures i riques",
+    "Artesans i llauradors",
+    "Persones que eren propietat d'un amo",
+    "Soldats de l'exèrcit"
+   ],
+   "c": 0,
+   "e": "Els patricis eren lliures i rics, i portaven roba i joies elegants."
+  },
+  {
+   "id": "r4-03",
+   "part": "r4",
+   "t": "test",
+   "q": "Qui eren els plebeus?",
+   "o": [
+    "Persones lliures: artesans, comerciants i llauradors",
+    "Les persones més riques",
+    "Persones que eren propietat d'un amo",
+    "Els sacerdots"
+   ],
+   "c": 0,
+   "e": "Els plebeus eren lliures i eren artesans, comerciants i llauradors."
+  },
+  {
+   "id": "r4-04",
+   "part": "r4",
+   "t": "vf",
+   "q": "Els esclaus eren persones lliures.",
+   "c": false,
+   "e": "No: els esclaus eren propietat d'un amo."
+  },
+  {
+   "id": "r4-05",
+   "part": "r4",
+   "t": "test",
+   "q": "On treballaven els esclaus?",
+   "o": [
+    "Al camp, al servei domèstic i a les mines",
+    "Al teatre com a actors",
+    "Al temple com a àugurs",
+    "Al senat"
+   ],
+   "c": 0,
+   "e": "Els esclaus treballaven al camp, en el servei domèstic, a les mines..."
+  },
+  {
+   "id": "r4-06",
+   "part": "r4",
+   "t": "test",
+   "fig": "piramide",
+   "q": "En aquesta piràmide de la societat romana, qui són el número 1, a dalt de tot?",
+   "o": [
+    "Els patricis",
+    "Els plebeus",
+    "Els esclaus",
+    "Els legionaris"
+   ],
+   "c": 0,
+   "e": "Dalt de tot estan els patricis, que eren pocs i rics."
+  },
+  {
+   "id": "r4-07",
+   "part": "r4",
+   "t": "test",
+   "fig": "piramide",
+   "q": "En aquesta piràmide de la societat romana, qui són el número 3, a baix de tot?",
+   "o": [
+    "Els esclaus",
+    "Els patricis",
+    "Els plebeus",
+    "Els àugurs"
+   ],
+   "c": 0,
+   "e": "A baix de tot estan els esclaus, que no eren lliures."
+  },
+  {
+   "id": "r4-08",
+   "part": "r4",
+   "t": "test",
+   "q": "Quina peça de roba portaven els homes romans?",
+   "o": [
+    "La toga",
+    "La stola",
+    "La palla",
+    "La gambera"
+   ],
+   "c": 0,
+   "e": "La toga la portaven els homes. La stola i la palla eren de les dones."
+  },
+  {
+   "id": "r4-09",
+   "part": "r4",
+   "t": "test",
+   "q": "Què era la stola?",
+   "o": [
+    "Un vestit llarg de dona",
+    "Un casc de soldat",
+    "Una sandàlia",
+    "Una moneda"
+   ],
+   "c": 0,
+   "e": "La stola era el vestit llarg de les dones."
+  },
+  {
+   "id": "r4-10",
+   "part": "r4",
+   "t": "vf",
+   "q": "La roba dels romans mostrava a quin grup social pertanyia cadascú.",
+   "c": true,
+   "e": "Sí: els patricis portaven joies i roba elegant."
+  },
+  {
+   "id": "r4-11",
+   "part": "r4",
+   "t": "test",
+   "q": "Quina llengua parlaven els romans?",
+   "o": [
+    "El llatí",
+    "El grec",
+    "L'iber",
+    "L'italià"
+   ],
+   "c": 0,
+   "e": "Els romans parlaven llatí, i la nostra llengua ve del llatí."
+  },
+  {
+   "id": "r4-12",
+   "part": "r4",
+   "t": "test",
+   "q": "De quin déu ve el nom de «dimarts»?",
+   "o": [
+    "Mart",
+    "Mercuri",
+    "Júpiter",
+    "Neptú"
+   ],
+   "c": 0,
+   "e": "Dimarts ve de Martis dies, el dia de Mart."
+  },
+  {
+   "id": "r4-13",
+   "part": "r4",
+   "t": "test",
+   "q": "«Dijous» ve de «Iovis dies». De qui era el dia?",
+   "o": [
+    "De Júpiter",
+    "De Juno",
+    "De la Lluna",
+    "De Mercuri"
+   ],
+   "c": 0,
+   "e": "Iovis és Júpiter: dijous és el dia de Júpiter."
+  },
+  {
+   "id": "r4-14",
+   "part": "r4",
+   "t": "test",
+   "q": "«Dilluns» ve de «Lunae dies». Què vol dir?",
+   "o": [
+    "Dia de la Lluna",
+    "Dia del Sol",
+    "Dia de Mart",
+    "Dia de festa"
+   ],
+   "c": 0,
+   "e": "Lunae dies és el dia de la Lluna."
+  },
+  {
+   "id": "r4-15",
+   "part": "r4",
+   "t": "test",
+   "q": "Quins dos dies de la setmana NO prenen el nom de la llista llatina d'astres i déus?",
+   "o": [
+    "Dissabte i diumenge",
+    "Dilluns i dimarts",
+    "Dijous i divendres",
+    "Dimecres i dijous"
+   ],
+   "c": 0,
+   "e": "Dissabte i diumenge no venen de Saturni dies ni de Solis dies."
+  },
+  {
+   "id": "r4-16",
+   "part": "r4",
+   "t": "test",
+   "q": "Què vol dir «in fraganti»?",
+   "o": [
+    "Enxampar algú just quan fa una cosa que no toca",
+    "Fer una cosa molt ràpid",
+    "Dir moltes coses seguides",
+    "Arribar tard a un lloc"
+   ],
+   "c": 0,
+   "e": "In fraganti és enxampar algú en el moment en què fa una cosa que no toca."
+  },
+  {
+   "id": "r4-17",
+   "part": "r4",
+   "t": "test",
+   "q": "Quants denaris val un auri?",
+   "o": [
+    "25",
+    "4",
+    "100",
+    "10"
+   ],
+   "c": 0,
+   "e": "1 auri = 25 denaris."
+  },
+  {
+   "id": "r4-18",
+   "part": "r4",
+   "t": "test",
+   "q": "Quants sestercis val un denari?",
+   "o": [
+    "4",
+    "25",
+    "100",
+    "2"
+   ],
+   "c": 0,
+   "e": "1 denari = 4 sestercis."
+  },
+  {
+   "id": "r4-19",
+   "part": "r4",
+   "t": "test",
+   "q": "Quants sestercis val un auri?",
+   "o": [
+    "100",
+    "25",
+    "4",
+    "50"
+   ],
+   "c": 0,
+   "e": "1 auri = 100 sestercis (25 denaris × 4 sestercis)."
+  },
+  {
+   "id": "r4-20",
+   "part": "r4",
+   "t": "test",
+   "q": "Si tens 2 denaris, quants sestercis tens?",
+   "o": [
+    "8",
+    "6",
+    "4",
+    "50"
+   ],
+   "c": 0,
+   "e": "Cada denari val 4 sestercis: 2 × 4 = 8."
+  },
+  {
+   "id": "r4-22",
+   "part": "r4",
+   "t": "vf",
+   "q": "Les dones romanes podien votar.",
+   "c": false,
+   "e": "No: les dones romanes no podien votar ni ocupar càrrecs públics."
+  },
+  {
+   "id": "r4-23",
+   "part": "r4",
+   "t": "test",
+   "q": "Qui eren les vestals?",
+   "o": [
+    "Sacerdotesses que cuidaven el foc sagrat de la deessa Vesta",
+    "Dones que lluitaven a l'amfiteatre",
+    "Les esposes dels legionaris",
+    "Les comerciants del mercat"
+   ],
+   "c": 0,
+   "e": "Les vestals cuidaven el foc sagrat de Vesta."
+  },
+  {
+   "id": "r4-24",
+   "part": "r4",
+   "t": "test",
+   "q": "Què creien els romans sobre el foc sagrat que cuidaven les vestals?",
+   "o": [
+    "Que mentre estiguera encés, Roma estaria segura",
+    "Que curava les malalties",
+    "Que servia per a cuinar per a tota la ciutat",
+    "Que feia ploure"
+   ],
+   "c": 0,
+   "e": "Creien que, mentre el foc estiguera encés, Roma estaria segura."
+  },
+  {
+   "id": "r4-25",
+   "part": "r4",
+   "t": "test",
+   "q": "De qui depenia una dona romana?",
+   "o": [
+    "Primer del pare i, quan es casava, del marit",
+    "De ningú: era totalment lliure",
+    "Dels àugurs",
+    "De l'exèrcit"
+   ],
+   "c": 0,
+   "e": "Les dones romanes depenien del pare i, després, del marit."
+  },
+  {
+   "id": "r4-26",
+   "part": "r4",
+   "t": "vf",
+   "q": "Les dones de famílies pobres també treballaven, per exemple al camp o al mercat.",
+   "c": true,
+   "e": "Sí: a més de la casa, moltes treballaven al camp, al mercat, venent o teixint."
+  },
+  {
+   "id": "r4-21",
+   "part": "r4",
+   "t": "fitxa",
+   "q": "Explica els tres grups de la societat romana.",
+   "a": "Patricis: lliures i rics. Plebeus: lliures; artesans, comerciants i llauradors. Esclaus: propietat d'un amo; treballaven al camp, a les cases i a les mines."
+  },
+  {
+   "id": "r5-01",
+   "part": "r5",
+   "t": "test",
+   "q": "Què vol dir que els romans eren politeistes?",
+   "o": [
+    "Que creien en molts déus",
+    "Que creien en un sol déu",
+    "Que no creien en cap déu",
+    "Que eren sacerdots"
+   ],
+   "c": 0,
+   "e": "Politeista vol dir que creu en molts déus."
+  },
+  {
+   "id": "r5-02",
+   "part": "r5",
+   "t": "test",
+   "q": "Qui era el rei dels déus romans?",
+   "o": [
+    "Júpiter",
+    "Mart",
+    "Neptú",
+    "Ceres"
+   ],
+   "c": 0,
+   "e": "Júpiter era el déu del cel i del tro i el rei dels déus."
+  },
+  {
+   "id": "r5-03",
+   "part": "r5",
+   "t": "test",
+   "q": "De què era déu Neptú?",
+   "o": [
+    "Del mar, de les aigües i dels terratrèmols",
+    "De la guerra",
+    "De l'agricultura",
+    "Del cel i del tro"
+   ],
+   "c": 0,
+   "e": "Neptú era el déu del mar, de les aigües i dels terratrèmols, i portava un trident."
+  },
+  {
+   "id": "r5-04",
+   "part": "r5",
+   "t": "test",
+   "q": "De què era déu Mart?",
+   "o": [
+    "De la guerra",
+    "Del mar",
+    "Del matrimoni",
+    "De la caça"
+   ],
+   "c": 0,
+   "e": "Mart era el déu de la guerra; es representava com un soldat."
+  },
+  {
+   "id": "r5-05",
+   "part": "r5",
+   "t": "test",
+   "q": "Quina deessa es representava amb un mussol?",
+   "o": [
+    "Minerva",
+    "Juno",
+    "Diana",
+    "Ceres"
+   ],
+   "c": 0,
+   "e": "Minerva, deessa de la saviesa, amb un mussol, casc i escut."
+  },
+  {
+   "id": "r5-06",
+   "part": "r5",
+   "t": "test",
+   "q": "De què era deessa Ceres?",
+   "o": [
+    "De l'agricultura",
+    "De la caça",
+    "De la guerra",
+    "Del matrimoni"
+   ],
+   "c": 0,
+   "e": "Ceres era la deessa de l'agricultura, amb espigues i una torxa."
+  },
+  {
+   "id": "r5-07",
+   "part": "r5",
+   "t": "test",
+   "q": "Quina deessa es representava amb arc, fletxes i un cérvol?",
+   "o": [
+    "Diana",
+    "Minerva",
+    "Juno",
+    "Ceres"
+   ],
+   "c": 0,
+   "e": "Diana era la deessa de la caça i dels boscos."
+  },
+  {
+   "id": "r5-08",
+   "part": "r5",
+   "t": "test",
+   "q": "De què era deessa Juno?",
+   "o": [
+    "Del matrimoni",
+    "De la saviesa",
+    "De l'agricultura",
+    "Del mar"
+   ],
+   "c": 0,
+   "e": "Juno era la deessa del matrimoni; apareix amb un paó i una magrana."
+  },
+  {
+   "id": "r5-09",
+   "part": "r5",
+   "t": "test",
+   "q": "Quin objecte porta Neptú?",
+   "o": [
+    "Un trident",
+    "Un raig",
+    "Un arc",
+    "Una torxa"
+   ],
+   "c": 0,
+   "e": "Neptú es representa amb un trident."
+  },
+  {
+   "id": "r5-10",
+   "part": "r5",
+   "t": "test",
+   "q": "Quin és el nom grec de Júpiter?",
+   "o": [
+    "Zeus",
+    "Ares",
+    "Posidó",
+    "Hera"
+   ],
+   "c": 0,
+   "e": "Júpiter = Zeus."
+  },
+  {
+   "id": "r5-11",
+   "part": "r5",
+   "t": "test",
+   "q": "Quin és el nom grec de Minerva?",
+   "o": [
+    "Atena",
+    "Hera",
+    "Àrtemis",
+    "Demèter"
+   ],
+   "c": 0,
+   "e": "Minerva = Atena."
+  },
+  {
+   "id": "r5-12",
+   "part": "r5",
+   "t": "test",
+   "q": "Quin és el nom grec de Mart?",
+   "o": [
+    "Ares",
+    "Zeus",
+    "Posidó",
+    "Àrtemis"
+   ],
+   "c": 0,
+   "e": "Mart = Ares."
+  },
+  {
+   "id": "r5-13",
+   "part": "r5",
+   "t": "vf",
+   "q": "Molts déus romans eren déus grecs amb un altre nom.",
+   "c": true,
+   "e": "Sí, per exemple Júpiter era el grec Zeus."
+  },
+  {
+   "id": "r5-14",
+   "part": "r5",
+   "t": "test",
+   "fig": "temple",
+   "q": "En el dibuix del temple, què és el número 1?",
+   "o": [
+    "El frontó",
+    "El podi",
+    "L'escalinata",
+    "Una columna"
+   ],
+   "c": 0,
+   "e": "El frontó és la part triangular de dalt."
+  },
+  {
+   "id": "r5-15",
+   "part": "r5",
+   "t": "test",
+   "fig": "temple",
+   "q": "En el dibuix del temple, què és el número 3?",
+   "o": [
+    "El podi",
+    "El frontó",
+    "L'escalinata",
+    "L'arena"
+   ],
+   "c": 0,
+   "e": "El podi és la base alta on està el temple."
+  },
+  {
+   "id": "r5-16",
+   "part": "r5",
+   "t": "test",
+   "fig": "temple",
+   "q": "En el dibuix del temple, què és el número 4?",
+   "o": [
+    "L'escalinata",
+    "El podi",
+    "El frontó",
+    "Les grades"
+   ],
+   "c": 0,
+   "e": "L'escalinata són les escales per a pujar al temple."
+  },
+  {
+   "id": "r5-17",
+   "part": "r5",
+   "t": "test",
+   "fig": "temple",
+   "q": "En el dibuix del temple, què és el número 2?",
+   "o": [
+    "Les columnes",
+    "Les grades",
+    "El frontó",
+    "La palissada"
+   ],
+   "c": 0,
+   "e": "Les columnes sostenen la part de dalt del temple."
+  },
+  {
+   "id": "r5-18",
+   "part": "r5",
+   "t": "test",
+   "q": "Per a què construïen temples els romans?",
+   "o": [
+    "Per a honorar els déus i fer-los ofrenes",
+    "Per a viure-hi",
+    "Per a fer curses de carros",
+    "Per a guardar les armes"
+   ],
+   "c": 0,
+   "e": "Els temples es construïen en honor als déus i allí els feien ofrenes."
+  },
+  {
+   "id": "r5-19",
+   "part": "r5",
+   "t": "test",
+   "q": "On està la Maison Carrée, un dels temples romans més ben conservats?",
+   "o": [
+    "A Nimes, França",
+    "A Roma, Itàlia",
+    "A València",
+    "A Atenes, Grècia"
+   ],
+   "c": 0,
+   "e": "La Maison Carrée està a la ciutat de Nimes, a França."
+  },
+  {
+   "id": "r5-20",
+   "part": "r5",
+   "t": "test",
+   "q": "Qui eren els àugurs?",
+   "o": [
+    "Sacerdots que feien prediccions mirant el vol de les aus",
+    "Soldats que vigilaven el campament",
+    "Actors del teatre",
+    "Comerciants del mercat"
+   ],
+   "c": 0,
+   "e": "Els àugurs observaven el vol de les aus i altres senyals del cel per a endevinar."
+  },
+  {
+   "id": "r5-21",
+   "part": "r5",
+   "t": "test",
+   "q": "Què vol dir ser supersticiós?",
+   "o": [
+    "Creure que algunes coses porten bona o mala sort",
+    "Creure en molts déus",
+    "Saber molt d'història",
+    "Tindre molta força"
+   ],
+   "c": 0,
+   "e": "Els romans eren supersticiosos i consultaven els àugurs abans de decidir."
+  },
+  {
+   "id": "r5-22",
+   "part": "r5",
+   "t": "fitxa",
+   "q": "Digues quatre déus romans i de què era cadascun.",
+   "a": "Júpiter: cel i tro, rei dels déus. Juno: matrimoni. Minerva: saviesa. Diana: caça. Neptú: mar. Ceres: agricultura. Mart: guerra."
+  }
+ ]
 }
