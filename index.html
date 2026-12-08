@@ -47,6 +47,14 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--blue)}
 .modes .pri small{color:inherit;opacity:.85}
 .resum p{margin:0 0 10px;max-width:68ch}.resum ul{margin:0 0 12px;padding-left:22px;max-width:68ch}.resum li{margin-bottom:4px}
 .resum h3{color:var(--blue)}
+.rh{display:flex;align-items:center;gap:10px;margin-top:18px}.rh .num{flex:none;width:28px;height:28px;border-radius:50%;background:#ffe9a8;color:#1a2140;display:grid;place-items:center;font-size:14px}
+.tcards{list-style:none;padding:0!important;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));max-width:none!important}.tcards li{background:#f3f6ff;border-radius:12px;padding:10px 12px;border-left:4px solid #9db2f2;margin:0!important;line-height:1.45}
+.tk{display:inline-block;background:#dfe7ff;color:#1d3a9e;border-radius:8px;padding:1px 8px;font-weight:700}
+.resum p.fact{background:#fff;border:1px solid var(--line);border-left:4px solid #f2c94c;border-radius:12px;padding:10px 14px;margin:0 0 8px;max-width:none;line-height:1.5}
+.exbox{background:#fff8dc;border:2px dashed #e8c96a;border-radius:12px;padding:10px 14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.chips span{background:#eaf6ef;border-radius:999px;padding:5px 12px;font-size:14px}.chips b{color:#1b7f50;margin-right:2px}
+.lintro{display:grid;gap:8px;margin:10px 0}.lintro>div{display:flex;gap:12px;align-items:center;background:#f3f6ff;border-radius:12px;padding:10px 12px;font-weight:600;font-size:17px}.lintro .ie{font-size:28px}.lintro small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.les .ex .tk{font-size:16px}
 .sheet{position:relative;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);border:1px solid var(--line);border-radius:16px;padding:24px clamp(16px,3vw,28px) 24px clamp(40px,7vw,64px);margin-bottom:18px}
 .sheet::before{content:"";position:absolute;left:clamp(26px,5vw,44px);top:0;bottom:0;width:2px;background:var(--margin)}
 .sheet h2{font-size:clamp(20px,3vw,25px);line-height:1.3}
@@ -219,13 +227,12 @@ function examChart(t){const ex=(SES[t]||[]).filter(s=>s.m==='exam'&&s.n).slice(-
   return `<h3>Notas de examen</h3><svg viewBox="0 0 ${W} ${H}" class="exch" role="img" aria-label="Notas de los exámenes, de más antiguo a más reciente: ${v.map(fmtN).join('; ')}">${g}</svg>`}
 function progresoView(){
   const all=Object.entries(SES).flatMap(([t,a])=>a.map(s=>({...s,tema:t}))).sort((a,b)=>b.t-a.t);
-  const days=new Set(all.map(s=>dayKey(s.t)));let streak=0;const d=new Date();
-  if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){streak++;d.setDate(d.getDate()-1)}
+  const days=new Set(all.map(s=>dayKey(s.t)));
   let ok=0,ko=0;for(const p of Object.values(P)){ok+=p.ok||0;ko+=p.ko||0}
   const dom=Object.values(TD).reduce((s,t)=>s+t.preguntes.filter(q=>known(q.id)).length,0);
   const modes={test:'Practicar',exam:'Examen',cards:'Tarjetas',fails:'Lo que más fallo'};
   let h=`<p class="crumb"><a href="#inicio">Inicio</a> · Mi progreso</p><section class="card"><h2>Mi progreso</h2><div class="stats">
-    <div><i>🔥</i><b>${streak}</b><span>${streak===1?'día seguido':'días seguidos'}</span></div><div><i>📅</i><b>${days.size}</b><span>días estudiando</span></div>
+    <div><i>📅</i><b>${days.size}</b><span>días estudiando</span></div>
     <div><i>✍️</i><b>${ok+ko}</b><span>respuestas</span></div><div><i>🎯</i><b>${ok+ko?Math.round(100*ok/(ok+ko)):0} %</b><span>aciertos</span></div><div><i>⭐</i><b>${dom}</b><span>dominadas</span></div></div>
     <h3>Últimos 14 días</h3>${dayBars(all)}</section>`;
   const sp=strongParts(IDX.map(t=>t.id)).slice(0,6),wp=weakParts(IDX.map(t=>t.id)).slice(0,6);
@@ -324,9 +331,13 @@ function temaView(){
 const lockMsg=n=>`Antes practica todas: ${n===1?'falta 1':'faltan '+n}`;
 function fmtDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${+m[3]}/${+m[2]}/${m[1]}`:''}
 
-function blocks(bs){return bs.map(b=>b.h?`<h3>${esc(b.h)}</h3>`:b.p?`<p>${esc(b.p)}</p>`:b.li?`<ul>${b.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'').join('')}
+/* «Concepto: explicación» o «concepto → explicación» se muestra como tarjeta con el concepto destacado */
+function termLine(l){const m=/^([^:→]{1,60}?)\s*(→|:)\s+(.+)$/.exec(l);return m?`<span class="tk">${esc(m[1])}</span> <span>${esc(m[3])}</span>`:`<span>${esc(l)}</span>`}
+const isEx=t=>/→|\d\s*[=×+−]\s*\d/.test(t);
+function blocks(bs){let n=0;return bs.map(b=>b.h?`<h3 class="rh"><span class="num">${++n}</span>${esc(b.h)}</h3>`:b.p?(isEx(b.p)?`<p class="exbox">${esc(b.p)}</p>`:`<p class="fact">${termLine(b.p)}</p>`):b.li?`<ul class="tcards">${b.li.map(x=>`<li>${termLine(x)}</li>`).join('')}</ul>`:'').join('')}
+const chips=bs=>{const h=bs.filter(b=>b.h);return h.length>1?`<p class="lk">💡 Conceptos clave</p><div class="chips">${h.map((b,i)=>`<span><b>${i+1}</b> ${esc(b.h)}</span>`).join('')}</div>`:''};
 function resumView(){const d=TD[S.tema];
-  return `<div class="top"><button class="ghost" data-a="back">← Volver al tema</button></div>`+d.parts.filter(p=>S.parts.has(p.id)).map(p=>`<section class="card resum" lang="${esc(d.lang)}"><h2>${esc(p.titol)}</h2>${blocks(p.resum)}
+  return `<div class="top"><button class="ghost" data-a="back">← Volver al tema</button></div>`+d.parts.filter(p=>S.parts.has(p.id)).map(p=>`<section class="card resum" lang="${esc(d.lang)}"><h2>${esc(p.titol)}</h2>${chips(p.resum)}${blocks(p.resum)}
   <div class="acts" style="margin-top:12px"><button class="pri" data-a="practpart" data-p="${esc(p.id)}">Practicar esta parte</button></div></section>`).join('')}
 
 function figHtml(q){const f=q.fig&&TD[S.tema].figures?.[q.fig];return f?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(f)}" alt="Dibujo de la pregunta"></figure>`:''}
@@ -363,11 +374,14 @@ function qView(){
   return h+`</article>`}
 /* ---------- Lecciones (al empezar cada parte en Practicar) ---------- */
 function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x.id===q.L),V=VF[d.lang]||VF.es;
-  if(!R.les||R.les.i!==R.i)R.les={i:R.i,part:q.L,steps:[...p.leccio],j:0,r:null,again:new Set(),ord:{}};
+  const infos=p.leccio.filter(x=>!x.t),nck=p.leccio.length-infos.length;
+  if(!R.les||R.les.i!==R.i)R.les={i:R.i,part:q.L,steps:[...(infos.length>1?[{intro:1}]:[]),...p.leccio],j:0,r:null,again:new Set(),ord:{}};
   const Ls=R.les,x=Ls.steps[Ls.j],done=!!P[lk(q.L)]?.done;
   let h=`<div class="ldots">${Ls.steps.map((_,k)=>`<i class="${k<Ls.j?'on':k===Ls.j?'cur':''}"></i>`).join('')}</div><div class="top"><span>Lección · ${esc(p.titol)}</span><span>${done?'<button class="ghost" data-a="lskip">Saltar</button> ':''}<button class="ghost" data-a="quit">Salir</button></span></div><article class="sheet les" lang="${esc(d.lang)}">`;
-  if(!x.t){const fg=x.fig&&d.figures?.[x.fig];
-    h+=`${x.i?`<div class="emo" aria-hidden="true">${x.i}</div>`:''}<h2>${esc(x.h)}</h2>${fg?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fg)}" alt="Gràfic"></figure>`:''}${x.p?`<p class="lp">${esc(x.p)}</p>`:''}${x.ex?`<div class="ex">${x.ex.map(l=>`<div>${esc(l)}</div>`).join('')}</div>`:''}
+  if(x.intro)h+=`<div class="emo" aria-hidden="true">🎯</div><h2>En esta lección vas a aprender</h2><div class="lintro">${infos.map((y,k)=>`<div><span class="ie">${y.i||'📌'}</span><span><small>Concepto ${k+1}</small>${esc(y.h)}</span></div>`).join('')}</div>${nck?`<p class="msg">Y contestarás ${nck} ${nck===1?'pregunta fácil':'preguntas fáciles'} para comprobar que lo has entendido. Cada una vale medio punto.</p>`:''}
+    <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">¡Empezamos!</button></div>`;
+  else if(!x.t){const fg=x.fig&&d.figures?.[x.fig],ci=infos.indexOf(x);
+    h+=`${x.i?`<div class="emo" aria-hidden="true">${x.i}</div>`:''}${ci>=0&&infos.length>1?`<p class="lk">💡 Concepto ${ci+1} de ${infos.length}</p>`:''}<h2>${esc(x.h)}</h2>${fg?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fg)}" alt="Gràfic"></figure>`:''}${x.p?`<p class="lp">${esc(x.p)}</p>`:''}${x.ex?`<div class="ex">${x.ex.map(l=>`<div>${termLine(l)}</div>`).join('')}</div>`:''}
     <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'¡A practicar!'}</button></div>`}
   else{const r=Ls.r,sh=r!=null;h+=`<p class="lk">✏️ Comprueba si lo has entendido</p><h2>${esc(x.q)}</h2>`;
     if(x.t==='vf')h+=`<div class="vf">${[true,false].map((v,i)=>`<button class="${sh?(v===x.c?'ok':r===v?'bad':''):''}" data-a="lvf" data-v="${v}" ${sh?'disabled':''}>${V[i]}</button>`).join('')}</div>`;
