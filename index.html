@@ -174,7 +174,7 @@ let IDX=[],TD={},P={},db=null,me=null,saveT=null,sample=null,assets=null;
 const APP=!window.claude;
 /* Cada niño entra con un usuario inventado (sin datos reales) y su progreso se guarda en Firebase (usuaris/<uid>/temes/<tema>).
    FB_CONFIG: el bloque firebaseConfig de la consola de Firebase. Vacío = solo se guarda en el aparato. Reglas: tools/firestore.rules */
-const FB_CONFIG=null;
+const FB_CONFIG={apiKey:"AIzaSyAPjS2ekXrs8ur4_3Ncn4tg0PiIIOzy0Eg",authDomain:"repasos-53406.firebaseapp.com",projectId:"repasos-53406",appId:"1:1001278181489:web:98c8af660612c99d644bd0"};/* datos públicos: no son secretos */
 const EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('emu');
 const fbOn=()=>APP&&(!!FB_CONFIG||EMU);
 const ACC={fb:null,user:null,name:null,ready:false,err:false,tab:'in',dirty:new Set(),busy:false,retry:0,T:null};

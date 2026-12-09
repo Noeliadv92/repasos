@@ -185,7 +185,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 - **También en el aparato:** en localStorage, `temas-progreso-v2`. Se mezcla con la nube pregunta a pregunta y gana la más reciente (`t`).
 - **Cada respuesta se guarda al momento**, en el aparato y en la nube.
 - **La tanda en curso** se guarda en `repas-tanda`. Si la página se recarga, por ejemplo al publicar una versión nueva, sigue donde estaba.
-- **App del móvil (GitHub Pages):** cada niño entra con un **usuario y contraseña inventados** (nunca su nombre real ni un correo). Su progreso se guarda en Firebase (`usuaris/<uid>/temes/<tema>`, misma forma que arriba) y en el aparato (`temas-progreso-v2:<uid>`), así que le sigue a cualquier aparato y dos niños pueden usar la misma tablet («Canviar d’usuari»). El progreso que había antes sin usuario se ofrece al primero que entra («És teu?»). Reglas de la base de datos en `tools/firestore.rules`: cada usuario solo lee y escribe lo suyo. Si `FB_CONFIG` está vacío en index.html, todo se guarda solo en el aparato, como antes.
+- **App del móvil (GitHub Pages):** cada niño entra con un **usuario y contraseña inventados** (nunca su nombre real ni un correo). Su progreso se guarda en Firebase (`usuaris/<uid>/temes/<tema>`, misma forma que arriba) y en el aparato (`temas-progreso-v2:<uid>`), así que le sigue a cualquier aparato y dos niños pueden usar la misma tablet («Canviar d’usuari»). El progreso que había antes sin usuario se ofrece al primero que entra («És teu?»). Reglas de la base de datos en `tools/firestore.rules`: cada usuario solo lee y escribe lo suyo. Proyecto Firebase «repasos-53406» de la madre (Authentication con correo/contraseña, Firestore en europe-west1, sin Analytics ni Gemini). La configuración de `FB_CONFIG` en index.html es pública, no es un secreto. Si se vacía, todo se guarda solo en el aparato.
 
 ### Lo que no se puede hacer nunca
 
@@ -202,7 +202,8 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 3. Si el cambio toca Practicar: simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar que no hay atascos ni preguntas repetidas en una tanda, que hay una tanda por parte y que cabe en 1 hora.
 4. **Primero, vista previa (nunca directo):**
    - abrir un PR a `main`, asignado a la madre (los PR salen a su nombre, así que GitHub no puede pedirle revisión: el aviso es el mensaje del hilo);
-   - publicar el cambio en el artefacto privado de pruebas «Temes d'estudi · prova» (no en el de verdad);
+   - vista previa de la web de los niños (con usuarios): `https://raw.githack.com/Noeliadv92/repasos/<rama>/index.html`, que sirve la rama del PR tal cual;
+   - si el cambio toca la app de Claude, publicarlo también en el artefacto privado de pruebas «Temes d'estudi · prova» (no en el de verdad);
    - avisarla en el hilo con el enlace de la vista previa y qué probar.
 5. **Solo cuando la madre lo ha probado y fusiona el PR** se publica de verdad:
    - GitHub Pages (la web que usan los niños) se actualiza sola al fusionar;
