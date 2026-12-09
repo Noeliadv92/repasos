@@ -1,7 +1,7 @@
 // Preguntas que se quedan en «Practicar», examen y progreso: unas 16 por parte en medi y unas 8 en mates , cubriendo todos los conceptos.
 // Las demás se marcan r:1 (reserva): siguen en el JSON (su progreso se conserva) pero no salen.
 // Primera selección el 8/12/2026 (unas 8 por parte). 9/12/2026: en Coneixement del medi, banco de unas 16 por parte para no repetir
-// preguntas el mismo día (exámenes iguales: 2 por parte y 15; la práctica lleva todas las no vistas hoy), solo con preguntas ya escritas de los apuntes y sin casi-duplicadas.
+// preguntas el mismo día (exámenes iguales: 3 por parte y 15; la práctica lleva todas las no vistas hoy), solo con preguntas ya escritas de los apuntes y sin casi-duplicadas.
 // Mates se queda con unas 8 por parte (decidido por la madre). Un tema sin entrada aquí usa todas sus preguntas.
 // Uso: node tools/reserva.js   (gen-mates.js lo ejecuta al final). Si añades preguntas a un tema de esta lista, añade sus ids aquí.
 const fs=require('fs'),path=require('path');

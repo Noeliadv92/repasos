@@ -12,6 +12,12 @@ const git=c=>{try{return execSync('git '+c,{cwd:root,encoding:'utf8',stdio:['ign
 console.log('1. Temas (tools/validar.js)');
 const v=spawnSync(process.execPath,[path.join(__dirname,'validar.js')],{encoding:'utf8'});
 if(v.status!==0)err('validar.js',(v.stdout.match(/^ +✗.*$/gm)||[]).slice(0,10).join('\n    ')||'falla');
+// 1b. REGLAS §0 y §2 (9/12/2026): los números del repaso son los mismos para todas las asignaturas y coinciden con REGLAS.md
+{const h=rd('index.html'),R=rd('REGLAS.md'),num=k=>{const m=h.match(new RegExp('\\b'+k+'=(\\d+)'));return m?+m[1]:null};
+  const want={INI_N:3,EXAM_N:15,EXAM_MIN:3,SABUT:8,FLOJA_KO:2,FLOJA_PC:70};
+  for(const [k,x] of Object.entries(want))if(num(k)!==x)err('index.html',`${k}=${num(k)}, pero REGLAS.md dice ${x} (si cambia la regla, cambia las dos y esta comprobación)`);
+  for(const t of ['3 preguntas por parte','al menos 3 de cada parte','ninguna parte floja','2 o más fallos y menos del 70 %'])if(!R.includes(t))err('REGLAS.md','falta «'+t+'»');
+  if(/\b(INI_N|EXAM_N|EXAM_MIN|SABUT|FLOJA_KO|FLOJA_PC)\s*=\s*[^=;,]*(asig|lang|tema)/.test(h))err('index.html','las reglas del repaso no pueden depender de la asignatura o el tema')}
 
 // 2. DISEÑO: solo colores de la paleta
 console.log('2. Colores (DISENO.md §2)');

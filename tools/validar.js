@@ -50,13 +50,14 @@ for(const t of idx){
     else if(x.t==='num'){if(!x.a)err(id,'sin respuesta')}else err(id,'tipo desconocido '+x.t)}
   for(const p of parts)if(!porParte[p])err(p,'parte sin preguntas');
   /* Banco para no repetir el mismo día (REGLAS.md §3, 9/12/2026): como mucho 5 partes; unas 16 preguntas en uso por parte
-     (al menos 10, como mucho 20; mates se queda con unas 8 por decisión de la madre, al menos 4) y como mucho 90 por tema. Los exámenes siguen igual (2 por parte y 15). */
+     (al menos 10, como mucho 20; mates se queda con unas 8 por decisión de la madre, al menos 4) y como mucho 90 por tema. Exámenes: 3 por parte en el inicial y 15 en el final, al menos 3 de cada parte (9/12/2026). */
   const enUso=d.preguntes.filter(q=>!q.r),uso={};for(const q of enUso)uso[q.part]=(uso[q.part]||0)+1;
-  if(d.parts.length>5)err(t.id,'más de 5 partes: no cabe en 1 hora');
+  if(d.parts.length>5)err(t.id,'más de 5 partes: no cabe en 1 hora (y el examen final no llega a 3 preguntas por parte)');
   if(enUso.length>90)err(t.id,enUso.length+' preguntas en uso: como mucho 90 (pasa el resto a reserva)');
   for(const [k,v] of Object.entries(uso))if(v>20)err(k,v+' preguntas en uso: como mucho 20 por parte');
   const txt=new Map();for(const q of enUso){const k=(q.q+'|'+(q.fig||'')).toLowerCase().replace(/\s+/g,' ').trim();if(txt.has(k))err(q.id,'pregunta repetida (igual que '+txt.get(k)+')');else txt.set(k,q.id)}
-  for(const p of d.parts){const n=uso[p.id]||0;if(n<4)err(p.id,n+' preguntas en uso: hacen falta al menos 4 (2 para el examen inicial)');
+  for(const p of d.parts){const n=uso[p.id]||0;if(n>=4&&n<6)console.log('  · aviso',p.id+':',n,'preguntas en uso: el examen inicial (3) y el final (3) repetirán alguna el mismo día');
+    if(n<4)err(p.id,n+' preguntas en uso: hacen falta al menos 4');
     else if(n<10&&!/^mates-/.test(t.id))err(p.id,n+' preguntas en uso: hacen falta al menos 10 para no repetir el mismo día (unas 16)');
     if(!(p.leccio||[]).some(x=>!x.t&&(x.ex?.length||x.w)))err(p.id,'la lección no tiene ninguna pantalla con ejemplos (ex o w), que usa «Recorda»');
     if(!(p.resum||[]).some(x=>x.h))err(p.id,'el resumen no tiene títulos (h)')}
