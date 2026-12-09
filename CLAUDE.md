@@ -7,4 +7,4 @@ Antes de publicar o abrir un PR:
 2. Pasa el cambio al agente **revisor** (`.claude/agents/revisor.md`) y arregla todos sus bloqueos. Si no puedes usar subagentes, sigue tú su lista.
 3. Publica como dice REGLAS.md §7.
 
-Habla con la familia en español sencillo. La interfaz de la app va en valenciano (AVL).
+Habla con la familia en español sencillo. La app se llama «Mi Repaso». Su interfaz va en el idioma de cada tema (valenciano AVL, castellano o inglés) y en castellano fuera de los temas (REGLAS.md §4 «Nombre e idioma»).

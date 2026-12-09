@@ -26,12 +26,12 @@ Eres el revisor de la web de repaso (una niña de 9 años la usa para repasar ca
 - Un solo botón verde grande por pantalla; botones de 44 px o más; nada pegado al borde.
 - En el iPhone 11 (414 × 715) la acción principal de cada pantalla se ve sin bajar (DISENO §4 «Sin scroll»).
 - Se usan los componentes que ya existen (tabla §5) en vez de inventar otros.
-- Textos de pantalla cortos, en positivo, con el emoji de siempre para cada cosa. Fuera de los temas, en valenciano (AVL). Dentro de un tema, en el idioma del tema: busca textos nuevos de pantalla de un tema que no vayan dentro de `tx('…')` (eso es un bloqueo) y revisa que las traducciones de `I18N` (es, en) sean correctas y sencillas. Pásale `IDIOMA=es` y `IDIOMA=en` a `tools/pantallas.js` y mira las fotos: ninguna palabra en valenciano en la interfaz del tema.
+- Textos de pantalla cortos, en positivo, con el emoji de siempre para cada cosa. Fuera de los temas, en castellano. Dentro de un tema, en el idioma del tema (valenciano AVL, castellano o inglés): busca textos nuevos de pantalla que no vayan dentro de `tx('…')` (eso es un bloqueo) y revisa que las traducciones de `I18N` (es, en) sean correctas y sencillas. Pásale `IDIOMA=es` y `IDIOMA=en` a `tools/pantallas.js` y mira las fotos: ninguna palabra en valenciano en la interfaz del tema, y las pantallas generales (entrar, inicio, progreso) en castellano.
 - El nombre de la app es siempre «Mi Repaso» (cabecera, título, icono del móvil, manifest).
 - Icono: sin letras, dentro del 80 % central, se reconoce en pequeño.
 
 **Reglas (REGLAS.md)**
-- Los 10 puntos de «0. Lo esencial»: 1 hora, examen inicial → practicar solo lo fallado → examen final, sabut con 8 o más, ~8 preguntas por parte, nada repetido el mismo día, «Recorda» tras 3 fallos, ejemplos resueltos paso a paso, valenciano y datos correctos, progreso intacto.
+- Los 10 puntos de «0. Lo esencial»: 1 hora, examen inicial → practicar solo lo fallado → examen final, sabut con 8 o más, ~8 preguntas por parte, nada repetido el mismo día, «Recorda» tras 3 fallos, ejemplos resueltos paso a paso, idioma correcto y datos correctos, progreso intacto.
 - Contenido: comprueba tú mismo cada cuenta y cada dato nuevo (no te fíes del texto).
 - Progreso: ningún id de pregunta o tema cambia; la forma del progreso no cambia sin migración.
 - Datos personales: nada de nombres, correos ni códigos en el repo (es público).

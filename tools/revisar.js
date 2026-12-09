@@ -101,9 +101,8 @@ console.log('7. Nombre e idiomas (REGLAS §4 «Nombre e idioma»)');
     while((i=s.indexOf('tx(',i))>=0){if(/[\w$.]/.test(s[i-1]||'')&&s.slice(i-9,i)!=='function '){i+=3;continue}
       let j=i+3,d=0,q=null,arg='';for(;j<s.length;j++){const c=s[j];if(q){arg+=c;if(c==='\\'){arg+=s[++j];continue}if(c===q)q=null;continue}
         if(c==="'"||c==='"'||c==='`'){q=c;arg+=c;continue}if(c==='('||c==='{'||c==='[')d++;else if(c===')'||c==='}'||c===']'){if(!d)break;d--}else if(c===','&&!d)break;arg+=c}
-      for(const m of arg.matchAll(/(===\s*)?'((?:[^'\\]|\\.)*)'/g))if(!m[1]&&!/^[a-z]+$/.test(m[2]))out.add(m[2]);i=j}
-    const mo=/const MODES=\{([^}]*)\}/.exec(s);if(mo)for(const m of mo[1].matchAll(/'([^']*)'/g))if(!/^[a-z]+$/.test(m[1]))out.add(m[1]);
-    const sv=/tx\(\{ok:'[^]*?\}\[s\]\)/.exec(s);if(sv)for(const m of sv[0].matchAll(/:'([^']*)'/g))out.add(m[1]);
+      for(const m of arg.matchAll(/(===\s*)?'((?:[^'\\]|\\.)*)'/g))if(!m[1]&&m[2])out.add(m[2]);i=j}
+    for(const o of s.matchAll(/\/\*tx\*\/\{([^}]*)\}/g))for(const m of o[1].matchAll(/:'([^']*)'/g))out.add(m[1]); /* objetos marcados con /*tx*\/: sus valores son claves */
     return[...out]}
   
   const ks=keys(html),m=/const I18N=\{\s*es:(\{.*\}),\s*en:(\{.*\})\};/.exec(html);
