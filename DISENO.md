@@ -118,7 +118,6 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Indicadores | `.stats`, `.brow`, `.days`, `.exch` | «El meu progrés» |
 | Entrar / crear usuario | `.login` (`.tabs`: interruptor gris, la pestaña `.on` en blanco; el único botón fuerte es el de abajo), `.lform`, `.lnote` | Web del móvil sin sesión: usuario y contraseña inventados |
 | Menú del usuario | `.who .umenu` (botón «👤 usuario ▾» a la derecha del nombre; al tocarlo: 📊 Estadísticas solo para la madre, 📈 Mi progreso, 🚪 Cerrar sesión) | Cabecera de una sola línea, con sesión iniciada |
-| Seguir donde lo dejaste | `button.go` con `data-a="cont"` | Arriba del inicio, lleva al último tema en el que ha trabajado |
 | Tarjeta «És teu?» | `.card.legacy` | Progreso del aparato de antes de los usuarios |
 | Estadísticas de la madre | `.sthead`, `.stats.k4` (2×2 en móvil, 4 en ancho), `.pcell` por tema, `.qrow` + `.pill` (preguntas falladas), `.kid`/`.krow`/`.kact` (niño con su usuario; al tocarlo: contraseña olvidada y borrar) | Página `#estadistiques`, solo ADMIN_UID |
 

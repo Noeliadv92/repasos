@@ -98,7 +98,7 @@ console.log('7. Nombre e idiomas (REGLAS §4 «Nombre e idioma»)');
   if(!html.includes(`name="apple-mobile-web-app-title" content="${NOM}"`))err('index.html',`apple-mobile-web-app-title tiene que ser «${NOM}»`);
   if(man.name!==NOM||man.short_name!==NOM)err('manifest',`name y short_name tienen que ser «${NOM}»`);
   function keys(s){const out=new Set();let i=0;
-    while((i=s.indexOf('tx(',i))>=0){if(/[\w$.]/.test(s[i-1]||'')&&s.slice(i-9,i)!=='function '){i+=3;continue}
+    const RX=/\btxG?\(/g;let mm;while((mm=RX.exec(s))){i=mm.index+mm[0].length-3;if(s.slice(mm.index-9,mm.index)==='function '||/[\w$.]/.test(s[mm.index-1]||''))continue;
       let j=i+3,d=0,q=null,arg='';for(;j<s.length;j++){const c=s[j];if(q){arg+=c;if(c==='\\'){arg+=s[++j];continue}if(c===q)q=null;continue}
         if(c==="'"||c==='"'||c==='`'){q=c;arg+=c;continue}if(c==='('||c==='{'||c==='[')d++;else if(c===')'||c==='}'||c===']'){if(!d)break;d--}else if(c===','&&!d)break;arg+=c}
       for(const m of arg.matchAll(/(===\s*)?'((?:[^'\\]|\\.)*)'/g))if(!m[1]&&m[2])out.add(m[2]);i=j}
