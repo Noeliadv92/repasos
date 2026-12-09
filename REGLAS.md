@@ -10,9 +10,9 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 ## 0. Lo esencial (si solo lees esto)
 
 1. Cada tema se repasa **el día antes del examen del cole, en 1 hora como máximo**.
-2. **Examen inicial** (2 preguntas por parte) → **se practican solo las partes que falla** (lección + tanda) → **examen final** de 15, siempre abierto.
-3. **Tema sabido = 8 o más en el examen final.** Si no, practica las partes falladas y repite el final.
-4. **Unas 16 preguntas en uso por parte**, como máximo 5 partes. Los exámenes no cambian (2 por parte en el inicial, 15 en el final); la práctica de una parte floja lleva todas las que no ha visto hoy. **El mismo día no se repite ninguna pregunta** y una acertada sale como mucho dos veces más, entre examen inicial, práctica y examen final (solo vuelven a propósito hasta 2 falladas en la práctica). Mates se queda con unas 8 por parte (decidido por la madre).
+2. **Examen inicial** (3 preguntas por parte) → **se practican solo las partes que falla** (lección + tanda) → **examen final** de 15 (al menos 3 de cada parte), siempre abierto.
+3. **Tema sabido = 8 o más en el examen final y ninguna parte floja en él** (parte floja = 2 o más fallos y menos del 70 % de sus preguntas). Si no, practica esas partes y repite el final. Las mismas reglas valen para cualquier asignatura y tema nuevo.
+4. **Unas 16 preguntas en uso por parte**, como máximo 5 partes. Los exámenes no cambian (3 por parte en el inicial, 15 en el final); la práctica de una parte floja lleva todas las que no ha visto hoy. **El mismo día no se repite ninguna pregunta** y una acertada sale como mucho dos veces más, entre examen inicial, práctica y examen final (solo vuelven a propósito hasta 2 falladas en la práctica). Mates se queda con unas 8 por parte (decidido por la madre).
 5. **«💡 Recorda»** con los ejemplos de la lección cuando una pregunta se ha fallado 3 veces.
 6. **Todo cálculo de ejemplo va paso a paso** (ejemplo resuelto `w`): operación arriba, cuenta en columna, pasos numerados, resultado en verde. Nunca una línea con flechas.
 7. La app se llama **«Mi Repaso»** en todas partes. Dentro de un tema, **la interfaz va en el idioma del tema** (valenciano AVL, castellano o inglés); fuera de los temas, en castellano. Colores claros, frases cortas, nivel de 9 años. Los datos, revisados y calculados.
@@ -26,7 +26,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 ## 1. Objetivo
 
 - **Cada tema se repasa en una sola sesión de 1 hora como máximo, el día antes del examen del cole.** No es un repaso de varios días.
-  - Examen inicial: unos 7 minutos (2 preguntas por parte).
+  - Examen inicial: unos 10 minutos (3 preguntas por parte).
   - Lecciones y práctica, solo de las partes que falla: unos 40 minutos en total como máximo (con pocas partes flojas, más preguntas por parte).
   - Examen final: unos 10 minutos.
   - Repetir los errores del examen: unos 5 minutos.
@@ -41,8 +41,9 @@ Todo esto es automático en la app y vale igual para todos los temas.
 
 ### Examen inicial
 
-- **Cada tema empieza con un examen inicial:** 2 preguntas de cada parte (unos 7 minutos), corregidas al momento. Elige primero las que no ha visto hoy.
-- **Parte con las 2 bien → «Ja la saps» ✅:** no hace falta practicarla.
+- **Cada tema empieza con un examen inicial:** 3 preguntas de cada parte (unos 10 minutos), corregidas al momento. Elige primero las que no ha visto hoy.
+- **Por qué 3 y no 2** (9/12/2026, pedido por la madre para saber bien qué no sabe): con 2, una parte que no sabe pasaba como sabida 1 de cada 6 veces acertando de suerte; con 3, 1 de cada 15. Repreguntar solo cuando falla 1 de 2 se descartó: ahorra minutos pero deja escapar más partes flojas.
+- **Parte con las 3 bien → «Ja la saps» ✅:** no hace falta practicarla.
 - **Parte con algún fallo → se practica:** su lección (se puede saltar si ya la había hecho) y una tanda con sus preguntas.
 - Al acabar sale «Què practicaràs»: lo que ya sabe (verde) y lo que va a practicar (naranja), con el tiempo que le llevará.
 - Para repetir el diagnóstico más adelante, se hace otro examen inicial (cuenta el último).
@@ -67,11 +68,14 @@ Todo esto es automático en la app y vale igual para todos los temas.
 ### Examen final
 
 - **Siempre abierto**: se puede hacer en cualquier momento. Lo normal es hacerlo después de practicar lo que falló en el examen inicial.
-- **15 preguntas**, repartidas entre las partes según su tamaño. Solo preguntas en uso, nunca las de reserva.
+- **15 preguntas: al menos 3 de cada parte** (con 5 partes, 3 de cada una) y el resto según el tamaño de cada parte (`examK()`). Solo preguntas en uso, nunca las de reserva.
 - **Solo preguntas que no ha visto hoy** (ni en el examen inicial ni en la práctica). Si en una parte ya no quedan, usa las que vio hace más rato.
 - **Corrección en cada pregunta**, en el momento. Si falla una multiplicación, ve la cuenta resuelta paso a paso.
-- **Tema sabido = 8 o más.** Sale «🎉 Tema sabut!» y queda así en el tema y en la barra 🏆.
+- **Tema sabido = 8 o más y ninguna parte floja.** Sale «🎉 Tema sabut!» y queda así en el tema, en la barra 🏆 y en las estadísticas de la madre.
+- **Parte floja en el examen final** = falla 2 o más de sus preguntas y acierta menos del 70 % (con 3 preguntas: 2 o 3 fallos; con 4: 2 o más; con 7: 3 o más). Así un 8 no esconde una parte que no sabe (antes, con un 8, una parte con 2-3 fallos quedaba como sabida).
+- **Con un 8 o más pero alguna parte floja**, sale «Encara no està sabut» con esas partes: «Has tret un 8,7, però aquestes parts encara et costen». Se practican solo esas y se repite el final.
 - **Con menos de un 8**, sale «Encara no està sabut» con las partes en las que ha fallado alguna pregunta: se practican (lección + tanda) y se repite el examen final.
+- Un tema que ya estaba sabido con la regla anterior sigue sabido (no se quita una etapa hecha).
 - Al final: la nota, **«Les teues estadístiques»** (aciertos por parte en este examen: lo que mejor se le da primero, en verde, y lo que más le cuesta, en naranja; qué conceptos repasar; comparación con su mejor nota anterior), la corrección completa y el botón para repetir los fallos.
 - La barra 🏆 dice cuántas partes le faltan por practicar, nunca cuántas preguntas.
 
@@ -101,8 +105,8 @@ Todo esto es automático en la app y vale igual para todos los temas.
   - `num`: para cálculos. La unidad va en `u` («kg», «€»). Si escribe el número con texto o unidades detrás («150llapis», «150 kg»), vale si es el único número de la respuesta.
 - **Nunca preguntas de autoevaluación** («¿la sabías?»): tiene que demostrar que lo sabe. El validador rechaza el tipo `fitxa`.
 - **Cantidad:**
-  - **Unas 16 preguntas en uso por parte** (al menos 10, como mucho 20) y como mucho 5 partes. Los exámenes usan 2 + 15; la práctica, las que no ha visto hoy. Cuantas más haya, menos se repiten. Las que se escriben de más van a reserva.
-  - **Mates:** unas 8 por parte (al menos 4), decidido por la madre el 9/12/2026.
+  - **Unas 16 preguntas en uso por parte** (al menos 10, como mucho 20) y como mucho 5 partes. Los exámenes usan 3 por parte + 15 (al menos 3 de cada parte); la práctica, las que no ha visto hoy. Cuantas más haya, menos se repiten. Las que se escriben de más van a reserva.
+  - **Mates:** unas 8 por parte (al menos 4), decidido por la madre el 9/12/2026. Con menos de 6, el examen inicial (3) y el final (3) tienen que repetir alguna pregunta el mismo día: el validador lo avisa (no es error).
   - **Sin preguntas casi iguales** (la misma pregunta con otras palabras) ni preguntas que dependen de otra («I 105 caixes…»). El validador rechaza dos enunciados iguales.
   - Las preguntas salen **solo de los apuntes**: no se inventa contenido.
   - Ningún ejercicio repetido del mismo tipo más de 2-3 veces. Los cálculos largos (multiplicaciones de dos cifras, etc.) cansan mucho: 2-3 por tema como máximo.
@@ -291,4 +295,5 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **9/12/2026 · Estadísticas en 3 pestañas.** La madre eligió las tres propuestas en pestañas: **Hoy** (actividad de hoy, respuestas por día de 2 semanas, quién lleva 3 días o más sin estudiar, exámenes finales de la semana), **Niños** (ficha por niño con sus 14 días y notas del examen final; filtro «Necesitan ayuda» = 3 días sin estudiar o un final por debajo de 8) y **Qué cuesta** (% de fallos por asignatura, por parte y por pregunta, con la respuesta). Todo sale de los datos que ya se guardan; no hace falta guardar nada nuevo.
 - **9/12/2026 · Volver atrás.** A la madre no le gustaban los enlaces «Inicio · …» de arriba. Ahora cada pantalla tiene un botón «‹ Pantalla anterior» arriba a la izquierda (Inicio, la asignatura, Estadísticas…), igual en toda la app. El botón atrás del navegador sigue funcionando.
 - **9/12/2026 · Un aviso no parece un botón.** El aviso amarillo «Et falten N parts per practicar» parecía un botón. Ahora un aviso que no se toca va como texto, sin recuadro; el recuadro de color queda solo para lo que se puede tocar. Lo comprueba el revisor (DISENO §8).
+- **9/12/2026 · Examen inicial más largo y examen final más fiable** (la madre: «saber bien qué es lo que no se saben»; reglas para cualquier asignatura). El inicial pasa a 3 preguntas por parte (unos 3 minutos más). El final pone al menos 3 de cada parte y una parte con 2 o más fallos y menos del 70 % no deja dar el tema por sabido aunque la nota sea 8. Simulado (`tools/simular.js`, 60 repasos por tema): acabar «sabut» con una parte floja sin practicar baja de 1 de cada 2 repasos a 1 de cada 3; el primer examen final llega unos 6-10 minutos más tarde (máx. 59 en Els romans) y se repite el final algo más a menudo.
 - **9/12/2026 · Salir igual que volver.** El botón «Eixir» de preguntas, exámenes y lecciones es ahora igual que los de volver: «‹ Eixir» arriba a la izquierda. Todos los botones de salir o volver tienen el mismo aspecto (lo comprueba el revisor).
