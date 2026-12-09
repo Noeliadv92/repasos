@@ -806,7 +806,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='delask'){DEL.open=true;DEL.msg='';render();$('#d-pass')?.focus();return}
   if(a==='delno'){DEL.open=false;render();return}
   if(a==='admdel'){adminDel(b.dataset.u,b);return}
-  if(a==='kid'){ST2.open=ST2.open===b.dataset.u?null:b.dataset.u;ST2.msg='';render();return}
+  if(a==='kid'){ST2.open=ST2.open===b.dataset.u?null:b.dataset.u;ST2.msg='';ST2.sure=null;render();return}
   if(a==='legyes'){legacyTake();toast(tx('Fet! Aquest progrés ara és teu.'));render();return}
   if(a==='legno'){try{localStorage.setItem('repas-legacy-no:'+ACC.user,'1')}catch(x){}render();return}
   if(a==='allparts'){S.parts=S.parts.size===d.parts.length?new Set():new Set(d.parts.map(p=>p.id));render()}
