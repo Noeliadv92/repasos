@@ -1,10 +1,12 @@
-// Preguntas que se quedan en «Practicar», examen y progreso: unas 8 por parte (repaso de 1 hora), cubriendo todos los conceptos.
+// Preguntas que se quedan en «Practicar», examen y progreso: unas 16 por parte en medi y unas 8 en mates , cubriendo todos los conceptos.
 // Las demás se marcan r:1 (reserva): siguen en el JSON (su progreso se conserva) pero no salen.
-// Primera selección el 8/12/2026; recortada el mismo día a unas 8 por parte quitando cálculos repetidos y multiplicaciones largas. Un tema sin entrada aquí usa todas sus preguntas.
+// Primera selección el 8/12/2026 (unas 8 por parte). 9/12/2026: en Coneixement del medi, banco de unas 16 por parte para no repetir
+// preguntas el mismo día (exámenes iguales: 2 por parte y 15; la práctica lleva todas las no vistas hoy), solo con preguntas ya escritas de los apuntes y sin casi-duplicadas.
+// Mates se queda con unas 8 por parte (decidido por la madre). Un tema sin entrada aquí usa todas sus preguntas.
 // Uso: node tools/reserva.js   (gen-mates.js lo ejecuta al final). Si añades preguntas a un tema de esta lista, añade sus ids aquí.
 const fs=require('fs'),path=require('path');
 const K={
- 'romans':{r1:'01,06,08,10,13,16,17,18',r2:'01,02,04,06,08,09,11,16',r3:'01,03,06,09,10,13,14,15',r4:'03,04,08,11,12,17,22,23',r5:'01,02,03,05,07,15,18,20'},
+ 'romans':{r1:'01,02,03,04,05,06,07,08,09,10,11,13,14,15,16,17',r2:'01,02,03,04,05,06,07,08,09,10,11,12,13,14,15',r3:'01,02,03,04,05,06,08,09,10,11,12,13,14,15,16,17',r4:'02,03,04,05,06,08,09,11,12,13,17,18,22,23,24,25',r5:'01,02,03,04,05,06,07,08,09,10,13,14,15,18,20,21'},
  'mates-tema1':{n1:'01,02,04,11,13,14,21,23',n2:'01,06,09,12,14,20,26,28',n3:'01,05,14,15,23,28,30,31',n4:'02,03,04,05,06,09,10'},
  'mates-tema2':{s1:'01,02,03,12,15,17,18,20',s2:'07,08,16,17,18,20,22,24',s3:'05,09,12,14,15',s4:'01,03,05,07,08,09,10,12'},
  'mates-tema3':{x1:'01,02,03,23,27',x2:'02,03,08,14,16,18',x3:'01,02,03,04,05,06,19,21',x4:'04,15,16,18,20,24',x5:'01,02,04,07,08,18'}};

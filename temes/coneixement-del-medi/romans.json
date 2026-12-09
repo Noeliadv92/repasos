@@ -630,8 +630,7 @@
     "Una cabra"
    ],
    "c": 0,
-   "e": "Una lloba els va trobar i els donava calor i menjar.",
-   "r": 1
+   "e": "Una lloba els va trobar i els donava calor i menjar."
   },
   {
    "id": "r1-03",
@@ -645,8 +644,7 @@
     "Un sacerdot"
    ],
    "c": 0,
-   "e": "Després de la lloba, un pastor els va trobar i els va criar.",
-   "r": 1
+   "e": "Després de la lloba, un pastor els va trobar i els va criar."
   },
   {
    "id": "r1-04",
@@ -654,8 +652,7 @@
    "t": "vf",
    "q": "Ròmul i Rem eren germans bessons.",
    "c": true,
-   "e": "Sí, eren germans bessons.",
-   "r": 1
+   "e": "Sí, eren germans bessons."
   },
   {
    "id": "r1-05",
@@ -669,8 +666,7 @@
     "Mar de Roma"
    ],
    "c": 0,
-   "e": "Mare Nostrum vol dir «el nostre mar».",
-   "r": 1
+   "e": "Mare Nostrum vol dir «el nostre mar»."
   },
   {
    "id": "r1-06",
@@ -698,8 +694,7 @@
     "Austràlia"
    ],
    "c": 0,
-   "e": "Grècia, Itàlia, Espanya o Portugal formaven part de l'Imperi Romà, al voltant del Mediterrani.",
-   "r": 1
+   "e": "Grècia, Itàlia, Espanya o Portugal formaven part de l'Imperi Romà, al voltant del Mediterrani."
   },
   {
    "id": "r1-08",
@@ -727,8 +722,7 @@
     "Un incendi al bosc"
    ],
    "c": 0,
-   "e": "L'any 79 dC el Vesuvi va entrar en erupció.",
-   "r": 1
+   "e": "L'any 79 dC un volcà va entrar en erupció i va colgar Pompeia."
   },
   {
    "id": "r1-10",
@@ -750,8 +744,7 @@
     "Un gladiador"
    ],
    "c": 0,
-   "e": "L'escriptor romà Plini el Jove ho va veure des d'un poble pròxim.",
-   "r": 1
+   "e": "L'escriptor romà Plini el Jove ho va veure des d'un poble pròxim."
   },
   {
    "id": "r1-12",
@@ -790,8 +783,7 @@
     "Van arribar els ibers"
    ],
    "c": 0,
-   "e": "L'any 79 dC el Vesuvi va destruir Pompeia.",
-   "r": 1
+   "e": "L'any 79 dC va desaparéixer Pompeia."
   },
   {
    "id": "r1-15",
@@ -806,8 +798,7 @@
     "Ròmul va ser rei"
    ],
    "c": 0,
-   "e": "L'any 476 dC s'acaba l'Imperi Romà.",
-   "r": 1
+   "e": "L'any 476 dC s'acaba l'Imperi Romà."
   },
   {
    "id": "r1-16",
@@ -846,7 +837,8 @@
     "Eren dos reis que van trobar una lloba i la van portar a Roma"
    ],
    "c": 0,
-   "e": "Eren bessons abandonats en una cistella al riu. Una lloba els va cuidar i un pastor els va criar. De grans van voler construir una ciutat, es van barallar pel lloc i Ròmul va fundar Roma i en va ser el primer rei."
+   "e": "Eren bessons abandonats en una cistella al riu. Una lloba els va cuidar i un pastor els va criar. De grans van voler construir una ciutat, es van barallar pel lloc i Ròmul va fundar Roma i en va ser el primer rei.",
+   "r": 1
   },
   {
    "id": "r2-01",
@@ -888,8 +880,7 @@
     "Uns 60.000"
    ],
    "c": 0,
-   "e": "Cada legió tenia uns 6.000 homes.",
-   "r": 1
+   "e": "Cada legió tenia uns 6.000 homes."
   },
   {
    "id": "r2-04",
@@ -917,8 +908,7 @@
     "La palissada"
    ],
    "c": 0,
-   "e": "La ballesta llançava fletxes i altres projectils amb molta velocitat.",
-   "r": 1
+   "e": "La ballesta llançava fletxes i altres projectils amb molta velocitat."
   },
   {
    "id": "r2-06",
@@ -946,8 +936,7 @@
     "Per a protegir el campament"
    ],
    "c": 0,
-   "e": "La catapulta llançava projectils, com pedres, contra l'enemic.",
-   "r": 1
+   "e": "La catapulta llançava projectils, com pedres, contra l'enemic."
   },
   {
    "id": "r2-08",
@@ -983,8 +972,7 @@
     "Les sandàlies"
    ],
    "c": 0,
-   "e": "La javelina era una llança per a llançar. El pic era una eina per a cavar.",
-   "r": 1
+   "e": "La javelina era una llança per a llançar. El pic era una eina per a cavar."
   },
   {
    "id": "r2-11",
@@ -1014,8 +1002,7 @@
     "Un carrer"
    ],
    "c": 0,
-   "e": "El fossat era una rasa al voltant del campament per a protegir-lo.",
-   "r": 1
+   "e": "El fossat era una rasa al voltant del campament per a protegir-lo."
   },
   {
    "id": "r2-13",
@@ -1030,8 +1017,7 @@
     "Les tendes"
    ],
    "c": 0,
-   "e": "La palissada era una tanca de troncs de fusta.",
-   "r": 1
+   "e": "La palissada era una tanca de troncs de fusta."
   },
   {
    "id": "r2-14",
@@ -1046,8 +1032,7 @@
     "La torre d'assalt"
    ],
    "c": 0,
-   "e": "El campament tenia dos carrers principals que s'encreuaven al mig.",
-   "r": 1
+   "e": "El campament tenia dos carrers principals que s'encreuaven al mig."
   },
   {
    "id": "r2-15",
@@ -1060,8 +1045,7 @@
     "Perquè tenien molts vaixells però no tenien soldats"
    ],
    "c": 0,
-   "e": "Perquè tenien un gran exèrcit, amb legionaris que s'entrenaven durament, i màquines de guerra per a atacar ciutats.",
-   "r": 1
+   "e": "Perquè tenien un gran exèrcit, amb legionaris que s'entrenaven durament, i màquines de guerra per a atacar ciutats."
   },
   {
    "id": "r2-16",
@@ -1074,7 +1058,8 @@
     "Ballesta: enderrocar portes"
    ],
    "c": 0,
-   "e": "Ariet: enderrocar portes i murs. Catapulta: llançar projectils. Torre d'assalt: assaltar muralles. Ballesta: llançar fletxes amb molta velocitat."
+   "e": "Ariet: enderrocar portes i murs. Catapulta: llançar projectils. Torre d'assalt: assaltar muralles. Ballesta: llançar fletxes amb molta velocitat.",
+   "r": 1
   },
   {
    "id": "r3-01",
@@ -1102,8 +1087,7 @@
     "Per a ballar millor"
    ],
    "c": 0,
-   "e": "Portaven màscares i calçat amb plataforma per a paréixer més alts.",
-   "r": 1
+   "e": "Portaven màscares i calçat amb plataforma per a paréixer més alts."
   },
   {
    "id": "r3-03",
@@ -1133,8 +1117,7 @@
     "El podi"
    ],
    "c": 0,
-   "e": "L'orquestra era per al cor i els músics, i tenia seients per a les persones més importants.",
-   "r": 1
+   "e": "L'orquestra era per al cor i els músics, i tenia seients per a les persones més importants."
   },
   {
    "id": "r3-05",
@@ -1149,8 +1132,7 @@
     "Les galeries"
    ],
    "c": 0,
-   "e": "L'escena era on actuaven els actors.",
-   "r": 1
+   "e": "L'escena era on actuaven els actors."
   },
   {
    "id": "r3-06",
@@ -1181,8 +1163,7 @@
    "t": "vf",
    "q": "El circ romà era molt semblant al circ d'ara, amb pallassos i malabars.",
    "c": false,
-   "e": "No s'assembla massa: al circ romà hi havia sobretot curses de carros.",
-   "r": 1
+   "e": "No s'assembla massa: al circ romà hi havia sobretot curses de carros."
   },
   {
    "id": "r3-09",
@@ -1226,8 +1207,7 @@
     "Ningú, estava prohibit"
    ],
    "c": 0,
-   "e": "Les persones riques seien més a prop de la pista i les humils, més amunt.",
-   "r": 1
+   "e": "Les persones riques seien més a prop de la pista i les humils, més amunt."
   },
   {
    "id": "r3-12",
@@ -1241,8 +1221,7 @@
     "Llibres i màscares"
    ],
    "c": 0,
-   "e": "Es guardaven animals i decorats, i uns elevadors els pujaven a la pista per sorpresa.",
-   "r": 1
+   "e": "Es guardaven animals i decorats, i uns elevadors els pujaven a la pista per sorpresa."
   },
   {
    "id": "r3-13",
@@ -1292,8 +1271,7 @@
    "t": "vf",
    "q": "A les insulae, les persones més pobres vivien als pisos més baixos.",
    "c": false,
-   "e": "Vivien als pisos més alts, que eren els més incòmodes i insegurs.",
-   "r": 1
+   "e": "Vivien als pisos més alts, que eren els més incòmodes i insegurs."
   },
   {
    "id": "r3-17",
@@ -1307,8 +1285,7 @@
     "El jardí"
    ],
    "c": 0,
-   "e": "L'arena era la pista de l'amfiteatre.",
-   "r": 1
+   "e": "L'arena era la pista de l'amfiteatre."
   },
   {
    "id": "r4-01",
@@ -1337,8 +1314,7 @@
     "Soldats de l'exèrcit"
    ],
    "c": 0,
-   "e": "Els patricis eren lliures i rics, i portaven roba i joies elegants.",
-   "r": 1
+   "e": "Els patricis eren lliures i rics, i portaven roba i joies elegants."
   },
   {
    "id": "r4-03",
@@ -1374,8 +1350,7 @@
     "Al senat"
    ],
    "c": 0,
-   "e": "Els esclaus treballaven al camp, en el servei domèstic, a les mines...",
-   "r": 1
+   "e": "Els esclaus treballaven al camp, en el servei domèstic, a les mines..."
   },
   {
    "id": "r4-06",
@@ -1390,8 +1365,7 @@
     "Els legionaris"
    ],
    "c": 0,
-   "e": "Dalt de tot estan els patricis, que eren pocs i rics.",
-   "r": 1
+   "e": "Dalt de tot estan els patricis, que eren pocs i rics."
   },
   {
    "id": "r4-07",
@@ -1435,8 +1409,7 @@
     "Una moneda"
    ],
    "c": 0,
-   "e": "La stola era el vestit llarg de les dones.",
-   "r": 1
+   "e": "La stola era el vestit llarg de les dones."
   },
   {
    "id": "r4-10",
@@ -1487,8 +1460,7 @@
     "De Mercuri"
    ],
    "c": 0,
-   "e": "Iovis és Júpiter: dijous és el dia de Júpiter.",
-   "r": 1
+   "e": "Iovis és Júpiter: dijous és el dia de Júpiter."
   },
   {
    "id": "r4-14",
@@ -1561,8 +1533,7 @@
     "2"
    ],
    "c": 0,
-   "e": "1 denari = 4 sestercis.",
-   "r": 1
+   "e": "1 denari = 4 sestercis."
   },
   {
    "id": "r4-19",
@@ -1628,8 +1599,7 @@
     "Que feia ploure"
    ],
    "c": 0,
-   "e": "Creien que, mentre el foc estiguera encés, Roma estaria segura.",
-   "r": 1
+   "e": "Creien que, mentre el foc estiguera encés, Roma estaria segura."
   },
   {
    "id": "r4-25",
@@ -1643,8 +1613,7 @@
     "De l'exèrcit"
    ],
    "c": 0,
-   "e": "Les dones romanes depenien del pare i, després, del marit.",
-   "r": 1
+   "e": "Les dones romanes depenien del pare i, després, del marit."
   },
   {
    "id": "r4-26",
@@ -1723,8 +1692,7 @@
     "De la caça"
    ],
    "c": 0,
-   "e": "Mart era el déu de la guerra; es representava com un soldat.",
-   "r": 1
+   "e": "Mart era el déu de la guerra; es representava com un soldat."
   },
   {
    "id": "r5-05",
@@ -1752,8 +1720,7 @@
     "Del matrimoni"
    ],
    "c": 0,
-   "e": "Ceres era la deessa de l'agricultura, amb espigues i una torxa.",
-   "r": 1
+   "e": "Ceres era la deessa de l'agricultura, amb espigues i una torxa."
   },
   {
    "id": "r5-07",
@@ -1781,8 +1748,7 @@
     "Del mar"
    ],
    "c": 0,
-   "e": "Juno era la deessa del matrimoni; apareix amb un paó i una magrana.",
-   "r": 1
+   "e": "Juno era la deessa del matrimoni; apareix amb un paó i una magrana."
   },
   {
    "id": "r5-09",
@@ -1796,8 +1762,7 @@
     "Una torxa"
    ],
    "c": 0,
-   "e": "Neptú es representa amb un trident.",
-   "r": 1
+   "e": "Neptú es representa amb un trident."
   },
   {
    "id": "r5-10",
@@ -1811,8 +1776,7 @@
     "Hera"
    ],
    "c": 0,
-   "e": "Júpiter = Zeus.",
-   "r": 1
+   "e": "Júpiter = Zeus."
   },
   {
    "id": "r5-11",
@@ -1850,8 +1814,7 @@
    "t": "vf",
    "q": "Molts déus romans eren déus grecs amb un altre nom.",
    "c": true,
-   "e": "Sí, per exemple Júpiter era el grec Zeus.",
-   "r": 1
+   "e": "Sí, per exemple Minerva era la grega Atena."
   },
   {
    "id": "r5-14",
@@ -1866,8 +1829,7 @@
     "Una columna"
    ],
    "c": 0,
-   "e": "El frontó és la part triangular de dalt.",
-   "r": 1
+   "e": "El frontó és la part triangular de dalt."
   },
   {
    "id": "r5-15",
@@ -1971,8 +1933,7 @@
     "Tindre molta força"
    ],
    "c": 0,
-   "e": "Els romans eren supersticiosos i consultaven els àugurs abans de decidir.",
-   "r": 1
+   "e": "Els romans eren supersticiosos i consultaven els àugurs abans de decidir."
   },
   {
    "id": "r5-22",
