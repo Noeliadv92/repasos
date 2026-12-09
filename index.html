@@ -426,7 +426,8 @@ const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)
 const LOC=()=>({va:'ca-ES',es:'es-ES',en:'en-GB'})[LG()];
 const fmtN=n=>LG()==='en'?String(n):String(n).replace('.',',');
 const pcBar=(pc,w)=>`<span class="hb${w?' w':''}" aria-hidden="true"><i style="width:${pc}%"></i></span><b class="hbv">${pc} %</b>`;
-const brow=(x,link,w)=>`<${link?`a href="#t-${esc(x.t)}"`:'div'} class="brow" title="${tx(x.a.ko===1?'{ok} bé · {ko} errada':'{ok} bé · {ko} errades',{ok:x.a.ok,ko:x.a.ko})}"><span>${w?'🔎':'💪'} ${esc(x.p.titol)}${link?`<br><span class="n">${esc(x.d.titol)}</span>`:''}</span>${pcBar(x.a.pc,w)}</${link?'a':'div'}>`;
+/* link: 1 = enlace al tema con su nombre debajo; 2 = solo el nombre del tema (vista de la madre) */
+const brow=(x,link,w)=>`<${link===1?`a href="#t-${esc(x.t)}"`:'div'} class="brow" title="${tx(x.a.ko===1?'{ok} bé · {ko} errada':'{ok} bé · {ko} errades',{ok:x.a.ok,ko:x.a.ko})}"><span>${w?'🔎':'💪'} ${esc(x.p.titol)}${link?`<br><span class="n">${esc(x.d.titol)}</span>`:''}</span>${pcBar(x.a.pc,w)}</${link===1?'a':'div'}>`;
 function dayBars(all){const D=[],now=new Date();for(let k=13;k>=0;k--){const d=new Date(now);d.setDate(d.getDate()-k);D.push({k:dayKey(d),d,n:0})}
   const m=new Map(D.map(x=>[x.k,x]));for(const s of all){const x=m.get(dayKey(s.t));if(x)x.n+=(s.n||0)+(s.ln||0)}
   const max=Math.max(1,...D.map(x=>x.n)),tot=D.reduce((a,x)=>a+x.n,0);
@@ -456,10 +457,10 @@ function progresoView(kid){
   const lastA=IDX.find(t=>t.id===all[0]?.tema)?.asig||A[0];
   for(const a of A){const ts=order.filter(t=>t.asig===a),ids=ts.map(t=>t.id),G=ts.map(t=>temaGoal(t.id)),nk=G.filter(g=>g.ok).length;
     h+=`<details class="card asgd"${a===lastA?' open':''}><summary><div><h2 class="asigt" style="--h:${hue(slug(a))}">${esc(a)}</h2><small>${tx(ts.length===1?'{k} de 1 tema sabut':'{k} de {n} temes sabuts',{k:nk,n:ts.length})}</small></div><i aria-hidden="true">▾</i></summary>`;
-    h+=ts.map((t,i)=>{const g=G[i];return `<a class="goal${g.ok?' open':''}" href="#t-${esc(t.id)}"><span class="gtro" aria-hidden="true">${g.ok?'🎉':'🏆'}</span><span class="gtx"><b>${esc(TD[t.id].titol)}</b><span class="gbar"><i style="width:${g.pc}%"></i></span><small>${g.t}</small></span></a>`}).join('');
+    h+=ts.map((t,i)=>{const g=G[i];const tg=kid?'div':'a';return `<${tg} class="goal${g.ok?' open':''}"${kid?'':` href="#t-${esc(t.id)}"`}><span class="gtro" aria-hidden="true">${g.ok?'🎉':'🏆'}</span><span class="gtx"><b>${esc(TD[t.id].titol)}</b><span class="gbar"><i style="width:${g.pc}%"></i></span><small>${g.t}</small></span></${tg}>`}).join('');
     const sp=strongParts(ids).slice(0,2),wp=weakParts(ids).slice(0,2);
-    if(sp.length)h+=`<h3>${tx('El que millor se te dona')} 💪</h3>${sp.map(x=>brow(x,1)).join('')}`;
-    if(wp.length)h+=`<h3>${tx('El que més et costa')} 🔎</h3>${wp.map(x=>brow(x,1,1)).join('')}`;
+    if(sp.length)h+=`<h3>${tx('El que millor se te dona')} 💪</h3>${sp.map(x=>brow(x,kid?2:1)).join('')}`;
+    if(wp.length)h+=`<h3>${tx('El que més et costa')} 🔎</h3>${wp.map(x=>brow(x,kid?2:1,1)).join('')}`;
     if(!sp.length&&!wp.length)h+=`<p class="msg">${tx('Quan contestes més preguntes, ací eixirà el que millor se te dona i el que més et costa.')}</p>`;
     h+=`</details>`}
   h+=`<section class="card"><details><summary>${tx('Veure totes les parts i els exàmens')}</summary>`;
