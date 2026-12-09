@@ -90,8 +90,31 @@ for(const f of files){const t=rd(f);
   const mails=(t.match(/[\w.+-]+@[\w-]+\.[\w.]+/g)||[]).filter(m=>!/noreply@|example\.|@anthropic\.com$/.test(m));if(mails.length)err(f,'correo en el repo público: '+mails[0]);
   if(/^temes\/.*\.json$/.test(f)&&/style=|<style|class=/i.test(t))err(f,'un tema no lleva estilos ni clases propias: el aspecto se decide en index.html (los dibujos SVG sí pueden tener sus colores)')}
 
-// 7. DISEÑO §4 «Sin scroll»: en un iPhone 11 la acción principal se ve sin bajar (necesita Playwright)
-console.log('7. Pantallas en el iPhone 11 (DISENO.md §4 «Sin scroll»)');
+// 7. REGLAS §4: un solo nombre («Mi Repaso») y la interfaz traducida al idioma de cada tema
+console.log('7. Nombre e idiomas (REGLAS §4 «Nombre e idioma»)');
+{const NOM='Mi Repaso';
+  if(!html.includes(`<title>${NOM}</title>`))err('index.html',`el <title> tiene que ser «${NOM}»`);
+  if(!html.includes(`<h1>${NOM}</h1>`))err('index.html',`la cabecera (h1) tiene que ser «${NOM}»`);
+  if(!html.includes(`name="apple-mobile-web-app-title" content="${NOM}"`))err('index.html',`apple-mobile-web-app-title tiene que ser «${NOM}»`);
+  if(man.name!==NOM||man.short_name!==NOM)err('manifest',`name y short_name tienen que ser «${NOM}»`);
+  function keys(s){const out=new Set();let i=0;
+    while((i=s.indexOf('tx(',i))>=0){if(/[\w$.]/.test(s[i-1]||'')&&s.slice(i-9,i)!=='function '){i+=3;continue}
+      let j=i+3,d=0,q=null,arg='';for(;j<s.length;j++){const c=s[j];if(q){arg+=c;if(c==='\\'){arg+=s[++j];continue}if(c===q)q=null;continue}
+        if(c==="'"||c==='"'||c==='`'){q=c;arg+=c;continue}if(c==='('||c==='{'||c==='[')d++;else if(c===')'||c==='}'||c===']'){if(!d)break;d--}else if(c===','&&!d)break;arg+=c}
+      for(const m of arg.matchAll(/(===\s*)?'((?:[^'\\]|\\.)*)'/g))if(!m[1]&&!/^[a-z]+$/.test(m[2]))out.add(m[2]);i=j}
+    const mo=/const MODES=\{([^}]*)\}/.exec(s);if(mo)for(const m of mo[1].matchAll(/'([^']*)'/g))if(!/^[a-z]+$/.test(m[1]))out.add(m[1]);
+    const sv=/tx\(\{ok:'[^]*?\}\[s\]\)/.exec(s);if(sv)for(const m of sv[0].matchAll(/:'([^']*)'/g))out.add(m[1]);
+    return[...out]}
+  
+  const ks=keys(html),m=/const I18N=\{\s*es:(\{.*\}),\s*en:(\{.*\})\};/.exec(html);
+  if(!m)err('index.html','no encuentro el diccionario I18N (es y en)');
+  else{const I={es:JSON.parse(m[1]),en:JSON.parse(m[2])},ph=t=>(t.match(/\{\w+\}/g)||[]).sort().join();
+    for(const l of['es','en'])for(const k of ks){if(I[l][k]==null)err('traducción',`falta en ${l}: «${k}»`);else if(ph(I[l][k])!==ph(k))err('traducción',`en ${l} no tiene los mismos huecos {…}: «${k}»`)}
+    for(const l of['es','en'])for(const k in I[l])if(!ks.includes(k))aviso('traducción',`sobra en ${l} (nadie la usa): «${k}»`)}
+  for(const t of JSON.parse(rd('temes/index.json')))if(!['va','es','en'].includes(t.lang))err('temes/index.json',`${t.id}: lang tiene que ser va, es o en`)}
+
+// 8. DISEÑO §4 «Sin scroll»: en un iPhone 11 la acción principal se ve sin bajar (necesita Playwright)
+console.log('8. Pantallas en el iPhone 11 (DISENO.md §4 «Sin scroll»)');
 {let pw=true;try{require.resolve('playwright')}catch(e){pw=false}
   if(!pw)aviso('pantallas','sin Playwright no puedo mirar las pantallas: ejecuta node tools/pantallas.js donde lo haya');
   else{const r=spawnSync(process.execPath,[path.join(__dirname,'pantallas.js')],{encoding:'utf8',timeout:240000});

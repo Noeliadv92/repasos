@@ -1,2 +1,2 @@
-{"name":"Repasos","short_name":"Repasos","description":"Temes d’estudi amb preguntes revisades","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f4f6fc","theme_color":"#2643b5","lang":"ca",
+{"name":"Mi Repaso","short_name":"Mi Repaso","description":"Resums i preguntes revisades per a preparar els exàmens","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f4f6fc","theme_color":"#2643b5","lang":"ca",
 "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

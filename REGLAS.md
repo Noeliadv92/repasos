@@ -15,7 +15,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 4. **Unas 8 preguntas en uso por parte**, como máximo 5 partes y 45 preguntas por tema. Nunca la misma pregunta dos veces el mismo día.
 5. **«💡 Recorda»** con los ejemplos de la lección cuando una pregunta se ha fallado 3 veces.
 6. **Todo cálculo de ejemplo va paso a paso** (ejemplo resuelto `w`): operación arriba, cuenta en columna, pasos numerados, resultado en verde. Nunca una línea con flechas.
-7. Todo en **valenciano (AVL)**, colores claros, frases cortas, nivel de 9 años. Los datos, revisados y calculados.
+7. La app se llama **«Mi Repaso»** en todas partes. Dentro de un tema, **la interfaz va en el idioma del tema** (valenciano AVL, castellano o inglés); fuera de los temas, en valenciano. Colores claros, frases cortas, nivel de 9 años. Los datos, revisados y calculados.
 8. **El progreso no se pierde nunca:** no se cambian ids de preguntas ni la forma del progreso.
 9. Antes de publicar: `node tools/revisar.js` sin errores (incluye el validador), revisar las pantallas (`node tools/captures.js`) y pasar el **agente revisor** (`.claude/agents/revisor.md`).
 10. **Nada se publica sin que la madre lo pruebe:** primero vista previa y PR; al fusionarlo, se publica en la web del móvil y en la app de Claude (sección 7).
@@ -113,10 +113,17 @@ Todo esto es automático en la app y vale igual para todos los temas.
 - **Siempre colores claros**, nunca modo oscuro: el tema claro está forzado.
 - **Visual antes que texto.** Emojis o dibujos, tarjetas, barras y recuadros para los ejemplos.
 - **Nada de párrafos largos.**
-- **Idiomas:**
-  - **La interfaz está en valenciano (AVL)**, como los temas. Nunca mezclar castellano y valenciano en pantalla.
-  - El contenido va en el idioma de la asignatura: valenciano normativo (AVL), castellano o inglés.
+- **Idiomas:** ver «Nombre e idioma» justo debajo.
 - **Todo lo visual es común a todas las asignaturas.** Se genera a partir de los datos, no a mano tema por tema.
+
+### Nombre e idioma (9/12/2026)
+
+- **La app se llama siempre «Mi Repaso»**: cabecera, título de la pestaña, nombre del icono del móvil y manifest. No se traduce. Lo comprueba `tools/revisar.js`.
+- **El contenido** de cada tema va en el idioma de la asignatura: valenciano normativo (AVL), castellano o inglés. Se indica con `lang` (`va`, `es` o `en`) en `temes/index.json` y en el tema.
+- **La interfaz sigue al tema:** dentro de un tema (pantalla del tema, resumen, lecciones, preguntas, resultados y estadísticas del examen), todos los botones y mensajes salen en el idioma del tema. Nunca mezclar idiomas en la misma pantalla.
+- **Fuera de los temas** (entrar, inicio, asignaturas, «El meu progrés», estadísticas de la madre) la interfaz va en valenciano.
+- **Cómo se hace:** todo texto de pantalla dentro de un tema se escribe en valenciano dentro de `tx('…')`, y su traducción va en el diccionario `I18N` de index.html (`es` y `en`). Los números van con `{n}`: `tx('{n} preguntes',{n:5})`. `tools/revisar.js` falla si a un `tx()` le falta la traducción o los huecos `{…}` no coinciden.
+- **Para probarlo:** `IDIOMA=es node tools/pantallas.js` (o `en`) hace como si los temas fueran de ese idioma.
 
 ### Mates
 
@@ -263,4 +270,5 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **9/12/2026 · Plantilla de diseño y revisor.** Pedido por la madre: DISENO.md con colores, letra y componentes; `tools/revisar.js` y el agente revisor comprueban cada cambio antes de publicar. Icono nuevo: la guineu (la madre descartó libreta, lápiz, búho y animales infantiles; tiene que servir también para adultos).
 - **9/12/2026 · La web se comparte con amigos del cole.** Cada niño entra con un usuario inventado y su progreso se guarda en Firebase. Sin Google Analytics (son menores); estadísticas propias anónimas solo para la madre. Solo la madre publica: `main` protegida, todo por PR y vista previa antes. Se quitaron de este documento los datos sobre la niña.
 - **9/12/2026 · Mucho scroll en el iPhone 11.** Pantallas más compactas en el móvil, botón «Següent/Continuar» pegado abajo y «▶ Practicar» junto a la nota del examen inicial. Regla en DISENO §4 «Sin scroll»; lo comprueba `tools/pantallas.js`.
+- **9/12/2026 · Nombre e idioma.** La madre eligió el nombre **«Mi Repaso»** para todo (antes: «Temes d’estudi» en la cabecera y «Repasos» en el icono) y que no se traduzca. La interfaz de cada tema sale en su idioma (castellano, valenciano o inglés); fuera de los temas, en valenciano. Regla en §4 «Nombre e idioma».
 - **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque es normal escribir «150 llapis».
