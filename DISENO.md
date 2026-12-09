@@ -120,7 +120,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Entrar / crear usuario | `.login` (`.tabs`: interruptor gris, la pestaña `.on` en blanco; el único botón fuerte es el de abajo), `.lform`, `.lnote` | Web del móvil sin sesión: usuario y contraseña inventados |
 | Menú del usuario | `.who .umenu` (botón «👤 usuario ▾» a la derecha del nombre; al tocarlo: 📊 Estadísticas solo para la madre, 📈 Mi progreso, 🚪 Cerrar sesión) | Cabecera de una sola línea, con sesión iniciada |
 | Tarjeta «És teu?» | `.card.legacy` | Progreso del aparato de antes de los usuarios |
-| Estadísticas de la madre | `.sthead`, `.stats.k4` (2×2 en móvil, 4 en ancho), `.pcell` por tema, `.qrow` + `.pill` (preguntas falladas), `.kid`/`.krow`/`.kact` (niño con su usuario; al tocarlo: contraseña olvidada y borrar) | Página `#estadistiques`, solo ADMIN_UID |
+| Estadísticas de la madre | `.sthead`; pestañas `.sttabs` (Hoy · Niños · Qué cuesta; la elegida en azul; `.two` para el filtro «Necesitan ayuda / Todos»); `.stats.k4` (2×2 en móvil, 4 en ancho); `.bars` (respuestas por día, 14 columnas azul claro `#9db2f2`, hoy en `--blue`); `.dots` (14 días, verde = estudió); `.tchips` (nota del examen final: verde ≥ 8, amarillo < 8, gris sin hacer); `.pcell` por tema; `.brow` + `.hb.w` (% de fallos en naranja); `.qbtn` + `.pill` (pregunta que más se falla; al tocarla, `.ans` con la respuesta); `.kid`/`.krow`/`.kact` (niño; al tocarlo: ver progreso, contraseña olvidada y borrar) | Página `#estadistiques`, solo ADMIN_UID |
 
 ## 6. Textos
 
