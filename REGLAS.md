@@ -194,7 +194,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 - **También en el aparato:** en localStorage, `temas-progreso-v2`. Se mezcla con la nube pregunta a pregunta y gana la más reciente (`t`).
 - **Cada respuesta se guarda al momento**, en el aparato y en la nube.
 - **La tanda en curso** se guarda en `repas-tanda`. Si la página se recarga, por ejemplo al publicar una versión nueva, sigue donde estaba.
-- **App del móvil (GitHub Pages):** cada niño entra con un **usuario y contraseña inventados** (nunca su nombre real ni un correo). Su progreso se guarda en Firebase (`usuaris/<uid>/temes/<tema>`, misma forma que arriba) y en el aparato (`temas-progreso-v2:<uid>`), así que le sigue a cualquier aparato y dos niños pueden usar la misma tablet («Canviar d’usuari»). El progreso que había antes sin usuario se ofrece al primero que entra («És teu?»). Reglas de la base de datos en `tools/firestore.rules`: cada usuario solo lee y escribe lo suyo. Proyecto Firebase «repasos-53406» de la madre (Authentication con correo/contraseña, Firestore en europe-west1, sin Analytics ni Gemini). La configuración de `FB_CONFIG` en index.html es pública, no es un secreto. Si se vacía, todo se guarda solo en el aparato.
+- **App del móvil (GitHub Pages):** cada niño entra con un **usuario y contraseña inventados** (nunca su nombre real ni un correo). Su progreso se guarda en Firebase (`usuaris/<uid>/temes/<tema>`, misma forma que arriba) y en el aparato (`temas-progreso-v2:<uid>`), así que le sigue a cualquier aparato y dos niños pueden usar la misma tablet («Canviar d’usuari»). El progreso que había antes sin usuario se ofrece al primero que entra («És teu?»). Reglas de la base de datos en `tools/firestore.rules`: cada usuario solo lee y escribe lo suyo, salvo la madre (ADMIN_UID), que lee el progreso y los nombres de todos para Estadísticas y puede pasar el progreso de un usuario a otro. Al entrar se guarda también `usuaris/<uid>` = `{u, t}`: solo el usuario inventado y la fecha, para que la madre sepa quién es quién si alguien olvida la contraseña. Proyecto Firebase «repasos-53406» de la madre (Authentication con correo/contraseña, Firestore en europe-west1, sin Analytics ni Gemini). La configuración de `FB_CONFIG` en index.html es pública, no es un secreto. Si se vacía, todo se guarda solo en el aparato.
 
 ### Lo que no se puede hacer nunca
 
@@ -246,7 +246,7 @@ tools/
   revisar.js           Revisor automático: validador, paleta, modo claro, letra, icono, ids y datos personales.
   pantallas.js         Fotos a tamaño iPhone 11 y comprueba que la acción principal se ve sin scroll.
   disseny.html         La plantilla de diseño en pantalla (colores y componentes reales).
-  firestore.rules      Reglas de Firebase: cada niño solo ve su progreso (se pegan en la consola).
+  firestore.rules      Reglas de Firebase: cada niño solo ve su progreso; la madre ve los nombres y puede pasar progreso (se pegan en la consola).
 vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de otros dominios).
 ```
 
@@ -273,3 +273,4 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **9/12/2026 · Nombre e idioma.** (Los artefactos de Claude conservan su nombre interno «Temes d'estudi» y «Temes d'estudi · prova» para no perder el progreso guardado; lo que ve la niña dice «Mi Repaso».)
    La madre eligió el nombre **«Mi Repaso»** para todo (antes: «Temes d’estudi» en la cabecera y «Repasos» en el icono) y que no se traduzca. La interfaz de cada tema sale en su idioma (castellano, valenciano o inglés); fuera de los temas, en castellano, por ser más universal. Regla en §4 «Nombre e idioma».
 - **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque es normal escribir «150 llapis».
+- **9/12/2026 · Estadísticas con nombres y contraseña olvidada.** La madre quiere ver el usuario de cada niño por si olvida la contraseña. Al entrar, la app guarda `usuaris/{uid}` = `{u, t}` (solo el usuario inventado). No hay correo, así que la contraseña no se recupera: el niño se crea un usuario nuevo y la madre, desde Estadísticas, le pasa el progreso del antiguo (se suma, no se pierde nada; si los dos contestaron la misma pregunta, gana la respuesta más reciente, como al mezclar aparatos). Antes de escribir un tema, cada aparato lee y mezcla lo que hay en la nube, para no pisar lo que no conoce. Las reglas nuevas de `tools/firestore.rules` (perfil y escritura de la madre) se publican en Firebase solo al fusionar el PR, con su permiso.

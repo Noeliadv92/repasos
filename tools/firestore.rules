@@ -1,16 +1,30 @@
 rules_version = '2';
 // Reglas de la base de datos (Firebase → Firestore Database → Reglas → pegar y Publicar).
-// Cada niño solo puede leer y escribir su propio progreso. Todo lo demás está cerrado.
+// Cada niño solo lee y escribe lo suyo. La madre (el mismo uid que ADMIN_UID en index.html) lee todo para Estadísticas
+// y puede escribir progreso para pasarlo a un usuario nuevo si alguien olvida la contraseña. Todo lo demás está cerrado.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // La madre (usuario «noelia92»; el mismo uid que ADMIN_UID en index.html) puede leer el progreso de todos para «Estadístiques».
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'M6RROiSxi6bpecliEqyr8XBoYAa2';
+    }
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
     match /{path=**}/temes/{tema} {
-      allow read, delete: if request.auth != null && request.auth.uid == 'M6RROiSxi6bpecliEqyr8XBoYAa2';
+      allow read, delete: if isAdmin();
+    }
+    // Nombre de usuario de cada niño: lo ve la madre (por si olvidan la contraseña).
+    match /usuaris/{uid} {
+      allow read, delete: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['u', 't'])
+        && request.resource.data.u is string
+        && request.resource.data.u.size() <= 20;
     }
     match /usuaris/{uid}/temes/{tema} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
+      allow read, delete: if isOwner(uid);
+      // La madre también escribe para pasar el progreso a un usuario nuevo.
+      allow create, update: if (isOwner(uid) || isAdmin())
         && tema.size() <= 60
         && request.resource.data.keys().hasOnly(['tema', 'p', 'ses', 't'])
         && request.resource.data.tema == tema;

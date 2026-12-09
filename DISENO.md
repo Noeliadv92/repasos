@@ -119,7 +119,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Entrar / crear usuari | `.login` (`.tabs` con `.on` en azul), `.lform`, `.lnote` | Web del móvil sin sesión: usuario y contraseña inventados |
 | Barra de usuario | `.who` (👤 usuario, 📊 Estadístiques solo para la madre, «Canviar d’usuari») | Cabecera, con sesión iniciada |
 | Tarjeta «És teu?» | `.card.legacy` | Progreso del aparato de antes de los usuarios |
-| Estadístiques de la madre | `.stats` + tablas `.ses` | Página `#estadistiques`, solo ADMIN_UID; niños anónimos («Nen 1») |
+| Estadísticas de la madre | `.sthead`, `.stats.k4` (2×2 en móvil, 4 en ancho), `.pcell` por tema, `.qrow` + `.pill` (preguntas falladas), `.kid`/`.krow`/`.kact` (niño con su usuario; al tocarlo: contraseña olvidada y borrar) | Página `#estadistiques`, solo ADMIN_UID |
 
 ## 6. Textos
 
