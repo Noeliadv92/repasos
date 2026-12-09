@@ -1,0 +1,134 @@
+# Plantilla de diseño
+
+Cómo se ve la app. **Obligatoria para cualquier cambio visual**, igual que [REGLAS.md](REGLAS.md) lo es para el contenido y el funcionamiento.
+Si algo de aquí cambia, se cambia en el mismo PR que el código. El revisor (`node tools/revisar.js` y el agente `.claude/agents/revisor.md`) comprueba los cambios contra este documento.
+
+**Ver la plantilla en pantalla:** `python3 -m http.server 8765` y abrir `http://localhost:8765/tools/disseny.html` (usa los estilos reales de `index.html`).
+
+**Índice:** 1. La idea · 2. Colores · 3. Letra · 4. Medidas · 5. Componentes · 6. Textos · 7. Icono · 8. Qué no se hace
+
+---
+
+## 1. La idea
+
+- **Un cuaderno de rayas con fichas de repaso ya corregidas por el profe.** Azul bolígrafo, amarillo subrayador, verde y rojo de corrección.
+- **Para una niña de 9 años:** botones grandes y gruesos (tipo Duolingo), emojis, una cosa por pantalla, nada de párrafos largos.
+- **Siempre claro.** Nunca modo oscuro, aunque el móvil lo tenga puesto.
+- **Lo visual sale de los datos.** Ningún tema se dibuja a mano: todo lo pinta `index.html` igual para todas las asignaturas.
+
+## 2. Colores
+
+Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest). Los dibujos de cada tema (`figures`, SVG) pueden llevar los colores de lo que dibujan, siempre suaves, con el texto en `--ink`. Para un color nuevo en la app, se añade aquí con su uso en el mismo PR (el revisor da error si encuentra uno que no está).
+
+### Base (variables de `:root`)
+
+| Variable | Color | Para qué |
+|---|---|---|
+| `--bg` | `#f4f6fc` | Fondo de la página |
+| `--paper` | `#fff` | Tarjetas y hojas |
+| `--ink` | `#1a2140` | Texto |
+| `--soft` | `#5a6386` | Texto secundario (pistas, cuántas preguntas) |
+| `--line` | `#dde3f2` | Bordes y fondo de las barras |
+| `--rule` | `#e6ecf8` | Rayas del cuaderno |
+| `--blue` | `#2643b5` | Azul bolígrafo: cabecera, títulos, botón principal |
+| `--mark` | `#ffe45c` | Amarillo subrayador, foco del teclado |
+| `--ok` / `--okbg` | `#1b7f50` / `#e2f5ea` | Bien, acertada, sabida |
+| `--bad` / `--badbg` | `#c42f2f` / `#fde8e8` | Fallo |
+| `--margin` | `#f0a0a0` | Margen rojo del cuaderno |
+
+### Significado fijo
+
+- **Verde = bien / adelante.** Botón grande «▶ Practicar», respuestas acertadas, «Ja la saps», resultado de un ejemplo resuelto.
+- **Amarillo = ejemplo o pista.** Recuadros de ejemplo, «💡 Recorda», «Ara et toca», objetivo del tema.
+- **Naranja = lo que hay que practicar.** «El que més et costa», partes que falla. Nunca rojo para eso.
+- **Rojo = solo una respuesta fallada**, en el momento de corregir.
+- **Azul = la app** (cabecera, botón de examen, títulos).
+
+### Lista completa (la que lee el revisor)
+
+```paleta
+# base
+#f4f6fc #fff #1a2140 #5a6386 #dde3f2 #e6ecf8 #2643b5 #ffe45c #1b7f50 #e2f5ea #c42f2f #fde8e8 #f0a0a0
+# valores de modo oscuro de light-dark(): no se ven porque el claro está forzado
+#0e1322 #161c30 #e7eaf6 #9ea7c8 #2a3252 #222a44 #8ea4ff #e9c93a #5fd39b #143628 #ff8f8f #3a1c22 #7a3a44
+# botón verde grande (.go) y su relieve; desactivado en lila
+#4fc46f #2f9e57 #227a42 #8f9bd6 #6f7cc2 #56619f
+# amarillos: botón amarillo (.minib), objetivo (.goal), ejemplos (.exbox, .les .ex, .wex), aviso (.need)
+#ffe48a #ffd25a #f0c14b #d9a21f #5c4200 #fff8dc #f0d77c #e8c96a #f3e6b0 #f2b705 #f59e0b #e3ad2b #fff7d6 #9a6b00 #fff6d6 #8a6100 #ffe9a8 #f2c94c #fffdf3 #fff3c4 #e0a800 #5a4300
+# verdes y naranja de estadísticas y chips
+#9ad7b3 #c7ebd5 #eaf6ef #14532d #e9a23b
+# azules claros: tarjeta de examen, tarjetas de conceptos, etiquetas
+#eef2ff #c9d4f7 #c3cff5 #f3f6ff #9db2f2 #dfe7ff #1d3a9e
+# tarjeta rosa «el que més falle» y desactivadas
+#ffeef4 #f4bcd1 #b8336a #f3f4f8 #dfe2ea #7b819a #b9bfd3
+# colores de los pasos de una multiplicación en columna (WC), en este orden
+#2a5bd7 #e8730c #1b9e55 #9b3fc4 #d1366b #0e8a9e
+# color de cada asignatura (HUES)
+#2f8f5b #d0632a #7a5cc4 #1f8a9c #a8780f
+```
+
+## 3. Letra
+
+- **Lexend** (400, 600, 800) para todo: está hecha para leer con facilidad.
+- **Caveat** (700) solo para notas «escritas a mano» (`.hand`), nunca para texto que hay que leer con atención.
+- Números de una cuenta en columna: monoespaciada (`ui-monospace`).
+- **Tamaños:** texto de lectura 16-18 px; títulos 20-25 px; botón grande 22-24 px; nota de examen 56-88 px.
+  Etiquetas pequeñas como mínimo 12 px (los ejes de los gráficos pueden ir a 10-11 px).
+- Sin cursiva para frases enteras y sin TODO MAYÚSCULAS (salvo la etiqueta pequeña de la operación de un ejemplo).
+
+## 4. Medidas
+
+- **Una columna de 860 px como máximo**, centrada. En el móvil, márgenes de 16 px.
+- **Cualquier botón mide al menos 44 px de alto.** Los botones principales, 56 px o más.
+- **Esquinas redondeadas:** 12 px (botones, recuadros), 16 px (tarjetas), 18-20 px (botones gruesos). Barras y pastillas, redondas del todo.
+- **Relieve de los botones gruesos:** sombra sólida de 4-6 px hacia abajo del color oscuro del botón; al pulsar, baja.
+- Espacio entre bloques: 8-18 px. Nada pegado al borde.
+
+## 5. Componentes
+
+Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, primero se mira si ya hay uno que sirva.
+
+| Componente | Clase | Cuándo |
+|---|---|---|
+| Cabecera azul con cuadrícula | `header` | Arriba de todas las pantallas |
+| Tarjeta | `.card` | Cualquier bloque de contenido |
+| Hoja de cuaderno | `.sheet` | La pregunta que se está contestando |
+| Botón grande verde | `button.go` | La única acción principal del tema («▶ Examen inicial» / «▶ Practicar»). Uno por pantalla |
+| Botón amarillo | `.minib` | Acción destacada secundaria (examen final, continuar) |
+| Tres tarjetas de modo | `.modes` (`.m-res`, `.m-exam`, `.m-fail`) | 📖 resum, 📝 examen, 🎯 el que més falle |
+| Botón normal / azul / sin borde | `button`, `.pri`, `.ghost` | Resto de acciones |
+| El teu camí | `.path .step` (`.cur`, `.ok`) | Partes del tema con su estado |
+| Barra de progreso | `.meter`, `.mini`, `.hb` (`.w` naranja) | Avance y % de aciertos |
+| Objetivo del tema | `.goal` (`.open` en verde) | Cuánto falta para «sabut» |
+| Recuadro de ejemplo | `.exbox`, `.les .ex` | Ejemplo corto, borde amarillo discontinuo |
+| Ejemplo resuelto | `.wex` (`.wop`, `.wcol`, `.wst`, `.wres`) | Todo cálculo de varios pasos (REGLAS §4) |
+| Concepto | `.rh .num`, `.tk`, `.tcards`, `.chips` | Resumen y lecciones |
+| Opciones | `.opts` (`.ok`, `.bad`), `.vf`, `.numf` | Test, verdadero/falso, número |
+| Corrección | `.fb.bien`, `.fb.tip`, `.fb.mal` | Después de contestar |
+| Indicadores | `.stats`, `.brow`, `.days`, `.exch` | «El meu progrés» |
+
+## 6. Textos
+
+- **Interfaz en valenciano (AVL).** Nunca castellano en pantalla, aunque el código y la documentación estén en castellano.
+- **Tú, frases cortas, en positivo.** «Ja la saps ✅», «Ara et toca 👉», «Continua practicant». Una idea por frase.
+- **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos, siempre el mismo para lo mismo: 📖 resum, 📝 examen, 🎯 fallades, 🗺️ camí, 💡 Recorda, 💪 el que millor, 🔎 el que més costa, ⭐ millor nota.
+- **Lo positivo antes que lo negativo** (REGLAS §4 Estadísticas). Sin rachas ni mensajes que culpen.
+
+## 7. Icono
+
+- **Icono elegido (9/12/2026): la guineu** geomètrica amb ulleres fines, que ocupa casi todo el icono. Sirve para niños y adultos.
+- El dibujo está en `icon.svg`. `node tools/icono.js` genera `icon-180.png`, `icon-192.png`, `icon-512.png` e `icon-maskable-512.png`. No se editan los PNG a mano.
+- Fondo azul `--blue`, colores solo de la paleta, **sin letras**, formas planas sin contornos gruesos (nada infantil).
+- El icono «maskable» (Android, que lo recorta en círculo) es el mismo un poco más pequeño, para que quepa entero en el círculo central del 80 %.
+- Tiene que reconocerse a 48 px en la pantalla del móvil.
+- `theme_color` del manifest y `<meta name="theme-color">` = `--blue`.
+
+## 8. Qué no se hace
+
+- Modo oscuro, fondos oscuros o texto blanco sobre colores claros.
+- Colores, tipografías o tamaños de esquina fuera de esta plantilla sin añadirlos aquí.
+- Rojo para «lo que te cuesta», notas en rojo o mensajes de castigo.
+- Más de un botón verde grande en la misma pantalla.
+- Párrafos de más de 2 frases, textos con flechas encadenadas o cálculos en una línea (REGLAS §4).
+- Imágenes de internet o de los apuntes pegadas tal cual: se redibujan en SVG.
+- Estilos sueltos dentro de un tema (`temes/*.json`): el aspecto solo se decide en `index.html`.

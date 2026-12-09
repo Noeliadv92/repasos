@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plantilla de disseny · Temes d’estudi</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<!-- Muestrario de DISENO.md. Los estilos se leen de ../index.html: así siempre enseña los de verdad. -->
+<style>.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.sw div{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}.sw i{display:block;height:30px}.sw span{display:block;padding:4px 8px}
+.grp{font-size:13px;color:var(--soft);margin:14px 0 6px}.demo{display:grid;gap:12px}</style>
+</head><body>
+<header><div class="wrap"><h1>Plantilla de disseny</h1><p class="sub">Colors, lletra i peces de la web (DISENO.md)</p></div></header>
+<main><div class="wrap">
+<section class="card"><h2>🎨 Colors</h2><div id="pal">Carregant…</div></section>
+<section class="card"><h2>🔤 Lletra</h2>
+<h1 style="color:var(--blue)">Títol gran</h1><h2>Títol de secció</h2><p>Text de lectura en Lexend, 16 px. Frases curtes i clares.</p><p class="msg">Text secundari, 14 px</p><p class="hand">Nota a mà (Caveat)</p><div class="score">8,5</div></section>
+<section class="card demo"><h2>🔘 Botons</h2>
+<button class="go"><span class="gi">▶</span><span class="gt"><b>Practicar</b><small>Part 2 · unes 8 preguntes</small></span></button>
+<button class="minib"><span class="mbi">🏁</span><span><b>Examen final</b><small>15 preguntes · uns 10 minuts</small></span></button>
+<div class="modes"><button class="m-res"><span class="mi">📖</span><b>Resum</b><small>Llegir</small></button><button class="m-exam"><span class="mi">📝</span><b>Examen</b><small>15 preguntes</small></button><button class="m-fail"><span class="mi">🎯</span><b>El que més falle</b><small>4 preguntes</small></button></div>
+<div class="acts"><button class="pri">Botó blau</button><button>Botó normal</button><button class="ghost">Sense vora</button></div></section>
+<section class="card"><h2>🗺️ El teu camí</h2><div class="path">
+<div class="step ok"><span class="si">✅</span><span><b>Part 1 · Els números</b><small>Ja la saps</small></span></div>
+<div class="step cur"><span class="si">👉</span><span><b>Part 2 · Sumes</b><small>Ara et toca · 3 de 8</small><span class="mini"><i style="width:38%"></i></span></span></div>
+<div class="step"><span class="si">3</span><span><b>Part 3 · Restes</b><small>Lliçó pendent</small></span></div></div>
+<div class="goal"><span class="gtro">🏆</span><span class="gtx"><b>Per a saber el tema: 8 o més a l'examen final</b><span class="gbar"><i style="width:60%"></i></span></span></div>
+<p class="msg">Barres</p><div class="meter"><i style="width:70%"></i></div><span class="hb"><i style="width:80%"></i></span><br><span class="hb w"><i style="width:45%"></i></span></section>
+<section class="card resum"><h2>📖 Resum i exemples</h2>
+<div class="rh"><span class="num">1</span><h3 style="margin:0">Concepte clau</h3></div>
+<p class="fact"><span class="tk">Multiplicar</span> és sumar el mateix número moltes vegades.</p>
+<div class="exbox">3 × 4 = 12</div>
+<div class="chips"><span><b>1</b> Unitats</span><span><b>2</b> Desenes</span></div>
+<div class="wex"><div class="wop"><small>Exemple resolt</small>23 × 3</div><ol class="wst"><li><span class="n" style="background:#2a5bd7">1</span><span>Unitats: 3 × 3 = 9.</span></li><li><span class="n" style="background:#e8730c">2</span><span>Desenes: 2 × 3 = 6.</span></li></ol><div class="wres">23 × 3 = <b>69</b></div></div></section>
+<section class="sheet"><h2>Quant és 6 × 7?</h2><ul class="opts"><li><button class="ok"><span class="l">A</span>42</button></li><li><button class="bad"><span class="l">B</span>36</button></li><li><button><span class="l">C</span>48</button></li></ul>
+<div class="fb bien"><strong>Molt bé! ✅</strong><p>6 × 7 = 42</p></div><div class="fb tip"><strong>💡 Recorda</strong><p>Mira l'exemple de la lliçó.</p></div><div class="fb mal"><strong>No és correcte</strong><p>La resposta és 42.</p></div></section>
+<section class="card"><h2>📊 El meu progrés</h2><div class="stats"><div><i>📅</i><b>3</b><span>dies</span></div><div><i>✏️</i><b>120</b><span>respostes</span></div><div><i>🎯</i><b>78 %</b><span>encerts</span></div><div><i>⭐</i><b>40</b><span>dominades</span></div></div></section>
+</div></main>
+<script>
+fetch('../index.html').then(r=>r.text()).then(h=>{const m=h.match(/<style>([\s\S]*?)<\/style>/);const s=document.createElement('style');s.textContent=m[1];document.head.prepend(s)});
+fetch('../DISENO.md').then(r=>r.text()).then(md=>{const b=md.match(/```paleta\n([\s\S]*?)```/)[1];let h='';
+  for(const l of b.split('\n')){if(!l.trim())continue;if(l.startsWith('#')&&!/^#[0-9a-f]{3,6}\b/i.test(l)){h+=`</div><p class="grp">${l.slice(1).trim()}</p><div class="sw">`;continue}
+    for(const c of l.split(/\s+/).filter(Boolean))h+=`<div><i style="background:${c}"></i><span>${c}</span></div>`}
+  document.getElementById('pal').innerHTML=('<div>'+h+'</div>').replace('<div></div>','')}).catch(()=>{document.getElementById('pal').textContent='Obri-ho amb el servidor local (python3 -m http.server).'});
+</script>
+</body></html>
