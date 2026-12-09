@@ -17,7 +17,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 6. **Todo cálculo de ejemplo va paso a paso** (ejemplo resuelto `w`): operación arriba, cuenta en columna, pasos numerados, resultado en verde. Nunca una línea con flechas.
 7. Todo en **valenciano (AVL)**, colores claros, frases cortas, nivel de 9 años. Los datos, revisados y calculados.
 8. **El progreso no se pierde nunca:** no se cambian ids de preguntas ni la forma del progreso.
-9. Antes de publicar: `node tools/validar.js` sin errores y revisar las pantallas (`node tools/captures.js`).
+9. Antes de publicar: `node tools/revisar.js` sin errores (incluye el validador), revisar las pantallas (`node tools/captures.js`) y pasar el **agente revisor** (`.claude/agents/revisor.md`).
 10. **Nada se publica sin que la madre lo pruebe:** primero vista previa y PR; al fusionarlo, se publica en la web del móvil y en la app de Claude (sección 7).
 11. **La web es pública y la usan otros niños:** solo se comparte el enlace de GitHub Pages. Sin datos personales, sin analítica y sin subida de fotos fuera de la app privada de Claude.
 
@@ -105,6 +105,8 @@ Todo esto es automático en la app y vale igual para todos los temas.
 - **Multiplicaciones en las preguntas:** `t.calc('437 × 4')` añade sola la cuenta resuelta (`w`) que sale en la corrección. En los problemas, se añade a mano con `w:X.mul(a,b)`.
 
 ## 4. Diseño
+
+**Colores, letra, medidas, componentes, textos e icono: en [DISENO.md](DISENO.md)** (plantilla de diseño, obligatoria). Aquí quedan las reglas de cómo se presenta el contenido.
 
 ### General
 
@@ -197,7 +199,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 
 ## 7. Publicar
 
-1. `node tools/validar.js`, sin errores.
+1. `node tools/revisar.js`, sin errores (pasa también `validar.js`), y el **agente revisor** (`.claude/agents/revisor.md`) sin bloqueos: revisa el cambio contra DISENO.md y estas reglas.
 2. Probar en el servidor local con el navegador y revisar las pantallas con `node tools/captures.js`. Los dibujos, con `tools/figuras.html`.
 3. Si el cambio toca Practicar: simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar que no hay atascos ni preguntas repetidas en una tanda, que hay una tanda por parte y que cabe en 1 hora.
 4. **Primero, vista previa (nunca directo):**
@@ -215,9 +217,12 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 ```
 index.html             La app entera (HTML, estilos y código). Funciona igual en Claude y en el móvil.
 sw.js                  Modo sin conexión del móvil (primero la red, si no hay, la copia guardada).
-manifest.webmanifest   App instalable en el móvil. icon-*.png: iconos (tools/icono.js).
+manifest.webmanifest   App instalable en el móvil. icon.svg: el icono (la guineu); icon-*.png salen de él con tools/icono.js.
 .nojekyll              Para que GitHub Pages sirva los archivos tal cual.
 REGLAS.md              Este documento.
+DISENO.md              Plantilla de diseño: colores, letra, componentes, textos e icono.
+CLAUDE.md              Lo primero que lee Claude: leer reglas y diseño, revisar antes de publicar.
+.claude/agents/revisor.md  Agente que revisa cada cambio contra DISENO.md y REGLAS.md.
 temes/
   index.json           Lista de temas: id, asignatura, título, idioma y archivo.
   <asignatura>/*.json  Cada tema: parts (resum, leccio), figures (SVG) y preguntes.
@@ -230,7 +235,9 @@ tools/
   captures.js          Fotos de todas las pantallas de un tema para revisarlas.
   figuras.html         Ver todos los dibujos de un tema en el navegador.
   mock.js              Simula la base de datos de Claude para pruebas locales.
-  icono.js             Dibuja los iconos de la app.
+  icono.js             Genera los PNG del icono a partir de icon.svg.
+  revisar.js           Revisor automático: validador, paleta, modo claro, letra, icono, ids y datos personales.
+  disseny.html         La plantilla de diseño en pantalla (colores y componentes reales).
   firestore.rules      Reglas de Firebase: cada niño solo ve su progreso (se pegan en la consola).
 vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de otros dominios).
 ```
@@ -238,7 +245,8 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 **Comandos:**
 - `node tools/gen-mates.js` → regenera los temas de mates (y aplica lecciones y reserva).
 - `node tools/leccions.js` → aplica solo las lecciones (temas que no son de mates).
-- `node tools/validar.js` → comprueba todo.
+- `node tools/validar.js` → comprueba los temas.
+- `node tools/revisar.js` → comprueba todo el cambio contra DISENO.md y REGLAS.md antes de publicar.
 - `python3 -m http.server 8765` y abrir `http://localhost:8765` → probar la app; `node tools/captures.js` → fotos de las pantallas.
 
 **Dónde va cada cosa:** el texto y las preguntas de mates en `gen-mates.js`; las lecciones en `leccions.js`; lo que está en uso en `reserva.js`; cómo se dibuja todo en `index.html`. Nada visual se hace a mano tema por tema.
@@ -251,5 +259,6 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **8/12/2026 · Mates T1, parte n4** (gráficos de barras) se queda con 9 preguntas: decidido por la familia, no completarla.
 - **8/12/2026 · Puntos difíciles del nivel:** el orden de las operaciones (× antes que + y −) y las multiplicaciones largas con llevadas. Por eso tienen ejemplos resueltos con colores y la corrección paso a paso.
 - **8/12/2026 · Explicaciones confusas.** Los cálculos en una línea con flechas no se entendían, y la app resaltaba trozos de cálculo como si fueran conceptos. Ahora van como ejemplo resuelto y el validador lo exige.
-- **9/12/2026 · La web se comparte con amigos del cole.** Cada niño guarda su progreso en su aparato. Solo la madre publica: `main` protegida, todo por PR y vista previa antes. Se quitaron de este documento los datos sobre la niña.
+- **9/12/2026 · Plantilla de diseño y revisor.** Pedido por la madre: DISENO.md con colores, letra y componentes; `tools/revisar.js` y el agente revisor comprueban cada cambio antes de publicar. Icono nuevo: la guineu (la madre descartó libreta, lápiz, búho y animales infantiles; tiene que servir también para adultos).
+- **9/12/2026 · La web se comparte con amigos del cole.** Cada niño entra con un usuario inventado y su progreso se guarda en Firebase. Sin Google Analytics (son menores); estadísticas propias anónimas solo para la madre. Solo la madre publica: `main` protegida, todo por PR y vista previa antes. Se quitaron de este documento los datos sobre la niña.
 - **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque es normal escribir «150 llapis».
