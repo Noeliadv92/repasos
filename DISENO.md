@@ -107,7 +107,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Botón amarillo | `.minib` | Acción destacada secundaria (examen final, continuar) |
 | Tres tarjetas de modo | `.modes` (`.m-res`, `.m-exam`, `.m-fail`) | 📖 resum, 📝 examen, 🎯 el que més falle |
 | Botón normal / azul / sin borde | `button`, `.pri`, `.ghost` | Resto de acciones |
-| Volver un paso atrás | `.backb` (botón blanco con «‹» y el nombre de la pantalla anterior, texto azul, 44 px, arriba a la izquierda; sustituye a las migas «Inicio · …») | Todas las pantallas salvo la de inicio y las preguntas y lecciones (esas tienen «Eixir»); también «‹ Tornar al tema» en el resumen |
+| Volver un paso atrás | `.backb` (botón blanco con «‹» y el nombre de la pantalla anterior, texto azul, 44 px, arriba a la izquierda; sustituye a las migas «Inicio · …») | Todas las pantallas salvo la de inicio: «‹ Inicio», «‹ asignatura», «‹ Estadísticas», «‹ Tornar al tema» en el resumen y «‹ Eixir» en preguntas, exámenes y lecciones (9/12/2026: todos los botones de salir o volver, iguales) |
 | El teu camí | `.path .step` (`.cur`, `.ok`) | Partes del tema con su estado |
 | Barra de progreso | `.meter`, `.mini`, `.hb` (`.w` naranja) | Avance y % de aciertos |
 | Objetivo del tema | `.goal` (`.open` en verde): recuadro solo cuando es un enlace (`a.goal`, lleva al tema); como aviso (`div.goal`) va sin recuadro, como texto | Cuánto falta para «sabut» |

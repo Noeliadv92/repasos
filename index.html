@@ -137,7 +137,7 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .nok{color:var(--ok)}.nw{color:#5c4200}.brow small{display:block;font-size:12px;color:var(--soft)}
 .qbtn{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:400;min-height:56px;padding:10px 0}
 .ans{font-size:14px;color:#14532d;background:var(--okbg);border-radius:12px;padding:8px 12px;margin:0 0 8px}
-.backb{gap:4px;padding:0 14px 0 8px;margin:0 0 12px;color:var(--blue);background:var(--paper)}.backb i{font-style:normal;font-size:28px;line-height:1;margin-top:-3px}
+.backb{gap:4px;padding:0 14px 0 8px;margin:0 0 12px;color:var(--blue);background:var(--paper)}.top .backb{margin:0}.backb i{font-style:normal;font-size:28px;line-height:1;margin-top:-3px}
 .lnote{padding-left:0;list-style:none;display:grid;gap:6px;margin-top:16px}
 .save{margin:10px 0 0;font-size:14px;opacity:.9}.save[data-s=error]{background:var(--mark);color:#1a2140;display:inline-block;padding:2px 8px;border-radius:8px;opacity:1}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle}.lvl i{width:10px;height:10px;border-radius:50%;background:var(--line)}.lvl i.on{background:var(--ok)}
@@ -673,7 +673,7 @@ function qView(){
   const R=S.run,q=R.qs[R.i],r=R.res[R.i],d=TD[S.tema],L=VF[d.lang]||VF.es;
   if(q.L)return lessonView();
   const card=R.mode==='cards'||q.t==='fitxa',nr=R.qs.filter(x=>!x.L).length,ri=R.qs.slice(0,R.i).filter(x=>!x.L).length;
-  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><span>${modeTx(R.mode)} · ${tx('{a} de {n}',{a:ri+1,n:nr})}</span><button class="ghost" data-a="quit">${tx('Eixir')}</button></div>
+  let h=`<div class="bar"><i style="width:${100*R.i/R.qs.length}%"></i></div><div class="top"><button class="backb" data-a="quit"><i aria-hidden="true">‹</i>${tx('Eixir')}</button><span>${modeTx(R.mode)} · ${tx('{a} de {n}',{a:ri+1,n:nr})}</span></div>
   <article class="sheet" lang="${esc(d.lang)}">${figHtml(q)}<h2>${esc(q.q)}</h2>`;
   const show=r!=null;
   /* Si ya la ha fallado 3 veces o más, antes de contestar ve el recordatorio de la lección de su parte (sin la respuesta) */
@@ -701,7 +701,7 @@ function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x
   const infos=p.leccio.filter(x=>!x.t),nck=p.leccio.length-infos.length;
   if(!R.les||R.les.i!==R.i)R.les={i:R.i,part:q.L,steps:[...(infos.length>1?[{intro:1}]:[]),...p.leccio],j:0,r:null,again:new Set(),ord:{}};
   const Ls=R.les,x=Ls.steps[Ls.j],done=!!P[lk(q.L)]?.done;
-  let h=`<div class="ldots">${Ls.steps.map((_,k)=>`<i class="${k<Ls.j?'on':k===Ls.j?'cur':''}"></i>`).join('')}</div><div class="top"><span>${tx('Lliçó')} · ${esc(p.titol)}</span><span>${done?`<button class="ghost" data-a="lskip">${tx('Saltar')}</button> `:''}<button class="ghost" data-a="quit">${tx('Eixir')}</button></span></div><article class="sheet les" lang="${esc(d.lang)}">`;
+  let h=`<div class="ldots">${Ls.steps.map((_,k)=>`<i class="${k<Ls.j?'on':k===Ls.j?'cur':''}"></i>`).join('')}</div><div class="top"><button class="backb" data-a="quit"><i aria-hidden="true">‹</i>${tx('Eixir')}</button><span>${tx('Lliçó')} · ${esc(p.titol)}${done?` <button class="ghost" data-a="lskip">${tx('Saltar')}</button>`:''}</span></div><article class="sheet les" lang="${esc(d.lang)}">`;
   if(x.intro)h+=`<div class="emo" aria-hidden="true">🎓</div><h2>${tx('En aquesta lliçó aprendràs')}</h2><div class="lintro">${infos.map((y,k)=>`<div><span class="ie">${y.i||'📌'}</span><span><small>${tx('Concepte {n}',{n:k+1})}</small>${esc(y.h)}</span></div>`).join('')}</div>${nck?`<p class="msg">${tx(nck===1?'I contestaràs 1 pregunta fàcil per a comprovar que ho has entés. Val mig punt.':'I contestaràs {n} preguntes fàcils per a comprovar que ho has entés. Cada una val mig punt.',{n:nck})}</p>`:''}
     <div class="acts stick" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">${tx('Comencem!')}</button></div>`;
   else if(!x.t){const fg=x.fig&&d.figures?.[x.fig],ci=infos.indexOf(x);
