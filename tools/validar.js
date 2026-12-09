@@ -56,8 +56,8 @@ for(const t of idx){
   if(enUso.length>90)err(t.id,enUso.length+' preguntas en uso: como mucho 90 (pasa el resto a reserva)');
   for(const [k,v] of Object.entries(uso))if(v>20)err(k,v+' preguntas en uso: como mucho 20 por parte');
   const txt=new Map();for(const q of enUso){const k=(q.q+'|'+(q.fig||'')).toLowerCase().replace(/\s+/g,' ').trim();if(txt.has(k))err(q.id,'pregunta repetida (igual que '+txt.get(k)+')');else txt.set(k,q.id)}
-  for(const p of d.parts){const n=uso[p.id]||0;if(n<4)err(p.id,n+' preguntas en uso: hacen falta al menos 4');
-    else if(n<6)console.log('  · aviso',p.id+':',n,'preguntas en uso: el examen inicial (3) y el final (3) repetirán alguna el mismo día');
+  for(const p of d.parts){const n=uso[p.id]||0;if(n>=4&&n<6)console.log('  · aviso',p.id+':',n,'preguntas en uso: el examen inicial (3) y el final (3) repetirán alguna el mismo día');
+    if(n<4)err(p.id,n+' preguntas en uso: hacen falta al menos 4');
     else if(n<10&&!/^mates-/.test(t.id))err(p.id,n+' preguntas en uso: hacen falta al menos 10 para no repetir el mismo día (unas 16)');
     if(!(p.leccio||[]).some(x=>!x.t&&(x.ex?.length||x.w)))err(p.id,'la lección no tiene ninguna pantalla con ejemplos (ex o w), que usa «Recorda»');
     if(!(p.resum||[]).some(x=>x.h))err(p.id,'el resumen no tiene títulos (h)')}
