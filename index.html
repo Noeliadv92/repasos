@@ -114,10 +114,9 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .hand{font-family:Caveat,cursive;font-size:27px;color:var(--blue);line-height:1.1;margin:0 0 6px}
 .rev{padding:12px 0;border-top:1px solid var(--line)}.rev p{margin:4px 0 0;font-size:14px}.rev .no{color:var(--bad)}.rev .si{color:var(--ok)}
 .empty{text-align:center;padding:36px 16px;color:var(--soft)}
-.who{margin:8px 0 0;font-size:14px}.who button{margin-left:8px;padding:6px 12px;font-size:13px;min-height:0}
-.login .tabs{display:flex;gap:8px;margin:14px 0}.login .tabs button{flex:1}.login .tabs .on{background:var(--ink,#1a2140);color:#fff}
-.lform{display:grid;gap:12px;max-width:380px}.lform label{display:grid;gap:4px;font-weight:600}.lform input{font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin-top:12px}.stat{background:#f4f6fc;border-radius:12px;padding:12px;display:grid;gap:2px;text-align:center}.stat b{font-size:28px}.stat small{font-size:13px}.who .btn{padding:6px 12px;font-size:13px;margin-left:8px}
+.who{margin:10px 0 0;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.login .tabs{display:flex;gap:8px;margin:14px 0}.login .tabs button{flex:1}.login .tabs .on{background:var(--blue);border-color:var(--blue);color:#fff}
+.lform{display:grid;gap:12px;max-width:380px}.lform label{display:grid;gap:4px;font-weight:600}.lform input{font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px}
 .lnote{padding-left:0;list-style:none;display:grid;gap:6px;margin-top:16px}
 .save{margin:10px 0 0;font-size:13px;opacity:.9}.save[data-s=error]{background:var(--mark);color:#1a2140;display:inline-block;padding:2px 8px;border-radius:6px;opacity:1}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle}.lvl i{width:10px;height:10px;border-radius:50%;background:var(--line)}.lvl i.on{background:var(--ok)}
@@ -176,9 +175,9 @@ const APP=!window.claude;
 /* Cada niño entra con un usuario inventado (sin datos reales) y su progreso se guarda en Firebase (usuaris/<uid>/temes/<tema>).
    FB_CONFIG: el bloque firebaseConfig de la consola de Firebase. Vacío = solo se guarda en el aparato. Reglas: tools/firestore.rules */
 const FB_CONFIG={apiKey:"AIzaSyAPjS2ekXrs8ur4_3Ncn4tg0PiIIOzy0Eg",authDomain:"repasos-53406.firebaseapp.com",projectId:"repasos-53406",appId:"1:1001278181489:web:98c8af660612c99d644bd0"};/* datos públicos: no son secretos */
-const ADMIN_UID='';/* uid del usuario de la madre: solo él ve «Estadístiques» (y las reglas de Firestore le dejan leer todo) */
+const ADMIN_UID='M6RROiSxi6bpecliEqyr8XBoYAa2';/* uid del usuario de la madre: solo él ve «Estadístiques» (y las reglas de Firestore le dejan leer todo) */
 const EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('emu');
-const fbOn=()=>APP&&(!!FB_CONFIG||EMU);
+const fbOn=()=>APP&&(!!FB_CONFIG?.apiKey||EMU);
 const ACC={fb:null,user:null,name:null,ready:false,err:false,tab:'in',dirty:new Set(),busy:false,retry:0,T:null};
 const MAIL='@noeliadv92.github.io';/* el usuario se convierte en una dirección que no existe: nunca se envía ningún correo */
 async function fbInit(){
@@ -216,7 +215,7 @@ async function doLogin(){const u=$('#l-user').value.trim().toLowerCase(),pw=$('#
   const b=$('#l-go');b.disabled=true;msg.textContent=nw?'Creant l’usuari…':'Entrant…';
   try{const{Au,auth}=ACC.fb;await(nw?Au.createUserWithEmailAndPassword:Au.signInWithEmailAndPassword)(auth,u+MAIL,pw)}
   catch(e){msg.textContent=AUTH_ERR[e.code]||'No s’ha pogut entrar. Torna-ho a provar.';b.disabled=false}}
-async function doLogout(){ST.data=null;clearTimeout(ACC.T);lsSet();try{await fbSend()}catch(e){}S.run=null;ACC.tab='in';location.hash='#inicio';await ACC.fb.Au.signOut(ACC.fb.auth)}
+async function doLogout(){ST.data=null;DEL.open=false;clearTimeout(ACC.T);lsSet();try{await fbSend()}catch(e){}S.run=null;ACC.tab='in';location.hash='#inicio';await ACC.fb.Au.signOut(ACC.fb.auth)}
 const isAdmin=()=>!!ACC.user&&(ACC.user===ADMIN_UID||(EMU&&ACC.name==='admin'));
 const ST={data:null,busy:false,err:false};
 async function statsLoad(){if(ST.busy)return;ST.busy=true;ST.err=false;
@@ -232,8 +231,8 @@ function statsView(){
     const nr=ds.reduce((n,d)=>n+Object.values(d.p||{}).reduce((m,x)=>m+(x.ok||0)+(x.ko||0),0),0);
     const sab=ds.filter(d=>(d.ses||[]).some(s=>s.m==='exam'&&s.n&&mark(s)>=8)).length;return{u,last,nr,sab,n:ds.length}}).sort((a,b)=>b.last-a.last);
   const act=k=>U2.filter(x=>now-x.last<k*day).length;
-  const card=(i,v,l)=>`<div class="stat"><span>${i}</span><b>${v}</b><small>${l}</small></div>`;
-  let h=`<section class="card"><h2>📊 Estadístiques</h2><p class="msg">Només les veus tu. Cada nen surt com «Nen 1», «Nen 2»… sense el seu usuari.</p>
+  const card=(i,v,l)=>`<div><i>${i}</i><b>${v}</b><span>${l}</span></div>`;
+  let h=`<section class="card"><h2>📊 Estadístiques</h2><p class="msg">Només les veus tu. Cada nen surt com «Nen 1», «Nen 2»… sense el seu usuari. «Esborrar» esborra el progrés d’un nen; per a esborrar també el seu usuari, fes-ho des de Firebase (Authentication).</p>
   <div class="stats">${card('👧',users.length,'nens amb usuari')}${card('📅',act(1),'han estudiat hui')}${card('🗓️',act(7),'aquesta setmana')}${card('🏆',U2.reduce((n,x)=>n+x.sab,0),'temes sabuts')}</div></section>`;
   h+=`<section class="card"><h3>Per tema</h3><p class="msg">Final: quants han fet l’examen final. Sabut: quants han tret 8 o més. Nota: la mitjana de la millor nota de cada nen.</p><div style="overflow-x:auto"><table class="ses"><thead><tr><th>Tema</th><th class="num">Nens</th><th class="num">Final</th><th class="num">Sabut</th><th class="num">Nota</th></tr></thead><tbody>`+
     IDX.filter(t=>TD[t.id]).map(t=>{const ds=D.filter(d=>(d.tema||'')===t.id);const ex=ds.map(d=>(d.ses||[]).filter(s=>s.m==='exam'&&s.n)).filter(a=>a.length);
@@ -243,16 +242,36 @@ function statsView(){
   const QQ={};for(const t of Object.values(TD))for(const q of t.preguntes)QQ[q.id]={q,t};
   const top=Object.entries(ko).filter(([k])=>QQ[k]).sort((a,b)=>b[1]-a[1]).slice(0,10);
   if(top.length)h+=`<section class="card"><h3>Les preguntes que més es fallen</h3><p class="msg">Si una falla molt, potser cal explicar-la millor.</p><table class="ses"><tbody>${top.map(([k,n])=>`<tr><td>${esc(QQ[k].q.q)}<br><small>${esc(QQ[k].t.titol)}</small></td><td class="num">${n} ${n===1?"error":"errors"}</td></tr>`).join('')}</tbody></table></section>`;
-  h+=`<section class="card"><h3>Nens</h3><table class="ses"><thead><tr><th>Nen</th><th>Últim dia</th><th class="num">Temes</th><th class="num">Sabuts</th><th class="num">Respostes</th></tr></thead><tbody>${U2.map((x,i)=>`<tr><td>Nen ${i+1}</td><td>${new Date(x.last).toLocaleDateString('ca-ES',{day:'numeric',month:'short'})}</td><td class="num">${x.n}</td><td class="num">${x.sab}</td><td class="num">${x.nr}</td></tr>`).join('')}</tbody></table>
+  h+=`<section class="card"><h3>Nens</h3><table class="ses"><thead><tr><th>Nen</th><th>Últim dia</th><th class="num">Temes</th><th class="num">Sabuts</th><th class="num">Respostes</th><th></th></tr></thead><tbody>${U2.map((x,i)=>`<tr><td>Nen ${i+1}</td><td>${new Date(x.last).toLocaleDateString('ca-ES',{day:'numeric',month:'short'})}</td><td class="num">${x.n}</td><td class="num">${x.sab}</td><td class="num">${x.nr}</td><td><button data-a="admdel" data-u="${esc(x.u)}">Esborrar</button></td></tr>`).join('')}</tbody></table>
   <div class="acts"><button data-a="streload">Actualitzar</button></div></section>`;
   return h}
+/* Borrar la cuenta: el niño (o su familia) borra su usuario y todo su progreso. Pide la contraseña otra vez. */
+const DEL={open:false,busy:false,msg:''};
+function delCard(){if(!ACC.user)return '';
+  if(!DEL.open)return `<section class="card"><h3>🗑️ Esborrar el meu usuari</h3><p class="msg">S’esborra el teu usuari i tot el teu progrés. No es pot desfer.</p><div class="acts"><button data-a="delask">Esborrar el meu usuari</button></div></section>`;
+  return `<section class="card"><h3>🗑️ Esborrar el meu usuari</h3><p>Segur? S’esborrarà <b>${esc(ACC.name)}</b> i tot el seu progrés, en tots els aparells. No es pot desfer.</p>
+  <form data-del class="lform"><label>Escriu la teua contrasenya<input id="d-pass" type="password" autocomplete="current-password"></label>
+  <div class="acts"><button class="pri" id="d-go">Sí, esborrar-ho tot</button><button type="button" data-a="delno">No, tornar</button></div><p class="msg" id="d-msg" role="alert">${esc(DEL.msg)}</p></form></section>`}
+async function delAccount(){const pw=$('#d-pass').value,msg=$('#d-msg');if(!pw){msg.textContent='Escriu la teua contrasenya.';return}
+  if(DEL.busy)return;DEL.busy=true;$('#d-go').disabled=true;msg.textContent='Esborrant…';
+  const{Au,F,auth,fs}=ACC.fb,u=auth.currentUser,uid=u.uid;
+  try{await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,pw));
+    clearTimeout(ACC.T);ACC.dirty.clear();
+    const ss=await F.getDocs(F.collection(fs,'usuaris',uid,'temes'));for(const d of ss.docs)await F.deleteDoc(d.ref);
+    await Au.deleteUser(u);
+    try{for(const k of Object.keys(localStorage))if(k.endsWith(':'+uid))localStorage.removeItem(k)}catch(e){}
+    DEL.open=false;DEL.busy=false;location.hash='#inicio';toast('Usuari esborrat.')}
+  catch(e){DEL.busy=false;msg.textContent=/credential|wrong-password/.test(e.code||'')?'La contrasenya no és correcta.':AUTH_ERR[e.code]||'No s’ha pogut esborrar. Torna-ho a provar.';$('#d-go').disabled=false}}
+async function adminDel(uid,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Segur?';return}
+  b.disabled=true;try{const{F,fs}=ACC.fb;for(const d of ST.data.filter(x=>x.uid===uid))await F.deleteDoc(F.doc(fs,'usuaris',uid,'temes',d.tema));ST.data=ST.data.filter(x=>x.uid!==uid);toast('Progrés esborrat.');render()}
+  catch(e){b.disabled=false;toast('No s’ha pogut esborrar.')}}
 function loginView(){if(ACC.err)return `<section class="card"><h2>Sense connexió</h2><p>Per a entrar la primera vegada cal internet. Torna a obrir la pàgina quan en tingues.</p></section>`;
   const nw=ACC.tab==='new';
   return `<section class="card login"><h2>Hola! 👋</h2><p>${nw?'Inventa’t un usuari i una contrasenya. Amb ells tindràs el teu progrés en qualsevol mòbil o tauleta.':'Entra amb el teu usuari per a continuar on ho vas deixar.'}</p>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${!nw}" class="${nw?'':'on'}" data-a="ltab" data-t="in">Entrar</button><button role="tab" aria-selected="${nw}" class="${nw?'on':''}" data-a="ltab" data-t="new">Crear usuari</button></div>
   <form data-login class="lform"><label>Usuari<input id="l-user" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Ex.: lluna-27"></label>
   <label>Contrasenya<input id="l-pass" type="password" autocomplete="${nw?'new':'current'}-password"></label>
-  ${nw?'<label>Repeteix la contrasenya<input id="l-pass2" type="password" autocomplete="new-password"></label>':''}
+  ${nw?'<label>Repetix la contrasenya<input id="l-pass2" type="password" autocomplete="new-password"></label>':''}
   <button class="pri" id="l-go">${nw?'Crear i entrar':'Entrar'}</button><p class="msg" id="l-msg" role="alert"></p></form>
   ${nw?'<ul class="lnote"><li>🙈 <b>No poses el teu nom real.</b> Inventa’t un nom, per exemple «lluna-27».</li><li>📝 <b>Apunta la contrasenya</b> i ensenya-la a ta mare o ton pare: si l’oblides, no es pot recuperar.</li></ul>':''}</section>`}
 /* Progreso que ya había en el aparato antes de los usuarios: se pregunta a quién es */
@@ -372,6 +391,7 @@ function progresoView(){
     const ss=(SES[t.id]||[]).slice(-5).reverse();
     h+=ss.length?`<h3>Últimes sessions</h3><table class="ses"><tbody>${ss.map(s=>`<tr><td>${new Date(s.t).toLocaleDateString('ca-ES',{day:'numeric',month:'short'})}</td><td>${modes[s.m]||esc(s.m)}</td><td class="num">${s.ok} de ${s.n}</td><td class="num"><b>${fmtN(Math.round(100*(s.ok+0.5*(s.lo||0))/(s.n+0.5*(s.ln||0)))/10)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="msg">Encara no hi ha sessions d’aquest tema.</p>';
     h+=`</section>`}
+  h+=delCard();
   return h}
 
 /* ---------- Pujar fotos ---------- */
@@ -579,7 +599,7 @@ function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[
   if(!ok&&!Ls.again.has(x)){Ls.again.add(x);Ls.steps.push(x);Ls.rq=true}render();$('#lnext')?.focus()}
 function lesDone(){const R=S.run;P[lk(R.les.part)]={...(P[lk(R.les.part)]||{}),done:1,t:Date.now()};mark(S.tema);R.les=null;R.i++;render();scrollTo({top:0})}
 const isOk=(q,r)=>q.t==='num'?numOk(q,r):r===q.c;
-document.addEventListener('submit',e=>{if(e.target.matches('[data-login]')){e.preventDefault();doLogin();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
+document.addEventListener('submit',e=>{if(e.target.matches('[data-login]')){e.preventDefault();doLogin();return}if(e.target.matches('[data-del]')){e.preventDefault();delAccount();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
 
 /* Examen final: 8 o más → tema sabido; menos → practicar las partes con fallos y repetir el examen */
 function examVerdict(nota){const d=TD[S.tema],e=lastIni();if(!e)return '';
@@ -700,7 +720,7 @@ function loadRun(){RUN_KEY=ACC.user?RUN_KEY0+':'+ACC.user:RUN_KEY0;if(fbOn()&&!A
   if(v.les){const p=d.parts.find(x=>x.id===v.les.part),g=k=>k===-1?{intro:1}:p?.leccio?.[k],st=(v.les.st||[]).map(g);
     if(p&&st.length&&st.every(Boolean))R.les={i:v.les.i,part:v.les.part,steps:st,j:Math.min(v.les.j,st.length-1),r:v.les.r,rq:v.les.rq,again:new Set((v.les.ag||[]).map(g)),seen:new Set((v.les.sn||[]).map(g)),ord:v.les.ord||{}}}
   S.tema=v.tema;S.parts=new Set(v.parts);S.view='tema';S.run=R}catch(e){}}
-function whoBar(){const w=$('#who');if(!w)return;w.hidden=!ACC.user;if(ACC.user)w.innerHTML=`👤 <b>${esc(ACC.name)}</b> ${isAdmin()?'<a class="btn" href="#estadistiques">📊 Estadístiques</a> ':''}<button data-a="logout">Canviar d’usuari</button>`}
+function whoBar(){const w=$('#who');if(!w)return;const sv=$('#save');if(sv)sv.hidden=fbOn()&&!ACC.user;w.hidden=!ACC.user;if(ACC.user)w.innerHTML=`👤 <b>${esc(ACC.name)}</b> ${isAdmin()?'<a class="btn" href="#estadistiques">📊 Estadístiques</a> ':''}<button data-a="logout">Canviar d’usuari</button>`}
 function render(){render0();saveRun()}
 function render0(){
   const h=location.hash.slice(1);
@@ -717,6 +737,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='ltab'){ACC.tab=b.dataset.t;render();$('#l-user')?.focus();return}
   if(a==='logout'){doLogout();return}
   if(a==='streload'){ST.data=null;render();return}
+  if(a==='delask'){DEL.open=true;DEL.msg='';render();$('#d-pass')?.focus();return}
+  if(a==='delno'){DEL.open=false;render();return}
+  if(a==='admdel'){adminDel(b.dataset.u,b);return}
   if(a==='legyes'){legacyTake();toast('Fet! Aquest progrés ara és teu.');render();return}
   if(a==='legno'){try{localStorage.setItem('repas-legacy-no:'+ACC.user,'1')}catch(x){}render();return}
   if(a==='allparts'){S.parts=S.parts.size===d.parts.length?new Set():new Set(d.parts.map(p=>p.id));render()}

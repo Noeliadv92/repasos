@@ -106,6 +106,10 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Opciones | `.opts` (`.ok`, `.bad`), `.vf`, `.numf` | Test, verdadero/falso, número |
 | Corrección | `.fb.bien`, `.fb.tip`, `.fb.mal` | Después de contestar |
 | Indicadores | `.stats`, `.brow`, `.days`, `.exch` | «El meu progrés» |
+| Entrar / crear usuari | `.login` (`.tabs` con `.on` en azul), `.lform`, `.lnote` | Web del móvil sin sesión: usuario y contraseña inventados |
+| Barra de usuario | `.who` (👤 usuario, 📊 Estadístiques solo para la madre, «Canviar d’usuari») | Cabecera, con sesión iniciada |
+| Tarjeta «És teu?» | `.card.legacy` | Progreso del aparato de antes de los usuarios |
+| Estadístiques de la madre | `.stats` + tablas `.ses` | Página `#estadistiques`, solo ADMIN_UID; niños anónimos («Nen 1») |
 
 ## 6. Textos
 
