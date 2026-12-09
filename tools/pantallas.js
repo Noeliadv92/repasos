@@ -15,7 +15,7 @@ let errores=0,avisos=0;const res=[];
       let f=path.join(root,decodeURIComponent(u.pathname));if(!f.startsWith(root)||!fs.existsSync(f))return r.fulfill({status:404,body:''});
       let body=fs.readFileSync(f);
       if(f.endsWith('index.html')){let t=body.toString();if(!fb)t=t.replace('FB_CONFIG={apiKey:','FB_CONFIG={_apiKey:');/* sin Firebase: progreso en el aparato */
-        t=t.replace('boot();\n}\n</script>','boot();\nwindow.__T={get S(){return S},render,TD};\n}\n</script>');body=t}
+        t=t.replace('boot();\n}\n</script>','boot();\nwindow.__T={get S(){return S},render,TD,tx};\n}\n</script>');body=t}
       if(IDIOMA&&f.endsWith('.json'))body=body.toString().replace(/"lang":"va"/g,`"lang":"${IDIOMA}"`);
       r.fulfill({body,contentType:TYPES[f.split('.').pop()]||'text/plain'})});return p};
   // Mira si el elemento principal se ve entero sin bajar; foto de lo que se ve
@@ -26,7 +26,7 @@ let errores=0,avisos=0;const res=[];
     const ok=r!=null&&r<=H;res.push([name,r]);
     if(!ok){if(aviso)avisos++;else errores++;console.log(`  ${aviso?'·':'✗'} ${name}: ${r==null?'no encuentro '+sel:`la acción principal acaba a ${r} px (se ven ${H})`}`)}};
   // Línea del usuario en la cabecera, como cuando se ha entrado (sin tocar Firebase)
-  const user=p=>p.evaluate(()=>{const w=document.querySelector('#who');if(w){w.hidden=false;w.innerHTML='👤 <b>zorro-27</b> <button>Cambiar de usuario</button>'}});
+  const user=p=>p.evaluate(()=>{const w=document.querySelector('#who');if(w){w.hidden=false;w.innerHTML='👤 <b>zorro-27</b> <button>'+__T.tx('Canviar d’usuari')+'</button>'}});
   // 1. Entrar
   let p=await page(true);await p.goto('http://local/index.html');await p.waitForTimeout(2500);
   if(await p.$('[data-login]'))await check(p,'01-entrar','[data-login] button.pri:last-of-type, [data-login] [type=submit]');
