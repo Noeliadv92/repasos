@@ -25,7 +25,6 @@ h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0;font-weight:800;text
 main{padding:24px max(5vw,16px) 60px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin-bottom:18px}
 h2{font-size:24px;line-height:1.2;margin:0 0 12px;text-wrap:balance}h3{font-size:17px;margin:20px 0 6px}
-.crumb{font-size:14px;color:var(--soft);margin:0 0 10px}.crumb a{color:var(--blue)}
 button,.btn{font:600 15px Lexend,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .pri{background:var(--blue);color:var(--on);border-color:var(--blue)}
 .ghost{border-color:transparent;background:none;color:var(--soft)}
@@ -138,6 +137,7 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .nok{color:var(--ok)}.nw{color:#5c4200}.brow small{display:block;font-size:12px;color:var(--soft)}
 .qbtn{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:400;min-height:56px;padding:10px 0}
 .ans{font-size:14px;color:#14532d;background:var(--okbg);border-radius:12px;padding:8px 12px;margin:0 0 8px}
+.backb{align-self:flex-start;gap:4px;padding:0 14px 0 8px;margin:0 0 12px;color:var(--blue);background:var(--paper)}.backb i{font-style:normal;font-size:28px;line-height:1;margin-top:-3px}
 .lnote{padding-left:0;list-style:none;display:grid;gap:6px;margin-top:16px}
 .save{margin:10px 0 0;font-size:14px;opacity:.9}.save[data-s=error]{background:var(--mark);color:#1a2140;display:inline-block;padding:2px 8px;border-radius:8px;opacity:1}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle}.lvl i{width:10px;height:10px;border-radius:50%;background:var(--line)}.lvl i.on{background:var(--ok)}
@@ -183,7 +183,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600;
 .acts.stick{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--line);border-radius:0 0 16px 16px;margin:16px calc(-1 * clamp(16px,3vw,28px)) -24px calc(-1 * clamp(40px,7vw,64px))!important;padding:12px clamp(16px,3vw,28px) calc(12px + env(safe-area-inset-bottom)) clamp(40px,7vw,64px)}
 /* Móvil (DISENO §4 «Sin scroll»): en un iPhone 11 (414 × 715 visibles) la acción principal de cada pantalla se ve sin bajar */
 @media(max-width:480px){header{padding:10px 16px 8px}header .wrap{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}header .wrap>a{flex:1 1 auto}header .wrap>.who{order:2}header .wrap>.save{order:3;flex:1 1 100%}h1{font-size:22px}.sub{display:none}.save{margin:2px 0 0;font-size:12px}.save[data-s=ok],.save[data-s=saving]{display:none}.who{margin:0;flex-wrap:nowrap;gap:6px;font-size:14px}.who button,.who .btn{min-height:44px;padding:0 12px;font-size:14px}
-  main{padding:12px 12px 40px}.card{padding:14px;margin-bottom:12px;border-radius:12px}h2{font-size:22px;margin-bottom:8px}.crumb{margin-bottom:6px}
+  main{padding:12px 12px 40px}.card{padding:14px;margin-bottom:12px;border-radius:12px}h2{font-size:22px;margin-bottom:8px}
   .sheet{padding:14px 12px 14px 34px;margin-bottom:12px;background-size:auto}.sheet::before{left:22px}.sheet h2{font-size:17px}
   .top{margin-bottom:8px}.ldots{margin-bottom:6px}.opts{gap:8px}.opts button{min-height:46px;padding:8px 12px}.vf button{min-height:48px}
   .les .emo{font-size:36px;margin:0 0 6px}.les .lp{font-size:17px}.lintro{gap:6px;margin:8px 0}.lintro>div{padding:6px 10px;font-size:15px;gap:10px}.lintro .ie{font-size:22px}
@@ -271,6 +271,8 @@ async function statsLoad(){if(ST.busy)return;ST.busy=true;ST.err=false;
 const ST2={open:null,msg:'',sure:null};
 function agoTx(t){const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);
   return d<=0?tx('hui'):d===1?tx('ahir'):new Date(t).toLocaleDateString(LOC(),{day:'numeric',month:'short'})}
+/* Volver un paso atrás: botón ‹ arriba a la izquierda (DISENO §5) */
+const backB=(href,label)=>`<a class="btn backb" href="${href}"><i aria-hidden="true">‹</i>${label}</a>`;
 function statsView(){
   if(!isAdmin())return `<section class="card"><p>${tx('Aquesta pàgina només la pot veure la mare.')}</p></section>`;
   if(!ST.data){if(!ST.err)statsLoad();return `<section class="card"><h2>📊 ${tx('Estadístiques')}</h2><p class="msg">${tx(ST.err?'No s’han pogut carregar. Torna-ho a provar.':'Carregant…')}</p></section>`}
@@ -287,7 +289,7 @@ function statsView(){
     return{u,last,ago,ok,n,ex,on,help,sab:ex.filter(e=>e.best>=8).length}}).sort((a,b)=>b.last-a.last);
   const card=(i,v,l)=>`<div><i>${i}</i><b>${v}</b><span>${l}</span></div>`,tab=ST2.tab||'hoy';
   const tt=t=>TD[t]?esc(TD[t].titol):esc(t);
-  let h=`<p class="crumb"><a href="#inicio">${tx('Inici')}</a> · ${tx('Estadístiques')}</p>
+  let h=`${backB('#inicio',tx('Inici'))}
   <div class="sthead"><h2>📊 ${tx('Estadístiques')}</h2><button data-a="streload">🔄 ${tx('Actualitzar')}</button></div>
   <div class="sttabs" role="tablist">${[['hoy','📅',tx('Hui')],['nens','👧',tx('Nens')],['costa','🧩',tx('Què costa')]].map(([k,i,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-a="sttab" data-t="${k}">${i} ${l}</button>`).join('')}</div>`;
   if(tab==='hoy'){
@@ -459,7 +461,7 @@ function home(){
 function asigView(id){
   const a=asigs().find(x=>x.id===id);if(!a)return `<div class="empty">${tx('Assignatura no trobada.')} <a href="#inicio">${tx('Tornar')}</a></div>`;
   const ts=IDX.filter(t=>slug(t.asig)===id&&TD[t.id]),pend=U.list.filter(u=>slug(u.asig)===id&&u.estado!=='listo').sort((x,y)=>y.creado-x.creado);
-  return `<p class="crumb"><a href="#inicio">${tx('Inici')}</a> · ${esc(a.name)}</p><h2 class="asigt" style="--h:${hue(id)}">${esc(a.name)}</h2>
+  return `${backB('#inicio',tx('Inici'))}<h2 class="asigt" style="--h:${hue(id)}">${esc(a.name)}</h2>
   ${ts.length?`<div class="temes">${ts.map(t=>{const d=TD[t.id],p=prog(core(d.preguntes));
     return `<a class="tema" href="#t-${esc(t.id)}"><b>${esc(d.titol)}</b><span class="msg">${tx('{a} parts · {n} preguntes',{a:d.parts.length,n:p.n})}</span>${meter(p)}</a>`}).join('')}</div>`:`<p class="msg">${tx('Encara no hi ha temes preparats en aquesta assignatura.')}</p>`}
   ${pendCards(pend)}
@@ -487,7 +489,7 @@ function temaGoal(id){const old=S.tema;S.tema=id;let e,sb,fin;try{e=examSteps();
 function progresoView(kid){
   const all=Object.entries(SES).flatMap(([t,a])=>a.map(s=>({...s,tema:t}))).sort((a,b)=>b.t-a.t);
   const now=Date.now(),days=new Set(all.filter(s=>now-s.t<14*864e5).map(s=>dayKey(s.t)));
-  let h=(kid?`<p class="crumb"><a href="#inicio">${tx('Inici')}</a> · <a href="#estadistiques">${tx('Estadístiques')}</a> · ${esc(kid)}</p><p class="msg">${tx('Així veu {u} el seu «Mi progreso». Només ho pots veure tu.',{u:'<b>'+esc(kid)+'</b>'})}</p>`:`<p class="crumb"><a href="#inicio">${tx('Inici')}</a> · ${tx('El meu progrés')}</p>`)+`<section class="card"><h2>${kid?'📈 '+esc(kid):tx('El meu progrés')}</h2>
+  let h=(kid?`${backB('#estadistiques',tx('Estadístiques'))}<p class="msg">${tx('Així veu {u} el seu «Mi progreso». Només ho pots veure tu.',{u:'<b>'+esc(kid)+'</b>'})}</p>`:`${backB('#inicio',tx('Inici'))}`)+`<section class="card"><h2>${kid?'📈 '+esc(kid):tx('El meu progrés')}</h2>
     <p class="msg">${tx(days.size===1?'Has estudiat <b>1 dia</b> en les últimes 2 setmanes.':'Has estudiat <b>{n} dies</b> en les últimes 2 setmanes.',{n:days.size})}</p>${dayBars(all)}</section>`;
   const order=[...IDX].filter(t=>TD[t.id]).sort((x,y)=>x.asig.localeCompare(y.asig)),A=[...new Set(order.map(t=>t.asig))];
   /* Cada asignatura se pliega (para cuando haya muchas); sale abierta la última que ha estudiado */
@@ -521,7 +523,7 @@ function uploadView(){
   const u=curUp()||{},f=U.form;
   const cur=u.asig??f.asig,known=[...new Map([...BASE_ASIG,...asigs().map(a=>a.name)].map(n=>[slug(n),n])).values()];
   const isNew=f.newAsig||(cur&&!known.some(n=>slug(n)===slug(cur)));
-  return `<p class="crumb"><a href="#inicio">${tx('Inici')}</a> · ${tx('Pujar fotos')}</p><section class="card"><h2>${u.id?tx('Continuar amb «{t}»',{t:esc(u.tema)}):tx('Tema nou')}</h2>
+  return `${backB('#inicio',tx('Inici'))}<section class="card"><h2>${u.id?tx('Continuar amb «{t}»',{t:esc(u.tema)}):tx('Tema nou')}</h2>
   <div class="row2"><label>${tx('Assignatura')}<select id="u-asel"><option value="" ${!cur&&!isNew?'selected':''} disabled>${tx('Tria…')}</option>${known.map(n=>`<option ${!isNew&&slug(n)===slug(cur)?'selected':''}>${esc(n)}</option>`).join('')}<option value="__new" ${isNew?'selected':''}>${tx('Una altra assignatura…')}</option></select></label>
   <label id="u-newwrap" ${isNew?'':'hidden'}>${tx('Nom de l’assignatura')}<input id="u-asig" value="${esc(isNew?cur:'')}" placeholder="${tx('Ex.: Música')}"></label>
   <label>${tx('Nom del tema')}<input id="u-tema" value="${esc(u.tema??f.tema)}" placeholder="${tx('Ex.: Tema 4 · Les fraccions')}"></label>
@@ -576,7 +578,7 @@ function temaView(){
   S.parts=new Set(d.parts.map(p=>p.id));
   const sel=core(d.preguntes),nf=d.preguntes.filter(q=>weak(q.id)&&!q.r).length,nq=sel.filter(q=>q.t!=='fitxa').length,np=examSteps().left,pl=plan();
   const what=pl.ini?'':pl.np?tx('Lliçó «{t}» i {n} preguntes',{t:esc(pl.np.titol),n:pl.qs.length}):pl.left?tx(pl.nw===1?'{n} preguntes: {nw} nova i {rv} de repàs':'{n} preguntes: {nw} noves i {rv} de repàs',{n:pl.qs.length,nw:pl.nw,rv:pl.rv}):tx('Repàs de {n} preguntes.',{n:pl.qs.length})+(examSteps().left?'':' '+tx('Ja pots fer l’examen final!'));
-  return `<p class="crumb"><a href="#inicio">${tx('Inici')}</a> · <a href="#a-${esc(slug(d.asig))}">${esc(d.asig)}</a></p><section class="card"><h2>${esc(d.titol)}</h2>
+  return `${backB('#a-'+esc(slug(d.asig)),esc(d.asig))}<section class="card"><h2>${esc(d.titol)}</h2>
   ${pl.ini?`<button class="go" data-a="ini"><span class="gi" aria-hidden="true">▶</span><span class="gt"><b>${tx('Examen inicial')}</b><small>${tx('{n} preguntes · uns {m} minuts',{n:2*pl.parts.length,m:Math.max(3,Math.round(2*pl.parts.length*0.7))})}</small></span></button>`:pl.np||pl.qs.length?`<button class="go" data-a="test"><span class="gi" aria-hidden="true">▶</span><span class="gt"><b>${tx('Practicar')}</b><small>${what}</small></span></button>`:`<button class="go" disabled><span class="gi" aria-hidden="true">🌙</span><span class="gt"><b>${tx('Per avui, fet!')}</b><small>${tx('Ja has vist totes les preguntes avui. Demà en tindràs de repàs.')}</small></span></button>`}
   ${goalBar()}
   <div class="modes">
@@ -654,8 +656,8 @@ const isEx=t=>/→|\d\s*[=×+−]\s*\d/.test(t);
 function blocks(bs){let n=0;return bs.map(b=>b.w?wHtml(b.w):b.h?`<h3 class="rh"><span class="num">${++n}</span>${esc(b.h)}</h3>`:b.p?(isEx(b.p)?`<p class="exbox">${esc(b.p)}</p>`:`<p class="fact">${termLine(b.p)}</p>`):b.li?`<ul class="tcards">${b.li.map(x=>`<li>${termLine(x)}</li>`).join('')}</ul>`:'').join('')}
 const chips=bs=>{const h=bs.filter(b=>b.h);return h.length>1?`<p class="lk">💡 ${tx('Conceptes clau')}</p><div class="chips">${h.map((b,i)=>`<span><b>${i+1}</b> ${esc(b.h)}</span>`).join('')}</div>`:''};
 function resumView(){const d=TD[S.tema];
-  return `<div class="top"><button class="ghost" data-a="back">← ${tx('Tornar al tema')}</button></div>`+d.parts.filter(p=>S.parts.has(p.id)).map(p=>`<section class="card resum" lang="${esc(d.lang)}"><h2>${esc(p.titol)}</h2>${chips(p.resum)}${blocks(p.resum)}
-  <div class="acts" style="margin-top:12px"><button data-a="back">← ${tx('Tornar al tema')}</button></div></section>`).join('')}
+  return `<button class="backb" data-a="back"><i aria-hidden="true">‹</i>${tx('Tornar al tema')}</button>`+d.parts.filter(p=>S.parts.has(p.id)).map(p=>`<section class="card resum" lang="${esc(d.lang)}"><h2>${esc(p.titol)}</h2>${chips(p.resum)}${blocks(p.resum)}
+  <div class="acts" style="margin-top:12px"><button data-a="back">‹ ${tx('Tornar al tema')}</button></div></section>`).join('')}
 
 function figHtml(q){const f=q.fig&&TD[S.tema].figures?.[q.fig];return f?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(f)}" alt="${tx('Dibuix de la pregunta')}"></figure>`:''}
 const numStr=q=>`${q.a}${q.u?' '+q.u:''}`;
