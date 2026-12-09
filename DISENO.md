@@ -53,8 +53,8 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 #0e1322 #161c30 #e7eaf6 #9ea7c8 #2a3252 #222a44 #8ea4ff #e9c93a #5fd39b #143628 #ff8f8f #3a1c22 #7a3a44
 # botón verde grande (.go) y su relieve; desactivado en lila
 #4fc46f #2f9e57 #227a42 #8f9bd6 #6f7cc2 #56619f
-# amarillos: botón amarillo (.minib), objetivo (.goal), ejemplos (.exbox, .les .ex, .wex), aviso (.need)
-#ffe48a #ffd25a #f0c14b #d9a21f #5c4200 #fff8dc #f0d77c #e8c96a #f3e6b0 #f2b705 #f59e0b #e3ad2b #fff7d6 #9a6b00 #fff6d6 #8a6100 #ffe9a8 #f2c94c #fffdf3 #fff3c4 #e0a800 #5a4300
+# amarillos (9/12/2026: solo estos 4, más --mark): fondo, borde, relieve del botón amarillo y texto sobre amarillo
+#fff8dc #f0c14b #d9a21f #5c4200
 # verdes y naranja de estadísticas y chips
 #9ad7b3 #c7ebd5 #eaf6ef #14532d #e9a23b
 # azules claros: tarjeta de examen, tarjetas de conceptos, etiquetas
@@ -72,15 +72,15 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 - **Lexend** (400, 600, 800) para todo: está hecha para leer con facilidad.
 - **Caveat** (700) solo para notas «escritas a mano» (`.hand`), nunca para texto que hay que leer con atención.
 - Números de una cuenta en columna: monoespaciada (`ui-monospace`).
-- **Tamaños:** texto de lectura 16-18 px; títulos 20-25 px; botón grande 22-24 px; nota de examen 56-88 px.
-  Etiquetas pequeñas como mínimo 12 px (los ejes de los gráficos pueden ir a 10-11 px).
+- **Tamaños (9/12/2026, unificados): solo estos 9** → 12 (etiqueta, lo más pequeño, también ejes de gráficos) · 14 (texto secundario) · 15 (botón) · 16 (texto) · 17 (subtítulo, texto de lección) · 22 (botón grande, título en el móvil) · 24 (título) · 28 (nota «a mano», número grande) · 36 (emoji grande).
+  Además, los que se adaptan a la pantalla: nombre de la app (32-46), título de tarjeta (20-25), números de estadísticas (26-36) y nota del examen (56-88). El emoji de la lección, 52. Cualquier otro tamaño es un error.
 - Sin cursiva para frases enteras y sin TODO MAYÚSCULAS (salvo la etiqueta pequeña de la operación de un ejemplo).
 
 ## 4. Medidas
 
 - **Una columna de 860 px como máximo**, centrada. En el móvil, márgenes de 16 px.
 - **Cualquier botón mide al menos 44 px de alto.** Los botones principales, 56 px o más.
-- **Esquinas redondeadas:** 12 px (botones, recuadros), 16 px (tarjetas), 18-20 px (botones gruesos). Barras y pastillas, redondas del todo.
+- **Esquinas (9/12/2026, unificadas): solo 8 px** (chips, etiquetas, columnas de gráficos), **12 px** (botones, campos, recuadros), **16 px** (tarjetas), **20 px** (botón grande verde) y **redondo** (barras, pastillas, círculos). Ninguna otra.
 - **Relieve de los botones gruesos:** sombra sólida de 4-6 px hacia abajo del color oscuro del botón; al pulsar, baja.
 - Espacio entre bloques: 8-18 px. Nada pegado al borde.
 
@@ -126,7 +126,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 - **Idioma de la interfaz:** dentro de un tema, el del tema (valenciano AVL, castellano o inglés); fuera, castellano (REGLAS §4 «Nombre e idioma»). Nunca dos idiomas en la misma pantalla. Todo texto de pantalla va con `tx('…')` y su traducción en `I18N`.
 - **El nombre es siempre «Mi Repaso»**, sin traducir.
 - **Tú, frases cortas, en positivo.** «Ja la saps ✅», «Ara et toca 👉», «Continua practicant». Una idea por frase.
-- **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos, siempre el mismo para lo mismo: 📖 resum, 📝 examen, 🎯 fallades, 🗺️ camí, 💡 Recorda, 💪 el que millor, 🔎 el que més costa, ⭐ millor nota.
+- **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos. **Cada emoji significa una sola cosa** (9/12/2026): ▶ empezar · 📖 resumen o parte que repasar · 🎓 lección · 📝 examen final · 🎯 lo que más fallo · 🗺️ tu camino · 💡 recuerda / concepto · 💪 lo que mejor se te da · 🔎 lo que más te cuesta · ⭐ mejor nota y estrellas · ✅ ya lo sabes · 👍 aciertos · 🏅 dominadas · 📅 días · ✍️ respuestas · 🏆 objetivo del tema · 👤 menú del usuario · 📈 mi progreso · 📊 estadísticas · 🚪 cerrar sesión.
 - **Lo positivo antes que lo negativo** (REGLAS §4 Estadísticas). Sin rachas ni mensajes que culpen.
 
 ## 7. Icono

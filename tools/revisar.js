@@ -36,6 +36,11 @@ for(const m of css.matchAll(/font-size:(\d+(?:\.\d+)?)px/g))if(+m[1]<10)err('ind
 const rad=new Set([4,5,6,8,9,10,12,14,16,18,20,999]);
 for(const m of css.matchAll(/border-radius:(\d+)px/g))if(!rad.has(+m[1]))aviso('index.html','esquina de '+m[1]+' px: la plantilla usa 12, 16 o 18-20');
 
+// 3b. DISEÑO §3 y §4 (9/12/2026): solo los tamaños de letra y las esquinas de la escala
+{const FS=new Set(['12px','14px','15px','16px','17px','22px','24px','28px','36px','52px','clamp(20px,3vw,25px)','clamp(26px,6vw,36px)','clamp(32px,6vw,46px)','clamp(56px,12vw,88px)','inherit']);
+  const RD=new Set(['8px','12px','16px','20px','50%','999px','0','8px 8px 0 0','0 0 16px 16px']);
+  for(const m of css.matchAll(/font-size:([^;}!]+)/g))if(!FS.has(m[1].trim()))err('index.html',`tamaño de letra fuera de la escala de DISENO §3: ${m[1]}`);
+  for(const m of css.matchAll(/border-radius:([^;}!]+)/g))if(!RD.has(m[1].trim()))err('index.html',`esquina fuera de la escala de DISENO §4: ${m[1]}`)}
 // 4. DISEÑO: icono y manifest
 console.log('4. Icono y manifest (DISENO.md §7)');
 const man=JSON.parse(rd('manifest.webmanifest')),blue=norm((css.match(/--blue:light-dark\((#[0-9a-f]+)/i)||[,''])[1]);
