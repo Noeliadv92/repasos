@@ -110,7 +110,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Volver un paso atrás | `.backb` (botón blanco con «‹» y el nombre de la pantalla anterior, texto azul, 44 px, arriba a la izquierda; sustituye a las migas «Inicio · …») | Todas las pantallas salvo la de inicio y las preguntas y lecciones (esas tienen «Eixir»); también «‹ Tornar al tema» en el resumen |
 | El teu camí | `.path .step` (`.cur`, `.ok`) | Partes del tema con su estado |
 | Barra de progreso | `.meter`, `.mini`, `.hb` (`.w` naranja) | Avance y % de aciertos |
-| Objetivo del tema | `.goal` (`.open` en verde) | Cuánto falta para «sabut» |
+| Objetivo del tema | `.goal` (`.open` en verde): recuadro solo cuando es un enlace (`a.goal`, lleva al tema); como aviso (`div.goal`) va sin recuadro, como texto | Cuánto falta para «sabut» |
 | Recuadro de ejemplo | `.exbox`, `.les .ex` | Ejemplo corto, borde amarillo discontinuo |
 | Ejemplo resuelto | `.wex` (`.wop`, `.wcol`, `.wst`, `.wres`) | Todo cálculo de varios pasos (REGLAS §4) |
 | Concepto | `.rh .num`, `.tk`, `.tcards`, `.chips` | Resumen y lecciones |
@@ -146,6 +146,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 - Colores, tipografías o tamaños de esquina fuera de esta plantilla sin añadirlos aquí.
 - Rojo para «lo que te cuesta», notas en rojo o mensajes de castigo.
 - Más de un botón verde grande en la misma pantalla.
+- Avisos o textos informativos que parezcan un botón (recuadro de color con borde, relieve o sombra). Si no se puede tocar, va como texto: sin recuadro ni borde (9/12/2026: la madre vio «Et falten 5 parts per practicar» en amarillo y parecía un botón).
 - Párrafos de más de 2 frases, textos con flechas encadenadas o cálculos en una línea (REGLAS §4).
 - Imágenes de internet o de los apuntes pegadas tal cual: se redibujan en SVG.
 - Estilos sueltos dentro de un tema (`temes/*.json`): el aspecto solo se decide en `index.html`.
