@@ -163,7 +163,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600;
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}.spin{animation-duration:3s}}
 @media(max-width:600px){.vf{grid-template-columns:1fr}}
 /* «Següent», «Continuar», «Comencem!» siempre a mano (DISENO §4 «Sin scroll»): pegados abajo de la pantalla si la explicación es larga */
-.acts.stick{position:sticky;bottom:0;z-index:2;background:var(--paper);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-bottom:-10px}
+.acts.stick{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--line);border-radius:0 0 16px 16px;margin:16px calc(-1 * clamp(16px,3vw,28px)) -24px calc(-1 * clamp(40px,7vw,64px))!important;padding:12px clamp(16px,3vw,28px) calc(12px + env(safe-area-inset-bottom)) clamp(40px,7vw,64px)}
 /* Móvil (DISENO §4 «Sin scroll»): en un iPhone 11 (414 × 715 visibles) la acción principal de cada pantalla se ve sin bajar */
 @media(max-width:480px){header{padding:10px 16px 8px}header .wrap{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}header .wrap>a{flex:1 1 100%}h1{font-size:22px}.sub{display:none}.save{margin:2px 0 0;font-size:12px}.save[data-s=ok],.save[data-s=saving]{display:none}.who{margin:4px 0 0;flex-wrap:nowrap;gap:6px;font-size:13px}.who button,.who .btn{min-height:44px;padding:0 12px;font-size:13px}
   main{padding:12px 12px 40px}.card{padding:14px;margin-bottom:12px;border-radius:14px}h2{font-size:20px;margin-bottom:8px}.crumb{margin-bottom:6px}
