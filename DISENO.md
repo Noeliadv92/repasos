@@ -116,6 +116,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Opciones | `.opts` (`.ok`, `.bad`), `.vf`, `.numf` | Test, verdadero/falso, número |
 | Corrección | `.fb.bien`, `.fb.tip`, `.fb.mal` | Después de contestar |
 | Indicadores | `.brow`, `.days`, `.exch` (y `.goal` como fila de tema) | «Mi progreso» |
+| Tarjeta plegable de asignatura | `details.card.asgd` (título con su color, debajo «N de M temas sabidos», flecha ▾ a la derecha; sale abierta la última estudiada) | «Mi progreso» |
 | Entrar / crear usuario | `.login` (`.tabs`: interruptor gris, la pestaña `.on` en blanco; el único botón fuerte es el de abajo), `.lform`, `.lnote` | Web del móvil sin sesión: usuario y contraseña inventados |
 | Menú del usuario | `.who .umenu` (botón «👤 usuario ▾» a la derecha del nombre; al tocarlo: 📊 Estadísticas solo para la madre, 📈 Mi progreso, 🚪 Cerrar sesión) | Cabecera de una sola línea, con sesión iniciada |
 | Tarjeta «És teu?» | `.card.legacy` | Progreso del aparato de antes de los usuarios |
