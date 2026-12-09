@@ -1,0 +1,19 @@
+rules_version = '2';
+// Reglas de la base de datos (Firebase → Firestore Database → Reglas → pegar y Publicar).
+// Cada niño solo puede leer y escribir su propio progreso. Todo lo demás está cerrado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // La madre (usuario «noelia92»; el mismo uid que ADMIN_UID en index.html) puede leer el progreso de todos para «Estadístiques».
+    match /{path=**}/temes/{tema} {
+      allow read, delete: if request.auth != null && request.auth.uid == 'M6RROiSxi6bpecliEqyr8XBoYAa2';
+    }
+    match /usuaris/{uid}/temes/{tema} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && tema.size() <= 60
+        && request.resource.data.keys().hasOnly(['tema', 'p', 'ses', 't'])
+        && request.resource.data.tema == tema;
+    }
+  }
+}

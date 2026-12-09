@@ -18,7 +18,8 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 7. Todo en **valenciano (AVL)**, colores claros, frases cortas, nivel de 9 años. Los datos, revisados y calculados.
 8. **El progreso no se pierde nunca:** no se cambian ids de preguntas ni la forma del progreso.
 9. Antes de publicar: `node tools/revisar.js` sin errores (incluye el validador), revisar las pantallas (`node tools/captures.js`) y pasar el **agente revisor** (`.claude/agents/revisor.md`).
-10. Se publica en **los dos sitios**: la app de Claude y `main` de GitHub (app del móvil).
+10. **Nada se publica sin que la madre lo pruebe:** primero vista previa y PR; al fusionarlo, se publica en la web del móvil y en la app de Claude (sección 7).
+11. **La web es pública y la usan otros niños:** solo se comparte el enlace de GitHub Pages. Sin datos personales, sin analítica y sin subida de fotos fuera de la app privada de Claude.
 
 ---
 
@@ -29,7 +30,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
   - Lecciones y práctica, solo de las partes que falla: unos 8 minutos por parte (máximo unos 40).
   - Examen final: unos 10 minutos.
   - Repetir los errores del examen: unos 5 minutos.
-- **Medidas reales (diciembre 2026):** unos 40 segundos por pregunta y unos 3 minutos por lección.
+- **Tiempos de referencia:** unos 40 segundos por pregunta y unos 3 minutos por lección.
 - **Tiene que estar todo lo necesario para el examen**, sin preguntas de más ni repetidas.
 - **Los datos tienen que ser correctos.** Todo el contenido se revisa y cada resultado de mates se calcula.
 - **El progreso no se pierde nunca** (sección 6).
@@ -90,7 +91,7 @@ Todo esto es automático en la app y vale igual para todos los temas.
 
 - **Nivel 9 años:** frases cortas, opciones claras y sin trampas.
 - **Solo lo que dicen los apuntes, ya corregido.** No se pregunta nada en lo que los expertos no se ponen de acuerdo.
-- **Errores en los apuntes o en las respuestas de la niña:** se corrigen y se avisa a la familia.
+- **Errores en los apuntes:** se corrigen y se avisa a la familia.
 - **Tipos de pregunta permitidos:**
   - `test`: 3-4 opciones, que salen desordenadas.
   - `vf`: verdadero o falso.
@@ -186,7 +187,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 - **También en el aparato:** en localStorage, `temas-progreso-v2`. Se mezcla con la nube pregunta a pregunta y gana la más reciente (`t`).
 - **Cada respuesta se guarda al momento**, en el aparato y en la nube.
 - **La tanda en curso** se guarda en `repas-tanda`. Si la página se recarga, por ejemplo al publicar una versión nueva, sigue donde estaba.
-- **App del móvil (GitHub Pages):** el progreso se guarda en ese aparato. La sincronización con Supabase (`tools/supabase.sql`) está preparada pero sin activar; si se activa, **solo con la clave anon**, nunca la service_role.
+- **App del móvil (GitHub Pages):** cada niño entra con un **usuario y contraseña inventados** (nunca su nombre real ni un correo). Su progreso se guarda en Firebase (`usuaris/<uid>/temes/<tema>`, misma forma que arriba) y en el aparato (`temas-progreso-v2:<uid>`), así que le sigue a cualquier aparato y dos niños pueden usar la misma tablet («Canviar d’usuari»). El progreso que había antes sin usuario se ofrece al primero que entra («És teu?»). Reglas de la base de datos en `tools/firestore.rules`: cada usuario solo lee y escribe lo suyo. Proyecto Firebase «repasos-53406» de la madre (Authentication con correo/contraseña, Firestore en europe-west1, sin Analytics ni Gemini). La configuración de `FB_CONFIG` en index.html es pública, no es un secreto. Si se vacía, todo se guarda solo en el aparato.
 
 ### Lo que no se puede hacer nunca
 
@@ -194,18 +195,22 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 - **Las preguntas nuevas van al final de su parte**, porque en mates los ids dependen del orden.
 - **Cambiar la forma del progreso.** Solo se pueden añadir campos nuevos; nunca quitar ni renombrar los que hay.
 - **Borrar o reescribir documentos de progreso** sin una migración comprobada.
-- **Datos personales en el repo público:** ni nombres, ni correos, ni códigos de acceso.
+- **Datos personales en el repo público:** ni nombres, ni correos, ni códigos de acceso, ni nada sobre cómo estudia o qué le cuesta a un niño concreto. Esas notas van en la memoria privada del proyecto, no aquí.
 
 ## 7. Publicar
 
 1. `node tools/revisar.js`, sin errores (pasa también `validar.js`), y el **agente revisor** (`.claude/agents/revisor.md`) sin bloqueos: revisa el cambio contra DISENO.md y estas reglas.
 2. Probar en el servidor local con el navegador y revisar las pantallas con `node tools/captures.js`. Los dibujos, con `tools/figuras.html`.
 3. Si el cambio toca Practicar: simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar que no hay atascos ni preguntas repetidas en una tanda, que hay una tanda por parte y que cabe en 1 hora.
-4. **Comprobar el progreso antes de publicar** (db_list) y no publicar mientras la niña está a mitad de un examen (mirar la hora del último progreso). Si está estudiando, se juntan los cambios y se publica una sola vez.
-5. **Publicar en los dos sitios:**
-   - la app de Claude: artefacto «Temes d'estudi» (publish_files con index.html y temes/);
-   - GitHub: PR a `main`. Al fusionarlo se actualiza la app del móvil (GitHub Pages).
-6. **Comprobar el progreso después** (db_list): tiene que seguir entero.
+4. **Primero, vista previa (nunca directo):**
+   - abrir un PR a `main`, asignado a la madre (los PR salen a su nombre, así que GitHub no puede pedirle revisión: el aviso es el mensaje del hilo);
+   - vista previa de la web de los niños (con usuarios): `https://raw.githack.com/Noeliadv92/repasos/<rama>/index.html`, que sirve la rama del PR tal cual;
+   - si el cambio toca la app de Claude, publicarlo también en el artefacto privado de pruebas «Temes d'estudi · prova» (no en el de verdad);
+   - avisarla en el hilo con el enlace de la vista previa y qué probar.
+5. **Solo cuando la madre lo ha probado y fusiona el PR** se publica de verdad:
+   - GitHub Pages (la web que usan los niños) se actualiza sola al fusionar;
+   - el artefacto «Temes d'estudi»: comprobar antes el progreso (db_list), no publicar si se está a mitad de un examen (mirar la hora del último progreso) y comprobarlo después (tiene que seguir entero).
+6. **Nunca** se sube nada directo a `main`: la rama está protegida y solo se cambia con un PR que fusiona la madre.
 
 ## 8. Estructura del proyecto
 
@@ -233,7 +238,8 @@ tools/
   icono.js             Genera los PNG del icono a partir de icon.svg.
   revisar.js           Revisor automático: validador, paleta, modo claro, letra, icono, ids y datos personales.
   disseny.html         La plantilla de diseño en pantalla (colores y componentes reales).
-  supabase.sql         Tabla y funciones para la sincronización del móvil (sin activar).
+  firestore.rules      Reglas de Firebase: cada niño solo ve su progreso (se pegan en la consola).
+vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de otros dominios).
 ```
 
 **Comandos:**
@@ -248,10 +254,11 @@ tools/
 ## 9. Lo aprendido (decisiones con fecha)
 
 - **8/12/2026 · Repaso de 1 hora.** Se usa el día antes del examen, no varios días. Se quitaron los mini-exámenes y los repasos de días siguientes; quedan examen inicial → práctica de lo flojo → examen final.
-- **8/12/2026 · La niña se harta de multiplicaciones repetidas.** Como mucho 2-3 cálculos largos por tema y ninguna pregunta repetida el mismo día.
+- **8/12/2026 · Las multiplicaciones repetidas cansan.** Como mucho 2-3 cálculos largos por tema y ninguna pregunta repetida el mismo día.
 - **8/12/2026 · Tema sabido con 8 o más** en el examen final; si no, se practican solo las partes falladas.
 - **8/12/2026 · Mates T1, parte n4** (gráficos de barras) se queda con 9 preguntas: decidido por la familia, no completarla.
-- **8/12/2026 · Lo que más le cuesta:** el orden de las operaciones (× antes que + y −) y las multiplicaciones largas con llevadas. Por eso tienen ejemplos resueltos con colores y la corrección paso a paso.
+- **8/12/2026 · Puntos difíciles del nivel:** el orden de las operaciones (× antes que + y −) y las multiplicaciones largas con llevadas. Por eso tienen ejemplos resueltos con colores y la corrección paso a paso.
 - **8/12/2026 · Explicaciones confusas.** Los cálculos en una línea con flechas no se entendían, y la app resaltaba trozos de cálculo como si fueran conceptos. Ahora van como ejemplo resuelto y el validador lo exige.
 - **9/12/2026 · Plantilla de diseño y revisor.** Pedido por la madre: DISENO.md con colores, letra y componentes; `tools/revisar.js` y el agente revisor comprueban cada cambio antes de publicar. Icono nuevo: la guineu (la madre descartó libreta, lápiz, búho y animales infantiles; tiene que servir también para adultos).
-- **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque la niña escribe «150 llapis».
+- **9/12/2026 · La web se comparte con amigos del cole.** Cada niño entra con un usuario inventado y su progreso se guarda en Firebase. Sin Google Analytics (son menores); estadísticas propias anónimas solo para la madre. Solo la madre publica: `main` protegida, todo por PR y vista previa antes. Se quitaron de este documento los datos sobre la niña.
+- **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque es normal escribir «150 llapis».
