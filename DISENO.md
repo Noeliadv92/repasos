@@ -89,7 +89,8 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 Pedido por la madre: en el iPhone 11 había que bajar bastante.
 - **Móvil de referencia: iPhone 11 en Safari, 414 × 715 px visibles.** En todas las pantallas la **acción principal se ve sin bajar**: «Entrar», el botón verde del tema, las respuestas de la pregunta, «Següent», «Continuar», «Comencem!» y «▶ Practicar» al acabar el examen inicial.
 - En el móvil (≤ 480 px): cabecera corta (título y, debajo, el usuario; el estado de guardado solo sale si el progreso se queda en el aparato o hay un error), márgenes de 12 px, tarjetas y botones más bajos.
-- **«Següent», «Continuar» y «Comencem!» van pegados abajo** (`.acts.stick`) en las preguntas y lecciones, aunque la explicación sea larga.
+- **«Següent», «Continuar» y «Comencem!» van pegados abajo** (`.acts.stick`) en las preguntas y lecciones, aunque la explicación sea larga. En todas las pantallas, también tableta y ordenador.
+- **Probado (9/12/2026)** en iPhone SE (375 × 548), Android pequeño (360 × 560), iPhone 11, Pixel, iPad en vertical y en horizontal y ordenador (1280 × 720 y 1440 × 900): `W=375 H=548 node tools/pantallas.js`. Por debajo de 360 px de ancho (móviles muy antiguos) puede hacer falta bajar un poco.
 - Lo que se lee con calma (resumen, «El meu progrés», correcciones del examen) puede bajar, pero lo que hay que pulsar va arriba.
 - Se comprueba con `node tools/pantallas.js` (lo pasa también `revisar.js`).
 

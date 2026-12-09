@@ -3,12 +3,12 @@
 // Uso: node tools/pantallas.js [temaId]        → fotos en /tmp/pantallas (no hace falta servidor)
 // Necesita Playwright con Chromium. Sale con error si alguna acción principal queda por debajo.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-const root=path.join(__dirname,'..'),OUT=process.env.OUT||'/tmp/pantallas',W=414,H=715;
+const root=path.join(__dirname,'..'),OUT=process.env.OUT||'/tmp/pantallas',W=+process.env.W||414,H=+process.env.H||715;/* otro tamaño: W=375 H=548 node tools/pantallas.js */
 const tema=process.argv[2]||'mates-tema3';
 const TYPES={html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',svg:'image/svg+xml',webmanifest:'application/json'};
 let errores=0,avisos=0;const res=[];
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch();
-  const page=async fb=>{const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();
+  const page=async fb=>{const c=await b.newContext({viewport:{width:W,height:H},hasTouch:W<1000,isMobile:W<1000});const p=await c.newPage();
     p.on('pageerror',e=>{errores++;console.log('  ✗ error en la página:',e.message)});
     await p.route('**/*',async r=>{const u=new URL(r.request().url());if(u.host!=='local')return r.abort();
       let f=path.join(root,decodeURIComponent(u.pathname));if(!f.startsWith(root)||!fs.existsSync(f))return r.fulfill({status:404,body:''});
@@ -20,6 +20,7 @@ let errores=0,avisos=0;const res=[];
   const check=async(p,name,sel,{aviso=false}={})=>{await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(250);
     const r=await p.evaluate(s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return Math.round(b.bottom)},sel);
     await p.screenshot({path:`${OUT}/${name}.png`});
+    const ow=await p.evaluate(()=>document.documentElement.scrollWidth);if(ow>W+1){errores++;console.log(`  ✗ ${name}: la página es más ancha que la pantalla (${ow} px)`)}
     const ok=r!=null&&r<=H;res.push([name,r]);
     if(!ok){if(aviso)avisos++;else errores++;console.log(`  ${aviso?'·':'✗'} ${name}: ${r==null?'no encuentro '+sel:`la acción principal acaba a ${r} px (se ven ${H})`}`)}};
   // Línea del usuario en la cabecera, como cuando se ha entrado (sin tocar Firebase)
@@ -50,5 +51,5 @@ let errores=0,avisos=0;const res=[];
   // 5. El meu progrés
   await p.goto('http://local/index.html#progreso');await user(p);await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/10-progres.png`});
   await b.close();
-  console.log(errores?`✗ ${errores} pantallas con la acción principal fuera de la vista (iPhone 11, ${W}×${H})`:`✓ En el iPhone 11 (${W}×${H}) se ve la acción principal de todas las pantallas${avisos?` (${avisos} pantallas de lección largas: botón tras un poco de scroll)`:''}. Fotos en ${OUT}`);
+  console.log(errores?`✗ ${errores} pantallas con la acción principal fuera de la vista (${W}×${H})`:`✓ En ${W}×${H} se ve la acción principal de todas las pantallas${avisos?` (${avisos} pantallas de lección largas: botón tras un poco de scroll)`:''}. Fotos en ${OUT}`);
   process.exit(errores?1:0)})();
