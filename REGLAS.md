@@ -185,7 +185,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 - **También en el aparato:** en localStorage, `temas-progreso-v2`. Se mezcla con la nube pregunta a pregunta y gana la más reciente (`t`).
 - **Cada respuesta se guarda al momento**, en el aparato y en la nube.
 - **La tanda en curso** se guarda en `repas-tanda`. Si la página se recarga, por ejemplo al publicar una versión nueva, sigue donde estaba.
-- **App del móvil (GitHub Pages):** el progreso se guarda en ese aparato. La sincronización con Supabase (`tools/supabase.sql`) está preparada pero sin activar; si se activa, **solo con la clave anon**, nunca la service_role.
+- **App del móvil (GitHub Pages):** cada niño entra con un **usuario y contraseña inventados** (nunca su nombre real ni un correo). Su progreso se guarda en Firebase (`usuaris/<uid>/temes/<tema>`, misma forma que arriba) y en el aparato (`temas-progreso-v2:<uid>`), así que le sigue a cualquier aparato y dos niños pueden usar la misma tablet («Canviar d’usuari»). El progreso que había antes sin usuario se ofrece al primero que entra («És teu?»). Reglas de la base de datos en `tools/firestore.rules`: cada usuario solo lee y escribe lo suyo. Si `FB_CONFIG` está vacío en index.html, todo se guarda solo en el aparato, como antes.
 
 ### Lo que no se puede hacer nunca
 
@@ -230,7 +230,8 @@ tools/
   figuras.html         Ver todos los dibujos de un tema en el navegador.
   mock.js              Simula la base de datos de Claude para pruebas locales.
   icono.js             Dibuja los iconos de la app.
-  supabase.sql         Tabla y funciones para la sincronización del móvil (sin activar).
+  firestore.rules      Reglas de Firebase: cada niño solo ve su progreso (se pegan en la consola).
+vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de otros dominios).
 ```
 
 **Comandos:**
