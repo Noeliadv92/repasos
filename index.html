@@ -70,7 +70,20 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .modes b{font-size:15px;color:var(--c)}.modes small{font-weight:400;font-size:12.5px;color:var(--soft)}
 .modes .m-res{--c:#9a6b00;--bgc:#fff7d6;--sh:#f0d77c}.modes .m-exam{--c:#2643b5;--bgc:#eef2ff;--sh:#c3cff5}.modes .m-fail{--c:#b8336a;--bgc:#ffeef4;--sh:#f4bcd1}
 .modes button:disabled{--c:#7b819a;--bgc:#f3f4f8;--sh:#dfe2ea;cursor:default;opacity:1}.modes button:disabled .mi{filter:grayscale(1);opacity:.8}
-@media(max-width:480px){.modes{gap:8px}.modes button{min-height:124px;padding:12px 4px 10px}.modes b{font-size:14px}.modes small{font-size:12px}.go b{font-size:22px}.go .gi{width:50px;height:50px}}
+@media(max-width:480px){.modes{gap:8px}.modes button{min-height:96px;padding:8px 4px;gap:2px;border-radius:16px}.modes .mi{width:36px;height:36px;font-size:20px}.modes b{font-size:14px}.modes small{font-size:12px}
+  .go b{font-size:20px}.go .gi{width:44px;height:44px;font-size:22px}button.go{padding:10px 14px;margin:2px 0 12px;gap:12px}.go small{font-size:13px}
+  .goal{padding:8px 12px;margin:0 0 12px}.goal .gtro{font-size:24px}.minib{padding:8px 14px;margin:0 0 12px}.minib .mbi{width:38px;height:38px;font-size:20px}.minib b{font-size:17px}
+  .path{gap:6px;margin:4px 0 10px}.step{padding:8px 10px;gap:10px}.step .si{width:28px;height:28px}}
+/* Móvil (DISENO §4 «Sin scroll»): en un iPhone 11 (414 × 715 visibles) la acción principal de cada pantalla se ve sin bajar */
+@media(max-width:480px){header{padding:10px 16px 8px}header .wrap{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}header .wrap>a{flex:1 1 100%}h1{font-size:22px}.sub{display:none}.save{margin:2px 0 0;font-size:12px}.save:not([data-s=error]){display:none}.who{margin:4px 0 0;flex-wrap:nowrap;gap:6px;font-size:13px}.who button,.who .btn{min-height:40px;padding:0 12px;font-size:13px}
+  main{padding:12px 12px 40px}.card{padding:14px;margin-bottom:12px;border-radius:14px}h2{font-size:20px;margin-bottom:8px}.crumb{margin-bottom:6px}
+  .sheet{padding:14px 12px 14px 34px;margin-bottom:12px;background-size:auto}.sheet::before{left:22px}.sheet h2{font-size:19px}
+  .top{margin-bottom:8px}.ldots{margin-bottom:6px}.opts{gap:8px}.opts button{min-height:46px;padding:8px 12px}.vf button{min-height:48px}
+  .les .emo{font-size:36px;margin:0 0 6px}.les .lp{font-size:17px}.lintro{gap:6px;margin:8px 0}.lintro>div{padding:6px 10px;font-size:15px;gap:10px}.lintro .ie{font-size:22px}
+  .les .acts{margin-top:12px!important}
+  /* «Següent», «Continuar», «Comencem!»: siempre a mano, pegado abajo aunque la explicación sea larga */
+  .acts.stick{position:sticky;bottom:0;z-index:2;margin:12px -12px -14px -34px!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 34px;background:var(--paper);border-top:1px solid var(--line);border-radius:0 0 16px 16px}
+  .acts.stick .pri{flex:1;min-height:48px;font-size:16px}.fb{padding:10px 12px;margin-top:10px}.score{font-size:52px}.hand{font-size:23px}}
 .modes .pri small{color:inherit;opacity:.85}
 .resum p{margin:0 0 10px;max-width:68ch}.resum ul{margin:0 0 12px;padding-left:22px;max-width:68ch}.resum li{margin-bottom:4px}
 .resum h3{color:var(--blue)}
@@ -571,7 +584,7 @@ function qView(){
       return `<li><button class="${c}" data-a="pick" data-i="${oi}" ${r!=null?'disabled':''}><span class="l">${'ABCDEF'[k]}</span><span>${esc(q.o[oi])}</span></button></li>`}).join('')}</ol>`}
   if(show&&!card){const ok=isOk(q,r);
     h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'Molt bé!':'No és correcte'}</strong>${ok?'':`<p><b>Resposta correcta:</b> ${esc(q.t==='num'?numStr(q):q.t==='vf'?(q.c?L[0]:L[1]):q.o[q.c])}</p>`}${!ok&&q.w?wHtml(q.w):q.e?`<p>${esc(q.e)}</p>`:''}</div>`}
-  if(r!=null)h+=`<div class="acts" style="margin-top:16px"><button class="pri" data-a="next" id="next">${R.i+1<R.qs.length?(R.qs[R.i+1].L?'Següent: lliçó nova':'Següent'):'Veure el resultat'}</button></div>`;
+  if(r!=null)h+=`<div class="acts stick" style="margin-top:16px"><button class="pri" data-a="next" id="next">${R.i+1<R.qs.length?(R.qs[R.i+1].L?'Següent: lliçó nova':'Següent'):'Veure el resultat'}</button></div>`;
   return h+`</article>`}
 /* ---------- Lecciones (al empezar cada parte en Practicar) ---------- */
 function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x.id===q.L),V=VF[d.lang]||VF.es;
@@ -580,17 +593,17 @@ function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x
   const Ls=R.les,x=Ls.steps[Ls.j],done=!!P[lk(q.L)]?.done;
   let h=`<div class="ldots">${Ls.steps.map((_,k)=>`<i class="${k<Ls.j?'on':k===Ls.j?'cur':''}"></i>`).join('')}</div><div class="top"><span>Lliçó · ${esc(p.titol)}</span><span>${done?'<button class="ghost" data-a="lskip">Saltar</button> ':''}<button class="ghost" data-a="quit">Eixir</button></span></div><article class="sheet les" lang="${esc(d.lang)}">`;
   if(x.intro)h+=`<div class="emo" aria-hidden="true">🎯</div><h2>En aquesta lliçó aprendràs</h2><div class="lintro">${infos.map((y,k)=>`<div><span class="ie">${y.i||'📌'}</span><span><small>Concepte ${k+1}</small>${esc(y.h)}</span></div>`).join('')}</div>${nck?`<p class="msg">I contestaràs ${nck} ${nck===1?'pregunta fàcil':'preguntes fàcils'} per a comprovar que ho has entés. Cada una val mig punt.</p>`:''}
-    <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">Comencem!</button></div>`;
+    <div class="acts stick" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">Comencem!</button></div>`;
   else if(!x.t){const fg=x.fig&&d.figures?.[x.fig],ci=infos.indexOf(x);
     h+=`${x.i?`<div class="emo" aria-hidden="true">${x.i}</div>`:''}${ci>=0&&infos.length>1?`<p class="lk">💡 Concepte ${ci+1} de ${infos.length}</p>`:''}<h2>${esc(x.h)}</h2>${fg?`<figure class="vis"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fg)}" alt="Gràfic"></figure>`:''}${x.p?`<p class="lp">${esc(x.p)}</p>`:''}${x.ex?`<div class="ex">${x.ex.map(l=>`<div>${termLine(l)}</div>`).join('')}</div>`:''}${wList(x).map(wHtml).join('')}
-    <div class="acts" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'A practicar!'}</button></div>`}
+    <div class="acts stick" style="margin-top:18px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'A practicar!'}</button></div>`}
   else{const r=Ls.r,sh=r!=null;h+=`<p class="lk">✏️ Comprova si ho has entés</p><h2>${esc(x.q)}</h2>`;
     if(x.t==='vf')h+=`<div class="vf">${[true,false].map((v,i)=>`<button class="${sh?(v===x.c?'ok':r===v?'bad':''):''}" data-a="lvf" data-v="${v}" ${sh?'disabled':''}>${V[i]}</button>`).join('')}</div>`;
     else if(x.t==='test'){const ord=Ls.ord[Ls.j]??=shuffle(x.o.map((_,i)=>i));
       h+=`<ol class="opts">${ord.map((oi,k)=>`<li><button class="${sh?(oi===x.c?'ok':oi===r?'bad':''):''}" data-a="lpick" data-i="${oi}" ${sh?'disabled':''}><span class="l">${'ABCDEF'[k]}</span><span>${esc(x.o[oi])}</span></button></li>`).join('')}</ol>`}
     else h+=sh?`<p class="numr ${isOk(x,r)?'ok':'bad'}">La teua resposta: <b>${esc(r)}</b></p>`:`<form class="numf" data-lnum><input id="lnum" inputmode="decimal" autocomplete="off" placeholder="Escriu el resultat" aria-label="Resultat"><button class="pri">Comprovar</button></form>`;
     if(sh){const ok=isOk(x,r);h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?'Molt bé!':'Quasi. Fixa’t:'}</strong>${ok?'':`<p><b>Resposta correcta:</b> ${esc(x.t==='num'?x.a:x.t==='vf'?(x.c?V[0]:V[1]):x.o[x.c])}</p>`}${x.e?`<p>${esc(x.e)}</p>`:''}${Ls.rq?'<p><i>Te la tornaré a preguntar al final de la lliçó.</i></p>':''}</div>
-      <div class="acts" style="margin-top:16px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'A practicar!'}</button></div>`}}
+      <div class="acts stick" style="margin-top:16px"><button class="pri" data-a="lnext" id="lnext">${Ls.j+1<Ls.steps.length?'Continuar':'A practicar!'}</button></div>`}}
   return h+'</article>'}
 function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[Ls.j];Ls.r=r;Ls.rq=false;
   const ok=isOk(x,r);
@@ -608,8 +621,7 @@ function examVerdict(nota){const d=TD[S.tema],e=lastIni();if(!e)return '';
 /* Resultado del examen inicial: lo que ya sabe (verde) y lo que va a practicar (naranja) */
 function iniResult(){const d=TD[S.tema],ini=lastIni();if(!ini)return '';const T=id=>esc(d.parts.find(p=>p.id===id)?.titol||id);
   return `<section class="card"><h2>Què practicaràs</h2>${ini.pass.length?`<h3>Ja ho saps 💪</h3><ul class="weak">${ini.pass.map(id=>`<li>✅ ${T(id)}</li>`).join('')}</ul>`:''}
-  ${ini.fail.length?`<h3>Ho practicarem 🔎</h3><ul class="weak">${ini.fail.map(id=>`<li>📖 ${T(id)}</li>`).join('')}</ul><p class="msg">Uns ${ini.fail.length*8} minuts de pràctica i després, l’examen final.</p>`:'<p class="msg">Ho saps tot! Ja pots fer l’examen final.</p>'}
-  <div class="acts" style="justify-content:center">${ini.fail.length?'<button class="pri" data-a="more">▶ Practicar</button>':'<button class="pri" data-a="exam">📝 Examen final</button>'}</div></section>`}
+  ${ini.fail.length?`<h3>Ho practicarem 🔎</h3><ul class="weak">${ini.fail.map(id=>`<li>📖 ${T(id)}</li>`).join('')}</ul><p class="msg">Uns ${ini.fail.length*8} minuts de pràctica i després, l’examen final.</p>`:'<p class="msg">Ho saps tot! Ja pots fer l’examen final.</p>'}</section>`}
 /* Estadísticas al acabar el examen final: aciertos por parte (lo bueno primero), qué repasar y comparación con exámenes anteriores */
 function examStats(R,ix){const d=TD[S.tema],rows=[];
   for(const p of d.parts){const k=ix.filter(i=>R.qs[i].part===p.id);if(!k.length)continue;const ok=k.filter(i=>R.okv[i]).length;rows.push({p,ok,n:k.length,pc:Math.round(100*ok/k.length)})}
@@ -633,7 +645,7 @@ function endView(){
   const say=R.mode==='inicial'?'Ja sabem què has de practicar!':nota>=9?'Te’l saps genial!':nota>=7?'Molt bé, ja quasi ho tens.':nota>=5?'Vas bé. Repassa les errades.':'Toca repassar un poc més. Tu pots!';
   const mp=R.mode==='mini'&&TD[S.tema].parts.find(p=>p.id===R.part),nx=false;
   let h=`<article class="sheet" style="text-align:center">${mp?`<p class="mstars" aria-label="Estreles">${stars(nota)||'💪'}</p><p class="msg">Mini-examen · ${esc(mp.titol)}</p>`:''}<p class="hand">${say}</p><div class="score">${String(nota).replace('.',',')}</div><p class="msg">sobre 10 · ${ok} de ${n} bé${ln?` · lliçó: ${lo} de ${ln} (compten mig punt)`:''}</p>
-  ${nx?`<p class="hand">${R.qs.some(q=>q.part===nx.id&&!q.L&&(P[q.id]?.ok||0)+(P[q.id]?.ko||0)===1)?(partDone(nx)?`🎉 Has acabat «${esc(nx.titol)}»!`:`🎉 Mini-examen desbloquejat!`):'⭐ Tens un mini-examen pendent'}</p>${miniBtn(nx,1)}`:''}${R.mode==='test'?goalBar():''}<div class="acts" style="justify-content:center">${R.mode==='test'&&(plan().np||plan().qs.length)?`<button class="${nx?'':'pri'}" data-a="more">▶ Continuar practicant</button>`:''}${mp?`<button class="pri" data-a="mini" data-p="${esc(mp.id)}">🔁 Tornar a fer-lo${nota<9?' i guanyar estreles':''}</button>`:''}${bad.length?`<button class="${R.mode==='test'||mp?'':'pri'}" data-a="redo">${bad.length===1?'Repetir l’errada':`Repetir les ${bad.length} errades`}</button>`:''}<button data-a="quit">Tornar al tema</button></div></article>`;
+  ${nx?`<p class="hand">${R.qs.some(q=>q.part===nx.id&&!q.L&&(P[q.id]?.ok||0)+(P[q.id]?.ko||0)===1)?(partDone(nx)?`🎉 Has acabat «${esc(nx.titol)}»!`:`🎉 Mini-examen desbloquejat!`):'⭐ Tens un mini-examen pendent'}</p>${miniBtn(nx,1)}`:''}${R.mode==='test'?goalBar():''}<div class="acts" style="justify-content:center">${R.mode==='inicial'?(lastIni()?.fail.length?'<button class="pri" data-a="more">▶ Practicar</button>':'<button class="pri" data-a="exam">📝 Examen final</button>'):''}${R.mode==='test'&&(plan().np||plan().qs.length)?`<button class="${nx?'':'pri'}" data-a="more">▶ Continuar practicant</button>`:''}${mp?`<button class="pri" data-a="mini" data-p="${esc(mp.id)}">🔁 Tornar a fer-lo${nota<9?' i guanyar estreles':''}</button>`:''}${bad.length?`<button class="${R.mode==='test'||R.mode==='inicial'||mp?'':'pri'}" data-a="redo">${bad.length===1?'Repetir l’errada':`Repetir les ${bad.length} errades`}</button>`:''}<button data-a="quit">Tornar al tema</button></div></article>`;
   if(R.mode==='exam')h+=examVerdict(nota)+examStats(R,ix);
   if(R.mode==='inicial')h+=iniResult();
   if(R.mode==='exam'||R.mode==='mini')h+=`<section class="card"><h2>Correcció</h2>${R.qs.map((q,i)=>`<div class="rev" lang="${esc(TD[S.tema].lang)}"><b>${i+1}. ${esc(q.q)}</b><p class="${R.okv[i]?'si':'no'}">${R.okv[i]?'Bé':'Malament'} · ${esc(answerText(q))}</p></div>`).join('')}</section>`;

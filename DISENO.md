@@ -84,6 +84,15 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 - **Relieve de los botones gruesos:** sombra sólida de 4-6 px hacia abajo del color oscuro del botón; al pulsar, baja.
 - Espacio entre bloques: 8-18 px. Nada pegado al borde.
 
+### Sin scroll en el móvil (9/12/2026)
+
+Pedido por la madre: en el iPhone 11 había que bajar bastante.
+- **Móvil de referencia: iPhone 11 en Safari, 414 × 715 px visibles.** En todas las pantallas la **acción principal se ve sin bajar**: «Entrar», el botón verde del tema, las respuestas de la pregunta, «Següent», «Continuar», «Comencem!» y «▶ Practicar» al acabar el examen inicial.
+- En el móvil (≤ 480 px): cabecera de una línea (título y usuario; el «Progrés guardat» solo sale si hay un error), márgenes de 12 px, tarjetas y botones más bajos.
+- **«Següent», «Continuar» y «Comencem!» van pegados abajo** (`.acts.stick`) en las preguntas y lecciones, aunque la explicación sea larga.
+- Lo que se lee con calma (resumen, «El meu progrés», correcciones del examen) puede bajar, pero lo que hay que pulsar va arriba.
+- Se comprueba con `node tools/pantallas.js` (lo pasa también `revisar.js`).
+
 ## 5. Componentes
 
 Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, primero se mira si ya hay uno que sirva.

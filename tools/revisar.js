@@ -90,5 +90,12 @@ for(const f of files){const t=rd(f);
   const mails=(t.match(/[\w.+-]+@[\w-]+\.[\w.]+/g)||[]).filter(m=>!/noreply@|example\.|@anthropic\.com$/.test(m));if(mails.length)err(f,'correo en el repo público: '+mails[0]);
   if(/^temes\/.*\.json$/.test(f)&&/style=|<style|class=/i.test(t))err(f,'un tema no lleva estilos ni clases propias: el aspecto se decide en index.html (los dibujos SVG sí pueden tener sus colores)')}
 
+// 7. DISEÑO §4 «Sin scroll»: en un iPhone 11 la acción principal se ve sin bajar (necesita Playwright)
+console.log('7. Pantallas en el iPhone 11 (DISENO.md §4 «Sin scroll»)');
+{let pw=true;try{require.resolve('playwright')}catch(e){pw=false}
+  if(!pw)aviso('pantallas','sin Playwright no puedo mirar las pantallas: ejecuta node tools/pantallas.js donde lo haya');
+  else{const r=spawnSync(process.execPath,[path.join(__dirname,'pantallas.js')],{encoding:'utf8',timeout:240000});
+    if(r.status!==0)err('pantallas',((r.stdout||'')+(r.stderr||'')).split('\n').filter(l=>/✗/.test(l)).slice(0,8).join('\n    ')||'falla tools/pantallas.js')}}
+
 console.log(errores?`\n✗ ${errores} errores, ${avisos} avisos: no publicar todavía`:`\n✓ Sin errores${avisos?` (${avisos} avisos)`:''}. Falta la revisión a ojo del agente revisor.`);
 process.exit(errores?1:0);

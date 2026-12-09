@@ -200,7 +200,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 ## 7. Publicar
 
 1. `node tools/revisar.js`, sin errores (pasa también `validar.js`), y el **agente revisor** (`.claude/agents/revisor.md`) sin bloqueos: revisa el cambio contra DISENO.md y estas reglas.
-2. Probar en el servidor local con el navegador y revisar las pantallas con `node tools/captures.js`. Los dibujos, con `tools/figuras.html`.
+2. Probar en el servidor local con el navegador y revisar las pantallas con `node tools/captures.js` y, en tamaño iPhone 11, con `node tools/pantallas.js`. Los dibujos, con `tools/figuras.html`.
 3. Si el cambio toca Practicar: simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar que no hay atascos ni preguntas repetidas en una tanda, que hay una tanda por parte y que cabe en 1 hora.
 4. **Primero, vista previa (nunca directo):**
    - abrir un PR a `main`, asignado a la madre (los PR salen a su nombre, así que GitHub no puede pedirle revisión: el aviso es el mensaje del hilo);
@@ -237,6 +237,7 @@ tools/
   mock.js              Simula la base de datos de Claude para pruebas locales.
   icono.js             Genera los PNG del icono a partir de icon.svg.
   revisar.js           Revisor automático: validador, paleta, modo claro, letra, icono, ids y datos personales.
+  pantallas.js         Fotos a tamaño iPhone 11 y comprueba que la acción principal se ve sin scroll.
   disseny.html         La plantilla de diseño en pantalla (colores y componentes reales).
   firestore.rules      Reglas de Firebase: cada niño solo ve su progreso (se pegan en la consola).
 vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de otros dominios).
@@ -261,4 +262,5 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **8/12/2026 · Explicaciones confusas.** Los cálculos en una línea con flechas no se entendían, y la app resaltaba trozos de cálculo como si fueran conceptos. Ahora van como ejemplo resuelto y el validador lo exige.
 - **9/12/2026 · Plantilla de diseño y revisor.** Pedido por la madre: DISENO.md con colores, letra y componentes; `tools/revisar.js` y el agente revisor comprueban cada cambio antes de publicar. Icono nuevo: la guineu (la madre descartó libreta, lápiz, búho y animales infantiles; tiene que servir también para adultos).
 - **9/12/2026 · La web se comparte con amigos del cole.** Cada niño entra con un usuario inventado y su progreso se guarda en Firebase. Sin Google Analytics (son menores); estadísticas propias anónimas solo para la madre. Solo la madre publica: `main` protegida, todo por PR y vista previa antes. Se quitaron de este documento los datos sobre la niña.
+- **9/12/2026 · Mucho scroll en el iPhone 11.** Pantallas más compactas en el móvil, botón «Següent/Continuar» pegado abajo y «▶ Practicar» junto a la nota del examen inicial. Regla en DISENO §4 «Sin scroll»; lo comprueba `tools/pantallas.js`.
 - **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque es normal escribir «150 llapis».

@@ -15,14 +15,16 @@ Eres el revisor de la web de repaso (una niña de 9 años la usa para repasar ca
 ## Qué ejecutas
 
 1. `node tools/revisar.js` → comprobaciones automáticas (validador de temas, paleta, modo claro, letra, icono, ids de preguntas, correos). Cualquier ✗ es un **bloqueo**.
-2. Si el cambio toca algo visible: `python3 -m http.server 8765 &` en la raíz y `node tools/captures.js <tema>` (fotos en /tmp/captures). Mira las fotos con Read. Si toca el icono, mira `icon-192.png` y `icon-512.png`. Si toca estilos, abre `tools/disseny.html` con Playwright y mírala.
-3. Si el cambio toca Practicar o los exámenes: haz la simulación de REGLAS §7 punto 3 (recorrido completo desde cero, sin atascos, sin preguntas repetidas, cabe en 1 hora).
+2. `node tools/pantallas.js` (también lo pasa revisar.js) y mira las fotos de /tmp/pantallas: así lo ve la niña en un iPhone 11 (414 × 715).
+3. Si el cambio toca algo visible: `python3 -m http.server 8765 &` en la raíz y `node tools/captures.js <tema>` (fotos en /tmp/captures). Mira las fotos con Read. Si toca el icono, mira `icon-192.png` y `icon-512.png`. Si toca estilos, abre `tools/disseny.html` con Playwright y mírala.
+4. Si el cambio toca Practicar o los exámenes: haz la simulación de REGLAS §7 punto 3 (recorrido completo desde cero, sin atascos, sin preguntas repetidas, cabe en 1 hora).
 
 ## Qué revisas a ojo (lo que el script no ve)
 
 **Diseño (DISENO.md)**
 - Colores con su significado: verde = bien/adelante, amarillo = ejemplo/pista, naranja = lo que cuesta, rojo solo en una respuesta fallada.
-- Un solo botón verde grande por pantalla; botones de 44 px o más; nada pegado al borde; se ve bien a 430 px de ancho.
+- Un solo botón verde grande por pantalla; botones de 44 px o más; nada pegado al borde.
+- En el iPhone 11 (414 × 715) la acción principal de cada pantalla se ve sin bajar (DISENO §4 «Sin scroll»).
 - Se usan los componentes que ya existen (tabla §5) en vez de inventar otros.
 - Textos de pantalla en valenciano (AVL), cortos, en positivo, con el emoji de siempre para cada cosa. Ni una palabra en castellano en pantalla.
 - Icono: sin letras, dentro del 80 % central, se reconoce en pequeño.
