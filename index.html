@@ -117,6 +117,7 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .who{margin:8px 0 0;font-size:14px}.who button{margin-left:8px;padding:6px 12px;font-size:13px;min-height:0}
 .login .tabs{display:flex;gap:8px;margin:14px 0}.login .tabs button{flex:1}.login .tabs .on{background:var(--ink,#1a2140);color:#fff}
 .lform{display:grid;gap:12px;max-width:380px}.lform label{display:grid;gap:4px;font-weight:600}.lform input{font:inherit;font-size:17px;padding:10px 12px;border:2px solid #c9cfe3;border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin-top:12px}.stat{background:#f4f6fc;border-radius:12px;padding:12px;display:grid;gap:2px;text-align:center}.stat b{font-size:28px}.stat small{font-size:13px}.who .btn{padding:6px 12px;font-size:13px;margin-left:8px}
 .lnote{padding-left:0;list-style:none;display:grid;gap:6px;margin-top:16px}
 .save{margin:10px 0 0;font-size:13px;opacity:.9}.save[data-s=error]{background:var(--mark);color:#1a2140;display:inline-block;padding:2px 8px;border-radius:6px;opacity:1}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle}.lvl i{width:10px;height:10px;border-radius:50%;background:var(--line)}.lvl i.on{background:var(--ok)}
@@ -175,15 +176,16 @@ const APP=!window.claude;
 /* Cada niño entra con un usuario inventado (sin datos reales) y su progreso se guarda en Firebase (usuaris/<uid>/temes/<tema>).
    FB_CONFIG: el bloque firebaseConfig de la consola de Firebase. Vacío = solo se guarda en el aparato. Reglas: tools/firestore.rules */
 const FB_CONFIG={apiKey:"AIzaSyAPjS2ekXrs8ur4_3Ncn4tg0PiIIOzy0Eg",authDomain:"repasos-53406.firebaseapp.com",projectId:"repasos-53406",appId:"1:1001278181489:web:98c8af660612c99d644bd0"};/* datos públicos: no son secretos */
+const ADMIN_UID='';/* uid del usuario de la madre: solo él ve «Estadístiques» (y las reglas de Firestore le dejan leer todo) */
 const EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('emu');
 const fbOn=()=>APP&&(!!FB_CONFIG||EMU);
 const ACC={fb:null,user:null,name:null,ready:false,err:false,tab:'in',dirty:new Set(),busy:false,retry:0,T:null};
 const MAIL='@noeliadv92.github.io';/* el usuario se convierte en una dirección que no existe: nunca se envía ningún correo */
 async function fbInit(){
   try{const v='./vendor/firebase/';const[A,Au,F]=await Promise.all([import(v+'firebase-app.js'),import(v+'firebase-auth.js'),import(v+'firebase-firestore-lite.js')]);
-    const app=A.initializeApp(FB_CONFIG||{apiKey:'demo-key',projectId:'demo-repasos',authDomain:'localhost'});
+    const app=A.initializeApp(EMU?{apiKey:'demo-key',projectId:'demo-repasos',authDomain:'localhost'}:FB_CONFIG);
     const auth=Au.getAuth(app),fs=F.getFirestore(app);
-    if(EMU&&!FB_CONFIG){Au.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(fs,'127.0.0.1',8080)}
+    if(EMU){Au.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(fs,'127.0.0.1',8080)}
     ACC.fb={Au,F,auth,fs};Au.onAuthStateChanged(auth,u=>accSet(u))}
   catch(e){ACC.ready=true;ACC.err=true;render()}}
 async function accSet(u){
@@ -214,7 +216,36 @@ async function doLogin(){const u=$('#l-user').value.trim().toLowerCase(),pw=$('#
   const b=$('#l-go');b.disabled=true;msg.textContent=nw?'Creant l’usuari…':'Entrant…';
   try{const{Au,auth}=ACC.fb;await(nw?Au.createUserWithEmailAndPassword:Au.signInWithEmailAndPassword)(auth,u+MAIL,pw)}
   catch(e){msg.textContent=AUTH_ERR[e.code]||'No s’ha pogut entrar. Torna-ho a provar.';b.disabled=false}}
-async function doLogout(){clearTimeout(ACC.T);lsSet();try{await fbSend()}catch(e){}S.run=null;ACC.tab='in';location.hash='#inicio';await ACC.fb.Au.signOut(ACC.fb.auth)}
+async function doLogout(){ST.data=null;clearTimeout(ACC.T);lsSet();try{await fbSend()}catch(e){}S.run=null;ACC.tab='in';location.hash='#inicio';await ACC.fb.Au.signOut(ACC.fb.auth)}
+const isAdmin=()=>!!ACC.user&&(ACC.user===ADMIN_UID||(EMU&&ACC.name==='admin'));
+const ST={data:null,busy:false,err:false};
+async function statsLoad(){if(ST.busy)return;ST.busy=true;ST.err=false;
+  try{const{F,fs}=ACC.fb;const ss=await F.getDocs(F.collectionGroup(fs,'temes'));
+    ST.data=ss.docs.map(d=>({uid:d.ref.parent.parent.id,...d.data()}))}catch(e){ST.err=true}
+  ST.busy=false;if(location.hash==='#estadistiques')render()}
+function statsView(){
+  if(!isAdmin())return `<section class="card"><p>Aquesta pàgina només la pot veure la mare.</p></section>`;
+  if(!ST.data){if(!ST.err)statsLoad();return `<section class="card"><h2>📊 Estadístiques</h2><p class="msg">${ST.err?'No s’han pogut carregar. Torna-ho a provar.':'Carregant…'}</p></section>`}
+  const D=ST.data.filter(d=>d.uid!==ACC.user),day=864e5,now=Date.now(),users=[...new Set(D.map(d=>d.uid))];
+  const mark=s=>Math.round(100*s.ok/s.n)/10;
+  const U2=users.map(u=>{const ds=D.filter(d=>d.uid===u);const last=Math.max(...ds.map(d=>d.t||0));
+    const nr=ds.reduce((n,d)=>n+Object.values(d.p||{}).reduce((m,x)=>m+(x.ok||0)+(x.ko||0),0),0);
+    const sab=ds.filter(d=>(d.ses||[]).some(s=>s.m==='exam'&&s.n&&mark(s)>=8)).length;return{u,last,nr,sab,n:ds.length}}).sort((a,b)=>b.last-a.last);
+  const act=k=>U2.filter(x=>now-x.last<k*day).length;
+  const card=(i,v,l)=>`<div class="stat"><span>${i}</span><b>${v}</b><small>${l}</small></div>`;
+  let h=`<section class="card"><h2>📊 Estadístiques</h2><p class="msg">Només les veus tu. Cada nen surt com «Nen 1», «Nen 2»… sense el seu usuari.</p>
+  <div class="stats">${card('👧',users.length,'nens amb usuari')}${card('📅',act(1),'han estudiat hui')}${card('🗓️',act(7),'aquesta setmana')}${card('🏆',U2.reduce((n,x)=>n+x.sab,0),'temes sabuts')}</div></section>`;
+  h+=`<section class="card"><h3>Per tema</h3><p class="msg">Final: quants han fet l’examen final. Sabut: quants han tret 8 o més. Nota: la mitjana de la millor nota de cada nen.</p><div style="overflow-x:auto"><table class="ses"><thead><tr><th>Tema</th><th class="num">Nens</th><th class="num">Final</th><th class="num">Sabut</th><th class="num">Nota</th></tr></thead><tbody>`+
+    IDX.filter(t=>TD[t.id]).map(t=>{const ds=D.filter(d=>(d.tema||'')===t.id);const ex=ds.map(d=>(d.ses||[]).filter(s=>s.m==='exam'&&s.n)).filter(a=>a.length);
+      const best=ex.map(a=>Math.max(...a.map(mark)));const avg=best.length?fmtN(Math.round(10*best.reduce((x,y)=>x+y,0)/best.length)/10):'–';
+      return `<tr><td>${esc(TD[t.id].titol)}</td><td class="num">${ds.length}</td><td class="num">${ex.length}</td><td class="num">${best.filter(b=>b>=8).length}</td><td class="num">${avg}</td></tr>`}).join('')+`</tbody></table></div></section>`;
+  const ko={};for(const d of D)for(const k in d.p||{}){const x=d.p[k];if(x.ko)ko[k]=(ko[k]||0)+x.ko}
+  const QQ={};for(const t of Object.values(TD))for(const q of t.preguntes)QQ[q.id]={q,t};
+  const top=Object.entries(ko).filter(([k])=>QQ[k]).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  if(top.length)h+=`<section class="card"><h3>Les preguntes que més es fallen</h3><p class="msg">Si una falla molt, potser cal explicar-la millor.</p><table class="ses"><tbody>${top.map(([k,n])=>`<tr><td>${esc(QQ[k].q.q)}<br><small>${esc(QQ[k].t.titol)}</small></td><td class="num">${n} ${n===1?"error":"errors"}</td></tr>`).join('')}</tbody></table></section>`;
+  h+=`<section class="card"><h3>Nens</h3><table class="ses"><thead><tr><th>Nen</th><th>Últim dia</th><th class="num">Temes</th><th class="num">Sabuts</th><th class="num">Respostes</th></tr></thead><tbody>${U2.map((x,i)=>`<tr><td>Nen ${i+1}</td><td>${new Date(x.last).toLocaleDateString('ca-ES',{day:'numeric',month:'short'})}</td><td class="num">${x.n}</td><td class="num">${x.sab}</td><td class="num">${x.nr}</td></tr>`).join('')}</tbody></table>
+  <div class="acts"><button data-a="streload">Actualitzar</button></div></section>`;
+  return h}
 function loginView(){if(ACC.err)return `<section class="card"><h2>Sense connexió</h2><p>Per a entrar la primera vegada cal internet. Torna a obrir la pàgina quan en tingues.</p></section>`;
   const nw=ACC.tab==='new';
   return `<section class="card login"><h2>Hola! 👋</h2><p>${nw?'Inventa’t un usuari i una contrasenya. Amb ells tindràs el teu progrés en qualsevol mòbil o tauleta.':'Entra amb el teu usuari per a continuar on ho vas deixar.'}</p>
@@ -669,7 +700,7 @@ function loadRun(){RUN_KEY=ACC.user?RUN_KEY0+':'+ACC.user:RUN_KEY0;if(fbOn()&&!A
   if(v.les){const p=d.parts.find(x=>x.id===v.les.part),g=k=>k===-1?{intro:1}:p?.leccio?.[k],st=(v.les.st||[]).map(g);
     if(p&&st.length&&st.every(Boolean))R.les={i:v.les.i,part:v.les.part,steps:st,j:Math.min(v.les.j,st.length-1),r:v.les.r,rq:v.les.rq,again:new Set((v.les.ag||[]).map(g)),seen:new Set((v.les.sn||[]).map(g)),ord:v.les.ord||{}}}
   S.tema=v.tema;S.parts=new Set(v.parts);S.view='tema';S.run=R}catch(e){}}
-function whoBar(){const w=$('#who');if(!w)return;w.hidden=!ACC.user;if(ACC.user)w.innerHTML=`👤 <b>${esc(ACC.name)}</b> <button data-a="logout">Canviar d’usuari</button>`}
+function whoBar(){const w=$('#who');if(!w)return;w.hidden=!ACC.user;if(ACC.user)w.innerHTML=`👤 <b>${esc(ACC.name)}</b> ${isAdmin()?'<a class="btn" href="#estadistiques">📊 Estadístiques</a> ':''}<button data-a="logout">Canviar d’usuari</button>`}
 function render(){render0();saveRun()}
 function render0(){
   const h=location.hash.slice(1);
@@ -677,6 +708,7 @@ function render0(){
   if(fbOn()&&!ACC.user){S.tema=null;S.run=null;$('#main').innerHTML=ACC.ready?loginView():'<p class="msg">Carregant…</p>';return}
   if(h.startsWith('t-')&&TD[h.slice(2)]){if(S.tema!==h.slice(2)){S.tema=h.slice(2);S.parts=new Set(TD[S.tema].parts.map(p=>p.id));S.run=null;S.view='tema'}$('#main').innerHTML=temaView()}
   else if(h.startsWith('a-')){S.tema=null;S.run=null;$('#main').innerHTML=asigView(h.slice(2))}
+  else if(h==='estadistiques'){S.tema=null;S.run=null;$('#main').innerHTML=statsView()}
   else if(h==='progreso'){S.tema=null;S.run=null;$('#main').innerHTML=progresoView()}
   else if(h==='subir'&&!APP){S.tema=null;S.run=null;$('#main').innerHTML=uploadView();drawUp()}
   else{S.tema=null;S.run=null;$('#main').innerHTML=home()}}
@@ -684,6 +716,7 @@ function render0(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=TD[S.tema],R=S.run;
   if(a==='ltab'){ACC.tab=b.dataset.t;render();$('#l-user')?.focus();return}
   if(a==='logout'){doLogout();return}
+  if(a==='streload'){ST.data=null;render();return}
   if(a==='legyes'){legacyTake();toast('Fet! Aquest progrés ara és teu.');render();return}
   if(a==='legno'){try{localStorage.setItem('repas-legacy-no:'+ACC.user,'1')}catch(x){}render();return}
   if(a==='allparts'){S.parts=S.parts.size===d.parts.length?new Set():new Set(d.parts.map(p=>p.id));render()}
