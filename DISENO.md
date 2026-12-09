@@ -108,7 +108,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Tres tarjetas de modo | `.modes` (`.m-res`, `.m-exam`, `.m-fail`) | 📖 resum, 📝 examen, 🎯 el que més falle |
 | Botón normal / azul / sin borde | `button`, `.pri`, `.ghost` | Resto de acciones |
 | El teu camí | `.path .step` (`.cur`, `.ok`) | Partes del tema con su estado |
-| Barra de progreso | `.meter`, `.mini`, `.hb` (`.w` naranja) | Avance y % de aciertos |
+| Barra de progreso | `.mini`, `.gbar`, `.hb` (`.w` naranja) | Avance (partes hechas, temas sabidos); `.hb` solo para el % de cada parte en «Lo que mejor / más te cuesta» |
 | Objetivo del tema | `.goal` (`.open` en verde) | Cuánto falta para «sabut» |
 | Recuadro de ejemplo | `.exbox`, `.les .ex` | Ejemplo corto, borde amarillo discontinuo |
 | Ejemplo resuelto | `.wex` (`.wop`, `.wcol`, `.wst`, `.wres`) | Todo cálculo de varios pasos (REGLAS §4) |
@@ -140,10 +140,8 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 - `theme_color` del manifest y `<meta name="theme-color">` = `--blue`.
 
 ## 8. Qué no se hace
-
 - **Repetir** la misma información, botón o acción en dos sitios, o medir el progreso de dos formas distintas (REGLAS §4 «Coherencia»).
 - **Rosa** para «El que més falle» o lo que cuesta: va en naranja.
-
 - Modo oscuro, fondos oscuros o texto blanco sobre colores claros.
 - Colores, tipografías o tamaños de esquina fuera de esta plantilla sin añadirlos aquí.
 - Rojo para «lo que te cuesta», notas en rojo o mensajes de castigo.
