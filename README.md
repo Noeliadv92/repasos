@@ -1,4 +1,4 @@
-# Repasos
+# Mi Repaso
 
 Web de repaso para preparar los exámenes del cole (primaria, en valenciano). Cada tema se repasa en 1 hora el día antes del examen: examen inicial, práctica de lo que falla y examen final.
 

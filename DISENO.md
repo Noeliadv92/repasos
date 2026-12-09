@@ -123,7 +123,8 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 
 ## 6. Textos
 
-- **Interfaz en valenciano (AVL).** Nunca castellano en pantalla, aunque el código y la documentación estén en castellano.
+- **Idioma de la interfaz:** dentro de un tema, el del tema (valenciano AVL, castellano o inglés); fuera, castellano (REGLAS §4 «Nombre e idioma»). Nunca dos idiomas en la misma pantalla. Todo texto de pantalla va con `tx('…')` y su traducción en `I18N`.
+- **El nombre es siempre «Mi Repaso»**, sin traducir.
 - **Tú, frases cortas, en positivo.** «Ja la saps ✅», «Ara et toca 👉», «Continua practicant». Una idea por frase.
 - **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos, siempre el mismo para lo mismo: 📖 resum, 📝 examen, 🎯 fallades, 🗺️ camí, 💡 Recorda, 💪 el que millor, 🔎 el que més costa, ⭐ millor nota.
 - **Lo positivo antes que lo negativo** (REGLAS §4 Estadísticas). Sin rachas ni mensajes que culpen.

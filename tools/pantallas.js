@@ -1,10 +1,11 @@
 // Comprueba que en un iPhone 11 (414 × 715 px visibles en Safari) la acción principal de cada pantalla
 // se ve sin hacer scroll (DISENO.md §4 «Sin scroll»). Saca una foto de cada pantalla.
 // Uso: node tools/pantallas.js [temaId]        → fotos en /tmp/pantallas (no hace falta servidor)
+// IDIOMA=es o IDIOMA=en: hace como si los temas fueran de ese idioma, para ver la interfaz traducida (el contenido sigue igual)
 // Necesita Playwright con Chromium. Sale con error si alguna acción principal queda por debajo.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),OUT=process.env.OUT||'/tmp/pantallas',W=+process.env.W||414,H=+process.env.H||715;/* otro tamaño: W=375 H=548 node tools/pantallas.js */
-const tema=process.argv[2]||'mates-tema3';
+const tema=process.argv[2]||'mates-tema3',IDIOMA=process.env.IDIOMA;
 const TYPES={html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',svg:'image/svg+xml',webmanifest:'application/json'};
 let errores=0,avisos=0;const res=[];
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch();
@@ -14,7 +15,8 @@ let errores=0,avisos=0;const res=[];
       let f=path.join(root,decodeURIComponent(u.pathname));if(!f.startsWith(root)||!fs.existsSync(f))return r.fulfill({status:404,body:''});
       let body=fs.readFileSync(f);
       if(f.endsWith('index.html')){let t=body.toString();if(!fb)t=t.replace('FB_CONFIG={apiKey:','FB_CONFIG={_apiKey:');/* sin Firebase: progreso en el aparato */
-        t=t.replace('boot();\n}\n</script>','boot();\nwindow.__T={get S(){return S},render,TD};\n}\n</script>');body=t}
+        t=t.replace('boot();\n}\n</script>','boot();\nwindow.__T={get S(){return S},render,TD,tx};\n}\n</script>');body=t}
+      if(IDIOMA&&f.endsWith('.json'))body=body.toString().replace(/"lang":"va"/g,`"lang":"${IDIOMA}"`);
       r.fulfill({body,contentType:TYPES[f.split('.').pop()]||'text/plain'})});return p};
   // Mira si el elemento principal se ve entero sin bajar; foto de lo que se ve
   const check=async(p,name,sel,{aviso=false}={})=>{await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(250);
@@ -24,7 +26,7 @@ let errores=0,avisos=0;const res=[];
     const ok=r!=null&&r<=H;res.push([name,r]);
     if(!ok){if(aviso)avisos++;else errores++;console.log(`  ${aviso?'·':'✗'} ${name}: ${r==null?'no encuentro '+sel:`la acción principal acaba a ${r} px (se ven ${H})`}`)}};
   // Línea del usuario en la cabecera, como cuando se ha entrado (sin tocar Firebase)
-  const user=p=>p.evaluate(()=>{const w=document.querySelector('#who');if(w){w.hidden=false;w.innerHTML='👤 <b>lluna-27</b> <button>Canviar d’usuari</button>'}});
+  const user=p=>p.evaluate(()=>{const w=document.querySelector('#who');if(w){w.hidden=false;w.innerHTML='👤 <b>zorro-27</b> <button>'+__T.tx('Canviar d’usuari')+'</button>'}});
   // 1. Entrar
   let p=await page(true);await p.goto('http://local/index.html');await p.waitForTimeout(2500);
   if(await p.$('[data-login]'))await check(p,'01-entrar','[data-login] button.pri:last-of-type, [data-login] [type=submit]');
