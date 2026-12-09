@@ -170,7 +170,7 @@ Aprendido el 8/12/2026: «437 × 4: 4 × 7 = 28…» y «4 × 4 = 16, + 1 = 17 �
 - **Siempre lo positivo junto a lo negativo:** «El que millor se te dona 💪» (verde) va antes que «El que més et costa 🔎» (naranja).
 - **En «Mi progreso»** (una sola pantalla; se abre desde el menú 👤, o desde el botón del inicio cuando no hay usuario):
   - Arriba, los días estudiados y las barras de preguntas por día de los últimos 14 días.
-  - Una tarjeta por asignatura: cada tema como objetivo de examen (🎉 sabido con su nota / 🏆 lo que falta) y, debajo, sus 2 partes que mejor se le dan y sus 2 que más le cuestan.
+  - Una tarjeta plegable por asignatura (sale abierta la última que ha estudiado; cerrada dice «N de M temas sabidos»): cada tema como objetivo de examen (🎉 sabido con su nota / 🏆 lo que falta) y, debajo, sus 2 partes que mejor se le dan y sus 2 que más le cuestan.
   - Plegado en «Ver todas las partes y exámenes»: barras por parte, gráfico de notas de examen con ⭐ en la mejor y últimas sesiones.
 - **No hay racha de días seguidos.**
 - **«Acertada»** = acertada al menos una vez. **«Dominada»** = acertada dos veces seguidas.
