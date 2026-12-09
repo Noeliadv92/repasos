@@ -107,9 +107,10 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Botón amarillo | `.minib` | Acción destacada secundaria (examen final, continuar) |
 | Tres tarjetas de modo | `.modes` (`.m-res`, `.m-exam`, `.m-fail`) | 📖 resum, 📝 examen, 🎯 el que més falle |
 | Botón normal / azul / sin borde | `button`, `.pri`, `.ghost` | Resto de acciones |
+| Volver un paso atrás | `.backb` (botón blanco con «‹» y el nombre de la pantalla anterior, texto azul, 44 px, arriba a la izquierda; sustituye a las migas «Inicio · …») | Todas las pantallas salvo la de inicio: «‹ Inicio», «‹ asignatura», «‹ Estadísticas», «‹ Tornar al tema» en el resumen y «‹ Eixir» en preguntas, exámenes y lecciones (9/12/2026: todos los botones de salir o volver, iguales) |
 | El teu camí | `.path .step` (`.cur`, `.ok`) | Partes del tema con su estado |
 | Barra de progreso | `.meter`, `.mini`, `.hb` (`.w` naranja) | Avance y % de aciertos |
-| Objetivo del tema | `.goal` (`.open` en verde) | Cuánto falta para «sabut» |
+| Objetivo del tema | `.goal` (`.open` en verde): recuadro solo cuando es un enlace (`a.goal`, lleva al tema); como aviso (`div.goal`) va sin recuadro, como texto | Cuánto falta para «sabut» |
 | Recuadro de ejemplo | `.exbox`, `.les .ex` | Ejemplo corto, borde amarillo discontinuo |
 | Ejemplo resuelto | `.wex` (`.wop`, `.wcol`, `.wst`, `.wres`) | Todo cálculo de varios pasos (REGLAS §4) |
 | Concepto | `.rh .num`, `.tk`, `.tcards`, `.chips` | Resumen y lecciones |
@@ -120,7 +121,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Entrar / crear usuario | `.login` (`.tabs`: interruptor gris, la pestaña `.on` en blanco; el único botón fuerte es el de abajo), `.lform`, `.lnote` | Web del móvil sin sesión: usuario y contraseña inventados |
 | Menú del usuario | `.who .umenu` (botón «👤 usuario ▾» a la derecha del nombre; al tocarlo: 📊 Estadísticas solo para la madre, 📈 Mi progreso, 🚪 Cerrar sesión) | Cabecera de una sola línea, con sesión iniciada |
 | Tarjeta «És teu?» | `.card.legacy` | Progreso del aparato de antes de los usuarios |
-| Estadísticas de la madre | `.sthead`, `.stats.k4` (2×2 en móvil, 4 en ancho), `.pcell` por tema, `.qrow` + `.pill` (preguntas falladas), `.kid`/`.krow`/`.kact` (niño con su usuario; al tocarlo: contraseña olvidada y borrar) | Página `#estadistiques`, solo ADMIN_UID |
+| Estadísticas de la madre | `.sthead`; pestañas `.sttabs` (Hoy · Niños · Qué cuesta; la elegida en azul; `.two` para el filtro «Necesitan ayuda / Todos»); `.stats.k4` (2×2 en móvil, 4 en ancho); `.bars` (respuestas por día, 14 columnas azul claro `#9db2f2`, hoy en `--blue`); `.dots` (14 días, verde = estudió); `.tchips` (nota del examen final: verde ≥ 8, amarillo < 8, gris sin hacer); `.pcell` por tema; `.brow` + `.hb.w` (% de fallos en naranja); `.qbtn` + `.pill` (pregunta que más se falla; al tocarla, `.ans` con la respuesta); `.kid`/`.krow`/`.kact` (niño; al tocarlo: ver progreso, contraseña olvidada y borrar) | Página `#estadistiques`, solo ADMIN_UID |
 
 ## 6. Textos
 
@@ -145,6 +146,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 - Colores, tipografías o tamaños de esquina fuera de esta plantilla sin añadirlos aquí.
 - Rojo para «lo que te cuesta», notas en rojo o mensajes de castigo.
 - Más de un botón verde grande en la misma pantalla.
+- Avisos o textos informativos que parezcan un botón (recuadro de color con borde, relieve o sombra). Si no se puede tocar, va como texto: sin recuadro ni borde (9/12/2026: la madre vio «Et falten 5 parts per practicar» en amarillo y parecía un botón).
 - Párrafos de más de 2 frases, textos con flechas encadenadas o cálculos en una línea (REGLAS §4).
 - Imágenes de internet o de los apuntes pegadas tal cual: se redibujan en SVG.
 - Estilos sueltos dentro de un tema (`temes/*.json`): el aspecto solo se decide en `index.html`.
