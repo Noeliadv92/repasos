@@ -20,6 +20,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 9. Antes de publicar: `node tools/revisar.js` sin errores (incluye el validador), revisar las pantallas (`node tools/captures.js`) y pasar el **agente revisor** (`.claude/agents/revisor.md`).
 10. **Nada se publica sin que la madre lo pruebe:** primero vista previa y PR; al fusionarlo, se publica en la web del móvil y en la app de Claude (sección 7).
 11. **La web es pública y la usan otros niños:** solo se comparte el enlace de GitHub Pages. Sin datos personales, sin analítica y sin subida de fotos fuera de la app privada de Claude.
+12. **Coherencia (9/12/2026):** cada cosa se dice **una vez y en un sitio**, con **la misma medida** y **el mismo color** en toda la app (sección 4 «Coherencia»). El revisor lo comprueba.
 
 ---
 
@@ -130,6 +131,25 @@ Todo esto es automático en la app y vale igual para todos los temas.
 - **Fuera de los temas** (entrar, inicio, asignaturas, «Mi progreso», estadísticas de la madre, subir fotos) la interfaz va **en castellano**, por ser más universal (decidido por la madre). Las claves de `tx()` siguen en valenciano; el castellano sale del diccionario.
 - **Cómo se hace:** todo texto de pantalla se escribe en valenciano dentro de `tx('…')`, y su traducción va en el diccionario `I18N` de index.html (`es` y `en`). Los números van con `{n}`: `tx('{n} preguntes',{n:5})`. `tools/revisar.js` falla si a un `tx()` le falta la traducción o los huecos `{…}` no coinciden.
 - **Para probarlo:** `IDIOMA=es node tools/pantallas.js` (o `en`) hace como si los temas fueran de ese idioma.
+
+### Coherencia (9/12/2026, pedido por la madre: «que no vuelva a pasar»)
+
+Salió de una revisión de toda la app. **Cada punto es un bloqueo para el revisor.**
+
+1. **La misma información no sale dos veces.** Ni en la misma pantalla ni en dos pantallas distintas con distinta forma. Si algo ya está en una pantalla, en otra solo se enlaza.
+   - «Lo que mejor se te da / Lo que más te cuesta» solo está en «Mi progreso». En el tema solo están «Preguntas que más fallas».
+   - El siguiente paso se dice una vez: en el botón verde. «Tu camino» marca la parte con 👉, pero no lo repite con otra barra o mensaje.
+   - Nada de desplegables «Ver más» que repiten lo que ya está arriba.
+2. **Cada pantalla tiene una sola entrada.** «Mi progreso» está en el menú 👤. El botón del inicio solo sale cuando no hay menú (en la app de Claude).
+3. **Cada acción tiene un solo camino.** Repasar los fallos se hace en «El que més falle». No se añaden botones que hagan lo mismo en otra pantalla (por ejemplo, «Repetir las falladas» después del examen inicial).
+4. **Una sola medida de progreso:** temas **sabidos** (8 o más en el examen final) y partes **hechas**. Se ve así en el inicio, en las asignaturas, en el tema y en «Mi progreso». No se usan porcentajes de «acertadas» o «dominadas» en las pantallas de los niños. Las barras de % por parte solo van en «Lo que mejor se te da / Lo que más te cuesta».
+5. **Un mismo componente para una misma cosa.** Un tema en una lista siempre es la fila `.goal` (🎉 sabido con su nota / 🏆 lo que falta). Una asignatura plegable siempre es `.asgd`.
+6. **Los colores según su significado** (DISENO §2): lo que cuesta va en naranja, nunca en rosa ni en rojo. Un color nuevo solo entra si se apunta en la hoja con su significado.
+7. **Los textos siguen la regla de idioma** (sección 4 «Nombre e idioma»): las pantallas generales en castellano y la cabecera siempre en castellano.
+8. **Antes de añadir algo, se busca si ya existe** (`grep` del texto, del emoji y del componente) y se reutiliza.
+9. **Se publica solo después de la vista previa y del visto bueno de la madre** (sección 7).
+
+`tools/pantallas.js` falla si en una pantalla hay dos botones, enlaces o títulos con el mismo texto. Lo demás lo comprueba el agente revisor.
 
 ### Mates
 
@@ -286,5 +306,6 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **9/12/2026 · «Mi progreso» en un solo sitio** (pedido por la madre: estaba en dos sitios y no le gustaba). Elegido entre 3 prototipos: semana arriba y, por asignatura, los temas como objetivos y lo mejor y lo peor de esa asignatura. Se quitan las 4 cifras, el detalle de partes y exámenes y el botón del inicio (si hay usuario, está en el menú 👤).
 - **9/12/2026 · Asignaturas plegables en «Mi progreso»** (pedido por la madre, para cuando haya muchas): sale abierta la última estudiada; cerrada dice «N de M temas sabidos».
 - **9/12/2026 · La madre ve el progreso de cada niño.** En Estadísticas, al tocar un niño sale «📈 Ver su progreso»: la misma pantalla «Mi progreso» que ve el niño, solo para leer (sin borrar cuenta), en `#nen-<uid>`. Solo el usuario de la madre.
+- **9/12/2026 · Revisión de coherencia** (pedido por la madre). Se quitaron 5 cosas repetidas o incoherentes: la barra amarilla del tema (el siguiente paso salía 3 veces; ahora «Tu camino · 2 de 4 partes hechas»), «Lo que mejor/peor» dentro del tema (solo en «Mi progreso»), los % de acertadas/dominadas del inicio y las asignaturas (ahora temas sabidos), el botón «Repetir las falladas» tras el examen inicial y el rosa de «El que més falle» (ahora naranja). Reglas en la sección 4 «Coherencia».
 - **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque es normal escribir «150 llapis».
 - **9/12/2026 · Estadísticas con nombres y contraseña olvidada.** La madre quiere ver el usuario de cada niño por si olvida la contraseña. Al entrar, la app guarda `usuaris/{uid}` = `{u, t}` (solo el usuario inventado). No hay correo, así que la contraseña no se recupera: el niño se crea un usuario nuevo y la madre, desde Estadísticas, le pasa el progreso del antiguo (se suma, no se pierde nada; si los dos contestaron la misma pregunta, gana la respuesta más reciente, como al mezclar aparatos). Antes de escribir un tema, cada aparato lee y mezcla lo que hay en la nube, para no pisar lo que no conoce. Las reglas nuevas de `tools/firestore.rules` (perfil y escritura de la madre) se publican en Firebase solo al fusionar el PR, con su permiso.

@@ -30,6 +30,15 @@ Eres el revisor de la web de repaso (una niña de 9 años la usa para repasar ca
 - El nombre de la app es siempre «Mi Repaso» (cabecera, título, icono del móvil, manifest).
 - Icono: sin letras, dentro del 80 % central, se reconoce en pequeño.
 
+**Coherencia (REGLAS §4 «Coherencia», 9/12/2026). Cada punto es un bloqueo**
+- Busca si lo nuevo ya existe en otra pantalla: haz `grep` del texto, del emoji y del componente en `index.html`. Si la misma información, botón o acción sale en dos sitios, es un bloqueo. Lo correcto es enlazar el sitio que ya existe.
+- Una sola entrada a cada pantalla y un solo camino para cada acción.
+- Una sola medida de progreso: temas sabidos y partes hechas. Ningún % de «acertadas» o «dominadas» en pantallas de niños fuera de «Lo que mejor / más te cuesta».
+- Mismo componente para lo mismo: un tema en una lista es `.goal`, y una asignatura plegable es `.asgd`.
+- Cada color con su significado de la hoja (lo que cuesta va en naranja, nunca rosa ni rojo).
+- En una misma pantalla, el siguiente paso se dice una vez.
+- `tools/pantallas.js` marca ✗ si en una pantalla hay dos botones o títulos con el mismo texto. Mira además las fotos buscando lo repetido entre pantallas.
+
 **Reglas (REGLAS.md)**
 - Los 10 puntos de «0. Lo esencial»: 1 hora, examen inicial → practicar solo lo fallado → examen final, sabut con 8 o más, ~8 preguntas por parte, nada repetido el mismo día, «Recorda» tras 3 fallos, ejemplos resueltos paso a paso, idioma correcto y datos correctos, progreso intacto.
 - Contenido: comprueba tú mismo cada cuenta y cada dato nuevo (no te fíes del texto).
