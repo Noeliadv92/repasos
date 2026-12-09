@@ -1,4 +1,7 @@
 rules_version = '2';
+// Reglas de la base de datos (Firebase → Firestore Database → Reglas → pegar y Publicar).
+// Cada niño solo lee y escribe lo suyo. La madre (el mismo uid que ADMIN_UID en index.html) lee todo para Estadísticas
+// y puede escribir progreso para pasarlo a un usuario nuevo si alguien olvida la contraseña. Todo lo demás está cerrado.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
