@@ -201,7 +201,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 2. Probar en el servidor local con el navegador y revisar las pantallas con `node tools/captures.js`. Los dibujos, con `tools/figuras.html`.
 3. Si el cambio toca Practicar: simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar que no hay atascos ni preguntas repetidas en una tanda, que hay una tanda por parte y que cabe en 1 hora.
 4. **Primero, vista previa (nunca directo):**
-   - abrir un PR a `main`, asignado a la madre y con su revisión pedida (GitHub le manda un correo);
+   - abrir un PR a `main`, asignado a la madre (los PR salen a su nombre, así que GitHub no puede pedirle revisión: el aviso es el mensaje del hilo);
    - publicar el cambio en el artefacto privado de pruebas «Temes d'estudi · prova» (no en el de verdad);
    - avisarla en el hilo con el enlace de la vista previa y qué probar.
 5. **Solo cuando la madre lo ha probado y fusiona el PR** se publica de verdad:
