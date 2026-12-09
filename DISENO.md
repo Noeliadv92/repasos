@@ -116,9 +116,10 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 
 ## 7. Icono
 
-- Lo dibuja `tools/icono.js` (`node tools/icono.js` genera `icon-180.png`, `icon-192.png` e `icon-512.png`). No se editan los PNG a mano.
-- Fondo azul `--blue`, colores solo de la paleta, **sin letras**.
-- Todo el dibujo dentro del círculo central del 80 % (el móvil puede recortar las esquinas: icono «maskable»).
+- **Icono elegido (9/12/2026): la guineu** geomètrica amb ulleres fines, que ocupa casi todo el icono. Sirve para niños y adultos.
+- El dibujo está en `icon.svg`. `node tools/icono.js` genera `icon-180.png`, `icon-192.png`, `icon-512.png` e `icon-maskable-512.png`. No se editan los PNG a mano.
+- Fondo azul `--blue`, colores solo de la paleta, **sin letras**, formas planas sin contornos gruesos (nada infantil).
+- El icono «maskable» (Android, que lo recorta en círculo) es el mismo un poco más pequeño, para que quepa entero en el círculo central del 80 %.
 - Tiene que reconocerse a 48 px en la pantalla del móvil.
 - `theme_color` del manifest y `<meta name="theme-color">` = `--blue`.
 

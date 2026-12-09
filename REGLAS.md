@@ -212,7 +212,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 ```
 index.html             La app entera (HTML, estilos y código). Funciona igual en Claude y en el móvil.
 sw.js                  Modo sin conexión del móvil (primero la red, si no hay, la copia guardada).
-manifest.webmanifest   App instalable en el móvil. icon-*.png: iconos (tools/icono.js).
+manifest.webmanifest   App instalable en el móvil. icon.svg: el icono (la guineu); icon-*.png salen de él con tools/icono.js.
 .nojekyll              Para que GitHub Pages sirva los archivos tal cual.
 REGLAS.md              Este documento.
 DISENO.md              Plantilla de diseño: colores, letra, componentes, textos e icono.
@@ -230,7 +230,7 @@ tools/
   captures.js          Fotos de todas las pantallas de un tema para revisarlas.
   figuras.html         Ver todos los dibujos de un tema en el navegador.
   mock.js              Simula la base de datos de Claude para pruebas locales.
-  icono.js             Dibuja los iconos de la app.
+  icono.js             Genera los PNG del icono a partir de icon.svg.
   revisar.js           Revisor automático: validador, paleta, modo claro, letra, icono, ids y datos personales.
   disseny.html         La plantilla de diseño en pantalla (colores y componentes reales).
   supabase.sql         Tabla y funciones para la sincronización del móvil (sin activar).
@@ -253,5 +253,5 @@ tools/
 - **8/12/2026 · Mates T1, parte n4** (gráficos de barras) se queda con 9 preguntas: decidido por la familia, no completarla.
 - **8/12/2026 · Lo que más le cuesta:** el orden de las operaciones (× antes que + y −) y las multiplicaciones largas con llevadas. Por eso tienen ejemplos resueltos con colores y la corrección paso a paso.
 - **8/12/2026 · Explicaciones confusas.** Los cálculos en una línea con flechas no se entendían, y la app resaltaba trozos de cálculo como si fueran conceptos. Ahora van como ejemplo resuelto y el validador lo exige.
-- **9/12/2026 · Plantilla de diseño y revisor.** Pedido por la madre: DISENO.md con colores, letra y componentes; `tools/revisar.js` y el agente revisor comprueban cada cambio antes de publicar.
+- **9/12/2026 · Plantilla de diseño y revisor.** Pedido por la madre: DISENO.md con colores, letra y componentes; `tools/revisar.js` y el agente revisor comprueban cada cambio antes de publicar. Icono nuevo: la guineu (la madre descartó libreta, lápiz, búho y animales infantiles; tiene que servir también para adultos).
 - **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque la niña escribe «150 llapis».
