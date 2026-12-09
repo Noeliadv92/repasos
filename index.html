@@ -375,7 +375,7 @@ async function flush(){
       await db.collection(PR_PATH()).doc(t).set({tema:t,p,ses:(SES[t]||[]).slice(-400),t:Date.now()})}
     retry=0;saving=false;setSave('ok');if(dirty.size)flush()}
   catch(e){list.forEach(t=>dirty.add(t));retry++;setSave('error');setTimeout(()=>{saving=false;flush()},Math.min(30000,2000*retry))}}
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){lsSet();flush();if(ACC.user){clearTimeout(ACC.T);fbSend()}}else if(ACC.user&&!ACC.busy)fbPull().then(()=>{if(!S.run)render()}).catch(()=>{})});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updCheck();if(document.visibilityState==='hidden'){lsSet();flush();if(ACC.user){clearTimeout(ACC.T);fbSend()}}else if(ACC.user&&!ACC.busy)fbPull().then(()=>{if(!S.run)render()}).catch(()=>{})});
 addEventListener('pagehide',()=>{lsSet();flush();if(ACC.user){clearTimeout(ACC.T);fbSend()}});
 function rec(q,ok){const p={...(P[q.id]||{ok:0,ko:0,st:0})};if(ok){p.ok++;p.st++}else{p.ko++;p.st=0}p.last=ok?1:0;p.t=Date.now();if(S.run?.mode==='test')p.pt=p.t;P[q.id]=p;mark(QT[q.id])}
 function level(list){const n=list.length;return n?Math.round(5*list.filter(q=>known(q.id)).length/n):0}
@@ -809,7 +809,16 @@ function whoBar(){const w=$('#who');if(!w)return;const sv=$('#save');if(sv)sv.hi
 /* El menú del usuario se cierra al tocar fuera */
 document.addEventListener('click',e=>{if(!e.target.closest('.umenu'))document.querySelectorAll('.umenu[open]').forEach(d=>d.open=false);else if(e.target.closest('.umenu a'))e.target.closest('.umenu').open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.umenu[open]').forEach(d=>d.open=false)});
-function render(){render0();hdr();saveRun()}
+function render(){render0();hdr();saveRun();if(UPD.new)setTimeout(updTry,0)}
+/* ---------- Versión nueva: la web mira cada 5 minutos (y al volver a ella) si se ha publicado otra versión.
+   Se recarga sola solo en un momento tranquilo: sin tanda, lección ni examen a medias, con el progreso ya guardado. ---------- */
+const UPD={tag:null,new:false};
+async function updCheck(){if(!APP||UPD.new||!navigator.onLine)return;
+  try{const r=await fetch('index.html',{method:'HEAD',cache:'no-store'});if(!r.ok)return;const t=r.headers.get('etag')||r.headers.get('last-modified');if(!t)return;
+    if(UPD.tag==null)UPD.tag=t;else if(t!==UPD.tag){UPD.new=true;updTry()}}catch(e){}}
+const updSafe=()=>!S.run&&!DEL.open&&!ACC.busy&&!ACC.dirty.size&&location.hash!=='#subir'&&!(fbOn()&&!ACC.user&&($('#l-user')?.value||$('#l-pass')?.value));
+async function updTry(){if(!UPD.new)return;if(ACC.user&&ACC.dirty.size&&!ACC.busy){clearTimeout(ACC.T);try{await fbSend()}catch(e){}}
+  if(!updSafe())return;lsSet();UPD.new=false;location.reload()}
 /* Cabecera en el idioma de la pantalla (el del tema, o valenciano fuera de los temas) */
 function hdr(){const lg=LG();document.documentElement.lang=lg==='va'?'ca':lg;const sb=$('.sub');if(sb)sb.textContent=txG('Resums i preguntes revisades per a preparar els exàmens.');
   const sv=$('#save');if(sv&&sv.textContent!=='Cargando…')setSave(sv.dataset.s);whoBar()}
@@ -902,7 +911,7 @@ async function boot(){
     await Promise.all(IDX.map(async t=>{try{TD[t.id]=await (await fetch(t.fitxer)).json()}catch(e){}}));
     for(const t of Object.values(TD)){for(const q of t.preguntes)QT[q.id]=t.id;for(const p of t.parts)QT['L:'+t.id+':'+p.id]=t.id}}
   catch(e){$('#main').innerHTML=`<p class="msg">${tx('No s’han pogut carregar els temes. Torna a obrir la pàgina.')}</p>`;return}
-  loadRun();render();cloud()}
+  loadRun();render();cloud();updCheck();setInterval(updCheck,5*60e3)}
 boot();
 }
 </script></body></html>
