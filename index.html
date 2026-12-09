@@ -808,6 +808,7 @@ function loadRun(){RUN_KEY=ACC.user?RUN_KEY0+':'+ACC.user:RUN_KEY0;if(fbOn()&&!A
 function whoBar(){const w=$('#who');if(!w)return;const sv=$('#save');if(sv)sv.hidden=fbOn()&&!ACC.user;w.hidden=!ACC.user;if(ACC.user)w.innerHTML=`<details class="umenu"><summary aria-label="${tx('Menú de l’usuari')}">👤 <b>${esc(ACC.name)}</b> <span aria-hidden="true">▾</span></summary><div>${isAdmin()?`<a class="btn" href="#estadistiques">📊 ${tx('Estadístiques')}</a>`:''}<a class="btn" href="#progreso">📈 ${tx('El meu progrés')}</a><button data-a="logout">🚪 ${tx('Tancar la sessió')}</button></div></details>`}
 /* El menú del usuario se cierra al tocar fuera */
 document.addEventListener('click',e=>{if(!e.target.closest('.umenu'))document.querySelectorAll('.umenu[open]').forEach(d=>d.open=false);else if(e.target.closest('.umenu a'))e.target.closest('.umenu').open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.umenu[open]').forEach(d=>d.open=false)});
 function render(){render0();hdr();saveRun()}
 /* Cabecera en el idioma de la pantalla (el del tema, o valenciano fuera de los temas) */
 function hdr(){const lg=LG();document.documentElement.lang=lg==='va'?'ca':lg;const sb=$('.sub');if(sb)sb.textContent=tx('Resums i preguntes revisades per a preparar els exàmens.');
