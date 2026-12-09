@@ -816,10 +816,10 @@ const UPD={tag:null,new:false};
 async function updCheck(){if(!APP||UPD.new||!navigator.onLine)return;
   try{const r=await fetch('index.html',{method:'HEAD',cache:'no-store'});if(!r.ok)return;const t=r.headers.get('etag')||r.headers.get('last-modified');if(!t)return;
     if(UPD.tag==null)UPD.tag=t;else if(t!==UPD.tag){UPD.new=true;updTry()}}catch(e){}}
-const updSafe=()=>!S.run&&!DEL.open&&!ACC.busy&&!ACC.dirty.size&&location.hash!=='#subir'&&!(fbOn()&&!ACC.user&&($('#l-user')?.value||$('#l-pass')?.value));
+const updSafe=()=>!S.run&&S.view!=='resum'&&!document.querySelector('.umenu[open]')&&!DEL.open&&!ACC.busy&&!ACC.dirty.size&&location.hash!=='#subir'&&!(fbOn()&&!ACC.user&&($('#l-user')?.value||$('#l-pass')?.value));
 async function updTry(){if(!UPD.new)return;if(ACC.user&&ACC.dirty.size&&!ACC.busy){clearTimeout(ACC.T);try{await fbSend()}catch(e){}}
   if(!updSafe())return;lsSet();UPD.new=false;location.reload()}
-/* Cabecera en el idioma de la pantalla (el del tema, o valenciano fuera de los temas) */
+/* Cabecera: siempre en castellano (txG); el lang de la página sigue al tema */
 function hdr(){const lg=LG();document.documentElement.lang=lg==='va'?'ca':lg;const sb=$('.sub');if(sb)sb.textContent=txG('Resums i preguntes revisades per a preparar els exàmens.');
   const sv=$('#save');if(sv&&sv.textContent!=='Cargando…')setSave(sv.dataset.s);whoBar()}
 function render0(){
