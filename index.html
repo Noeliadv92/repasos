@@ -120,7 +120,7 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .who{margin:10px 0 0;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .umenu{position:relative;margin:0}.umenu summary{list-style:none;color:var(--on);background:transparent;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--on) 40%,transparent);font-weight:600}.umenu summary::-webkit-details-marker{display:none}
 .umenu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:grid;gap:6px;min-width:200px;padding:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 18%,transparent)}.umenu>div .btn,.umenu>div button{justify-content:flex-start;width:100%}
-.login .tabs{display:flex;gap:4px;margin:14px 0;padding:4px;background:var(--bg);border-radius:12px}.login .tabs button{flex:1;border:0;background:transparent;color:var(--soft)}.login .tabs .on{background:var(--paper);color:var(--blue);box-shadow:0 1px 4px color-mix(in srgb,var(--ink) 15%,transparent)}
+:is(.login,.kf) .tabs{display:flex;gap:4px;margin:14px 0;padding:4px;background:var(--bg);border-radius:12px}:is(.login,.kf) .tabs button{flex:1;border:0;background:transparent;color:var(--soft)}:is(.login,.kf) .tabs .on{background:var(--paper);color:var(--blue);box-shadow:0 1px 4px color-mix(in srgb,var(--ink) 15%,transparent)}
 .lform{display:grid;gap:12px;max-width:380px}.lform label{display:grid;gap:4px;font-weight:600}.lform input{font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px}
 .sthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sthead h2{margin:0}
 .stats.k4{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}@media(min-width:600px){.stats.k4{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -129,7 +129,7 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .pill{flex:none;background:#e9a23b;color:var(--ink);border-radius:999px;padding:4px 10px;font-size:14px;white-space:nowrap}
 .kid{border-top:1px solid var(--line)}.krow{width:100%;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:none;padding:10px 4px;text-align:left;min-height:56px}
 .krow .kn{font-size:16px}.krow .kd{font-weight:400;font-size:14px;color:var(--soft)}.kid.open{background:var(--bg);border-radius:12px}.kact{padding:0 12px 14px}.kact h3{margin-top:4px}
-.sttabs{display:flex;gap:8px;margin:12px 0 16px}.sttabs button{flex:1;padding:0 8px}.sttabs .on{background:var(--blue);color:var(--on);border-color:var(--blue)}.sttabs.two{margin-top:0}
+.sttabs{display:flex;gap:8px;margin:12px 0 16px}.sttabs button{flex:1;padding:0 8px}.sttabs .on{background:var(--blue);color:var(--on);border-color:var(--blue)}.kf .tabs{margin-top:0}.kf .tabs button{white-space:nowrap;padding:0 8px}
 .bars{display:flex;align-items:flex-end;gap:4px;height:140px;margin:12px 0 4px}.bars div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
 .bars i{display:block;width:100%;background:#9db2f2;border-radius:8px 8px 0 0}.bars .hoy i{background:var(--blue)}.bars span,.bars b{font-size:12px;color:var(--soft);font-weight:400}
 .dots{display:flex;gap:3px;margin:6px 0}.dots i{width:14px;height:14px;border-radius:999px;background:var(--line)}.dots i.on{background:var(--ok)}
@@ -306,7 +306,7 @@ function statsView(){
   }
   if(tab==='nens'){
     const f=ST2.kf||'help',L=f==='help'?U2.filter(x=>x.help):U2;
-    h+=`<section class="card"><div class="sttabs two">${[['help',tx('Necessiten ajuda'),U2.filter(x=>x.help).length],['all',tx('Tots'),U2.length]].map(([k,l,n])=>`<button class="${f===k?'on':''}" data-a="stkf" data-t="${k}">${l} (${n})</button>`).join('')}</div>
+    h+=`<section class="card kf"><div class="tabs">${[['help',tx('Necessiten ajuda'),U2.filter(x=>x.help).length],['all',tx('Tots'),U2.length]].map(([k,l,n])=>`<button class="${f===k?'on':''}" data-a="stkf" data-t="${k}">${l} (${n})</button>`).join('')}</div>
     <p class="msg">${tx('Quadrets: els últims 14 dies (verd = va estudiar). Notes de l’examen final: verd 8 o més, groc menys de 8.')}</p>`+
     (L.length?'':`<p class="msg">${tx('Cap nen necessita ajuda ara mateix.')}</p>`)+
     L.map(x=>{const op=ST2.open===x.u;const ch=x.ex.map(e=>`<span class="${e.best===null?'':e.best>=8?'ok':'w'}">${tt(e.tema)} · ${e.best===null?tx('sense examen final'):fmtN(e.best)}</span>`).join('')||`<span>${tx('Encara no ha començat cap tema')}</span>`;
@@ -339,7 +339,7 @@ function statsView(){
     if(PS.length)h+=`<h3>${tx('Parts més difícils')}</h3>`+PS.map(([k,a])=>{const[,t,p]=k.split(':');const P=TD[t]?.parts.find(x=>x.id===p);return row(esc(P?.titol||p),tt(t)+' · '+tx(a.u.size===1?'{n} nen':'{n} nens',{n:a.u.size}),a)}).join('');
     h+=`</section>`;
     const QS=Object.entries(agg).filter(([k,a])=>k.startsWith('q:')&&a.ko>0&&a.ok+a.ko>=3).sort((a,b)=>fr(b[1])-fr(a[1])||b[1].ko-a[1].ko).slice(0,8);
-    const ans=q=>q.a??(Array.isArray(q.o)&&q.c!=null?q.o[q.c]:'');
+    const ans=q=>q.t==='num'?numStr(q):q.t==='vf'?VF.es[q.c?0:1]:q.t==='fitxa'?q.a:(q.o?.[q.c]??q.a??'');
     if(QS.length)h+=`<section class="card"><h2>🔎 ${tx('Les preguntes que més es fallen')}</h2><p class="msg">${tx('Toca una per a veure la resposta correcta.')}</p>`+
       QS.map(([k,a])=>{const{q,t}=QQ[k.slice(2)],op=ST2.q===k;return `<button class="qrow qbtn" data-a="stq" data-t="${esc(k)}" aria-expanded="${op}"><span>${esc(q.q)}${q.w?.op?' '+esc(q.w.op):''}<small>${esc(t.titol)} · ${tx('{a} de {n} mal',{a:a.ko,n:a.ok+a.ko})}</small></span><b class="pill">${fr(a)} %</b></button>${op?`<div class="ans">✅ ${esc(String(ans(q)))}</div>`:''}`}).join('')+`</section>`;
   }
