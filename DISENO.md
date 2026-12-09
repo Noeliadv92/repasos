@@ -59,8 +59,8 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 #9ad7b3 #c7ebd5 #eaf6ef #14532d #e9a23b
 # azules claros: tarjeta de examen, tarjetas de conceptos, etiquetas
 #eef2ff #c9d4f7 #c3cff5 #f3f6ff #9db2f2 #dfe7ff #1d3a9e
-# tarjeta rosa «el que més falle» y desactivadas
-#ffeef4 #f4bcd1 #b8336a #f3f4f8 #dfe2ea #7b819a #b9bfd3
+# tarjeta naranja «el que més falle» (9/12/2026, antes rosa), color de asignatura y desactivadas
+#fff1e0 #8a4500 #b8336a #f3f4f8 #dfe2ea #7b819a #b9bfd3
 # colores de los pasos de una multiplicación en columna (WC), en este orden
 #2a5bd7 #e8730c #1b9e55 #9b3fc4 #d1366b #0e8a9e
 # color de cada asignatura (HUES)
@@ -140,6 +140,9 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 - `theme_color` del manifest y `<meta name="theme-color">` = `--blue`.
 
 ## 8. Qué no se hace
+
+- **Repetir** la misma información, botón o acción en dos sitios, o medir el progreso de dos formas distintas (REGLAS §4 «Coherencia»).
+- **Rosa** para «El que més falle» o lo que cuesta: va en naranja.
 
 - Modo oscuro, fondos oscuros o texto blanco sobre colores claros.
 - Colores, tipografías o tamaños de esquina fuera de esta plantilla sin añadirlos aquí.

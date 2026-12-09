@@ -22,9 +22,15 @@ let errores=0,avisos=0;const res=[];
   const check=async(p,name,sel,{aviso=false}={})=>{await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(250);
     const r=await p.evaluate(s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return Math.round(b.bottom)},sel);
     await p.screenshot({path:`${OUT}/${name}.png`});
+    await dupl(p,name);
     const ow=await p.evaluate(()=>document.documentElement.scrollWidth);if(ow>W+1){errores++;console.log(`  ✗ ${name}: la página es más ancha que la pantalla (${ow} px)`)}
     const ok=r!=null&&r<=H;res.push([name,r]);
     if(!ok){if(aviso)avisos++;else errores++;console.log(`  ${aviso?'·':'✗'} ${name}: ${r==null?'no encuentro '+sel:`la acción principal acaba a ${r} px (se ven ${H})`}`)}};
+  // Coherencia (REGLAS §4, 9/12/2026): en una misma pantalla no puede haber dos botones, enlaces o títulos con el mismo texto
+  const dupl=async(p,name)=>{const d=await p.evaluate(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&!e.closest('[hidden]')};
+      const L=[...document.querySelectorAll('#main button, #main a.btn, #main h2, #main h3, #main .lk')].filter(e=>vis(e)&&!e.closest('.tabs')).map(e=>(e.querySelector(':scope>b, .gt>b')||e).textContent.replace(/\s+/g,' ').trim().toLowerCase()).filter(t=>t.length>2);
+      const c={};for(const t of L)c[t]=(c[t]||0)+1;return Object.keys(c).filter(k=>c[k]>1)});
+    for(const t of d){errores++;console.log(`  ✗ ${name}: «${t}» sale dos veces en la misma pantalla (REGLAS §4 «Coherencia»)`)}};
   // Línea del usuario en la cabecera, como cuando se ha entrado (sin tocar Firebase)
   const user=p=>p.evaluate(()=>{const w=document.querySelector('#who');if(w){w.hidden=false;w.innerHTML=`<details class="umenu"><summary>👤 <b>zorro-27</b> <span>▾</span></summary><div><button>🚪 ${__T.tx('Tancar la sessió')}</button></div></details>`}});
   // 1. Entrar
@@ -34,7 +40,7 @@ let errores=0,avisos=0;const res=[];
   p=await page(false);await p.goto('http://local/index.html#inicio');await p.waitForTimeout(800);await user(p);
   await check(p,'02-inici','.tema');
   const asig=await p.$eval('a.asig',a=>a.getAttribute('href')).catch(()=>null);
-  if(asig){await p.goto('http://local/index.html'+asig);await user(p);await check(p,'03-assignatura','.tema')}
+  if(asig){await p.goto('http://local/index.html'+asig);await user(p);await check(p,'03-assignatura','.goal')}
   // 3. Tema sin empezar → examen inicial (todo mal, para que salga lo más largo)
   await p.goto('http://local/index.html#t-'+tema);await p.waitForTimeout(500);await user(p);await check(p,'04-tema','button.go');
   await p.click('[data-a=ini]');await check(p,'05-pregunta','.opts li:last-child button, .vf button:last-child, .numf');
@@ -51,7 +57,7 @@ let errores=0,avisos=0;const res=[];
   for(let n=1;n<=40;n++){if(!await p.$('#lnext')){const o=await p.$('[data-a=lpick],[data-a=lvf]');if(!o)break;await o.click();await p.waitForTimeout(150);if(!await p.$('#lnext'))break}
     await check(p,`09-leccio-${String(n).padStart(2,'0')}`,'#lnext',{aviso:true});await p.click('#lnext');await p.waitForTimeout(150)}
   // 5. El meu progrés
-  await p.goto('http://local/index.html#progreso');await user(p);await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/10-progres.png`});
+  await p.goto('http://local/index.html#progreso');await user(p);await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/10-progres.png`});await dupl(p,'10-progres');
   await b.close();
-  console.log(errores?`✗ ${errores} pantallas con la acción principal fuera de la vista (${W}×${H})`:`✓ En ${W}×${H} se ve la acción principal de todas las pantallas${avisos?` (${avisos} pantallas de lección largas: botón tras un poco de scroll)`:''}. Fotos en ${OUT}`);
+  console.log(errores?`✗ ${errores} problemas en las pantallas (${W}×${H}): acción principal fuera de la vista o textos repetidos`:`✓ En ${W}×${H} se ve la acción principal de todas las pantallas${avisos?` (${avisos} pantallas de lección largas: botón tras un poco de scroll)`:''}. Fotos en ${OUT}`);
   process.exit(errores?1:0)})();
