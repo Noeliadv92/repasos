@@ -1,0 +1,14 @@
+rules_version = '2';
+// Reglas de la base de datos (Firebase → Firestore Database → Reglas → pegar y Publicar).
+// Cada niño solo puede leer y escribir su propio progreso. Todo lo demás está cerrado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuaris/{uid}/temes/{tema} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && tema.size() <= 60
+        && request.resource.data.keys().hasOnly(['tema', 'p', 'ses', 't'])
+        && request.resource.data.tema == tema;
+    }
+  }
+}

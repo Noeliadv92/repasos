@@ -114,6 +114,10 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .hand{font-family:Caveat,cursive;font-size:27px;color:var(--blue);line-height:1.1;margin:0 0 6px}
 .rev{padding:12px 0;border-top:1px solid var(--line)}.rev p{margin:4px 0 0;font-size:14px}.rev .no{color:var(--bad)}.rev .si{color:var(--ok)}
 .empty{text-align:center;padding:36px 16px;color:var(--soft)}
+.who{margin:8px 0 0;font-size:14px}.who button{margin-left:8px;padding:6px 12px;font-size:13px;min-height:0}
+.login .tabs{display:flex;gap:8px;margin:14px 0}.login .tabs button{flex:1}.login .tabs .on{background:var(--ink,#1a2140);color:#fff}
+.lform{display:grid;gap:12px;max-width:380px}.lform label{display:grid;gap:4px;font-weight:600}.lform input{font:inherit;font-size:17px;padding:10px 12px;border:2px solid #c9cfe3;border-radius:10px}
+.lnote{padding-left:0;list-style:none;display:grid;gap:6px;margin-top:16px}
 .save{margin:10px 0 0;font-size:13px;opacity:.9}.save[data-s=error]{background:var(--mark);color:#1a2140;display:inline-block;padding:2px 8px;border-radius:6px;opacity:1}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle}.lvl i{width:10px;height:10px;border-radius:50%;background:var(--line)}.lvl i.on{background:var(--ok)}
 .part .n{text-align:right;line-height:1.3}
@@ -156,7 +160,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600;
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}.spin{animation-duration:3s}}
 @media(max-width:600px){.vf{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="wrap"><a href="#inicio"><h1>Temes d’estudi</h1></a><p class="sub">Resums i preguntes revisades per a preparar els exàmens.</p><p class="save" id="save" data-s="local">Carregant…</p></div></header>
+<header><div class="wrap"><a href="#inicio"><h1>Temes d’estudi</h1></a><p class="sub">Resums i preguntes revisades per a preparar els exàmens.</p><p class="save" id="save" data-s="local">Carregant…</p><p class="who" id="who" hidden></p></div></header>
 <main><div class="wrap" id="main"><p class="msg">Carregant temes…</p></div></main>
 <div id="toast" role="status"></div>
 <script>
@@ -168,30 +172,82 @@ const VF={va:['Vertader','Fals'],es:['Verdadero','Falso'],en:['True','False']};
 let IDX=[],TD={},P={},db=null,me=null,saveT=null,sample=null,assets=null;
 /* ---------- Modo app (fuera de Claude): progreso sincronizado con la nube por código ---------- */
 const APP=!window.claude;
-const SB_URL='',SB_KEY='';
-let code=null;try{const u=new URLSearchParams(location.search).get('c');if(u)localStorage.setItem('repas-codigo',u.trim().toLowerCase());code=localStorage.getItem('repas-codigo')}catch(e){}
-const sbOn=()=>APP&&!!SB_URL&&!!code;
-async function sbCall(fn,body,keep){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify(body)});if(!r.ok)throw new Error('sb '+r.status);const t=await r.text();return t?JSON.parse(t):null}
-let sbT=null,sbBusy=false,sbDirty=false,sbRetry=0;
-function sbPush(){sbDirty=true;clearTimeout(sbT);sbT=setTimeout(sbSend,800)}
-async function sbSend(keep){if(!sbOn()||!sbDirty||sbBusy)return;sbBusy=true;sbDirty=false;setSave('saving');
-  try{await sbCall('set_progreso',{c:code,np:P,nses:SES},keep);sbRetry=0;setSave('ok')}
-  catch(e){sbDirty=true;sbRetry++;setSave('error');setTimeout(sbSend,Math.min(30000,2000*sbRetry))}
-  finally{sbBusy=false;if(sbDirty&&!sbRetry)sbPush()}}
-async function sbPull(){const d=await sbCall('get_progreso',{c:code});if(d){mergeP(d.p);for(const t in d.ses||{})mergeSes(t,d.ses[t])}lsSet()}
-async function sbStart(){setSave('saving');try{await sbPull();sbDirty=true;await sbSend()}catch(e){setSave('error');sbDirty=true;setTimeout(sbSend,3000)}if(!S.run)render()}
+/* Cada niño entra con un usuario inventado (sin datos reales) y su progreso se guarda en Firebase (usuaris/<uid>/temes/<tema>).
+   FB_CONFIG: el bloque firebaseConfig de la consola de Firebase. Vacío = solo se guarda en el aparato. Reglas: tools/firestore.rules */
+const FB_CONFIG=null;
+const EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('emu');
+const fbOn=()=>APP&&(!!FB_CONFIG||EMU);
+const ACC={fb:null,user:null,name:null,ready:false,err:false,tab:'in',dirty:new Set(),busy:false,retry:0,T:null};
+const MAIL='@noeliadv92.github.io';/* el usuario se convierte en una dirección que no existe: nunca se envía ningún correo */
+async function fbInit(){
+  try{const v='./vendor/firebase/';const[A,Au,F]=await Promise.all([import(v+'firebase-app.js'),import(v+'firebase-auth.js'),import(v+'firebase-firestore-lite.js')]);
+    const app=A.initializeApp(FB_CONFIG||{apiKey:'demo-key',projectId:'demo-repasos',authDomain:'localhost'});
+    const auth=Au.getAuth(app),fs=F.getFirestore(app);
+    if(EMU&&!FB_CONFIG){Au.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(fs,'127.0.0.1',8080)}
+    ACC.fb={Au,F,auth,fs};Au.onAuthStateChanged(auth,u=>accSet(u))}
+  catch(e){ACC.ready=true;ACC.err=true;render()}}
+async function accSet(u){
+  ACC.ready=true;ACC.err=false;clearTimeout(ACC.T);ACC.dirty.clear();
+  if(!u){ACC.user=ACC.name=null;P={};SES={};S.run=null;render();return}
+  ACC.user=u.uid;ACC.name=(u.email||'').replace(MAIL,'');
+  const L=lsGet();P=L.p||{};SES=L.ses||{};
+  loadRun();render();setSave('saving');
+  try{await fbPull();setSave('ok')}catch(e){setSave('error')}
+  for(const k in P)if(QT[k])ACC.dirty.add(QT[k]);for(const t in SES)if(SES[t].length)ACC.dirty.add(t);
+  fbSend();if(!S.run)render()}
+async function fbPull(){const{F,fs}=ACC.fb,uid=ACC.user;const ss=await F.getDocs(F.collection(fs,'usuaris',uid,'temes'));
+  if(ACC.user!==uid)return;for(const x of ss.docs){const v=x.data();mergeP(v.p);mergeSes(v.tema||x.id,v.ses)}lsSet()}
+function fbPush(){clearTimeout(ACC.T);ACC.T=setTimeout(fbSend,800)}
+async function fbSend(){if(!ACC.user||ACC.busy||!ACC.dirty.size)return;ACC.busy=true;setSave('saving');
+  const{F,fs}=ACC.fb,uid=ACC.user,list=[...ACC.dirty];ACC.dirty.clear();
+  try{for(const t of list){const p={};for(const k in P)if(QT[k]===t)p[k]=P[k];
+      await F.setDoc(F.doc(fs,'usuaris',uid,'temes',t),{tema:t,p,ses:(SES[t]||[]).slice(-400),t:Date.now()})}
+    ACC.retry=0;if(ACC.user===uid)setSave('ok')}
+  catch(e){if(ACC.user===uid){list.forEach(t=>ACC.dirty.add(t));ACC.retry++;setSave('error');setTimeout(fbSend,Math.min(30000,2000*ACC.retry))}}
+  finally{ACC.busy=false;if(ACC.dirty.size&&!ACC.retry)fbPush()}}
+const userOk=v=>/^[a-z0-9][a-z0-9._-]{2,19}$/.test(v);
+const AUTH_ERR={'auth/invalid-credential':'Usuari o contrasenya incorrectes.','auth/wrong-password':'Usuari o contrasenya incorrectes.','auth/user-not-found':'Usuari o contrasenya incorrectes.','auth/invalid-login-credentials':'Usuari o contrasenya incorrectes.','auth/email-already-in-use':'Aquest usuari ja existeix. Inventa’n un altre.','auth/weak-password':'La contrasenya ha de tindre almenys 6 lletres o números.','auth/too-many-requests':'Massa intents. Espera un moment i torna-ho a provar.','auth/network-request-failed':'Sense connexió. Torna-ho a provar quan tingues internet.'};
+async function doLogin(){const u=$('#l-user').value.trim().toLowerCase(),pw=$('#l-pass').value,msg=$('#l-msg'),nw=ACC.tab==='new';
+  if(!userOk(u)){msg.textContent='L’usuari ha de tindre de 3 a 20 lletres (sense accents), números o guions.';return}
+  if(pw.length<6){msg.textContent='La contrasenya ha de tindre almenys 6 lletres o números.';return}
+  if(nw&&pw!==$('#l-pass2').value){msg.textContent='Les dues contrasenyes no són iguals.';return}
+  const b=$('#l-go');b.disabled=true;msg.textContent=nw?'Creant l’usuari…':'Entrant…';
+  try{const{Au,auth}=ACC.fb;await(nw?Au.createUserWithEmailAndPassword:Au.signInWithEmailAndPassword)(auth,u+MAIL,pw)}
+  catch(e){msg.textContent=AUTH_ERR[e.code]||'No s’ha pogut entrar. Torna-ho a provar.';b.disabled=false}}
+async function doLogout(){clearTimeout(ACC.T);lsSet();try{await fbSend()}catch(e){}S.run=null;ACC.tab='in';location.hash='#inicio';await ACC.fb.Au.signOut(ACC.fb.auth)}
+function loginView(){if(ACC.err)return `<section class="card"><h2>Sense connexió</h2><p>Per a entrar la primera vegada cal internet. Torna a obrir la pàgina quan en tingues.</p></section>`;
+  const nw=ACC.tab==='new';
+  return `<section class="card login"><h2>Hola! 👋</h2><p>${nw?'Inventa’t un usuari i una contrasenya. Amb ells tindràs el teu progrés en qualsevol mòbil o tauleta.':'Entra amb el teu usuari per a continuar on ho vas deixar.'}</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${!nw}" class="${nw?'':'on'}" data-a="ltab" data-t="in">Entrar</button><button role="tab" aria-selected="${nw}" class="${nw?'on':''}" data-a="ltab" data-t="new">Crear usuari</button></div>
+  <form data-login class="lform"><label>Usuari<input id="l-user" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Ex.: lluna-27"></label>
+  <label>Contrasenya<input id="l-pass" type="password" autocomplete="${nw?'new':'current'}-password"></label>
+  ${nw?'<label>Repeteix la contrasenya<input id="l-pass2" type="password" autocomplete="new-password"></label>':''}
+  <button class="pri" id="l-go">${nw?'Crear i entrar':'Entrar'}</button><p class="msg" id="l-msg" role="alert"></p></form>
+  ${nw?'<ul class="lnote"><li>🙈 <b>No poses el teu nom real.</b> Inventa’t un nom, per exemple «lluna-27».</li><li>📝 <b>Apunta la contrasenya</b> i ensenya-la a ta mare o ton pare: si l’oblides, no es pot recuperar.</li></ul>':''}</section>`}
+/* Progreso que ya había en el aparato antes de los usuarios: se pregunta a quién es */
+const LEG='temas-progreso-v2';
+function legacyN(){try{if(localStorage.getItem('repas-legacy-no:'+ACC.user))return 0;const v=JSON.parse(localStorage.getItem(LEG)||'null')||{p:JSON.parse(localStorage.getItem('temas-progreso')||'{}')};
+  return Object.values(v.p||{}).reduce((n,x)=>n+(x.ok||0)+(x.ko||0),0)}catch(e){return 0}}
+function legacyCard(){const n=ACC.user&&legacyN();if(!n)return '';
+  return `<section class="card legacy"><h2>📦 Hi ha progrés guardat en aquest aparell</h2><p>Té ${n} respostes de quan encara no hi havia usuaris. És teu, <b>${esc(ACC.name)}</b>?</p>
+  <div class="acts"><button class="pri" data-a="legyes">Sí, és meu</button><button data-a="legno">No és meu</button></div></section>`}
+function legacyTake(){try{const v=JSON.parse(localStorage.getItem(LEG)||'null')||{p:JSON.parse(localStorage.getItem('temas-progreso')||'{}'),ses:{}};
+  mergeP(v.p);for(const t in v.ses||{})mergeSes(t,v.ses[t]);lsSet();
+  for(const k in P)if(QT[k])ACC.dirty.add(QT[k]);for(const t in SES)if(SES[t].length)ACC.dirty.add(t);fbSend();
+  localStorage.removeItem(LEG);localStorage.removeItem('temas-progreso');localStorage.removeItem('repas-tanda')}catch(e){}}
 const U={list:[],cur:null,queue:[],active:0,ocr:[],oa:0,hold:null,ready:false,form:{asig:'',tema:'',lang:'va'}};
 const S={tema:null,parts:new Set(),view:'tema',run:null};
 
 /* ---------- Progreso: se guarda en el dispositivo y en la cuenta, cada respuesta al momento ---------- */
 let QT={},SES={},dirty=new Set(),saving=false,retry=0;
 const PR_PATH=()=>'data/users/'+me+'/lists/progreso';
-function lsGet(){try{const v=JSON.parse(localStorage.getItem('temas-progreso-v2')||'null');if(v)return v;return{p:JSON.parse(localStorage.getItem('temas-progreso')||'{}'),ses:{}}}catch(e){return{p:{},ses:{}}}}
-function lsSet(){try{localStorage.setItem('temas-progreso-v2',JSON.stringify({p:P,ses:SES}))}catch(e){}}
+const LSK=()=>ACC.user?'temas-progreso-v2:'+ACC.user:'temas-progreso-v2';
+function lsGet(){try{const v=JSON.parse(localStorage.getItem(LSK())||'null');if(v)return v;if(ACC.user)return{p:{},ses:{}};return{p:JSON.parse(localStorage.getItem('temas-progreso')||'{}'),ses:{}}}catch(e){return{p:{},ses:{}}}}
+function lsSet(){if(fbOn()&&!ACC.user)return;try{localStorage.setItem(LSK(),JSON.stringify({p:P,ses:SES}))}catch(e){}}
 function mergeP(src){for(const k in src||{}){const a=P[k],b=src[k];if(b&&(!a||(b.t||0)>(a.t||0)))P[k]=b}}
 function mergeSes(t,arr){const m=new Map((SES[t]||[]).map(s=>[s.t,s]));for(const s of arr||[])m.set(s.t,s);SES[t]=[...m.values()].sort((a,b)=>a.t-b.t)}
 function setSave(s){const e=$('#save');if(!e)return;e.dataset.s=s;e.textContent={ok:'Progrés guardat',saving:'Guardant…',error:'Sense connexió: es guardarà quan torne',local:'Progrés guardat en aquest dispositiu'}[s]}
-function mark(t){if(t)dirty.add(t);lsSet();if(db)flush();else if(sbOn())sbPush();else setSave('local')}
+function mark(t){if(t)dirty.add(t);lsSet();if(db)flush();else if(ACC.user){if(t)ACC.dirty.add(t);fbPush()}else setSave('local')}
 async function flush(){
   if(!db||saving||!dirty.size)return;saving=true;setSave('saving');
   const list=[...dirty];dirty.clear();
@@ -199,8 +255,8 @@ async function flush(){
       await db.collection(PR_PATH()).doc(t).set({tema:t,p,ses:(SES[t]||[]).slice(-400),t:Date.now()})}
     retry=0;saving=false;setSave('ok');if(dirty.size)flush()}
   catch(e){list.forEach(t=>dirty.add(t));retry++;setSave('error');setTimeout(()=>{saving=false;flush()},Math.min(30000,2000*retry))}}
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){lsSet();flush();if(sbOn()){clearTimeout(sbT);sbSend(true)}}else if(sbOn()&&!S.run)sbPull().then(()=>render()).catch(()=>{})});
-addEventListener('pagehide',()=>{lsSet();flush();if(sbOn()){clearTimeout(sbT);sbSend(true)}});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){lsSet();flush();if(ACC.user){clearTimeout(ACC.T);fbSend()}}else if(ACC.user&&!ACC.busy)fbPull().then(()=>{if(!S.run)render()}).catch(()=>{})});
+addEventListener('pagehide',()=>{lsSet();flush();if(ACC.user){clearTimeout(ACC.T);fbSend()}});
 function rec(q,ok){const p={...(P[q.id]||{ok:0,ko:0,st:0})};if(ok){p.ok++;p.st++}else{p.ko++;p.st=0}p.last=ok?1:0;p.t=Date.now();if(S.run?.mode==='test')p.pt=p.t;P[q.id]=p;mark(QT[q.id])}
 function level(list){const n=list.length;return n?Math.round(5*list.filter(q=>known(q.id)).length/n):0}
 const dots=l=>`<span class="lvl" aria-label="Nivell ${l} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</span>`;
@@ -231,9 +287,9 @@ const hue=id=>HUES[[...id].reduce((s,c)=>s+c.charCodeAt(0),0)%HUES.length];
 function pendCards(list){return list.length?`<h3>En preparació</h3><div class="temes">${list.map(u=>`<button class="tema" data-a="openup" data-id="${esc(u.id)}"><b>${esc(u.tema)}</b><span class="msg">${(u.fotos||[]).length} fotos</span><span class="state">${u.estado==='pendiente'?'Enviat: Claude l’està preparant':'Sense enviar: toca per a continuar'}</span></button>`).join('')}</div>`:''}
 function home(){
   const A=asigs();
-  let h=A.length?`<h2>Assignatures</h2><div class="temes">${A.map(a=>{const ts=IDX.filter(t=>slug(t.asig)===a.id&&TD[t.id]),qs=ts.flatMap(t=>core(TD[t.id].preguntes)),p=prog(qs),np=U.list.filter(u=>slug(u.asig)===a.id&&u.estado!=='listo').length;
+  let h=legacyCard()+(A.length?`<h2>Assignatures</h2><div class="temes">${A.map(a=>{const ts=IDX.filter(t=>slug(t.asig)===a.id&&TD[t.id]),qs=ts.flatMap(t=>core(TD[t.id].preguntes)),p=prog(qs),np=U.list.filter(u=>slug(u.asig)===a.id&&u.estado!=='listo').length;
     return `<a class="tema asig" style="--h:${hue(a.id)}" href="#a-${esc(a.id)}"><b>${esc(a.name)}</b><span class="msg">${ts.length} ${ts.length===1?'tema':'temes'}${np?` · ${np} en preparació`:''}</span>${qs.length?`${meter(p)}`:''}</a>`}).join('')}</div>`
-    :`<div class="empty"><p class="hand">Encara no hi ha assignatures</p><p>Comença pujant les fotos d’un tema.</p></div>`;
+    :`<div class="empty"><p class="hand">Encara no hi ha assignatures</p><p>Comença pujant les fotos d’un tema.</p></div>`);
   return h+`<div class="acts" style="margin-top:28px"><a class="btn" href="#progreso">Veure el meu progrés</a>${APP?'':'<button data-a="newup">Pujar fotos d’un tema nou</button>'}</div>`}
 function asigView(id){
   const a=asigs().find(x=>x.id===id);if(!a)return `<div class="empty">Assignatura no trobada. <a href="#inicio">Tornar</a></div>`;
@@ -285,7 +341,6 @@ function progresoView(){
     const ss=(SES[t.id]||[]).slice(-5).reverse();
     h+=ss.length?`<h3>Últimes sessions</h3><table class="ses"><tbody>${ss.map(s=>`<tr><td>${new Date(s.t).toLocaleDateString('ca-ES',{day:'numeric',month:'short'})}</td><td>${modes[s.m]||esc(s.m)}</td><td class="num">${s.ok} de ${s.n}</td><td class="num"><b>${fmtN(Math.round(100*(s.ok+0.5*(s.lo||0))/(s.n+0.5*(s.ln||0)))/10)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="msg">Encara no hi ha sessions d’aquest tema.</p>';
     h+=`</section>`}
-  if(sbOn())h+=`<p class="msg" style="margin-top:24px">Codi de sincronització: <b>${esc(code)}</b>. Amb aquest codi recuperes el teu progrés en un altre mòbil.</p>`;
   return h}
 
 /* ---------- Pujar fotos ---------- */
@@ -493,7 +548,7 @@ function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[
   if(!ok&&!Ls.again.has(x)){Ls.again.add(x);Ls.steps.push(x);Ls.rq=true}render();$('#lnext')?.focus()}
 function lesDone(){const R=S.run;P[lk(R.les.part)]={...(P[lk(R.les.part)]||{}),done:1,t:Date.now()};mark(S.tema);R.les=null;R.i++;render();scrollTo({top:0})}
 const isOk=(q,r)=>q.t==='num'?numOk(q,r):r===q.c;
-document.addEventListener('submit',e=>{if(e.target.matches('[data-code]')){e.preventDefault();const v=$('#codigo').value.trim().toLowerCase().replace(/s+/g,'');if(v.length<6){$('#code-msg').textContent='Aquest codi és molt curt. Revisa’l.';return}code=v;try{localStorage.setItem('repas-codigo',v)}catch(x){}render();sbStart();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
+document.addEventListener('submit',e=>{if(e.target.matches('[data-login]')){e.preventDefault();doLogin();return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
 
 /* Examen final: 8 o más → tema sabido; menos → practicar las partes con fallos y repetir el examen */
 function examVerdict(nota){const d=TD[S.tema],e=lastIni();if(!e)return '';
@@ -599,15 +654,13 @@ function start(mode,list,part){
 function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.i]=r;const ok=isOk(q,r);R.okv[R.i]=ok;rec(q,ok);
   render();$('#next')?.focus()}
 
-function codeView(){return `<section class="card"><h2>Hola!</h2><p>Escriu el teu codi per a guardar el teu progrés. Te’l dona ta mare o ton pare.</p>
-  <form data-code class="numf"><input id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex.: luna-1234" aria-label="Codi"><button class="pri">Entrar</button></form><p class="msg" id="code-msg"></p></section>`}
 /* ---------- La tanda en curso se guarda: si la página se recarga (p. ej. al publicar una versión nueva) sigue donde estaba ---------- */
-const RUN_KEY='repas-tanda';
-function saveRun(){try{const R=S.run;if(!R||!S.tema){localStorage.removeItem(RUN_KEY);return}
+const RUN_KEY0='repas-tanda';let RUN_KEY=RUN_KEY0;
+function saveRun(){RUN_KEY=ACC.user?RUN_KEY0+':'+ACC.user:RUN_KEY0;if(fbOn()&&!ACC.user)return;try{const R=S.run;if(!R||!S.tema){localStorage.removeItem(RUN_KEY);return}
   let les=null;if(R.les){const p=TD[S.tema].parts.find(x=>x.id===R.les.part),ix=x=>x.intro?-1:p.leccio.indexOf(x);
     les={i:R.les.i,part:R.les.part,j:R.les.j,r:R.les.r,rq:!!R.les.rq,st:R.les.steps.map(ix),ag:[...R.les.again].map(ix),sn:[...(R.les.seen||[])].map(ix),ord:R.les.ord}}
   localStorage.setItem(RUN_KEY,JSON.stringify({v:1,at:Date.now(),tema:S.tema,parts:[...S.parts],mode:R.mode,part:R.part,qs:R.qs.map(q=>q.L?{L:q.L}:q.id),i:R.i,res:R.res,okv:R.okv,open:!!R.open,ord:R.ord,lok:R.lok||0,lko:R.lko||0,logged:!!R.logged,les}))}catch(e){}}
-function loadRun(){try{const v=JSON.parse(localStorage.getItem(RUN_KEY)||'null');
+function loadRun(){RUN_KEY=ACC.user?RUN_KEY0+':'+ACC.user:RUN_KEY0;if(fbOn()&&!ACC.user)return;try{const v=JSON.parse(localStorage.getItem(RUN_KEY)||'null');
   /* Dentro de Claude la recarga puede perder el #: entonces se vuelve al tema de la tanda */
   const hs=location.hash.replace(/^#/,'');if(!v||v.v!==1||Date.now()-v.at>6*36e5||(hs&&hs!=='inicio'&&hs!=='t-'+v.tema)||!TD[v.tema])return;
   if(location.hash!=='#t-'+v.tema)try{history.replaceState(null,'','#t-'+v.tema)}catch(e){}
@@ -616,10 +669,12 @@ function loadRun(){try{const v=JSON.parse(localStorage.getItem(RUN_KEY)||'null')
   if(v.les){const p=d.parts.find(x=>x.id===v.les.part),g=k=>k===-1?{intro:1}:p?.leccio?.[k],st=(v.les.st||[]).map(g);
     if(p&&st.length&&st.every(Boolean))R.les={i:v.les.i,part:v.les.part,steps:st,j:Math.min(v.les.j,st.length-1),r:v.les.r,rq:v.les.rq,again:new Set((v.les.ag||[]).map(g)),seen:new Set((v.les.sn||[]).map(g)),ord:v.les.ord||{}}}
   S.tema=v.tema;S.parts=new Set(v.parts);S.view='tema';S.run=R}catch(e){}}
+function whoBar(){const w=$('#who');if(!w)return;w.hidden=!ACC.user;if(ACC.user)w.innerHTML=`👤 <b>${esc(ACC.name)}</b> <button data-a="logout">Canviar d’usuari</button>`}
 function render(){render0();saveRun()}
 function render0(){
   const h=location.hash.slice(1);
-  if(APP&&SB_URL&&!code){$('#main').innerHTML=codeView();return}
+  whoBar();
+  if(fbOn()&&!ACC.user){S.tema=null;S.run=null;$('#main').innerHTML=ACC.ready?loginView():'<p class="msg">Carregant…</p>';return}
   if(h.startsWith('t-')&&TD[h.slice(2)]){if(S.tema!==h.slice(2)){S.tema=h.slice(2);S.parts=new Set(TD[S.tema].parts.map(p=>p.id));S.run=null;S.view='tema'}$('#main').innerHTML=temaView()}
   else if(h.startsWith('a-')){S.tema=null;S.run=null;$('#main').innerHTML=asigView(h.slice(2))}
   else if(h==='progreso'){S.tema=null;S.run=null;$('#main').innerHTML=progresoView()}
@@ -627,6 +682,10 @@ function render0(){
   else{S.tema=null;S.run=null;$('#main').innerHTML=home()}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=TD[S.tema],R=S.run;
+  if(a==='ltab'){ACC.tab=b.dataset.t;render();$('#l-user')?.focus();return}
+  if(a==='logout'){doLogout();return}
+  if(a==='legyes'){legacyTake();toast('Fet! Aquest progrés ara és teu.');render();return}
+  if(a==='legno'){try{localStorage.setItem('repas-legacy-no:'+ACC.user,'1')}catch(x){}render();return}
   if(a==='allparts'){S.parts=S.parts.size===d.parts.length?new Set():new Set(d.parts.map(p=>p.id));render()}
   else if(a==='resum'){S.view='resum';render();scrollTo({top:0})}
   else if(a==='back'){S.view='tema';render();scrollTo({top:0})}
@@ -670,7 +729,7 @@ document.addEventListener('keydown',e=>{const R=S.run;if(!R||R.i>=R.qs.length||e
 addEventListener('hashchange',render);
 
 async function cloud(){
-  if(!window.claude){U.ready=true;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(sbOn())sbStart();else setSave('local');return}
+  if(!window.claude){U.ready=true;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(fbOn())fbInit();else setSave('local');return}
   claude.use('sample').then(s=>{sample=s}).catch(()=>{});
   claude.use('assets').then(a=>{assets=a}).catch(()=>{});
   try{await loadCloud()}catch(e){}
@@ -690,7 +749,7 @@ async function loadCloud(){
     if(!S.run&&!U.queue.length)render()}}
 
 async function boot(){
-  const L=lsGet();P=L.p||{};SES=L.ses||{};
+  if(!fbOn()){const L=lsGet();P=L.p||{};SES=L.ses||{}}
   try{IDX=await (await fetch('temes/index.json')).json();
     await Promise.all(IDX.map(async t=>{try{TD[t.id]=await (await fetch(t.fitxer)).json()}catch(e){}}));
     for(const t of Object.values(TD)){for(const q of t.preguntes)QT[q.id]=t.id;for(const p of t.parts)QT['L:'+t.id+':'+p.id]=t.id}}
