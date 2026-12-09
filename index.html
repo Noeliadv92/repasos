@@ -137,7 +137,7 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .nok{color:var(--ok)}.nw{color:#5c4200}.brow small{display:block;font-size:12px;color:var(--soft)}
 .qbtn{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:400;min-height:56px;padding:10px 0}
 .ans{font-size:14px;color:#14532d;background:var(--okbg);border-radius:12px;padding:8px 12px;margin:0 0 8px}
-.backb{align-self:flex-start;gap:4px;padding:0 14px 0 8px;margin:0 0 12px;color:var(--blue);background:var(--paper)}.backb i{font-style:normal;font-size:28px;line-height:1;margin-top:-3px}
+.backb{gap:4px;padding:0 14px 0 8px;margin:0 0 12px;color:var(--blue);background:var(--paper)}.backb i{font-style:normal;font-size:28px;line-height:1;margin-top:-3px}
 .lnote{padding-left:0;list-style:none;display:grid;gap:6px;margin-top:16px}
 .save{margin:10px 0 0;font-size:14px;opacity:.9}.save[data-s=error]{background:var(--mark);color:#1a2140;display:inline-block;padding:2px 8px;border-radius:8px;opacity:1}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle}.lvl i{width:10px;height:10px;border-radius:50%;background:var(--line)}.lvl i.on{background:var(--ok)}
@@ -459,7 +459,7 @@ function home(){
     :`<div class="empty"><p class="hand">${tx('Encara no hi ha assignatures')}</p><p>${tx('Comença pujant les fotos d’un tema.')}</p></div>`);
   return h+`<div class="acts" style="margin-top:28px">${ACC.user?'':`<a class="btn" href="#progreso">${tx('Veure el meu progrés')}</a>`}${APP?'':`<button data-a="newup">${tx('Pujar fotos d’un tema nou')}</button>`}</div>`}
 function asigView(id){
-  const a=asigs().find(x=>x.id===id);if(!a)return `<div class="empty">${tx('Assignatura no trobada.')} <a href="#inicio">${tx('Tornar')}</a></div>`;
+  const a=asigs().find(x=>x.id===id);if(!a)return `<div class="empty">${tx('Assignatura no trobada.')}</div>${backB('#inicio',tx('Inici'))}`;
   const ts=IDX.filter(t=>slug(t.asig)===id&&TD[t.id]),pend=U.list.filter(u=>slug(u.asig)===id&&u.estado!=='listo').sort((x,y)=>y.creado-x.creado);
   return `${backB('#inicio',tx('Inici'))}<h2 class="asigt" style="--h:${hue(id)}">${esc(a.name)}</h2>
   ${ts.length?`<div class="temes">${ts.map(t=>{const d=TD[t.id],p=prog(core(d.preguntes));
