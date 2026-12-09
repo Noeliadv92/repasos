@@ -536,7 +536,7 @@ function temaView(){
     <button class="m-fail" data-a="fails" ${nf?'':'disabled'}><span class="mi" aria-hidden="true">${nf?'🎯':'✅'}</span><b>${tx('El que més falle')}</b><small>${nf?(nf===1?tx('1 pregunta per a afermar'):tx('{n} preguntes per a afermar',{n:Math.min(15,nf)})):tx('Res pendent')}</small></button>
   </div></section>
   <section class="card"><p class="lk">🗺️ ${tx('El teu camí')}</p><div class="path">${pl.parts.map((p,i)=>{const l=inUse(p.id),stt=pl.st(p),done=!pl.ini&&stt!=='todo',cur=p===pl.cur;
-    return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${pl.ini?'':tx(stt==='ok'?(lastIni()?.m==='exam'?'Bé a l’examen final':'Ja la saps (examen inicial)'):stt==='done'?'Practicada':cur?(pl.np?'Ara et toca la lliçó':'Ara et toca'):'Per practicar')+' · '}${tx('{a} de {n} preguntes fetes',{a:l.filter(q=>P[q.id]).length,n:l.length})}</small><span class="mini"><i style="width:${Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span></span></div>`}).join('')}</div></section>
+    return `<div class="step${done?' ok':cur?' cur':''}"><span class="si">${done?'✅':cur?'👉':i+1}</span><span><b>${esc(p.titol)}</b><small>${pl.ini?'':tx(stt==='ok'?(lastIni()?.m==='exam'?'Bé a l’examen final':'Ja la saps (examen inicial)'):stt==='done'?'Practicada':cur?(pl.np?'Ara et toca la lliçó':'Ara et toca'):'Per practicar')+' · '}${tx('{a} de {n} preguntes fetes',{a:l.filter(q=>P[q.id]).length,n:l.length})}</small><span class="mini"><i style="width:${done?100:Math.round(100*l.filter(q=>P[q.id]).length/l.length)}%"></i></span></span></div>`}).join('')}</div></section>
   ${weakCard(d)}
   <p class="msg" style="text-align:center">${tx('Contingut revisat el {d}. Una pregunta està dominada quan l’encertes dues vegades seguides.',{d:esc(fmtDate(d.revisat))})}</p>`}
 /* Mini-examen por parte: al acabar una parte (lección + todas sus preguntas), 5 preguntas de esa parte con nota y estrellas */
@@ -555,9 +555,17 @@ function miniQs(pid){const l=partQs(pid),nw=shuffle(l.filter(q=>!P[q.id])).slice
   let out=[...nw,...pick(old,MINI_N-nw.length)];
   if(out.length<3)out=[...out,...l.filter(q=>today(q.id)).sort((a,b)=>P[a.id].t-P[b.id].t).slice(0,3-out.length)]; /* como mínimo 3: las más antiguas de hoy */
   return out}
-/* Examen final: 20 preguntas repartidas por partes según su tamaño; cada parte con el mini-examen aprobado (5 o más) pone la mitad */
+/* Sin repetir el mismo día (9/12/2026): primero las que no ha visto hoy; de ellas, las que nunca ha visto y luego las que hace más que no ve */
+/* Jubilada (pedido de la madre, 9/12/2026): acertada a la primera y luego salida dos veces más, sin fallo la última vez (3 aciertos).
+   Ya no vuelve en Practicar ni en los exámenes mientras queden otras; solo si las demás se acaban. */
+const retired=id=>(P[id]?.ok||0)>=3&&P[id]?.last===1;
+const freshKey=q=>{const t=P[q.id]?.t;return t?(retired(q.id)?8e12:0)+(today(q.id)?4e12:0)+t:-1};
+const fresh=q=>!today(q.id)&&!retired(q.id);
+const freshFirst=l=>[...l].sort((a,b)=>freshKey(a)-freshKey(b));
+/* Examen final: 15 preguntas repartidas por partes según su tamaño, solo de las que no ha visto hoy (si se acaban, las que vio hace más rato) */
 function examQs(){const d=TD[S.tema],all=pool().filter(q=>q.t!=='fitxa'&&!q.r),out=[]; /* solo las preguntas actuales, nunca las de reserva */
-  for(const p of d.parts){const l=all.filter(q=>q.part===p.id);if(!l.length)continue;let k=Math.max(1,Math.round(EXAM_N*l.length/all.length));out.push(...pick(l,k))}
+  for(const p of d.parts){const l=all.filter(q=>q.part===p.id);if(!l.length)continue;let k=Math.max(1,Math.round(EXAM_N*l.length/all.length));
+    const nw=pick(l.filter(fresh),k);out.push(...nw,...freshFirst(l.filter(q=>!fresh(q))).slice(0,k-nw.length))}
   return out}
 const miniBtn=(p,pri)=>`<button class="minib${pri?' big':''}" data-a="mini" data-p="${esc(p.id)}"><span class="mbi" aria-hidden="true">⭐</span><span><b>${tx('Mini-examen')}</b><small>«${esc(p.titol)}» · ${tx('{n} preguntes',{n:miniQs(p.id).length})}</small></span></button>`;
 /* Lo que falta para el examen se dice en tandas, no en preguntas (21 preguntas desaniman; «3 tandes» no) */
@@ -672,7 +680,7 @@ function examVerdict(nota){const d=TD[S.tema],e=lastIni();if(!e)return '';
 /* Resultado del examen inicial: lo que ya sabe (verde) y lo que va a practicar (naranja) */
 function iniResult(){const d=TD[S.tema],ini=lastIni();if(!ini)return '';const T=id=>esc(d.parts.find(p=>p.id===id)?.titol||id);
   return `<section class="card"><h2>${tx('Què practicaràs')}</h2>${ini.pass.length?`<h3>${tx('Ja ho saps')} 💪</h3><ul class="weak">${ini.pass.map(id=>`<li>✅ ${T(id)}</li>`).join('')}</ul>`:''}
-  ${ini.fail.length?`<h3>${tx('Ho practicarem')} 🔎</h3><ul class="weak">${ini.fail.map(id=>`<li>📖 ${T(id)}</li>`).join('')}</ul><p class="msg">${tx('Uns {n} minuts de pràctica i després, l’examen final.',{n:ini.fail.length*8})}</p>`:`<p class="msg">${tx('Ho saps tot! Ja pots fer l’examen final.')}</p>`}</section>`}
+  ${ini.fail.length?`<h3>${tx('Ho practicarem')} 🔎</h3><ul class="weak">${ini.fail.map(id=>`<li>📖 ${T(id)}</li>`).join('')}</ul><p class="msg">${tx('Uns {n} minuts de pràctica i després, l’examen final.',{n:Math.round(ini.fail.reduce((a,id)=>a+3+0.67*(pracN(ini,id)+REV_MAX),0))})}</p>`:`<p class="msg">${tx('Ho saps tot! Ja pots fer l’examen final.')}</p>`}</section>`}
 /* Estadísticas al acabar el examen final: aciertos por parte (lo bueno primero), qué repasar y comparación con exámenes anteriores */
 function examStats(R,ix){const d=TD[S.tema],rows=[];
   for(const p of d.parts){const k=ix.filter(i=>R.qs[i].part===p.id);if(!k.length)continue;const ok=k.filter(i=>R.okv[i]).length;rows.push({p,ok,n:k.length,pc:Math.round(100*ok/k.length)})}
@@ -719,7 +727,11 @@ function mixParts(list,first){const d=TD[S.tema],g=d.parts.map(p=>list.filter(q=
 /* Plan de «Practicar»: la app decide la tanda según lo hecho y lo que falta (tipo Duolingo).
    1) La lección de la siguiente parte pendiente.  2) Preguntas nuevas (de esa parte y de las ya empezadas), hasta 7.
    3) Repaso hasta 10: primero lo que falla, luego lo no dominado que hace más tiempo que no ve, luego lo dominado más antiguo. */
-const SES_N=8,NEW_MAX=8,REV_MAX=2,EXAM_N=15;
+const SES_N=8,NEW_MAX=14,PRAC_MIN=6,REV_MAX=2,EXAM_N=15,PRAC_MIN_TOT=40;
+/* Para que quepa en 1 hora: unos 40 minutos de práctica repartidos entre las partes flojas (3 min de lección + 40 s por pregunta).
+   1-3 partes flojas → hasta 14 por parte; 4 → unas 8; 5 → 6 */
+const pracCap=ini=>{const k=Math.max(1,ini?.fail?.length||1);return Math.min(NEW_MAX,Math.floor((PRAC_MIN_TOT/k-3)*1.5)-REV_MAX)};
+const pracN=(ini,pid)=>{const l=inUse(pid).length;return Math.max(Math.min(PRAC_MIN,l),Math.min(pracCap(ini),l-INI_N-Math.max(1,Math.round(EXAM_N*l/TD[S.tema].parts.reduce((a,p)=>a+inUse(p.id).length,0)))))}; /* 9/12/2026: la tanda de una parte lleva las que no ha visto hoy menos las que guarda para el examen final (hasta 14; al menos 6) */
 /* Coge n de la lista (ya ordenada por prioridad) repartiendo entre partes: una de cada parte por turnos */
 /* base = las ya elegidas (nuevas): ninguna parte pasa de la mitad de la tanda si hay otras para elegir */
 function spread(cand,n,base=[]){const g=new Map();for(const q of cand){if(!g.has(q.part))g.set(q.part,[]);g.get(q.part).push(q)}const out=[],cnt={},cap=Math.ceil(SES_N/2);for(const q of base)cnt[q.part]=(cnt[q.part]||0)+1;
@@ -732,11 +744,14 @@ const SABUT=8;
 function lastIni(){return (SES[S.tema]||[]).filter(s=>(s.m==='inicial'||s.m==='exam')&&Array.isArray(s.pass)).at(-1)||null}
 function sabut(){const e=lastIni();return e&&e.m==='exam'&&!e.fail.length?e:null}
 function iniQs(){const d=TD[S.tema],out=[];for(const p of d.parts){const l=inUse(p.id);if(!l.length)continue;
-  const sc=q=>(known(q.id)?2:0)+(P[q.id]?1:0)+Math.random();out.push(...[...l].sort((a,b)=>sc(a)-sc(b)).slice(0,INI_N))}return mixParts(out)}
+  const sc=q=>(retired(q.id)?200:0)+(today(q.id)?100:0)+(known(q.id)?2:0)+(P[q.id]?1:0)+Math.random();out.push(...[...l].sort((a,b)=>sc(a)-sc(b)).slice(0,INI_N))}return mixParts(out)}
 /* Estado de una parte después del examen inicial: 'ok' (la sabía), 'done' (practicada después), 'todo' (falta practicarla) */
 function partState(p,ini=lastIni()){if(!ini)return 'todo';if(ini.pass.includes(p.id))return 'ok';
   const l=inUse(p.id),ld=!p.leccio?.length||(P[lk(p.id)]?.t||0)>=ini.t;
-  return ld&&l.length&&l.every(q=>(P[q.id]?.pt||0)>=ini.t)?'done':'todo'}
+  /* hecha = lección y una tanda practicadas después del examen: 8 preguntas (o las de su tanda, si son menos),
+     o ya no le quedan preguntas nuevas para hoy (las demás las ha visto hoy o están jubiladas) */
+  const n=TD[S.tema].preguntes.filter(q=>q.part===p.id&&(P[q.id]?.pt||0)>=ini.t).length; /* cuentan también las pasadas a reserva: una parte ya practicada sigue practicada */
+  return ld&&n&&(n>=Math.max(1,Math.min(8,l.length-INI_N,pracN(ini,p.id)))||l.every(q=>(P[q.id]?.pt||0)>=ini.t||!fresh(q)))?'done':'todo'}
 /* Repaso de 1 hora (el día antes del examen del cole): camino fijo parte a parte.
    Cada parte = su lección + una tanda con sus preguntas (hasta NEW_MAX) + hasta REV_MAX de las falladas antes.
    Al acabar todas las partes se abre el examen final. Las falladas vuelven en la tanda siguiente, el mismo día. */
@@ -746,9 +761,12 @@ function plan(){const d=TD[S.tema],all=core(d.preguntes),parts=d.parts.filter(p=
   const st=p=>partState(p,ini),cur=parts.find(p=>st(p)==='todo')||null;
   /* La lección de una parte que ha fallado sale otra vez (se puede saltar si ya la había hecho) */
   const np=cur&&cur.leccio?.length&&(P[lk(cur.id)]?.t||0)<ini.t?cur:null;
-  const nw=cur?inUse(cur.id).filter(q=>(P[q.id]?.pt||0)<ini.t).slice(0,NEW_MAX):[];
+  /* La tanda coge primero las que no ha visto hoy (no repite las del examen inicial) y las deja en su orden */
+  const cand=cur?inUse(cur.id).filter(q=>(P[q.id]?.pt||0)<ini.t):[],ff=freshFirst(cand),keepEx=Math.max(1,Math.round(EXAM_N*(cur?inUse(cur.id).length:0)/parts.reduce((a,p)=>a+inUse(p.id).length,0))),ch=new Set(ff.slice(0,Math.max(PRAC_MIN,Math.min(pracCap(ini),ff.filter(fresh).length-keepEx)))),nw=cand.filter(q=>ch.has(q));
   const used=new Set(nw.map(q=>q.id)),by=(a,b)=>(P[a.id]?.t||0)-(P[b.id]?.t||0),rest=all.filter(q=>P[q.id]&&!used.has(q.id)&&!q.r);
-  const rv=cur?weakQs(rest).slice(0,REV_MAX):[...weakQs(rest),...rest.filter(q=>!weak(q.id)&&!known(q.id)).sort(by),...rest.filter(q=>known(q.id)).sort(by)].slice(0,SES_N);
+  /* Repaso libre (todo practicado): lo que falla, luego las que aún no ha visto, luego lo demás; lo visto hoy, al final */
+  const nt=rest.filter(fresh),unseen=spread(parts.flatMap(p=>inUse(p.id).filter(q=>!P[q.id])),SES_N);
+  const rv=cur?weakQs(rest).slice(0,REV_MAX):[...new Set([...weakQs(nt),...unseen,...nt.filter(q=>!weak(q.id)&&!known(q.id)).sort(by),...nt.filter(q=>known(q.id)).sort(by),...freshFirst(rest.filter(q=>!fresh(q)))])].slice(0,SES_N);
   const left=parts.filter(p=>st(p)==='todo').length;
   return{np,cur,nw:nw.length,rv:rv.length,qs:cur?[...mixIn(nw,rv)]:mixParts(rv),left,total:all.length,parts,ldone,st}}
 /* Intercala las de repaso entre las nuevas (no al principio) */

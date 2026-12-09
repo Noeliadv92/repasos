@@ -12,7 +12,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 1. Cada tema se repasa **el día antes del examen del cole, en 1 hora como máximo**.
 2. **Examen inicial** (2 preguntas por parte) → **se practican solo las partes que falla** (lección + tanda) → **examen final** de 15, siempre abierto.
 3. **Tema sabido = 8 o más en el examen final.** Si no, practica las partes falladas y repite el final.
-4. **Unas 8 preguntas en uso por parte**, como máximo 5 partes y 45 preguntas por tema. Nunca la misma pregunta dos veces el mismo día.
+4. **Unas 16 preguntas en uso por parte**, como máximo 5 partes. Los exámenes no cambian (2 por parte en el inicial, 15 en el final); la práctica de una parte floja lleva todas las que no ha visto hoy. **El mismo día no se repite ninguna pregunta** y una acertada sale como mucho dos veces más, entre examen inicial, práctica y examen final (solo vuelven a propósito hasta 2 falladas en la práctica). Mates se queda con unas 8 por parte (decidido por la madre).
 5. **«💡 Recorda»** con los ejemplos de la lección cuando una pregunta se ha fallado 3 veces.
 6. **Todo cálculo de ejemplo va paso a paso** (ejemplo resuelto `w`): operación arriba, cuenta en columna, pasos numerados, resultado en verde. Nunca una línea con flechas.
 7. La app se llama **«Mi Repaso»** en todas partes. Dentro de un tema, **la interfaz va en el idioma del tema** (valenciano AVL, castellano o inglés); fuera de los temas, en castellano. Colores claros, frases cortas, nivel de 9 años. Los datos, revisados y calculados.
@@ -27,7 +27,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 
 - **Cada tema se repasa en una sola sesión de 1 hora como máximo, el día antes del examen del cole.** No es un repaso de varios días.
   - Examen inicial: unos 7 minutos (2 preguntas por parte).
-  - Lecciones y práctica, solo de las partes que falla: unos 8 minutos por parte (máximo unos 40).
+  - Lecciones y práctica, solo de las partes que falla: unos 40 minutos en total como máximo (con pocas partes flojas, más preguntas por parte).
   - Examen final: unos 10 minutos.
   - Repetir los errores del examen: unos 5 minutos.
 - **Tiempos de referencia:** unos 40 segundos por pregunta y unos 3 minutos por lección.
@@ -41,7 +41,7 @@ Todo esto es automático en la app y vale igual para todos los temas.
 
 ### Examen inicial
 
-- **Cada tema empieza con un examen inicial:** 2 preguntas de cada parte (unos 7 minutos), corregidas al momento.
+- **Cada tema empieza con un examen inicial:** 2 preguntas de cada parte (unos 7 minutos), corregidas al momento. Elige primero las que no ha visto hoy.
 - **Parte con las 2 bien → «Ja la saps» ✅:** no hace falta practicarla.
 - **Parte con algún fallo → se practica:** su lección (se puede saltar si ya la había hecho) y una tanda con sus preguntas.
 - Al acabar sale «Què practicaràs»: lo que ya sabe (verde) y lo que va a practicar (naranja), con el tiempo que le llevará.
@@ -52,11 +52,13 @@ Todo esto es automático en la app y vale igual para todos los temas.
 - **Un solo botón grande**, arriba del todo del tema: «▶ Examen inicial» si aún no lo ha hecho y «▶ Practicar» después. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle) y luego «🗺️ El teu camí». No se eligen partes.
 - **Solo las partes que falló en el último examen** (inicial o final), por orden (`plan()` en index.html):
   - La tanda empieza por la **lección** de esa parte.
-  - Luego **todas sus preguntas** (hasta 8), en su orden.
+  - Luego **las preguntas de esa parte que no ha visto hoy** (así no repite las del examen inicial), en su orden, menos las que esa parte pondrá en el examen final (unas 3), que se guardan para que el final también sea nuevo. Para que quepa en 1 hora, la práctica total es de unos 40 minutos repartidos entre las partes flojas: con 1-3 partes flojas, hasta 14 por parte (en Els romans, unas 11); con 4, unas 8; con 5, 6. Nunca menos de 6 (si no llega, completa con las que vio hace más rato). En mates, 6 por parte. Pedido por la madre el 9/12/2026: «que salgan muchas más en practicar».
+  - La parte queda practicada cuando ha hecho su lección y 8 de sus preguntas después del examen (o las de su tanda, si son menos).
   - Entre ellas, **hasta 2 de las que ha fallado antes**, de cualquier parte.
 - **Las falladas vuelven en la tanda siguiente, el mismo día.** No hay repaso de días siguientes.
-- **Nunca preguntas repetidas el mismo día** en Practicar.
-- Cuando ha practicado todas las partes que fallaba, Practicar sigue disponible como repaso libre.
+- **Nunca preguntas repetidas el mismo día** en Practicar, salvo esas falladas que vuelven a propósito.
+- **Pregunta acertada, como mucho dos veces más** (pedido por la madre el 9/12/2026): con 3 aciertos y la última bien, queda «jubilada» y ya no sale en Practicar ni en los exámenes mientras haya otras. Si la falla, vuelve como cualquier fallada.
+- Cuando ha practicado todas las partes que fallaba, Practicar sigue disponible como repaso libre: primero lo que falla, luego lo que aún no ha visto; lo visto hoy, al final.
 - **«🗺️ El teu camí»** enseña cada parte: hecha ✅, «Ara et toca» 👉 o lección pendiente, con cuántas preguntas lleva.
 - Al acabar una tanda, **«▶ Continuar practicant»** prepara la siguiente.
 - **«💡 Recorda»:** si una pregunta ya la ha fallado 3 veces o más, antes de contestarla ve los ejemplos de la lección de su parte (sin la respuesta). En los exámenes no sale.
@@ -66,6 +68,7 @@ Todo esto es automático en la app y vale igual para todos los temas.
 
 - **Siempre abierto**: se puede hacer en cualquier momento. Lo normal es hacerlo después de practicar lo que falló en el examen inicial.
 - **15 preguntas**, repartidas entre las partes según su tamaño. Solo preguntas en uso, nunca las de reserva.
+- **Solo preguntas que no ha visto hoy** (ni en el examen inicial ni en la práctica). Si en una parte ya no quedan, usa las que vio hace más rato.
 - **Corrección en cada pregunta**, en el momento. Si falla una multiplicación, ve la cuenta resuelta paso a paso.
 - **Tema sabido = 8 o más.** Sale «🎉 Tema sabut!» y queda así en el tema y en la barra 🏆.
 - **Con menos de un 8**, sale «Encara no està sabut» con las partes en las que ha fallado alguna pregunta: se practican (lección + tanda) y se repite el examen final.
@@ -98,8 +101,10 @@ Todo esto es automático en la app y vale igual para todos los temas.
   - `num`: para cálculos. La unidad va en `u` («kg», «€»). Si escribe el número con texto o unidades detrás («150llapis», «150 kg»), vale si es el único número de la respuesta.
 - **Nunca preguntas de autoevaluación** («¿la sabías?»): tiene que demostrar que lo sabe. El validador rechaza el tipo `fitxa`.
 - **Cantidad:**
-  - Unas 8 preguntas en uso por parte (como mucho 10; al menos 4).
-  - 30-40 en uso por tema (como mucho 45) y como mucho 5 partes.
+  - **Unas 16 preguntas en uso por parte** (al menos 10, como mucho 20) y como mucho 5 partes. Los exámenes usan 2 + 15; la práctica, las que no ha visto hoy. Cuantas más haya, menos se repiten. Las que se escriben de más van a reserva.
+  - **Mates:** unas 8 por parte (al menos 4), decidido por la madre el 9/12/2026.
+  - **Sin preguntas casi iguales** (la misma pregunta con otras palabras) ni preguntas que dependen de otra («I 105 caixes…»). El validador rechaza dos enunciados iguales.
+  - Las preguntas salen **solo de los apuntes**: no se inventa contenido.
   - Ningún ejercicio repetido del mismo tipo más de 2-3 veces. Los cálculos largos (multiplicaciones de dos cifras, etc.) cansan mucho: 2-3 por tema como máximo.
 - **Cada concepto del resumen tiene al menos una pregunta** y aparece en la lección.
 - **Multiplicaciones en las preguntas:** `t.calc('437 × 4')` añade sola la cuenta resuelta (`w`) que sale en la corrección. En los problemas, se añade a mano con `w:X.mul(a,b)`.
@@ -178,7 +183,7 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 1. **Leer los apuntes** y corregir lo que esté mal (avisando a la familia).
 2. **Partes:** como máximo 5. Si los apuntes dan para más, se juntan partes.
 3. **Resumen de cada parte** con títulos (`h`): son los «Conceptes clau» y lo que sale en «Què has de repassar» al acabar el examen final.
-4. **Preguntas:** unas 8 en uso por parte (al menos 4: 2 salen en el examen inicial) y 30-40 por tema (nunca más de 45). Las demás que se escriban van a reserva (`tools/reserva.js`).
+4. **Preguntas:** unas 16 en uso por parte (al menos 10, como mucho 20), sacadas de los apuntes y sin casi iguales. Las demás que se escriban van a reserva (`tools/reserva.js`).
 5. **Lección de cada parte** (`tools/leccions.js`): 3-4 pantallas, 2-3 preguntas de comprobación y al menos una pantalla con ejemplos (`ex` o `w`), que es lo que sale en «Recorda».
 6. **Cálculos:** siempre como ejemplo resuelto (`w`), sección 4.
 7. **Mates:** se escribe en `tools/gen-mates.js` y se genera con `node tools/gen-mates.js` (los JSON no se editan a mano). Otras asignaturas: `temes/<asignatura>/<tema>.json` y una línea en `temes/index.json`.
@@ -208,7 +213,8 @@ El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
 
 1. `node tools/revisar.js`, sin errores (pasa también `validar.js`), y el **agente revisor** (`.claude/agents/revisor.md`) sin bloqueos: revisa el cambio contra DISENO.md y estas reglas.
 2. Probar en el servidor local con el navegador y revisar las pantallas con `node tools/captures.js` y, en tamaño iPhone 11, con `node tools/pantallas.js`. Los dibujos, con `tools/figuras.html`.
-3. Si el cambio toca Practicar: simular el recorrido completo de cada tema desde cero (examen inicial y tanda tras tanda hasta practicar todo lo que falló) y comprobar que no hay atascos ni preguntas repetidas en una tanda, que hay una tanda por parte y que cabe en 1 hora.
+3. Si el cambio toca Practicar o los exámenes: `node tools/simular.js` simula el recorrido completo de cada tema desde cero (examen inicial, tandas y examen final) y comprueba que no hay atascos, que hay una tanda por parte, cuánto dura y cuántas preguntas se repiten el mismo día.
+   - **No estropear a quien está estudiando:** una tanda o un examen a medias se guarda con sus preguntas y sigue igual tras publicar; lo nuevo se aplica en la siguiente tanda o examen. Nunca se borra un id ni se quita una etapa ya hecha (una parte practicada sigue practicada).
 4. **Primero, vista previa (nunca directo):**
    - abrir un PR a `main`, asignado a la madre (los PR salen a su nombre, así que GitHub no puede pedirle revisión: el aviso es el mensaje del hilo);
    - vista previa de la web de los niños (con usuarios): `https://raw.githack.com/Noeliadv92/repasos/<rama>/index.html`, que sirve la rama del PR tal cual;
@@ -238,7 +244,8 @@ tools/
   exemples.js          Ejemplos resueltos (multiplicaciones en columna, pasos y comprobación).
   leccions.js          Lecciones de todos los temas (se aplican al generar).
   reserva.js           Qué preguntas están en uso en cada tema (las demás, r:1).
-  validar.js           Comprueba todos los temas: estructura, ids, límites de 1 hora, cuentas y formato.
+  validar.js           Comprueba todos los temas: estructura, ids, tamaño del banco, enunciados repetidos, cuentas y formato.
+  simular.js           Simula repasos completos: atascos, tiempo y preguntas repetidas el mismo día.
   captures.js          Fotos de todas las pantallas de un tema para revisarlas.
   figuras.html         Ver todos los dibujos de un tema en el navegador.
   mock.js              Simula la base de datos de Claude para pruebas locales.
@@ -272,5 +279,6 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **9/12/2026 · Mucho scroll en el iPhone 11.** Pantallas más compactas en el móvil, botón «Següent/Continuar» pegado abajo y «▶ Practicar» junto a la nota del examen inicial. Regla en DISENO §4 «Sin scroll»; lo comprueba `tools/pantallas.js`.
 - **9/12/2026 · Nombre e idioma.** (Los artefactos de Claude conservan su nombre interno «Temes d'estudi» y «Temes d'estudi · prova» para no perder el progreso guardado; lo que ve la niña dice «Mi Repaso».)
    La madre eligió el nombre **«Mi Repaso»** para todo (antes: «Temes d’estudi» en la cabecera y «Repasos» en el icono) y que no se traduzca. La interfaz de cada tema sale en su idioma (castellano, valenciano o inglés); fuera de los temas, en castellano, por ser más universal. Regla en §4 «Nombre e idioma».
+- **9/12/2026 · Faltaban preguntas y se repetían.** Con 8 por parte, el examen inicial, la práctica y el final repetían las mismas (unas 7 de las 15 del final ya las había visto ese día). Ahora el inicial, la práctica y el final cogen primero las no vistas hoy (los exámenes siguen igual: 2 por parte y 15), la práctica de una parte lleva todas las que no ha visto hoy, y en Coneixement del medi el banco pasa a unas 16 por parte con preguntas ya escritas de los apuntes (sin inventar ni casi-duplicadas). Mates se queda como estaba. Simulado: 0 repetidas en el primer examen final de Els romans (antes 7).
 - **Respuestas numéricas:** se acepta texto o unidades detrás del número, porque es normal escribir «150 llapis».
 - **9/12/2026 · Estadísticas con nombres y contraseña olvidada.** La madre quiere ver el usuario de cada niño por si olvida la contraseña. Al entrar, la app guarda `usuaris/{uid}` = `{u, t}` (solo el usuario inventado). No hay correo, así que la contraseña no se recupera: el niño se crea un usuario nuevo y la madre, desde Estadísticas, le pasa el progreso del antiguo (se suma, no se pierde nada; si los dos contestaron la misma pregunta, gana la respuesta más reciente, como al mezclar aparatos). Antes de escribir un tema, cada aparato lee y mezcla lo que hay en la nube, para no pisar lo que no conoce. Las reglas nuevas de `tools/firestore.rules` (perfil y escritura de la madre) se publican en Firebase solo al fusionar el PR, con su permiso.

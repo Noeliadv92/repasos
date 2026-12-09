@@ -188,8 +188,8 @@ for(const e of['7 + 3 − 5','9 − 4 − 2','12 + 15 − 21','34 − 10 + 13','
 t.test('Tens 5 bolígrafs, en compres 1 i en regales 3. Quina operació ho representa?',['5 + 1 − 3','5 − (3 + 1)','(5 + 3) − 1','5 − 3 − 1'],'Tens 5, sumes 1 i restes 3: 5 + 1 − 3 = 3.');
 t.test('Cèlia tenia 54 €, li donen 36 € i es gasta 25 €. Quina operació NO ho resol?',['54 − (36 − 25)','54 + 36 − 25','54 + (36 − 25)','36 − 25 + 54'],'54 − (36 − 25) = 43, però la resposta és 54 + 36 − 25 = 65.');
 t.num('Cèlia tenia 54 € a la vidriola, li donen 36 € i es gasta 25 €. Quants diners li queden?',54+36-25,'54 + 36 − 25 = 90 − 25 = 65 €',{u:'€'});
-t.num('Corregeix: 10 − (2 + 3) = ?',ev('10 - (2 + 3)'),'Primer el parèntesi: 2 + 3 = 5. Després 10 − 5 = 5. (No és 11!)');
-t.num('Corregeix: 20 + (11 − 2) − 8 = ?',ev('20 + (11 - 2) - 8'),'11 − 2 = 9; 20 + 9 = 29; 29 − 8 = 21.');
+t.num('Pau diu que 10 − (2 + 3) = 11. Quin és el resultat correcte?',ev('10 - (2 + 3)'),'Primer el parèntesi: 2 + 3 = 5. Després 10 − 5 = 5. (No és 11!)');
+t.num('Calcula bé, primer el parèntesi: 20 + (11 − 2) − 8',ev('20 + (11 - 2) - 8'),'11 − 2 = 9; 20 + 9 = 29; 29 − 8 = 21.');
 t.num('Una bicicleta costava 364 €. La rebaixen 59 € i després 15 € més. Quant costa ara?',364-59-15,'364 − 59 − 15 = 305 − 15 = 290 €',{u:'€'});
 t.num('Un autobús porta 58 passatgers. Pugen 15 i baixen 32. Després pugen 21 i baixen 29. Quants passatgers porta ara?',58+15-32+21-29,'58 + 15 − 32 + 21 − 29 = 33',{e:'58 + 15 = 73; 73 − 32 = 41; 41 + 21 = 62; 62 − 29 = 33. Porta menys que al principi.'});
 t.num('Línies d\'autobús: C1 fa 18 km, C2 fa 26 km i C3 fa 43 km. Quants quilòmetres fan les tres juntes?',18+26+43,'18 + 26 + 43 = 87 km',{u:'km'});
@@ -301,7 +301,7 @@ t.part('x5','Histogrames i problemes',[
  {p:'En el gràfic del bàsquet, una xiqueta de 12 anys està en el grup «de 12 a 14». Així, el grup «de 6 a 8» té els de 6 i 7 anys, i qui té 8 anys va al grup «de 8 a 10».'},
  {h:'Problemes amb multiplicacions'},{li:['Llig bé i busca les dades.','Pensa quina operació necessites.','Escriu l\'operació, calcula i contesta amb una frase.']}]);
 t.num('Quants estudiants hi ha en el grup de 6 a 8 anys?',bq[1],'La barra de «De 6 a 8» arriba a 6.',{fig:'basquet'});
-t.num('Un estudiant té 8 anys. Quants estudiants hi ha a la seua classe?',bq[2],'8 anys → grup «de 8 a 10», que té 8 estudiants.',{fig:'basquet'});
+t.num('Un estudiant té 9 anys. Quants estudiants hi ha a la seua classe?',bq[2],'9 anys → grup «de 8 a 10», que té 8 estudiants.',{fig:'basquet'});
 t.num('Quants estudiants tenen menys de 8 anys?',bq[0]+bq[1],'Grups de 4 a 6 i de 6 a 8: 7 + 6 = 13',{fig:'basquet'});
 t.vf('Amb el gràfic podem saber quants estudiants tenen exactament 7 anys.',false,'No: el gràfic només diu que n\'hi ha 6 de 6 i 7 anys junts.',{fig:'basquet'});
 t.num('Quants estudiants hi ha en total a les classes de bàsquet?',bq.reduce((a,b)=>a+b),'7 + 6 + 8 + 7 + 5 = 33',{fig:'basquet'});
