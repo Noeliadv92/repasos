@@ -16,7 +16,7 @@ service cloud.firestore {
     // Nombre de usuario de cada niño: lo ve la madre (por si olvidan la contraseña).
     match /usuaris/{uid} {
       allow read, delete: if isOwner(uid) || isAdmin();
-      allow create, update: if isOwner(uid)
+      allow create, update: if (isOwner(uid) || isAdmin())
         && request.resource.data.keys().hasOnly(['u', 't'])
         && request.resource.data.u is string
         && request.resource.data.u.size() <= 20;
