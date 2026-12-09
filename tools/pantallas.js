@@ -26,7 +26,7 @@ let errores=0,avisos=0;const res=[];
     const ok=r!=null&&r<=H;res.push([name,r]);
     if(!ok){if(aviso)avisos++;else errores++;console.log(`  ${aviso?'·':'✗'} ${name}: ${r==null?'no encuentro '+sel:`la acción principal acaba a ${r} px (se ven ${H})`}`)}};
   // Línea del usuario en la cabecera, como cuando se ha entrado (sin tocar Firebase)
-  const user=p=>p.evaluate(()=>{const w=document.querySelector('#who');if(w){w.hidden=false;w.innerHTML='👤 <b>zorro-27</b> <button>'+__T.tx('Canviar d’usuari')+'</button>'}});
+  const user=p=>p.evaluate(()=>{const w=document.querySelector('#who');if(w){w.hidden=false;w.innerHTML=`<details class="umenu"><summary>👤 <b>zorro-27</b> <span>▾</span></summary><div><button>🚪 ${__T.tx('Tancar la sessió')}</button></div></details>`}});
   // 1. Entrar
   let p=await page(true);await p.goto('http://local/index.html');await p.waitForTimeout(2500);
   if(await p.$('[data-login]'))await check(p,'01-entrar','[data-login] button.pri:last-of-type, [data-login] [type=submit]');
