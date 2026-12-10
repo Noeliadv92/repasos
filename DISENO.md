@@ -38,7 +38,7 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 
 ### Significado fijo
 
-- **Verde = bien / adelante.** Botón grande «▶ Practicar», respuestas acertadas, «Ja la saps», resultado de un ejemplo resuelto.
+- **Verde = bien / adelante.** Botón grande «▶ Practicar», respuestas acertadas, «Repassada», resultado de un ejemplo resuelto.
 - **Amarillo = ejemplo o pista.** Recuadros de ejemplo, «💡 Recorda», «Ara et toca», objetivo del tema.
 - **Naranja = lo que hay que practicar.** «El que més et costa», partes que falla. Nunca rojo para eso.
 - **Rojo = solo una respuesta fallada**, en el momento de corregir.
@@ -87,7 +87,7 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 ### Sin scroll en el móvil (9/12/2026)
 
 Pedido por la madre: en el iPhone 11 había que bajar bastante.
-- **Móvil de referencia: iPhone 11 en Safari, 414 × 715 px visibles.** En todas las pantallas la **acción principal se ve sin bajar**: «Entrar», el botón verde del tema, las respuestas de la pregunta, «Següent», «Continuar», «Comencem!» y «▶ Practicar» al acabar el examen inicial.
+- **Móvil de referencia: iPhone 11 en Safari, 414 × 715 px visibles.** En todas las pantallas la **acción principal se ve sin bajar**: «Entrar», el botón verde del tema, las respuestas de la pregunta, «Següent», «Continuar», «Comencem!» y «▶ Practicar» al acabar el examen inicial (sin nota grande desde el 10/12/2026).
 - En el móvil (≤ 480 px): cabecera corta (título y, debajo, el usuario; el estado de guardado solo sale si el progreso se queda en el aparato o hay un error), márgenes de 12 px, tarjetas y botones más bajos.
 - **«Següent», «Continuar» y «Comencem!» van pegados abajo** (`.acts.stick`) en las preguntas y lecciones, aunque la explicación sea larga. En todas las pantallas, también tableta y ordenador.
 - **Probado (9/12/2026)** en iPhone SE (375 × 548), Android pequeño (360 × 560), iPhone 11, Pixel, iPad en vertical y en horizontal y ordenador (1280 × 720 y 1440 × 900): `W=375 H=548 node tools/pantallas.js`. Por debajo de 360 px de ancho (móviles muy antiguos) puede hacer falta bajar un poco.
@@ -108,6 +108,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Tres tarjetas de modo | `.modes` (`.m-res`, `.m-exam`, `.m-fail`) | 📖 resum, 📝 examen, 🎯 el que més falle |
 | Botón normal / azul / sin borde | `button`, `.pri`, `.ghost` | Resto de acciones |
 | Volver un paso atrás | `.backb` (botón blanco con «‹» y el nombre de la pantalla anterior, texto azul, 44 px, arriba a la izquierda; sustituye a las migas «Inicio · …») | Todas las pantallas salvo la de inicio: «‹ Inicio», «‹ asignatura», «‹ Estadísticas», «‹ Tornar al tema» en el resumen y «‹ Eixir» en preguntas, exámenes y lecciones (9/12/2026: todos los botones de salir o volver, iguales) |
+| Pasos del tema | `.gsteps` (`.on` verde con ✓) | Debajo del objetivo: Examen inicial · Practicar · Examen final. Texto, sin recuadro |
 | El teu camí | `.path .step` (`.cur`, `.ok`) | Partes del tema con su estado |
 | Barra de progreso | `.meter`, `.mini`, `.hb` (`.w` naranja) | Avance y % de aciertos |
 | Objetivo del tema | `.goal` (`.open` en verde): recuadro solo cuando es un enlace (`a.goal`, lleva al tema); como aviso (`div.goal`) va sin recuadro, como texto | Cuánto falta para «sabut» |
@@ -127,7 +128,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 
 - **Idioma de la interfaz:** dentro de un tema, el del tema (valenciano AVL, castellano o inglés); fuera, castellano (REGLAS §4 «Nombre e idioma»). Nunca dos idiomas en la misma pantalla. Todo texto de pantalla va con `tx('…')` y su traducción en `I18N`.
 - **El nombre es siempre «Mi Repaso»**, sin traducir.
-- **Tú, frases cortas, en positivo.** «Ja la saps ✅», «Ara et toca 👉», «Continua practicant». Una idea por frase.
+- **Tú, frases cortas, en positivo.** «Vas bé 👍», «Ara et toca 👉», «Continua practicant». Una idea por frase.
 - **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos. **Cada emoji significa una sola cosa** (9/12/2026): ▶ empezar · 📖 resumen o parte que repasar · 🎓 lección · 📝 examen final · 🎯 lo que más fallo · 🗺️ tu camino · 💡 recuerda / concepto · 💪 lo que mejor se te da · 🔎 lo que más te cuesta · ⭐ mejor nota y estrellas · ✅ ya lo sabes · 👍 aciertos · 🏅 dominadas · 📅 días · ✍️ respuestas · 🏆 objetivo del tema · 👤 menú del usuario · 📈 mi progreso · 📊 estadísticas · 🚪 cerrar sesión · 📜 registro de entradas · 🔑 entró · ✨ cuenta nueva · 🕒 última vez que entró.
 - **Lo positivo antes que lo negativo** (REGLAS §4 Estadísticas). Sin rachas ni mensajes que culpen.
 
