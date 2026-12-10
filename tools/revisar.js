@@ -29,6 +29,15 @@ for(const f of['index.html','icon.svg','manifest.webmanifest']){if(!fs.existsSyn
   const fuera=[...new Set((rd(f).match(/#[0-9a-fA-F]{3,6}\b/g)||[]).map(norm))].filter(c=>!pal.has(c));
   if(fuera.length)err(f,'colores que no están en la paleta: '+fuera.join(' ')+' (añádelos a DISENO.md con su uso o usa uno de la lista)')}
 
+// 2b. Color fijo de cada asignatura (DISENO §2, 10/12/2026): ASIG_COL de index.html = tabla de DISENO.md
+{const ac=(rd('index.html').match(/const ASIG_COL=\{([^}]*)\}/)||[,''])[1],m={};for(const x of ac.matchAll(/'([a-z0-9-]+)':'(#[0-9a-f]{6})'/gi))m[x[1]]=norm(x[2]);
+  const tb={};for(const x of disMd.matchAll(/^\| [^|]*\(`([a-z0-9-]+)`\) \| `(#[0-9a-f]{6})` \|/gim))tb[x[1]]=norm(x[2]);
+  if(!Object.keys(m).length)err('index.html','falta ASIG_COL (color fijo de cada asignatura)');
+  for(const k of new Set([...Object.keys(m),...Object.keys(tb)]))if(m[k]!==tb[k])err('index.html','el color de la asignatura «'+k+'» no coincide con DISENO.md §2 ('+(m[k]||'falta')+' / '+(tb[k]||'falta')+')');
+  if(new Set(Object.values(m)).size!==Object.values(m).length)err('index.html','dos asignaturas con el mismo color');
+  const idx=JSON.parse(rd('temes/index.json')),sl=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  for(const a of new Set(idx.map(t=>sl(t.asig))))if(!m[a])err('temes/index.json','la asignatura «'+a+'» no tiene color en ASIG_COL ni en DISENO.md §2')}
+
 // 3. DISEÑO: siempre claro, letras y tamaños
 console.log('3. Modo claro, letra y tamaños (DISENO.md §1, §3, §4)');
 const html=rd('index.html'),css=(html.match(/<style>([\s\S]*?)<\/style>/)||[,''])[1];
