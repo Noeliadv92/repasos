@@ -173,7 +173,62 @@ const L={
   {i:'📍',h:'On està la tònica?',ex:['Aguda → última: ca-mi-ó','Plana → penúltima: di-fí-cil','Esdrúixola → antepenúltima: mà-qui-na']},
   {i:'✅',h:'Quan porten accent?',ex:['Agudes: en vocal, vocal + s, -en, -in (ningú, canyís, comprén)','Planes: en consonant, menys -as -es -is -os -us -en -in (semàfor), o en diftong (volíeu)','Esdrúixoles: sempre (música)']},
   {t:'test',q:'Per què porta accent «ningú»?',o:['Aguda acabada en vocal','Plana acabada en consonant','Esdrúixola'],c:0,e:'Les agudes acabades en vocal porten accent.'},
-  {t:'vf',q:'Totes les esdrúixoles porten accent.',c:true,e:'Sempre: última, música, pel·lícula.'}]}
+  {t:'vf',q:'Totes les esdrúixoles porten accent.',c:true,e:'Sempre: última, música, pel·lícula.'}]},
+'castellano-sa1':{
+ c1:[
+  {i:'✉️',h:'La carta',p:'Es una forma de comunicación escrita. Tiene cinco partes.',ex:['Lugar y fecha → Villamartín, 2 de octubre','Saludo → Estimado Defensor del Pueblo:','Cuerpo → el motivo por el que se escribe','Despedida → Un saludo,','Firma → el nombre de quien escribe']},
+  {t:'test',q:'¿Qué parte de la carta es «Un saludo,»?',o:['La despedida','El saludo','La firma'],c:0,e:'Va antes de la firma.'},
+  {i:'📮',h:'El sobre',ex:['Destinatario → quien recibe la carta','Remitente → quien escribe y manda la carta']},
+  {t:'test',q:'¿Quién recibe la carta?',o:['El destinatario','El remitente','El cartero'],c:0,e:'El remitente es quien la manda.'},
+  {i:'📧',h:'El correo electrónico',p:'También es escrito, pero va por internet.',ex:['DE → remitente','PARA → destinatario','ASUNTO → de qué trata','Texto → saludo, cuerpo, despedida y firma']}],
+ c2:[
+  {i:'🗺️',h:'Las lenguas de España',p:'El castellano o español es oficial en toda España. Algunas comunidades tienen otra lengua oficial.',ex:['Catalán → Cataluña, Comunidad Valenciana (valenciano) e Illes Balears','Gallego → Galicia','Euskera o vasco → País Vasco y Navarra','También la lengua de signos']},
+  {t:'test',q:'¿Dónde se habla gallego?',o:['En Galicia','En Navarra','En Baleares'],c:0,e:'El euskera, en el País Vasco y Navarra.'},
+  {i:'🌎',h:'La riqueza del español',p:'Lo hablan unos 500 millones de personas: México, Colombia, Perú… Tiene variedades según la zona.',ex:['patatas - papas','pajita (España) - popote (México) - bombilla (Chile)']},
+  {i:'🏷️',h:'Los gentilicios',p:'Dicen de dónde es una persona, un animal o una cosa.',ex:['-ense: gandiense, melillense','-és: leonés · -ano: valenciano','-eño: brasileño · -ino: alicantino','Xàtiva → setabense · Elx → ilicitano']},
+  {t:'test',q:'¿Cuál es el gentilicio de Gandia?',o:['gandiense','gandiano','gandiés'],c:0,e:'Gandia → gandiense.'}],
+ c3:[
+  {i:'🔊',h:'La sílaba tónica',p:'Es la que suena más fuerte.',ex:['e-le-FAN-te','bas-TÓN','MÚ-si-ca']},
+  {i:'📍',h:'Según dónde está',ex:['Aguda → la última: pa-RED, ca-FÉ','Llana → la penúltima: bo-TE-lla, LÁ-piz','Esdrújula → la antepenúltima: RÁ-pi-do, PÁ-ja-ro']},
+  {t:'test',q:'«Ratón» es una palabra…',o:['aguda','llana','esdrújula'],c:0,e:'ra-TÓN: la tónica es la última.'},
+  {t:'test',q:'«Pájaro» es una palabra…',o:['esdrújula','llana','aguda'],c:0,e:'PÁ-ja-ro: la antepenúltima.'}],
+ c4:[
+  {i:'🅱️',h:'Siempre con b',ex:['bu-, bur-, bus- → bufón, burdeos, busca','-bir, -buir → percibir, retribuir (menos hervir, servir y vivir)','haber, caber, beber, deber, saber → había, caben, bebes, debimos, sabrán','-bilidad → habilidad (menos movilidad)']},
+  {t:'test',q:'¿Cuál es la excepción de -bilidad?',o:['movilidad','habilidad','sensibilidad'],c:0,e:'Movilidad va con v.'},
+  {i:'✌️',h:'Con v',p:'Los adjetivos llanos en -avo, -ava, -ave, -eve, -evo, -eva, -ivo, -iva.',ex:['bravo, leve, vivo, decisivo']},
+  {t:'test',q:'Marcó un gol ___.',o:['decisivo','decisibo','dezisivo'],c:0,e:'Adjetivo en -ivo: con v.'}],
+ c5:[
+  {i:'📚',h:'Cuento y novela',p:'Los dos cuentan una historia con la misma estructura. La novela es más extensa.',ex:['Inicio → personajes, lugar y tiempo','Nudo → pasa algo y se complica','Desenlace → se resuelve y termina']},
+  {t:'test',q:'¿En qué parte se resuelve el conflicto?',o:['En el desenlace','En el nudo','En el inicio'],c:0,e:'Inicio → nudo → desenlace.'},
+  {i:'🎭',h:'Los personajes',ex:['Protagonistas → los buenos (Blancanieves) y los malos (la madrastra)','Secundarios → ayudan a los buenos (los enanitos) o a los malos (el cuervo)']},
+  {i:'⚖️',h:'Diferencias',ex:['Cuento → menos personajes, planos (buenos o malos)','Novela → más personajes, complejos (virtudes y defectos), en varios lugares']},
+  {t:'vf',q:'En los cuentos los personajes son planos: buenos o malos.',c:true,e:'En la novela son más complejos.'}]},
+'castellano-sa2':{
+ d1:[
+  {i:'📔',h:'El diario',p:'Se escriben las experiencias y los sentimientos de cada día, en primera persona (yo) y en pasado.',ex:['Fecha → Día 1','Encabezamiento → Querido diario:','Cuerpo → dónde estoy, qué me pasa, cómo me siento']},
+  {t:'test',q:'«Querido diario:» es…',o:['el encabezamiento','la fecha','el cuerpo'],c:0,e:'Va después de la fecha.'},
+  {i:'💗',h:'Las emociones',ex:['alegría, miedo, asombro, alivio','tensión, nostalgia, decepción, serenidad']},
+  {t:'vf',q:'En un diario se cuentan historias inventadas.',c:false,e:'Se cuenta lo que vivimos y sentimos.'}],
+ d2:[
+  {i:'✂️',h:'Las abreviaturas',p:'Letras que se escriben en lugar de una palabra entera. Llevan punto o raya.',ex:['pág. → página · sig. → siguiente · etc. → etcétera','adj. → adjetivo · v. → verbo · n. → nombre','Sr. → señor · Sra. → señora · Dir. → director']},
+  {i:'🏠',h:'En las direcciones',ex:['C/ → calle · Avda. → avenida · Pl. → plaza','núm. → número · C. P. → código postal','dcha. → derecha · izq. → izquierda']},
+  {t:'test',q:'¿Qué significa «sig.»?',o:['siguiente','signo','siglo'],c:0,e:'sig. → siguiente.'},
+  {t:'test',q:'¿Cuál es la abreviatura de «avenida»?',o:['Avda.','Av','Avn.'],c:0,e:'avenida → Avda.'}],
+ d3:[
+  {i:'💬',h:'Enunciados',p:'Palabras ordenadas con sentido.',ex:['No oracional → sin verbo: ¡Hola! ¡Qué frío!','Oración → con verbo: ¡Está nevando!']},
+  {t:'test',q:'«¡Enhorabuena!» es un enunciado…',o:['no oracional','oracional','sin sentido'],c:0,e:'No tiene verbo.'},
+  {i:'🔎',h:'Sujeto y predicado',ex:['1.º Busca el verbo: La arquitecta HIZO los planos','2.º Busca el sujeto (concuerda con el verbo): LA ARQUITECTA','3.º El resto es el predicado: hizo los planos']},
+  {t:'test',q:'¿Cuál es el sujeto en «El electricista instala los cables»?',o:['El electricista','instala los cables','los cables'],c:0,e:'Es quien realiza la acción.'}],
+ d4:[
+  {i:'✍️',h:'¿Cuándo llevan tilde?',ex:['Agudas → en vocal, -n o -s: puré, ratón, compás','Llanas → en consonante que no sea -n ni -s: azúcar, móvil','Esdrújulas → siempre: fábula, plátanos']},
+  {t:'test',q:'¿Por qué lleva tilde «móvil»?',o:['Es llana y termina en -l','Es aguda y termina en -l','Es esdrújula'],c:0,e:'Llana acabada en consonante que no es -n ni -s.'},
+  {i:'⚠️',h:'Palabras con errores frecuentes',ex:['difícil · empecé · último · también','después · espectáculo · vehículo · había']},
+  {t:'test',q:'¿Cuál NO lleva tilde?',o:['tuvimos','está','fantástico'],c:0,e:'tu-VI-mos: llana en -s.'}],
+ d5:[
+  {i:'🔤',h:'Las conjugaciones',ex:['1.ª (-ar) → amar','2.ª (-er) → temer','3.ª (-ir) → partir','Irregulares → ser, estar, haber']},
+  {i:'⏳',h:'Los tiempos',ex:['Presente → amo, temes, parte','Pret. imperfecto → amaba, temías, partía','Pret. perfecto simple → amé, temiste, partió','Futuro → amaré, temerás, partirá','Pret. perfecto compuesto → he amado (haber + participio)']},
+  {t:'test',q:'«Nosotros amábamos» es…',o:['pretérito imperfecto','futuro','presente'],c:0,e:'amaba, amabas, amaba, amábamos…'},
+  {t:'test',q:'¿Qué verbo forma los tiempos compuestos?',o:['haber','ser','estar'],c:0,e:'he amado, has temido, ha partido.'}]}
 };
 module.exports=L;
 if(require.main===module||process.env.LECCIONS_PATCH){
