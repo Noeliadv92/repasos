@@ -40,14 +40,14 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 
 - **Verde = bien / adelante.** Botón grande «▶ Practicar», respuestas acertadas, «Repassada», resultado de un ejemplo resuelto.
 - **Amarillo = ejemplo o pista.** Recuadros de ejemplo, «💡 Recorda», «Ara et toca», objetivo del tema.
-- **Naranja = lo que hay que practicar.** «El que més et costa», partes que falla. Nunca rojo para eso.
+- **Rojo de corrección (`--bad`) = lo que más cuesta** (10/12/2026, decidido por la madre: «en rojo y arriba de lo que mejor se te da, para que practiques eso»): tarjeta «El que més et costa 🔎» del tema (`.card.bad`) y su título en «Mi progreso» (`h3.bad`, barras `.hb.r`). Es el rojo de «No és correcte», nunca el de Valencià. **Naranja** queda para los % de fallos de las Estadísticas de la madre.
 - **Rojo = solo una respuesta fallada**, en el momento de corregir.
 - **Azul = la app** (cabecera, botón de examen, títulos).
 - **Color de asignatura = solo una marca** (barra de 6 px en el borde): nunca fondo, texto ni botón, para no mezclarlo con los significados de arriba.
 
 ### Color de cada asignatura (10/12/2026, elegido por la madre)
 
-Cada asignatura tiene siempre su color, igual en toda la web: tarjeta de la asignatura en Inicio, título y temas de la asignatura, plegable de «Mi progreso» y Estadísticas («Per tema», «Per assignatura», «Parts més difícils»). Se pinta con `hue(slug(asignatura))`, que lee `ASIG_COL` de `index.html`.
+Cada asignatura tiene siempre su color, igual en toda la web: tarjeta de la asignatura en Inicio, título y temas de la asignatura, asignaturas de «Mi progreso» y Estadísticas («Per tema», «Per assignatura», «Parts més difícils»). Se pinta con `hue(slug(asignatura))`, que lee `ASIG_COL` de `index.html`.
 
 | Asignatura (`slug`) | Color | |
 |---|---|---|
@@ -104,6 +104,7 @@ Cada asignatura tiene siempre su color, igual en toda la web: tarjeta de la asig
 Pedido por la madre: en el iPhone 11 había que bajar bastante.
 - **Móvil de referencia: iPhone 11 en Safari, 414 × 715 px visibles.** En todas las pantallas la **acción principal se ve sin bajar**: «Entrar», el botón verde del tema, las respuestas de la pregunta, «Següent», «Continuar», «Comencem!» y «▶ Practicar» al acabar el examen inicial (sin nota grande desde el 10/12/2026).
 - En el móvil (≤ 480 px): cabecera corta (título y, debajo, el usuario; el estado de guardado solo sale si el progreso se queda en el aparato o hay un error), márgenes de 12 px, tarjetas y botones más bajos.
+- **Ordenador (900 px de ancho o más, 10/12/2026, pedido por la madre: «todo seguido, más pequeño y que ocupe mejor el espacio horizontal»; las dos columnas las descartó):** la cabecera va en una fila (título a la izquierda, usuario a la derecha) y la pantalla del tema sigue en una sola columna, pero de hasta 1080 px y más compacta: botón verde más bajo, las 3 tarjetas en fila con el icono a la izquierda y «🗺️ El teu camí» como lista, una parte debajo de otra (la madre no quiere baldosas ni columnas). Preguntas, lecciones y resumen siguen en 860 px. En móvil y tableta vertical no cambia nada.
 - **Ordenador o tableta con poca altura (800 px o menos visibles, como un portátil de 1366 × 768):** cabecera corta (título de 28 px, sin la frase de debajo) y dibujos de la pregunta más bajos (20 % de la altura).
 - **Al contestar, la corrección se ve sin bajar** (10/12/2026, en el ordenador quedaba por debajo de la pantalla): la página baja sola lo justo para que «Molt bé!» / «No és correcte» y la explicación queden encima del botón pegado abajo, sin perder su principio. Con «💡 Recorda», igual con las respuestas (sin perder el enunciado). Lo hace `showFb()`.
 - **«Següent», «Continuar» y «Comencem!» van pegados abajo** (`.acts.stick`) en las preguntas y lecciones, aunque la explicación sea larga. En todas las pantallas, también tableta y ordenador.
@@ -127,6 +128,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Volver un paso atrás | `.backb` (botón blanco con «‹» y el nombre de la pantalla anterior, texto azul, 44 px, arriba a la izquierda; sustituye a las migas «Inicio · …») | Todas las pantallas salvo la de inicio: «‹ Inicio», «‹ asignatura», «‹ Estadísticas», «‹ Tornar al tema» en el resumen y «‹ Eixir» en preguntas, exámenes y lecciones (9/12/2026: todos los botones de salir o volver, iguales) |
 | Pasos del tema | `.gsteps` (`.on` verde con ✓) | Debajo del objetivo: Examen inicial · Practicar · Examen final. Texto, sin recuadro |
 | El teu camí | `.path .step` (`.cur`, `.ok`) | Partes del tema con su estado |
+| Partes que cuestan | `.path .step` con 🔎 y ▶ en «El que més et costa» del tema | Cada parte con menos del 70 % de aciertos (4 respuestas o más) se toca para practicarla sola (10/12/2026, pedido por la madre); sigue saliendo aunque ya haya corregido los fallos, hasta que pase del 70 % |
 | Barra de progreso | `.meter` (verde = aciertos, naranja `#e9a23b` = fallos, con «N % aciertos · M % fallos» debajo), `.mini`, `.hb` (`.w` naranja) | % de aciertos y fallos |
 | Objetivo del tema | `.goal` (`.open` en verde): recuadro solo cuando es un enlace (`a.goal`, lleva al tema); como aviso (`div.goal`) va sin recuadro, como texto | Cuánto falta para «sabut» |
 | Recuadro de ejemplo | `.exbox`, `.les .ex` | Ejemplo corto, borde amarillo discontinuo |
@@ -134,19 +136,19 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Concepto | `.rh .num`, `.tk`, `.tcards`, `.chips` | Resumen y lecciones |
 | Opciones | `.opts` (`.ok`, `.bad`), `.vf`, `.numf` | Test, verdadero/falso, número |
 | Corrección | `.fb.bien`, `.fb.tip`, `.fb.mal` | Después de contestar |
-| Indicadores | `.brow`, `.days` (y `.goal` como fila de tema) | «Mi progreso» |
-| Tarjeta plegable de asignatura | `details.card.asgd` (título con la barra del color de la asignatura, §2, debajo «N de M temas sabidos», flecha ▾ a la derecha; sale abierta la última estudiada) | «Mi progreso» |
+| Indicadores | `.pstrip` (4 cifras: temas sabidos, días en 2 semanas, respuestas, % aciertos), `.brow` | «Mi progreso» |
+| Mi progreso por asignaturas | Una sola `section.card.pasg`: por asignatura, `.pah` (título `h3.asigt` con la barra de su color, §2, y a la derecha «N/M sabidos · % aciertos») y una fila `.trow` de 44 px por tema (nombre y `.nchip` con la nota del final: verde con 🎉 si está sabido, amarillo si no, gris «–» sin final); debajo, en rojo, su parte más floja (`.brow` + `.hb.r`). Arriba `.sttop` con «‹ Inicio» y el título. Sin plegables, sin gráfico de días (10/12/2026) | «Mi progreso» y la ficha de cada niño |
 | Entrar / crear usuario | `.login` (`.tabs`: interruptor gris, la pestaña `.on` en blanco; el único botón fuerte es el de abajo), `.lform`, `.lnote` | Web del móvil sin sesión: usuario y contraseña inventados |
 | Menú del usuario | `.who .umenu` (botón «👤 usuario ▾» a la derecha del nombre; al tocarlo: 📊 Estadísticas solo para la madre, 📈 Mi progreso, 🚪 Cerrar sesión) | Cabecera de una sola línea, con sesión iniciada |
 | Tarjeta «És teu?» | `.card.legacy` | Progreso del aparato de antes de los usuarios |
-| Estadísticas de la madre | `.sthead`; pestañas `.sttabs` (👧 Niños · 🧩 Qué cuesta; icono encima del nombre en móvil; la elegida en azul). **Niños**, en este orden: `.stats.k4` (hoy y 7 días: han estudiado, respuestas, «X de N» en 7 días, aciertos) → plegable «📅 Hoy han estudiado» (nombre, temas, respuestas, hora) → `.card.kf` «👧 Cada niño» con filtro «Necesitan ayuda / Todos» (`.kf .tabs`) y lista compacta `.kid/.krow` (nombre; debajo «cuándo · motivo»; a la derecha `.kp` con `.seg`, un punto por tema: verde sabido, amarillo `#f0c14b` final sin sabido, gris sin final, y «k/n»; al abrirla, `.kdet` con `.dots` de 14 días, `.tchips`, aciertos en 7 días, total de respuestas y últimas entradas, y `.kact`) → plegable «📈 Entradas y cuentas nuevas» (línea gris con los totales; interruptor Por día / Por mes; `.bars.sbar` apilado: entradas `#9db2f2` + cuentas nuevas `--blue`; leyenda `.leg`) → plegados «✍️ Respuestas por día» (`.bars`), «🏆 Finales de la semana», «📜 Registro» (`details.lday` por día con filas `.lrow` «hora · 🔑/✨ usuario») y «📚 Por tema» (`.pcell`). Cada sección es `details.card.asgd.stf` y se recuerda cuál abrió. Tocar un nombre en cualquier sitio abre su ficha (`data-a="gokid"`). **Qué cuesta**: `.brow` + `.hb.w` (% de fallos en naranja) y `.qbtn` + `.pill` (al tocar, `.ans` con la respuesta). | Página `#estadistiques`, solo ADMIN_UID |
+| Estadísticas de la madre | Arriba `.sttop`: «‹ Inicio», dos cuadritos `.stbx` («N niños», «N hoy»: gris liso, no son botones) y pestañas de icono `.sttabs.ic` (👧 Niños · 🧩 Qué cuesta · 📜 Registro; 44 px, la elegida en azul). **Niños**: `.card.klist`, **un niño por línea** (`.krow.kl`, 44 px): hora de hoy en verde con ● o el día · nombre · `.meter.kb` aciertos/fallos y su % · temas sabidos «k/n» · ⚠️ si necesita ayuda; al tocar, se abre debajo `.kdet` (motivo de la ayuda, `.dots` de 14 días, `.tchips`, aciertos en 7 días, últimas entradas) y `.kact`. Debajo, una línea de leyenda. Cada niño sale una sola vez y la lista cabe sin bajar en el iPhone 11. **Qué cuesta**: `.brow` + `.hb.w` (% de fallos en naranja), `.qbtn` + `.pill` (al tocar, `.ans`) y plegable «📚 Por tema» (`.pcell`). **Registro**: «🔄 Actualizar», plegables «📈 Entradas y cuentas nuevas» (`.bars.sbar`, por día / por mes), «✍️ Respuestas por día», «🏆 Finales de la semana» y «📜 Registro» (`details.lday` + `.lrow`). Cada plegable es `details.card.asgd.stf`. Tocar un nombre en cualquier sitio abre su ficha (`data-a="gokid"`). Los datos se recargan solos si tienen más de 5 minutos | Página `#estadistiques`, solo ADMIN_UID |
 
 ## 6. Textos
 
 - **Idioma de la interfaz:** dentro de un tema, el del tema (valenciano AVL, castellano o inglés); fuera, castellano (REGLAS §4 «Nombre e idioma»). Nunca dos idiomas en la misma pantalla. Todo texto de pantalla va con `tx('…')` y su traducción en `I18N`.
 - **El nombre es siempre «Mi Repaso»**, sin traducir.
 - **Tú, frases cortas, en positivo.** «Vas bé 👍», «Ara et toca 👉», «Continua practicant». Una idea por frase.
-- **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos. **Cada emoji significa una sola cosa** (9/12/2026): ▶ empezar · 📖 resumen o parte que repasar · 🎓 lección · 📝 examen final · 🎯 lo que más fallo · 🗺️ tu camino · 💡 recuerda / concepto · 💪 lo que mejor se te da · 🔎 lo que más te cuesta · ⭐ mejor nota y estrellas · ✅ ya lo sabes · 👍 aciertos · 📅 días · ✍️ respuestas · 🏆 objetivo del tema · 👤 menú del usuario · 📈 mi progreso · 📊 estadísticas · 🚪 cerrar sesión · 📜 registro de entradas · 🔑 entró · ✨ cuenta nueva.
+- **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos. **Cada emoji significa una sola cosa** (9/12/2026): ▶ empezar · 📖 resumen o parte que repasar · 🎓 lección · 📝 examen final · 🎯 lo que más fallo · 🗺️ tu camino · 💡 recuerda / concepto · 💪 lo que mejor se te da · 🔎 lo que más te cuesta · ⭐ mejor nota y estrellas · ✅ ya lo sabes · 👍 aciertos · 📅 días · ✍️ respuestas · 🏆 objetivo del tema · 👤 menú del usuario · 📈 mi progreso · 📊 estadísticas · 🚪 cerrar sesión · 📜 registro de entradas · 🔑 entró · ✨ cuenta nueva · ⚠️ necesita ayuda · 🧩 qué cuesta · 👧 niños.
 - **Lo positivo antes que lo negativo** (REGLAS §4 Estadísticas). Sin rachas ni mensajes que culpen.
 
 ## 7. Icono
@@ -163,7 +165,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 - Modo oscuro, fondos oscuros o texto blanco sobre colores claros.
 - Colores, tipografías o tamaños de esquina fuera de esta plantilla sin añadirlos aquí.
 - Una asignatura con un color distinto en dos sitios, o su color usado como fondo, texto o botón (§2 «Color de cada asignatura»).
-- Rojo para «lo que te cuesta», notas en rojo o mensajes de castigo.
+- Notas en rojo o mensajes de castigo. (El rojo de «El que més et costa» sí se usa, §2.)
 - Más de un botón verde grande en la misma pantalla.
 - Avisos o textos informativos que parezcan un botón (recuadro de color con borde, relieve o sombra). Si no se puede tocar, va como texto: sin recuadro ni borde (9/12/2026: la madre vio «Et falten 5 parts per practicar» en amarillo y parecía un botón).
 - Párrafos de más de 2 frases, textos con flechas encadenadas o cálculos en una línea (REGLAS §4).
