@@ -1,0 +1,1557 @@
+{
+ "id": "castellano-sa2",
+ "asig": "Castellano",
+ "titol": "Situación 2 · Una entrada emocionante",
+ "lang": "es",
+ "revisat": "2026-12-10",
+ "parts": [
+  {
+   "id": "d1",
+   "titol": "El diario",
+   "resum": [
+    {
+     "h": "El diario"
+    },
+    {
+     "p": "En un diario se escriben las experiencias y los sentimientos de cada día."
+    },
+    {
+     "h": "Partes de una entrada de diario"
+    },
+    {
+     "li": [
+      "Fecha: «Día 1», «Miércoles, 11 de noviembre».",
+      "Encabezamiento: «Querido diario:».",
+      "Cuerpo: dónde está, qué le ocurre y cómo se siente."
+     ]
+    },
+    {
+     "h": "Cómo se escribe"
+    },
+    {
+     "li": [
+      "En primera persona (yo): sentí, me dirigí…",
+      "Se suelen contar hechos del pasado.",
+      "Se cuentan las emociones: alegría, miedo, asombro, tensión, nostalgia, alivio, decepción…",
+      "Se escriben pensamientos.",
+      "No es un texto de periódico ni cuenta historias inventadas.",
+      "Lo puede escribir cualquiera, no solo los adultos."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "📔",
+     "h": "El diario",
+     "p": "Se escriben las experiencias y los sentimientos de cada día, en primera persona (yo) y en pasado.",
+     "ex": [
+      "Fecha → Día 1",
+      "Encabezamiento → Querido diario:",
+      "Cuerpo → dónde estoy, qué me pasa, cómo me siento"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "«Querido diario:» es…",
+     "o": [
+      "el encabezamiento",
+      "la fecha",
+      "el cuerpo"
+     ],
+     "c": 0,
+     "e": "Va después de la fecha."
+    },
+    {
+     "i": "💗",
+     "h": "Las emociones",
+     "ex": [
+      "alegría, miedo, asombro, alivio",
+      "tensión, nostalgia, decepción, serenidad"
+     ]
+    },
+    {
+     "t": "vf",
+     "q": "En un diario se cuentan historias inventadas.",
+     "c": false,
+     "e": "Se cuenta lo que vivimos y sentimos."
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "titol": "Las abreviaturas",
+   "resum": [
+    {
+     "h": "Las abreviaturas"
+    },
+    {
+     "p": "Son letras o grupos de letras que se escriben en lugar de una palabra entera. Tienen un punto final o una barra (/)."
+    },
+    {
+     "li": [
+      "adj. → adjetivo · v. → verbo · n. → nombre · masc. → masculino",
+      "Sr. → señor · Sra. → señora · Dra. → doctora · Dir. → director",
+      "pág. → página · sig. → siguiente · etc. → etcétera · p. ej. → por ejemplo",
+      "dcha. → derecha · izq. → izquierda · SIN. → sinónimo · FAM. → familia",
+      "C/ → calle · Avda. → avenida · Pl. → plaza · núm. → número · C. P. → código postal · gta. → glorieta"
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "✂️",
+     "h": "Las abreviaturas",
+     "p": "Letras que se escriben en lugar de una palabra entera. Llevan punto o barra (/).",
+     "ex": [
+      "pág. → página · sig. → siguiente · etc. → etcétera",
+      "adj. → adjetivo · v. → verbo · n. → nombre",
+      "Sr. → señor · Sra. → señora · Dir. → director"
+     ]
+    },
+    {
+     "i": "🏠",
+     "h": "En las direcciones",
+     "ex": [
+      "C/ → calle · Avda. → avenida · Pl. → plaza",
+      "núm. → número · C. P. → código postal",
+      "dcha. → derecha · izq. → izquierda"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿Qué significa «sig.»?",
+     "o": [
+      "siguiente",
+      "signo",
+      "siglo"
+     ],
+     "c": 0,
+     "e": "sig. → siguiente."
+    },
+    {
+     "t": "test",
+     "q": "¿Cuál es la abreviatura de «avenida»?",
+     "o": [
+      "Avda.",
+      "Av",
+      "Avn."
+     ],
+     "c": 0,
+     "e": "avenida → Avda."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "titol": "Enunciados, oraciones, sujeto y predicado",
+   "resum": [
+    {
+     "h": "Enunciados"
+    },
+    {
+     "p": "Un enunciado es una palabra o un grupo de palabras ordenadas para que tengan sentido. Pueden ser:"
+    },
+    {
+     "li": [
+      "Enunciado no oracional: no tiene verbo. ¡Hola! ¡Enhorabuena! Muchas gracias. ¡Qué frío!",
+      "Enunciado oracional u oración: tiene al menos un verbo. Felicidades, has hecho un buen trabajo. ¡Está nevando!"
+     ]
+    },
+    {
+     "h": "La oración: sujeto y predicado"
+    },
+    {
+     "p": "Las oraciones tienen dos partes: el sujeto (realiza la acción) y el predicado (indica la acción que realiza el sujeto; siempre incluye un verbo)."
+    },
+    {
+     "li": [
+      "1.º Busca el verbo: la palabra que indica la acción. La arquitecta hizo los planos.",
+      "2.º Busca el sujeto: el sujeto y el verbo concuerdan en número y persona. Si cambias el verbo, también cambia el sujeto: Las arquitectas hicieron los planos.",
+      "3.º Todo lo que no es el sujeto es el predicado: hizo los planos."
+     ]
+    },
+    {
+     "li": [
+      "El electricista (sujeto) instala los cables (predicado).",
+      "Los inuit (sujeto) viven en zonas cercanas al Polo Norte (predicado)."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "💬",
+     "h": "Enunciados",
+     "p": "Palabras ordenadas con sentido.",
+     "ex": [
+      "No oracional → sin verbo: ¡Hola! ¡Qué frío!",
+      "Oración → con verbo: ¡Está nevando!"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "«¡Enhorabuena!» es un enunciado…",
+     "o": [
+      "no oracional",
+      "oracional",
+      "sin sentido"
+     ],
+     "c": 0,
+     "e": "No tiene verbo."
+    },
+    {
+     "i": "🔎",
+     "h": "Sujeto y predicado",
+     "ex": [
+      "1.º Busca el verbo: La arquitecta HIZO los planos",
+      "2.º Busca el sujeto (concuerda con el verbo): LA ARQUITECTA",
+      "3.º El resto es el predicado: hizo los planos"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿Cuál es el sujeto en «El electricista instala los cables»?",
+     "o": [
+      "El electricista",
+      "instala los cables",
+      "los cables"
+     ],
+     "c": 0,
+     "e": "Es quien realiza la acción."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "titol": "Reglas de acentuación",
+   "resum": [
+    {
+     "h": "Reglas generales de acentuación"
+    },
+    {
+     "p": "Las palabras llevan tilde o no según la posición de su sílaba tónica y su terminación."
+    },
+    {
+     "li": [
+      "Agudas (tónica la última): llevan tilde cuando terminan en vocal, -n o -s: puré, ratón, menú, tiramisú, grabó, está.",
+      "Llanas (tónica la penúltima): llevan tilde cuando terminan en consonante distinta de -n o -s: azúcar, césped, móvil, Óscar.",
+      "Esdrújulas (tónica la antepenúltima): siempre llevan tilde: fábula, pirámide, plátanos, arándanos, música, fantástico."
+     ]
+    },
+    {
+     "h": "Sin tilde"
+    },
+    {
+     "li": [
+      "Agudas que no terminan en vocal, -n o -s: ajedrez, pared.",
+      "Llanas que terminan en vocal, -n o -s: dado, cartas."
+     ]
+    },
+    {
+     "h": "Palabras con errores frecuentes"
+    },
+    {
+     "li": [
+      "difícil, empecé, comencé, último, también, después, día, frío, había, increíble, línea, océano, vehículo, espectáculo, maíz, movía, ibamos → íbamos, actúa, allí, llegué, recogió, herbívoro"
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "✍️",
+     "h": "¿Cuándo llevan tilde?",
+     "ex": [
+      "Agudas → en vocal, -n o -s: puré, ratón, compás",
+      "Llanas → en consonante que no sea -n ni -s: azúcar, móvil",
+      "Esdrújulas → siempre: fábula, plátanos"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿Por qué lleva tilde «móvil»?",
+     "o": [
+      "Es llana y termina en -l",
+      "Es aguda y termina en -l",
+      "Es esdrújula"
+     ],
+     "c": 0,
+     "e": "Llana acabada en consonante que no es -n ni -s."
+    },
+    {
+     "i": "⚠️",
+     "h": "Palabras con errores frecuentes",
+     "ex": [
+      "difícil · empecé · último · también",
+      "después · espectáculo · vehículo · había"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿Cuál NO lleva tilde?",
+     "o": [
+      "tuvimos",
+      "está",
+      "fantástico"
+     ],
+     "c": 0,
+     "e": "tu-VI-mos: llana en -s."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "titol": "Los verbos",
+   "resum": [
+    {
+     "h": "Las conjugaciones"
+    },
+    {
+     "li": [
+      "1.ª conjugación (-ar): modelo amar.",
+      "2.ª conjugación (-er): modelo temer.",
+      "3.ª conjugación (-ir): modelo partir.",
+      "Amar, temer y partir son regulares. Ser, estar y haber son irregulares.",
+      "El verbo haber se utiliza para crear las formas compuestas: he amado, has temido, ha partido."
+     ]
+    },
+    {
+     "h": "Formas simples"
+    },
+    {
+     "li": [
+      "Presente: yo amo, tú temes, él parte, nosotros amamos, vosotros teméis, ellos parten.",
+      "Pretérito imperfecto: yo amaba, tú temías, él partía, nosotros amábamos, vosotros temíais, ellos partían.",
+      "Pretérito perfecto simple: yo amé, tú temiste, él partió, nosotros amamos, vosotros temisteis, ellos partieron.",
+      "Futuro: yo amaré, tú temerás, él partirá, nosotros amaremos, vosotros temeréis, ellos partirán."
+     ]
+    },
+    {
+     "h": "Forma compuesta: pretérito perfecto compuesto"
+    },
+    {
+     "li": [
+      "haber + participio: yo he amado, tú has temido, él ha partido, nosotros hemos amado, vosotros habéis temido, ellos han partido."
+     ]
+    },
+    {
+     "h": "Ser, estar y haber"
+    },
+    {
+     "li": [
+      "Ser: soy, eres, es… · era, eras… · fui, fuiste, fue… · seré… · he sido.",
+      "Estar: estoy, estás, está… · estaba… · estuve, estuviste, estuvo… · estaré… · he estado.",
+      "Haber: he, has, ha (o hay)… · había… · hube, hubiste, hubo… · habré… · he habido."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🔤",
+     "h": "Las conjugaciones",
+     "ex": [
+      "1.ª (-ar) → amar",
+      "2.ª (-er) → temer",
+      "3.ª (-ir) → partir",
+      "Irregulares → ser, estar, haber"
+     ]
+    },
+    {
+     "i": "⏳",
+     "h": "Los tiempos",
+     "ex": [
+      "Presente → amo, temes, parte",
+      "Pret. imperfecto → amaba, temías, partía",
+      "Pret. perfecto simple → amé, temiste, partió",
+      "Futuro → amaré, temerás, partirá",
+      "Pret. perfecto compuesto → he amado (haber + participio)"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "«Nosotros amábamos» es…",
+     "o": [
+      "pretérito imperfecto",
+      "futuro",
+      "presente"
+     ],
+     "c": 0,
+     "e": "amaba, amabas, amaba, amábamos…"
+    },
+    {
+     "t": "test",
+     "q": "¿Qué verbo forma los tiempos compuestos?",
+     "o": [
+      "haber",
+      "ser",
+      "estar"
+     ],
+     "c": 0,
+     "e": "he amado, has temido, ha partido."
+    }
+   ]
+  }
+ ],
+ "preguntes": [
+  {
+   "id": "d1-01",
+   "part": "d1",
+   "t": "test",
+   "q": "¿Qué se escribe en un diario?",
+   "o": [
+    "Las experiencias y los sentimientos de cada día",
+    "Noticias para un periódico",
+    "Historias inventadas"
+   ],
+   "c": 0,
+   "e": "El diario cuenta lo que vivimos y sentimos cada día."
+  },
+  {
+   "id": "d1-02",
+   "part": "d1",
+   "t": "test",
+   "q": "¿Con qué parte empieza una entrada de diario?",
+   "o": [
+    "Con la fecha",
+    "Con la firma",
+    "Con el desenlace"
+   ],
+   "c": 0,
+   "e": "Primero la fecha; luego el encabezamiento."
+  },
+  {
+   "id": "d1-03",
+   "part": "d1",
+   "t": "test",
+   "q": "«Querido diario:» es…",
+   "o": [
+    "El encabezamiento",
+    "La fecha",
+    "El cuerpo"
+   ],
+   "c": 0,
+   "e": "Es el encabezamiento."
+  },
+  {
+   "id": "d1-04",
+   "part": "d1",
+   "t": "test",
+   "q": "¿Qué se cuenta en el cuerpo del diario?",
+   "o": [
+    "Dónde está, qué le ocurre y cómo se siente",
+    "Solo la fecha",
+    "La dirección del remitente"
+   ],
+   "c": 0,
+   "e": "El cuerpo cuenta dónde está, qué le ocurre y cómo se siente."
+  },
+  {
+   "id": "d1-05",
+   "part": "d1",
+   "t": "test",
+   "q": "¿En qué persona se suele escribir un diario?",
+   "o": [
+    "En primera persona (yo)",
+    "En tercera persona (él)",
+    "En segunda persona (tú)"
+   ],
+   "c": 0,
+   "e": "«Sentí», «me dirigí»: primera persona."
+  },
+  {
+   "id": "d1-06",
+   "part": "d1",
+   "t": "test",
+   "q": "¿Qué tiempo verbal se suele usar en un diario?",
+   "o": [
+    "El pasado",
+    "El futuro",
+    "Solo el presente"
+   ],
+   "c": 0,
+   "e": "Se suelen relatar hechos del pasado: me dirigí, sentí."
+  },
+  {
+   "id": "d1-07",
+   "part": "d1",
+   "t": "vf",
+   "q": "En el diario se indica la fecha.",
+   "c": true,
+   "e": "Sí, es una de sus partes."
+  },
+  {
+   "id": "d1-08",
+   "part": "d1",
+   "t": "vf",
+   "q": "En el diario no se escriben emociones.",
+   "c": false,
+   "e": "Al contrario: se cuentan las emociones."
+  },
+  {
+   "id": "d1-09",
+   "part": "d1",
+   "t": "vf",
+   "q": "En el diario se suelen escribir los pensamientos.",
+   "c": true,
+   "e": "Es una de sus características."
+  },
+  {
+   "id": "d1-10",
+   "part": "d1",
+   "t": "vf",
+   "q": "En el diario se cuentan historias inventadas.",
+   "c": false,
+   "e": "Se cuenta lo que vivimos de verdad."
+  },
+  {
+   "id": "d1-11",
+   "part": "d1",
+   "t": "vf",
+   "q": "El diario es un texto de un periódico.",
+   "c": false,
+   "e": "No: es personal."
+  },
+  {
+   "id": "d1-12",
+   "part": "d1",
+   "t": "vf",
+   "q": "Los diarios solo los pueden escribir los adultos.",
+   "c": false,
+   "e": "Cualquiera puede escribir un diario."
+  },
+  {
+   "id": "d1-13",
+   "part": "d1",
+   "t": "test",
+   "q": "¿Cuál de estas frases es de un diario?",
+   "o": [
+    "Al caer la tarde oí un ruido y contuve la respiración.",
+    "May Sheldom fue una escritora que alcanzó la fama.",
+    "El Kilimanjaro es la montaña más alta de África."
+   ],
+   "c": 0,
+   "e": "Está en primera persona y cuenta lo que vivió y sintió."
+  },
+  {
+   "id": "d1-14",
+   "part": "d1",
+   "t": "test",
+   "q": "¿Cuál de estas palabras nombra una emoción?",
+   "o": [
+    "Asombro",
+    "Bosque",
+    "Playa"
+   ],
+   "c": 0,
+   "e": "Emociones: asombro, alegría, miedo, alivio, nostalgia…"
+  },
+  {
+   "id": "d1-15",
+   "part": "d1",
+   "t": "test",
+   "q": "Si te sientes tranquilo y en paz, sientes…",
+   "o": [
+    "Serenidad",
+    "Tensión",
+    "Amargura"
+   ],
+   "c": 0,
+   "e": "Serenidad es estar tranquilo."
+  },
+  {
+   "id": "d1-16",
+   "part": "d1",
+   "t": "test",
+   "q": "«Jamás me había sentido tan perdido y tan solo». ¿Qué parte del diario es?",
+   "o": [
+    "El cuerpo",
+    "La fecha",
+    "El encabezamiento"
+   ],
+   "c": 0,
+   "e": "Cuenta cómo se siente: es el cuerpo."
+  },
+  {
+   "id": "d2-01",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué son las abreviaturas?",
+   "o": [
+    "Letras que se escriben en lugar de una palabra entera",
+    "Palabras muy largas",
+    "Signos de exclamación"
+   ],
+   "c": 0,
+   "e": "Son letras o grupos de letras en lugar de una palabra entera."
+  },
+  {
+   "id": "d2-02",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Cómo terminan las abreviaturas?",
+   "o": [
+    "Con un punto o una barra",
+    "Con una coma",
+    "Con dos puntos"
+   ],
+   "c": 0,
+   "e": "Tienen un punto final o una barra: pág., C/."
+  },
+  {
+   "id": "d2-03",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «adj.»?",
+   "o": [
+    "adjetivo",
+    "adverbio",
+    "adorno"
+   ],
+   "c": 0,
+   "e": "adj. → adjetivo."
+  },
+  {
+   "id": "d2-04",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «v.»?",
+   "o": [
+    "verbo",
+    "vocal",
+    "vez"
+   ],
+   "c": 0,
+   "e": "v. → verbo."
+  },
+  {
+   "id": "d2-05",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «n.»?",
+   "o": [
+    "nombre",
+    "número",
+    "norte"
+   ],
+   "c": 0,
+   "e": "n. → nombre."
+  },
+  {
+   "id": "d2-06",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «pág.»?",
+   "o": [
+    "página",
+    "pagar",
+    "paisaje"
+   ],
+   "c": 0,
+   "e": "pág. → página."
+  },
+  {
+   "id": "d2-07",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «sig.»?",
+   "o": [
+    "siguiente",
+    "signo",
+    "siglo"
+   ],
+   "c": 0,
+   "e": "sig. → siguiente."
+  },
+  {
+   "id": "d2-08",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «etc.»?",
+   "o": [
+    "etcétera",
+    "etiqueta",
+    "eterno"
+   ],
+   "c": 0,
+   "e": "etc. → etcétera."
+  },
+  {
+   "id": "d2-09",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «Dir.»?",
+   "o": [
+    "Director",
+    "Dirección",
+    "Directo"
+   ],
+   "c": 0,
+   "e": "Dir. → Director."
+  },
+  {
+   "id": "d2-10",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «Sra.»?",
+   "o": [
+    "Señora",
+    "Señorita",
+    "Sierra"
+   ],
+   "c": 0,
+   "e": "Sra. → señora."
+  },
+  {
+   "id": "d2-11",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «izq.»?",
+   "o": [
+    "izquierda",
+    "izquierdo y derecho",
+    "inicio"
+   ],
+   "c": 0,
+   "e": "izq. → izquierda."
+  },
+  {
+   "id": "d2-12",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Cuál es la abreviatura de «derecha»?",
+   "o": [
+    "dcha.",
+    "der",
+    "dr."
+   ],
+   "c": 0,
+   "e": "derecha → dcha."
+  },
+  {
+   "id": "d2-13",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Cuál es la abreviatura de «avenida»?",
+   "o": [
+    "Avda.",
+    "Av",
+    "Avn."
+   ],
+   "c": 0,
+   "e": "avenida → Avda."
+  },
+  {
+   "id": "d2-14",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Cuál es la abreviatura de «calle»?",
+   "o": [
+    "C/",
+    "Ca.",
+    "Cll"
+   ],
+   "c": 0,
+   "e": "calle → C/ (con barra)."
+  },
+  {
+   "id": "d2-15",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Cuál es la abreviatura de «código postal»?",
+   "o": [
+    "C. P.",
+    "Cód.",
+    "CPL"
+   ],
+   "c": 0,
+   "e": "código postal → C. P."
+  },
+  {
+   "id": "d2-16",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Cuál es la abreviatura de «número»?",
+   "o": [
+    "núm.",
+    "nr",
+    "nmo."
+   ],
+   "c": 0,
+   "e": "número → núm.",
+   "r": 1
+  },
+  {
+   "id": "d2-17",
+   "part": "d2",
+   "t": "test",
+   "q": "¿Qué significa «p. ej.»?",
+   "o": [
+    "por ejemplo",
+    "para empezar",
+    "punto y aparte"
+   ],
+   "c": 0,
+   "e": "p. ej. → por ejemplo."
+  },
+  {
+   "id": "d2-18",
+   "part": "d2",
+   "t": "test",
+   "q": "En un diccionario, ¿qué significa «SIN.»?",
+   "o": [
+    "sinónimo",
+    "sin nada",
+    "singular"
+   ],
+   "c": 0,
+   "e": "SIN. → sinónimo. FAM. → familia."
+  },
+  {
+   "id": "d3-01",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Qué es un enunciado?",
+   "o": [
+    "Una palabra o grupo de palabras ordenadas con sentido",
+    "Una palabra sin sentido",
+    "Solo una palabra con tilde"
+   ],
+   "c": 0,
+   "e": "Las palabras ordenadas para que tengan sentido."
+  },
+  {
+   "id": "d3-02",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Qué diferencia hay entre un enunciado oracional y uno no oracional?",
+   "o": [
+    "El oracional tiene verbo; el no oracional, no",
+    "El no oracional es más largo",
+    "El oracional no tiene verbo"
+   ],
+   "c": 0,
+   "e": "Oración = tiene al menos un verbo."
+  },
+  {
+   "id": "d3-03",
+   "part": "d3",
+   "t": "test",
+   "q": "«¡Enhorabuena!» es un enunciado…",
+   "o": [
+    "No oracional",
+    "Oracional",
+    "Sin sentido"
+   ],
+   "c": 0,
+   "e": "No tiene verbo."
+  },
+  {
+   "id": "d3-04",
+   "part": "d3",
+   "t": "test",
+   "q": "«¡Está nevando!» es un enunciado…",
+   "o": [
+    "Oracional",
+    "No oracional",
+    "Sin sentido"
+   ],
+   "c": 0,
+   "e": "Tiene verbo: está nevando."
+  },
+  {
+   "id": "d3-05",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Cuál de estos enunciados es una oración?",
+   "o": [
+    "Dame la mano.",
+    "¡Gracias a todos!",
+    "¿Así de sencillo?"
+   ],
+   "c": 0,
+   "e": "«Dame» es un verbo."
+  },
+  {
+   "id": "d3-06",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Cuál de estos enunciados NO es oracional?",
+   "o": [
+    "¡Qué frío!",
+    "Coge el paraguas.",
+    "¡Llueve!"
+   ],
+   "c": 0,
+   "e": "«¡Qué frío!» no tiene verbo."
+  },
+  {
+   "id": "d3-07",
+   "part": "d3",
+   "t": "vf",
+   "q": "Los enunciados no oracionales no tienen verbo, mientras que los oracionales siempre tienen al menos un verbo.",
+   "c": true,
+   "e": "Es justo la diferencia entre los dos."
+  },
+  {
+   "id": "d3-08",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Cuáles son las dos partes de la oración?",
+   "o": [
+    "Sujeto y predicado",
+    "Inicio y desenlace",
+    "Saludo y despedida"
+   ],
+   "c": 0,
+   "e": "La oración tiene sujeto y predicado."
+  },
+  {
+   "id": "d3-09",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Qué es lo primero que hay que buscar para analizar una oración?",
+   "o": [
+    "El verbo",
+    "El sujeto",
+    "El punto"
+   ],
+   "c": 0,
+   "e": "1.º el verbo, 2.º el sujeto, 3.º el resto es el predicado."
+  },
+  {
+   "id": "d3-10",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Cuál es el sujeto en «El electricista instala los cables»?",
+   "o": [
+    "El electricista",
+    "instala los cables",
+    "los cables"
+   ],
+   "c": 0,
+   "e": "Quien realiza la acción: el electricista."
+  },
+  {
+   "id": "d3-11",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Cuál es el predicado en «Los inuit viven en zonas cercanas al Polo Norte»?",
+   "o": [
+    "viven en zonas cercanas al Polo Norte",
+    "Los inuit",
+    "Polo Norte"
+   ],
+   "c": 0,
+   "e": "Todo lo que no es el sujeto es el predicado."
+  },
+  {
+   "id": "d3-12",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Cuál es el sujeto en «Groenlandia está cubierta de hielo casi todo el año»?",
+   "o": [
+    "Groenlandia",
+    "está cubierta",
+    "de hielo"
+   ],
+   "c": 0,
+   "e": "Groenlandia es de quien se dice algo."
+  },
+  {
+   "id": "d3-13",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Cuál es el verbo en «Los iglús son casas construidas con nieve comprimida»?",
+   "o": [
+    "son",
+    "iglús",
+    "nieve"
+   ],
+   "c": 0,
+   "e": "El verbo es «son»."
+  },
+  {
+   "id": "d3-14",
+   "part": "d3",
+   "t": "test",
+   "q": "El sujeto y el verbo siempre concuerdan en…",
+   "o": [
+    "Número y persona",
+    "Color y tamaño",
+    "Tilde"
+   ],
+   "c": 0,
+   "e": "Si cambias el número del sujeto, cambia el verbo."
+  },
+  {
+   "id": "d3-15",
+   "part": "d3",
+   "t": "test",
+   "q": "Completa: «Los iglús ___ muy resistentes».",
+   "o": [
+    "son",
+    "es",
+    "eres"
+   ],
+   "c": 0,
+   "e": "Los iglús (plural) → son."
+  },
+  {
+   "id": "d3-16",
+   "part": "d3",
+   "t": "test",
+   "q": "Completa: «Tú ___ vivir en Groenlandia porque eres muy friolera».",
+   "o": [
+    "no podrías",
+    "no podríamos",
+    "no podrían"
+   ],
+   "c": 0,
+   "e": "Tú → podrías.",
+   "r": 1
+  },
+  {
+   "id": "d3-17",
+   "part": "d3",
+   "t": "test",
+   "q": "Completa: «Los inuit ___ ahora sus casas de madera».",
+   "o": [
+    "hacen",
+    "hace",
+    "hago"
+   ],
+   "c": 0,
+   "e": "Los inuit (plural) → hacen."
+  },
+  {
+   "id": "d3-18",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Cuál de estas oraciones está bien?",
+   "o": [
+    "Las arquitectas hicieron los planos.",
+    "Las arquitectas hizo los planos.",
+    "La arquitecta hicieron los planos."
+   ],
+   "c": 0,
+   "e": "Sujeto plural → verbo plural."
+  },
+  {
+   "id": "d3-19",
+   "part": "d3",
+   "t": "test",
+   "q": "¿Qué indica el predicado?",
+   "o": [
+    "La acción que realiza el sujeto",
+    "Quién realiza la acción",
+    "La fecha"
+   ],
+   "c": 0,
+   "e": "El predicado indica la acción y siempre incluye un verbo."
+  },
+  {
+   "id": "d4-01",
+   "part": "d4",
+   "t": "test",
+   "q": "¿Cuándo llevan tilde las palabras agudas?",
+   "o": [
+    "Cuando terminan en vocal, -n o -s",
+    "Siempre",
+    "Cuando terminan en consonante distinta de -n o -s"
+   ],
+   "c": 0,
+   "e": "puré, ratón, compás."
+  },
+  {
+   "id": "d4-02",
+   "part": "d4",
+   "t": "test",
+   "q": "¿Cuándo llevan tilde las palabras llanas?",
+   "o": [
+    "Cuando terminan en consonante distinta de -n o -s",
+    "Cuando terminan en vocal",
+    "Siempre"
+   ],
+   "c": 0,
+   "e": "azúcar, césped, móvil."
+  },
+  {
+   "id": "d4-03",
+   "part": "d4",
+   "t": "test",
+   "q": "¿Cuándo llevan tilde las palabras esdrújulas?",
+   "o": [
+    "Siempre",
+    "Nunca",
+    "Solo si terminan en -s"
+   ],
+   "c": 0,
+   "e": "fábula, pirámide, música."
+  },
+  {
+   "id": "d4-04",
+   "part": "d4",
+   "t": "test",
+   "q": "¿Por qué lleva tilde «ratón»?",
+   "o": [
+    "Es aguda y termina en -n",
+    "Es llana y termina en -n",
+    "Es esdrújula"
+   ],
+   "c": 0,
+   "e": "Aguda acabada en -n."
+  },
+  {
+   "id": "d4-05",
+   "part": "d4",
+   "t": "test",
+   "q": "¿Por qué lleva tilde «móvil»?",
+   "o": [
+    "Es llana y termina en -l",
+    "Es aguda y termina en -l",
+    "Es esdrújula"
+   ],
+   "c": 0,
+   "e": "Llana acabada en consonante que no es -n ni -s."
+  },
+  {
+   "id": "d4-06",
+   "part": "d4",
+   "t": "test",
+   "q": "¿Por qué lleva tilde «plátanos»?",
+   "o": [
+    "Es esdrújula",
+    "Es aguda y termina en -s",
+    "Es llana y termina en -s"
+   ],
+   "c": 0,
+   "e": "Las esdrújulas llevan tilde siempre."
+  },
+  {
+   "id": "d4-07",
+   "part": "d4",
+   "t": "test",
+   "q": "¿Por qué NO lleva tilde «ajedrez»?",
+   "o": [
+    "Es aguda y termina en -z",
+    "Es llana y termina en vocal",
+    "Es esdrújula"
+   ],
+   "c": 0,
+   "e": "Las agudas solo llevan tilde en vocal, -n o -s."
+  },
+  {
+   "id": "d4-08",
+   "part": "d4",
+   "t": "test",
+   "q": "¿Por qué NO lleva tilde «cartas»?",
+   "o": [
+    "Es llana y termina en -s",
+    "Es aguda y termina en -s",
+    "Es esdrújula"
+   ],
+   "c": 0,
+   "e": "Las llanas acabadas en -s no llevan tilde."
+  },
+  {
+   "id": "d4-09",
+   "part": "d4",
+   "t": "test",
+   "q": "El juego de fichas con puntos se escribe…",
+   "o": [
+    "dominó",
+    "domino",
+    "dómino"
+   ],
+   "c": 0,
+   "e": "do-mi-NÓ: aguda en vocal, con tilde."
+  },
+  {
+   "id": "d4-10",
+   "part": "d4",
+   "t": "test",
+   "q": "El instrumento que señala el norte se escribe…",
+   "o": [
+    "brújula",
+    "brujula",
+    "brujúla"
+   ],
+   "c": 0,
+   "e": "BRÚ-ju-la: esdrújula, siempre con tilde."
+  },
+  {
+   "id": "d4-11",
+   "part": "d4",
+   "t": "test",
+   "q": "Lo contrario de fácil se escribe…",
+   "o": [
+    "difícil",
+    "dificil",
+    "díficil"
+   ],
+   "c": 0,
+   "e": "di-FÍ-cil: llana en -l, con tilde."
+  },
+  {
+   "id": "d4-12",
+   "part": "d4",
+   "t": "test",
+   "q": "Ayer ___ a leer un libro.",
+   "o": [
+    "empecé",
+    "empece",
+    "empéce"
+   ],
+   "c": 0,
+   "e": "em-pe-CÉ: aguda en vocal, con tilde."
+  },
+  {
+   "id": "d4-13",
+   "part": "d4",
+   "t": "test",
+   "q": "Yo ___ quiero ir.",
+   "o": [
+    "también",
+    "tambien",
+    "tambíen"
+   ],
+   "c": 0,
+   "e": "tam-BIÉN: aguda en -n, con tilde."
+  },
+  {
+   "id": "d4-14",
+   "part": "d4",
+   "t": "test",
+   "q": "Primero comemos y ___ jugamos.",
+   "o": [
+    "después",
+    "despues",
+    "déspues"
+   ],
+   "c": 0,
+   "e": "des-PUÉS: aguda en -s, con tilde."
+  },
+  {
+   "id": "d4-15",
+   "part": "d4",
+   "t": "test",
+   "q": "El que llega al final es el…",
+   "o": [
+    "último",
+    "ultimo",
+    "ultímo"
+   ],
+   "c": 0,
+   "e": "ÚL-ti-mo: esdrújula."
+  },
+  {
+   "id": "d4-16",
+   "part": "d4",
+   "t": "test",
+   "q": "Fuimos a ver un ___ de magia.",
+   "o": [
+    "espectáculo",
+    "espectaculo",
+    "espéctaculo"
+   ],
+   "c": 0,
+   "e": "es-pec-TÁ-cu-lo: esdrújula."
+  },
+  {
+   "id": "d4-17",
+   "part": "d4",
+   "t": "test",
+   "q": "Un coche es un…",
+   "o": [
+    "vehículo",
+    "vehiculo",
+    "véhiculo"
+   ],
+   "c": 0,
+   "e": "ve-HÍ-cu-lo: esdrújula, siempre lleva tilde."
+  },
+  {
+   "id": "d4-18",
+   "part": "d4",
+   "t": "test",
+   "q": "¿Cuál NO lleva tilde?",
+   "o": [
+    "tuvimos",
+    "está",
+    "fantástico"
+   ],
+   "c": 0,
+   "e": "tu-VI-mos: llana acabada en -s, sin tilde."
+  },
+  {
+   "id": "d4-19",
+   "part": "d4",
+   "t": "vf",
+   "q": "«Yendo» se escribe sin tilde.",
+   "c": true,
+   "e": "YEN-do: llana acabada en vocal."
+  },
+  {
+   "id": "d4-20",
+   "part": "d4",
+   "t": "vf",
+   "q": "«Tiramisú» lleva tilde porque es aguda y termina en vocal.",
+   "c": true,
+   "e": "ti-ra-mi-SÚ."
+  },
+  {
+   "id": "d5-01",
+   "part": "d5",
+   "t": "test",
+   "q": "¿A qué conjugación pertenece «amar»?",
+   "o": [
+    "1.ª conjugación",
+    "2.ª conjugación",
+    "3.ª conjugación"
+   ],
+   "c": 0,
+   "e": "Los verbos en -ar son de la 1.ª conjugación."
+  },
+  {
+   "id": "d5-02",
+   "part": "d5",
+   "t": "test",
+   "q": "¿A qué conjugación pertenece «temer»?",
+   "o": [
+    "2.ª conjugación",
+    "1.ª conjugación",
+    "3.ª conjugación"
+   ],
+   "c": 0,
+   "e": "Los verbos en -er son de la 2.ª conjugación."
+  },
+  {
+   "id": "d5-03",
+   "part": "d5",
+   "t": "test",
+   "q": "¿A qué conjugación pertenece «partir»?",
+   "o": [
+    "3.ª conjugación",
+    "2.ª conjugación",
+    "1.ª conjugación"
+   ],
+   "c": 0,
+   "e": "Los verbos en -ir son de la 3.ª conjugación."
+  },
+  {
+   "id": "d5-04",
+   "part": "d5",
+   "t": "test",
+   "q": "¿Cuál de estos verbos es irregular?",
+   "o": [
+    "ser",
+    "amar",
+    "partir"
+   ],
+   "c": 0,
+   "e": "Ser, estar y haber son irregulares."
+  },
+  {
+   "id": "d5-05",
+   "part": "d5",
+   "t": "test",
+   "q": "¿Qué verbo se utiliza para crear las formas compuestas?",
+   "o": [
+    "haber",
+    "ser",
+    "estar"
+   ],
+   "c": 0,
+   "e": "he amado, has temido, ha partido."
+  },
+  {
+   "id": "d5-06",
+   "part": "d5",
+   "t": "test",
+   "q": "«Yo he amado» es…",
+   "o": [
+    "Pretérito perfecto compuesto",
+    "Presente",
+    "Futuro"
+   ],
+   "c": 0,
+   "e": "haber + participio: forma compuesta."
+  },
+  {
+   "id": "d5-07",
+   "part": "d5",
+   "t": "test",
+   "q": "«Nosotros amábamos» es…",
+   "o": [
+    "Pretérito imperfecto",
+    "Futuro",
+    "Presente"
+   ],
+   "c": 0,
+   "e": "amaba, amabas, amaba, amábamos…"
+  },
+  {
+   "id": "d5-08",
+   "part": "d5",
+   "t": "test",
+   "q": "«Ellos partirán» es…",
+   "o": [
+    "Futuro",
+    "Pretérito imperfecto",
+    "Presente"
+   ],
+   "c": 0,
+   "e": "partiré, partirás, partirá… partirán."
+  },
+  {
+   "id": "d5-09",
+   "part": "d5",
+   "t": "test",
+   "q": "«Tú temiste» es…",
+   "o": [
+    "Pretérito perfecto simple",
+    "Futuro",
+    "Presente"
+   ],
+   "c": 0,
+   "e": "temí, temiste, temió…"
+  },
+  {
+   "id": "d5-10",
+   "part": "d5",
+   "t": "test",
+   "q": "Presente de temer: «Vosotros ___».",
+   "o": [
+    "teméis",
+    "temíais",
+    "temeréis"
+   ],
+   "c": 0,
+   "e": "Presente: temo, temes, teme, tememos, teméis, temen."
+  },
+  {
+   "id": "d5-11",
+   "part": "d5",
+   "t": "test",
+   "q": "Pretérito perfecto simple de partir: «Él ___».",
+   "o": [
+    "partió",
+    "partía",
+    "partirá"
+   ],
+   "c": 0,
+   "e": "partí, partiste, partió…"
+  },
+  {
+   "id": "d5-12",
+   "part": "d5",
+   "t": "test",
+   "q": "Pretérito imperfecto de temer: «Yo ___».",
+   "o": [
+    "temía",
+    "temí",
+    "temeré"
+   ],
+   "c": 0,
+   "e": "temía, temías, temía…",
+   "r": 1
+  },
+  {
+   "id": "d5-13",
+   "part": "d5",
+   "t": "test",
+   "q": "Futuro de amar: «Nosotros ___».",
+   "o": [
+    "amaremos",
+    "amamos",
+    "amábamos"
+   ],
+   "c": 0,
+   "e": "amaré, amarás, amará, amaremos…"
+  },
+  {
+   "id": "d5-14",
+   "part": "d5",
+   "t": "test",
+   "q": "Pretérito perfecto simple de ser: «Ellos ___».",
+   "o": [
+    "fueron",
+    "eran",
+    "serán"
+   ],
+   "c": 0,
+   "e": "fui, fuiste, fue, fuimos, fuisteis, fueron."
+  },
+  {
+   "id": "d5-15",
+   "part": "d5",
+   "t": "test",
+   "q": "Pretérito perfecto simple de estar: «Yo ___».",
+   "o": [
+    "estuve",
+    "estaba",
+    "estaré"
+   ],
+   "c": 0,
+   "e": "estuve, estuviste, estuvo…"
+  },
+  {
+   "id": "d5-16",
+   "part": "d5",
+   "t": "test",
+   "q": "Pretérito imperfecto de ser: «Nosotros ___».",
+   "o": [
+    "éramos",
+    "fuimos",
+    "seremos"
+   ],
+   "c": 0,
+   "e": "era, eras, era, éramos, erais, eran."
+  },
+  {
+   "id": "d5-17",
+   "part": "d5",
+   "t": "test",
+   "q": "Presente de haber: «Él ___».",
+   "o": [
+    "ha (o hay)",
+    "había",
+    "hubo"
+   ],
+   "c": 0,
+   "e": "he, has, ha o hay, hemos, habéis, han."
+  },
+  {
+   "id": "d5-18",
+   "part": "d5",
+   "t": "test",
+   "q": "Pretérito perfecto simple de haber: «Él ___».",
+   "o": [
+    "hubo",
+    "había",
+    "habrá"
+   ],
+   "c": 0,
+   "e": "hube, hubiste, hubo…"
+  },
+  {
+   "id": "d5-19",
+   "part": "d5",
+   "t": "test",
+   "q": "Pretérito perfecto compuesto de estar: «Vosotros ___».",
+   "o": [
+    "habéis estado",
+    "estuvisteis",
+    "estabais"
+   ],
+   "c": 0,
+   "e": "haber + estado."
+  },
+  {
+   "id": "d5-20",
+   "part": "d5",
+   "t": "vf",
+   "q": "«Nosotros amamos» puede ser presente y también pretérito perfecto simple.",
+   "c": true,
+   "e": "Las dos formas se escriben igual: amamos."
+  }
+ ]
+}

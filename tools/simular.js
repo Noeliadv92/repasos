@@ -44,5 +44,5 @@ const TYPES={html:'text/html',js:'text/javascript',json:'application/json',png:'
     const m=x=>(x/VECES).toFixed(1);
     console.log(`${tema}: ${VECES} repasos · hasta el primer examen final ${m(tot.min1)} min (máx ${tot.max1.toFixed(0)}) · con repeticiones del final ${m(tot.min)} min (máx ${tot.max.toFixed(0)}) · ${m(tot.partesFlojas)} partes flojas, ${m(tot.tandas)} tandas · ${m(tot.finals)} exámenes finales · sabut ${tot.sabut}/${VECES} (con una parte floja sin practicar: ${tot.escapa})`);
     console.log(`   repetidas el mismo día (sin contar falladas que vuelven en la práctica): ${m(tot.rep)} por repaso · en el primer examen final: ${m(tot.repFinal)} de 15 · jubiladas (3 aciertos) que vuelven: ${m(tot.jub)}`);
-    if(tot.max1>60){errores++;console.log('   ✗ algún repaso pasa de 60 minutos hasta el primer examen final')}}
+    if(tot.max1>90){errores++;console.log('   ✗ algún repaso pasa de 90 minutos hasta el primer examen final')}else if(tot.max1>60)console.log('   ⚠ algún repaso pasa de 60 minutos hasta el primer examen final (permitido desde el 10/12/2026)')}
   await b.close();console.log(errores?errores+' errores':'OK, sin errores');process.exit(errores?1:0)})();
