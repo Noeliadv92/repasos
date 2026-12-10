@@ -278,7 +278,7 @@ const ST={data:null,busy:false,err:false};
 async function statsLoad(){if(ST.busy)return;ST.busy=true;ST.err=false;
   try{const{F,fs}=ACC.fb;const[ss,us,rg]=await Promise.all([F.getDocs(F.collectionGroup(fs,'temes')),F.getDocs(F.collection(fs,'usuaris')).catch(()=>({docs:[]})),
       F.getDocs(F.query(F.collection(fs,'registre'),F.orderBy('t','desc'),F.limit(1000))).catch(()=>null)]);
-    ST.data=ss.docs.map(d=>({uid:d.ref.parent.parent.id,tema:d.id,...d.data()}));ST.names={};ST.seen={};for(const d of us.docs){const x=d.data();ST.names[d.id]=x.u||'';ST.seen[d.id]=x.t||0}
+    ST.data=ss.docs.map(d=>({uid:d.ref.parent.parent.id,tema:d.id,...d.data()}));ST.names={};for(const d of us.docs)ST.names[d.id]=d.data().u||''
     ST.log=rg?rg.docs.map(d=>d.data()):null;ST.tot=null;
     if(rg){/* totales y meses: se cuentan en el servidor (no se descargan las entradas) */
       const R=F.collection(fs,'registre'),cnt=q=>F.getCount(q).then(x=>x.data().count),m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
@@ -330,7 +330,7 @@ function statsView(){
     const HOY=U2.filter(x=>x.hoy).sort((a,b)=>b.last-a.last),W7=U2.filter(x=>[...x.on].some(k=>k<7));
     const wk=U2.reduce((a,x)=>[a[0]+x.ok7,a[1]+x.n7],[0,0]);
     hA+=`<section class="card"><div class="stats k4">${card('👧',HOY.length,tx('han estudiat hui'))}${card('✍️',HOY.reduce((n,x)=>n+x.hoy,0),tx('respostes hui'))}${card('🗓️',tx('{a} de {n}',{a:W7.length,n:users.length}),tx('han estudiat en 7 dies'))}${card('👍',wk[1]?pc(wk[0],wk[1])+' %':'–',tx('encerts en 7 dies'))}</div></section>`;
-    hA+=fold('hoyq',`👧 ${tx('Hui han estudiat')}`,HOY.length?tx(HOY.length===1?'{n} nen':'{n} nens',{n:HOY.length}):'',HOY.length?HOY.map(x=>kidB(x.u,x.tHoy.map(tt).join(' · ')+' · '+tx(x.hoy===1?'{n} resposta':'{n} respostes',{n:x.hoy}),`<b class="lt">${hhmm(x.last)}</b>`)).join(''):`<p class="msg">${tx('Encara no ha estudiat ningú hui.')}</p>`,true);
+    hA+=fold('hoyq',`📅 ${tx('Hui han estudiat')}`,HOY.length?tx(HOY.reduce((n,x)=>n+x.hoy,0)===1?'{n} resposta':'{n} respostes',{n:HOY.reduce((n,x)=>n+x.hoy,0)}):'',HOY.length?HOY.map(x=>kidB(x.u,x.tHoy.map(tt).join(' · ')+' · '+tx(x.hoy===1?'{n} resposta':'{n} respostes',{n:x.hoy}),`<b class="lt">${hhmm(x.last)}</b>`)).join(''):`<p class="msg">${tx('Encara no ha estudiat ningú hui.')}</p>`,true);
     const per=Array.from({length:14},(_,i)=>U2.reduce((n,x)=>n+x.ans[13-i],0)),mx=Math.max(1,...per);
     const WD=tx('dg dl dt dc dj dv ds').split(' ');
     hB+=fold('dia',`✍️ ${tx('Respostes per dia')}`,tx('Les últimes 2 setmanes. La barra fosca és hui.'),`
