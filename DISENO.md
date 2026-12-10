@@ -125,7 +125,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Volver un paso atrás | `.backb` (botón blanco con «‹» y el nombre de la pantalla anterior, texto azul, 44 px, arriba a la izquierda; sustituye a las migas «Inicio · …») | Todas las pantallas salvo la de inicio: «‹ Inicio», «‹ asignatura», «‹ Estadísticas», «‹ Tornar al tema» en el resumen y «‹ Eixir» en preguntas, exámenes y lecciones (9/12/2026: todos los botones de salir o volver, iguales) |
 | Pasos del tema | `.gsteps` (`.on` verde con ✓) | Debajo del objetivo: Examen inicial · Practicar · Examen final. Texto, sin recuadro |
 | El teu camí | `.path .step` (`.cur`, `.ok`) | Partes del tema con su estado |
-| Barra de progreso | `.meter`, `.mini`, `.hb` (`.w` naranja) | Avance y % de aciertos |
+| Barra de progreso | `.meter` (verde = aciertos, naranja `#e9a23b` = fallos, con «N % aciertos · M % fallos» debajo), `.mini`, `.hb` (`.w` naranja) | % de aciertos y fallos |
 | Objetivo del tema | `.goal` (`.open` en verde): recuadro solo cuando es un enlace (`a.goal`, lleva al tema); como aviso (`div.goal`) va sin recuadro, como texto | Cuánto falta para «sabut» |
 | Recuadro de ejemplo | `.exbox`, `.les .ex` | Ejemplo corto, borde amarillo discontinuo |
 | Ejemplo resuelto | `.wex` (`.wop`, `.wcol`, `.wst`, `.wres`) | Todo cálculo de varios pasos (REGLAS §4) |
@@ -144,7 +144,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 - **Idioma de la interfaz:** dentro de un tema, el del tema (valenciano AVL, castellano o inglés); fuera, castellano (REGLAS §4 «Nombre e idioma»). Nunca dos idiomas en la misma pantalla. Todo texto de pantalla va con `tx('…')` y su traducción en `I18N`.
 - **El nombre es siempre «Mi Repaso»**, sin traducir.
 - **Tú, frases cortas, en positivo.** «Vas bé 👍», «Ara et toca 👉», «Continua practicant». Una idea por frase.
-- **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos. **Cada emoji significa una sola cosa** (9/12/2026): ▶ empezar · 📖 resumen o parte que repasar · 🎓 lección · 📝 examen final · 🎯 lo que más fallo · 🗺️ tu camino · 💡 recuerda / concepto · 💪 lo que mejor se te da · 🔎 lo que más te cuesta · ⭐ mejor nota y estrellas · ✅ ya lo sabes · 👍 aciertos · 🏅 dominadas · 📅 días · ✍️ respuestas · 🏆 objetivo del tema · 👤 menú del usuario · 📈 mi progreso · 📊 estadísticas · 🚪 cerrar sesión · 📜 registro de entradas · 🔑 entró · ✨ cuenta nueva.
+- **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos. **Cada emoji significa una sola cosa** (9/12/2026): ▶ empezar · 📖 resumen o parte que repasar · 🎓 lección · 📝 examen final · 🎯 lo que más fallo · 🗺️ tu camino · 💡 recuerda / concepto · 💪 lo que mejor se te da · 🔎 lo que más te cuesta · ⭐ mejor nota y estrellas · ✅ ya lo sabes · 👍 aciertos · 📅 días · ✍️ respuestas · 🏆 objetivo del tema · 👤 menú del usuario · 📈 mi progreso · 📊 estadísticas · 🚪 cerrar sesión · 📜 registro de entradas · 🔑 entró · ✨ cuenta nueva.
 - **Lo positivo antes que lo negativo** (REGLAS §4 Estadísticas). Sin rachas ni mensajes que culpen.
 
 ## 7. Icono
