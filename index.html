@@ -187,7 +187,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600;
 /* «Següent», «Continuar», «Comencem!» siempre a mano (DISENO §4 «Sin scroll»): pegados abajo de la pantalla si la explicación es larga */
 .acts.stick{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--line);border-radius:0 0 16px 16px;margin:16px calc(-1 * clamp(16px,3vw,28px)) -24px calc(-1 * clamp(40px,7vw,64px))!important;padding:12px clamp(16px,3vw,28px) calc(12px + env(safe-area-inset-bottom)) clamp(40px,7vw,64px)}
 /* Ordenador y tableta con poca altura (portátiles, ventana pequeña; DISENO §4 «Sin scroll»): cabecera corta y dibujos algo más bajos, para que las respuestas y la corrección quepan */
-@media(min-width:481px) and (max-height:800px){header{padding:14px max(5vw,16px)}h1{font-size:28px}.sub{display:none}.save{margin:4px 0 0}.vis img{max-height:min(340px,34vh)}}
+@media(min-width:481px) and (max-height:800px){header{padding:14px max(5vw,16px)}h1{font-size:28px}.sub{display:none}.save{margin:4px 0 0}.vis img{max-height:min(340px,20vh)}}
 /* Móvil (DISENO §4 «Sin scroll»): en un iPhone 11 (414 × 715 visibles) la acción principal de cada pantalla se ve sin bajar */
 @media(max-width:480px){header{padding:10px 16px 8px}header .wrap{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}header .wrap>a{flex:1 1 auto}header .wrap>.who{order:2}header .wrap>.save{order:3;flex:1 1 100%}h1{font-size:22px}.sub{display:none}.save{margin:2px 0 0;font-size:12px}.save[data-s=ok],.save[data-s=saving]{display:none}.who{margin:0;flex-wrap:nowrap;gap:6px;font-size:14px}.who button,.who .btn{min-height:44px;padding:0 12px;font-size:14px}
   main{padding:12px 12px 40px}.card{padding:14px;margin-bottom:12px;border-radius:12px}h2{font-size:22px;margin-bottom:8px}
@@ -812,7 +812,7 @@ function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[
   const ok=isOk(x,r);
   if(!Ls.seen)Ls.seen=new Set();if(!Ls.seen.has(x)){Ls.seen.add(x);const R=S.run,k=lk(Ls.part),v={...(P[k]||{})};
     if(ok){v.ok=(v.ok||0)+1;R.lok=(R.lok||0)+1}else{v.ko=(v.ko||0)+1;R.lko=(R.lko||0)+1}v.t=Date.now();P[k]=v;mark(S.tema)}
-  if(!ok&&!Ls.again.has(x)){Ls.again.add(x);Ls.steps.push(x);Ls.rq=true}render();$('#lnext')?.focus({preventScroll:true});showFb()}
+  if(!ok&&!Ls.again.has(x)){Ls.again.add(x);Ls.steps.push(x);Ls.rq=true}render();$('#lnext')?.focus({preventScroll:true});showFb(1)}
 function lesDone(){const R=S.run;P[lk(R.les.part)]={...(P[lk(R.les.part)]||{}),done:1,t:Date.now()};mark(S.tema);R.les=null;R.i++;render();scrollTo({top:0});showFb()}
 const isOk=(q,r)=>q.t==='num'?numOk(q,r):r===q.c;
 document.addEventListener('submit',e=>{if(e.target.matches('[data-login]')){e.preventDefault();doLogin();return}if(e.target.matches('[data-del]')){e.preventDefault();delAccount();return}if(e.target.matches('[data-move]')){e.preventDefault();adminMove(e.target.dataset.u,$('#mv-user').value);return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
@@ -942,15 +942,15 @@ function start(mode,list,part){
   const qs=mode==='part'?[...(TD[S.tema].parts.find(x=>x.id===part)?.leccio?.length?[{L:part}]:[]),...partQsToday(list,part)]:mode==='test'?[...(pl.np?[{L:pl.np.id}]:[]),...pl.qs]:mode==='cards'||mode==='fails'||mode==='exam'?shuffle(list):mode==='mini'?shuffle(list):mode==='inicial'?list:shuffle(pick(list,20));
   S.run={mode,part,qs,i:0,res:[],okv:[],open:false,ord:qs.map(q=>q.t==='test'?shuffle(q.o.map((_,i)=>i)):null)};render();scrollTo({top:0});showFb()}
 function answer(r){const R=S.run,q=R.qs[R.i];if(R.res[R.i]!=null)return;R.res[R.i]=r;const ok=isOk(q,r);R.okv[R.i]=ok;rec(q,ok);
-  render();$('#next')?.focus({preventScroll:true});showFb()}
+  render();$('#next')?.focus({preventScroll:true});showFb(1)}
 /* Lo que hay que ver se ve sin bajar (DISENO §4 «Sin scroll»), encima del botón pegado abajo. En el ordenador la cabecera es alta:
    - tras contestar, la corrección (bien o mal y la explicación) quedaba por debajo de la pantalla;
-   - con «💡 Recorda», las respuestas quedaban por debajo.
-   Se baja lo justo, sin perder el principio de la corrección ni el enunciado. */
-function showFb(){requestAnimationFrame(()=>{const sh=document.querySelector('.sheet');if(!sh)return;
-  const f=sh.querySelector('.fb:not(.tip)'),last=f||(sh.querySelector('.fb.tip')&&[...sh.querySelectorAll('.opts li:last-child,.vf,.numf')].pop()),first=f||sh.querySelector('h2');if(!last||!first)return;
+   - con «💡 Recorda» o con un dibujo, las respuestas quedaban por debajo.
+   Se baja lo justo, sin perder el principio de la corrección ni el dibujo o el enunciado. */
+function showFb(soft){requestAnimationFrame(()=>{const sh=document.querySelector('.sheet');if(!sh)return;
+  const f=sh.querySelector('.fb:not(.tip)'),last=f||[...sh.querySelectorAll('.opts li:last-child,.vf,.numf')].pop(),first=f||sh.querySelector('.vis,h2');if(!last||!first)return;
   const st=sh.querySelector('.acts.stick'),bot=Math.min(innerHeight,st?st.getBoundingClientRect().top:innerHeight);
-  const dy=Math.min(last.getBoundingClientRect().bottom+12-bot,first.getBoundingClientRect().top-12);if(dy>0)scrollBy({top:dy,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}
+  const dy=Math.min(last.getBoundingClientRect().bottom+12-bot,first.getBoundingClientRect().top-12);if(dy>0)scrollBy({top:dy,behavior:soft&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})})}
 
 /* ---------- La tanda en curso se guarda: si la página se recarga (p. ej. al publicar una versión nueva) sigue donde estaba ---------- */
 const RUN_KEY0='repas-tanda';let RUN_KEY=RUN_KEY0;
