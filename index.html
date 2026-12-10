@@ -1059,7 +1059,9 @@ document.addEventListener('change',e=>{const t=e.target;
 document.addEventListener('keydown',e=>{const R=S.run;if(!R||R.i>=R.qs.length||e.target.closest('input,textarea'))return;
   const k=e.key.toLowerCase(),q=R.qs[R.i],n='1234abcd'.indexOf(k);
   if(R.res[R.i]==null&&q.t==='test'&&R.mode!=='cards'&&n>=0){const oi=R.ord[R.i][n%4];if(oi!=null)answer(oi)}});
-addEventListener('hashchange',render);
+/* Al salir de «Mi progreso», se cierra «Borrar mi usuario» y se vacía su contraseña: si se quedaba abierto, el navegador
+   rellenaba la contraseña cada vez y luego preguntaba si quería guardarla (10/12/2026). */
+addEventListener('hashchange',()=>{if(DEL.open&&location.hash!=='#progreso'){const d=$('#d-pass');if(d)d.value='';DEL.open=false;DEL.msg=''}render()});
 
 async function cloud(){
   if(!window.claude){U.ready=true;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(fbOn())fbInit();else setSave('local');return}
