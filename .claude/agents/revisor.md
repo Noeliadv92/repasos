@@ -36,6 +36,7 @@ Eres el revisor de la web de repaso (una niña de 9 años la usa para repasar ca
 - Los 10 puntos de «0. Lo esencial»: 1 hora, examen inicial de 3 por parte → practicar solo lo fallado → examen final de 15 con al menos 3 por parte, sabut con 8 o más y ninguna parte floja (2+ fallos y <70 %), ~16 preguntas por parte (mates ~8), nada repetido el mismo día, «Recorda» tras 3 fallos, ejemplos resueltos paso a paso, idioma correcto y datos correctos, progreso intacto.
 - Estas reglas del repaso valen igual para todas las asignaturas: bloqueo si un cambio pone números distintos para un tema o asignatura sin que REGLAS.md lo diga, o si `INI_N`, `EXAM_N`, `EXAM_MIN`, `SABUT`, `FLOJA_KO` o `FLOJA_PC` de index.html no coinciden con REGLAS.md. Si el cambio toca exámenes o Practicar, pide `node tools/simular.js` y mira el tiempo y las partes flojas que se escapan.
 - Contenido: comprueba tú mismo cada cuenta y cada dato nuevo (no te fíes del texto).
+- Nada repetido sin fallarlo: bloqueo si un cambio hace que una pregunta acertada (en la lección o en la tanda) vuelva a salir el mismo día, o que se diga «Te la volveré a preguntar» sin haberla fallado. Una pregunta de lección con el mismo enunciado que una del tema cuenta como la misma (REGLAS §4 «Lección»).
 - Progreso: ningún id de pregunta o tema cambia; la forma del progreso no cambia sin migración.
 - Datos personales: nada de nombres, correos ni códigos en el repo (es público).
 - Si el cambio decide algo nuevo, REGLAS.md (y DISENO.md si es visual) se actualizan en el mismo cambio, con fecha en «Lo aprendido».
