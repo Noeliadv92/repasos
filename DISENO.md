@@ -43,6 +43,19 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 - **Naranja = lo que hay que practicar.** «El que més et costa», partes que falla. Nunca rojo para eso.
 - **Rojo = solo una respuesta fallada**, en el momento de corregir.
 - **Azul = la app** (cabecera, botón de examen, títulos).
+- **Color de asignatura = solo una marca** (barra de 6 px en el borde): nunca fondo, texto ni botón, para no mezclarlo con los significados de arriba.
+
+### Color de cada asignatura (10/12/2026, elegido por la madre)
+
+Cada asignatura tiene siempre su color, igual en toda la web: tarjeta de la asignatura en Inicio, título y temas de la asignatura, plegable de «Mi progreso» y Estadísticas («Per tema», «Per assignatura», «Parts més difícils»). Se pinta con `hue(slug(asignatura))`, que lee `ASIG_COL` de `index.html`.
+
+| Asignatura (`slug`) | Color | |
+|---|---|---|
+| Valencià (`valencia`) | `#d0342c` | rojo |
+| Castellano (`castellano`) | `#e8730c` | naranja (se distingue del rojo de Valencià) |
+| Matemàtiques (`matematiques`) | `#2a5bd7` | azul (más claro que el azul de la app) |
+| Coneixement del medi (`coneixement-del-medi`) | `#1b9e55` | verde |
+| Asignatura nueva | `#7a5cc4` `#1f8a9c` `#a8780f` | lila, turquesa u ocre (por su nombre) hasta que la madre le dé uno; entonces se añade a esta tabla y a `ASIG_COL` |
 
 ### Lista completa (la que lee el revisor)
 
@@ -63,8 +76,10 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 #ffeef4 #f4bcd1 #b8336a #f3f4f8 #dfe2ea #7b819a #b9bfd3
 # colores de los pasos de una multiplicación en columna (WC), en este orden
 #2a5bd7 #e8730c #1b9e55 #9b3fc4 #d1366b #0e8a9e
-# color de cada asignatura (HUES)
-#2f8f5b #d0632a #7a5cc4 #1f8a9c #a8780f
+# color de cada asignatura (ASIG_COL: Valencià, Castellano, Mates, Medi) y de las nuevas (HUES)
+#d0342c #e8730c #2a5bd7 #1b9e55 #7a5cc4 #1f8a9c #a8780f
+# naranja del zorro del icono
+#d0632a
 ```
 
 ## 3. Letra
@@ -120,18 +135,18 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Opciones | `.opts` (`.ok`, `.bad`), `.vf`, `.numf` | Test, verdadero/falso, número |
 | Corrección | `.fb.bien`, `.fb.tip`, `.fb.mal` | Después de contestar |
 | Indicadores | `.brow`, `.days` (y `.goal` como fila de tema) | «Mi progreso» |
-| Tarjeta plegable de asignatura | `details.card.asgd` (título con su color, debajo «N de M temas sabidos», flecha ▾ a la derecha; sale abierta la última estudiada) | «Mi progreso» |
+| Tarjeta plegable de asignatura | `details.card.asgd` (título con la barra del color de la asignatura, §2, debajo «N de M temas sabidos», flecha ▾ a la derecha; sale abierta la última estudiada) | «Mi progreso» |
 | Entrar / crear usuario | `.login` (`.tabs`: interruptor gris, la pestaña `.on` en blanco; el único botón fuerte es el de abajo), `.lform`, `.lnote` | Web del móvil sin sesión: usuario y contraseña inventados |
 | Menú del usuario | `.who .umenu` (botón «👤 usuario ▾» a la derecha del nombre; al tocarlo: 📊 Estadísticas solo para la madre, 📈 Mi progreso, 🚪 Cerrar sesión) | Cabecera de una sola línea, con sesión iniciada |
 | Tarjeta «És teu?» | `.card.legacy` | Progreso del aparato de antes de los usuarios |
-| Estadísticas de la madre | `.sthead`; pestañas `.sttabs` (Hoy · Niños · Qué cuesta · Registro; icono encima del nombre en móvil; la elegida en azul; cada sección es plegable `details.card.asgd.stf` con título, una línea gris debajo (número o explicación) y ▾, y se recuerda cuál abrió; en «Registro», arriba los totales `.stats.k4` y un solo gráfico apilado `.bars.sbar` (entradas `#9db2f2` + cuentas nuevas `--blue`, leyenda `.leg`, interruptor Por día / Por mes con `.kf .tabs`); después, un `details.lday` por día (día + «N entradas» en gris, hoy abierto) con filas `.lrow` «hora · 🔑/✨ usuario · ha entrado / ha creado su usuario»; tocar un nombre en cualquier pestaña abre su ficha en Niños (`data-a="gokid"`); en «Hoy», la sección «👧 Hoy han estudiado» (nombre, temas, respuestas, hora); Niños es una lista compacta `.kid/.krow`: nombre y debajo «cuándo · por qué necesita ayuda», a la derecha `.kp` con `.seg` (un punto por tema: verde sabido, amarillo `#f0c14b` final sin sabido, gris sin final) y «k/n»; al abrirla, `.kdet` con los 14 días `.dots`, `.tchips`, aciertos en 7 días, total de respuestas y últimas entradas; `.two` para el filtro «Necesitan ayuda / Todos»); `.stats.k4` (2×2 en móvil, 4 en ancho); `.bars` (respuestas por día, 14 columnas azul claro `#9db2f2`, hoy en `--blue`); `.dots` (14 días, verde = estudió); `.tchips` (nota del examen final: verde ≥ 8, amarillo < 8, gris sin hacer); `.pcell` por tema; `.brow` + `.hb.w` (% de fallos en naranja); `.qbtn` + `.pill` (pregunta que más se falla; al tocarla, `.ans` con la respuesta); `.kid`/`.krow`/`.kact` (niño; al tocarlo: ver progreso, contraseña olvidada y borrar) | Página `#estadistiques`, solo ADMIN_UID |
+| Estadísticas de la madre | `.sthead`; pestañas `.sttabs` (👧 Niños · 🧩 Qué cuesta; icono encima del nombre en móvil; la elegida en azul). **Niños**, en este orden: `.stats.k4` (hoy y 7 días: han estudiado, respuestas, «X de N» en 7 días, aciertos) → plegable «📅 Hoy han estudiado» (nombre, temas, respuestas, hora) → `.card.kf` «👧 Cada niño» con filtro «Necesitan ayuda / Todos» (`.kf .tabs`) y lista compacta `.kid/.krow` (nombre; debajo «cuándo · motivo»; a la derecha `.kp` con `.seg`, un punto por tema: verde sabido, amarillo `#f0c14b` final sin sabido, gris sin final, y «k/n»; al abrirla, `.kdet` con `.dots` de 14 días, `.tchips`, aciertos en 7 días, total de respuestas y últimas entradas, y `.kact`) → plegable «📈 Entradas y cuentas nuevas» (línea gris con los totales; interruptor Por día / Por mes; `.bars.sbar` apilado: entradas `#9db2f2` + cuentas nuevas `--blue`; leyenda `.leg`) → plegados «✍️ Respuestas por día» (`.bars`), «🏆 Finales de la semana», «📜 Registro» (`details.lday` por día con filas `.lrow` «hora · 🔑/✨ usuario») y «📚 Por tema» (`.pcell`). Cada sección es `details.card.asgd.stf` y se recuerda cuál abrió. Tocar un nombre en cualquier sitio abre su ficha (`data-a="gokid"`). **Qué cuesta**: `.brow` + `.hb.w` (% de fallos en naranja) y `.qbtn` + `.pill` (al tocar, `.ans` con la respuesta). | Página `#estadistiques`, solo ADMIN_UID |
 
 ## 6. Textos
 
 - **Idioma de la interfaz:** dentro de un tema, el del tema (valenciano AVL, castellano o inglés); fuera, castellano (REGLAS §4 «Nombre e idioma»). Nunca dos idiomas en la misma pantalla. Todo texto de pantalla va con `tx('…')` y su traducción en `I18N`.
 - **El nombre es siempre «Mi Repaso»**, sin traducir.
 - **Tú, frases cortas, en positivo.** «Vas bé 👍», «Ara et toca 👉», «Continua practicant». Una idea por frase.
-- **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos. **Cada emoji significa una sola cosa** (9/12/2026): ▶ empezar · 📖 resumen o parte que repasar · 🎓 lección · 📝 examen final · 🎯 lo que más fallo · 🗺️ tu camino · 💡 recuerda / concepto · 💪 lo que mejor se te da · 🔎 lo que más te cuesta · ⭐ mejor nota y estrellas · ✅ ya lo sabes · 👍 aciertos · 🏅 dominadas · 📅 días · ✍️ respuestas · 🏆 objetivo del tema · 👤 menú del usuario · 📈 mi progreso · 📊 estadísticas · 🚪 cerrar sesión · 📜 registro de entradas · 🔑 entró · ✨ cuenta nueva · 🕒 última vez que entró.
+- **Un emoji al principio** de títulos y botones cuando ayuda a reconocerlos. **Cada emoji significa una sola cosa** (9/12/2026): ▶ empezar · 📖 resumen o parte que repasar · 🎓 lección · 📝 examen final · 🎯 lo que más fallo · 🗺️ tu camino · 💡 recuerda / concepto · 💪 lo que mejor se te da · 🔎 lo que más te cuesta · ⭐ mejor nota y estrellas · ✅ ya lo sabes · 👍 aciertos · 🏅 dominadas · 📅 días · ✍️ respuestas · 🏆 objetivo del tema · 👤 menú del usuario · 📈 mi progreso · 📊 estadísticas · 🚪 cerrar sesión · 📜 registro de entradas · 🔑 entró · ✨ cuenta nueva.
 - **Lo positivo antes que lo negativo** (REGLAS §4 Estadísticas). Sin rachas ni mensajes que culpen.
 
 ## 7. Icono
@@ -147,6 +162,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 
 - Modo oscuro, fondos oscuros o texto blanco sobre colores claros.
 - Colores, tipografías o tamaños de esquina fuera de esta plantilla sin añadirlos aquí.
+- Una asignatura con un color distinto en dos sitios, o su color usado como fondo, texto o botón (§2 «Color de cada asignatura»).
 - Rojo para «lo que te cuesta», notas en rojo o mensajes de castigo.
 - Más de un botón verde grande en la misma pantalla.
 - Avisos o textos informativos que parezcan un botón (recuadro de color con borde, relieve o sombra). Si no se puede tocar, va como texto: sin recuadro ni borde (9/12/2026: la madre vio «Et falten 5 parts per practicar» en amarillo y parecía un botón).
