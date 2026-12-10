@@ -137,11 +137,6 @@ const L={
   {i:'🧠',h:'Resoldre problemes',ex:['1. Llig bé i busca les dades',"2. Pensa quina operació necessites",'3. Calcula i contesta amb una frase']},
   {t:'num',q:'Hi ha 6 caixes amb 25 llapis cada una. Quants llapis hi ha?',a:'150',e:'6 × 25 = 150 llapis.'}]},
 'valencia-sa1':{
- v1:[
-  {i:'🏖️',h:'El clot',p:"És un conte d'Enric Lluch. A l'estiu, a la platja, Roser i el seu amic Ferran Ortí volien fer un castell d'arena, però un home els va dir que la gent ensopegaria i cauria.",ex:['Personatges: Roser, Ferran Ortí, el pare de Roser i un home']},
-  {t:'test',q:'Què els va dir el pare de Roser que feren?',o:['Un clot','Un castell','Un pont'],c:0,e:'«Doncs... feu un clot i en pau.»'},
-  {i:'🦘',h:'Fins a Austràlia',p:"Ferran Ortí deia que, amb un clot molt fondo, arribarien a Austràlia, on hi ha cangurs i persones. El clot es va convertir en un bassal ple d'aigua.",ex:["Al final, l'home els ajuda, tapa el clot i li sembla vore un cangur menut"]},
-  {t:'vf',q:"L'home va acabar ajudant els xiquets a fer el clot.",c:true,e:"Es va asseure al costat i va apartar l'arena mullada."}],
  v2:[
   {i:'📖',h:'El diccionari',p:"Recull les paraules d'una llengua, ordenades alfabèticament, amb informació sobre aquestes.",ex:['General → significats','Bilingüe → traducció','De sinònims i antònims → el mateix o el contrari','Visual → imatges']},
   {t:'test',q:'Quin diccionari tradueix a una altra llengua?',o:['Bilingüe','General','Visual'],c:0,e:'El bilingüe dona la traducció.'},
@@ -158,12 +153,6 @@ const L={
   {i:'✌️',h:"S'escriu v",ex:['Darrere de n: convidar, inventar, envasar','Imperfet dels verbs en -ar: caminava, estudiava']},
   {t:'test',q:'Com es diu «toca» en imperfet?',o:['tocava','tocaba','tocarà'],c:0,e:'Imperfet dels verbs en -ar: amb v.'}]},
 'valencia-sa2':{
- e1:[
-  {i:'🌺',h:'Les flors més grans',p:"Segons el text, les dues més grans són d'Indonèsia i fan pudor de carn podrida. De més menuda a més gran:",ex:['1. margarida','2. gira-sol','3. raflèsia','4. «flor cadàver»']},
-  {i:'🥀',h:'La «flor cadàver»',ex:['Planta: 3 metres i uns 70 quilos','Una sola fulla, verda per fora i roja per dins','Viu vora 40 anys','La flor dura un màxim de 3 dies']},
-  {t:'test',q:'Quant dura la flor de la «flor cadàver»?',o:['Un màxim de tres dies','De cinc a set dies','Quaranta anys'],c:0,e:'La de la raflèsia dura de cinc a set dies.'},
-  {i:'🌸',h:'La raflèsia',ex:['La segona més gran','Més de 10 quilos','Cinc pètals entre taronja i roig','No té arrels ni fulles','La flor dura de 5 a 7 dies']},
-  {t:'vf',q:'La raflèsia té moltes fulles.',c:false,e:'No té arrels ni fulles.'}],
  e2:[
   {i:'👯',h:'Paraules homònimes',p:'Sonen igual o s\'escriuen igual, però signifiquen coses diferents.',ex:['cec (no hi veu) · sec (sense aigua)','mà (part del cos) · ma (meua)','sella (del cavall) · cella (de l\'ull)']},
   {t:'test',q:'Dona la ___ al teu germà.',o:['mà','ma','mar'],c:0,e:'Mà, amb accent, és la part del cos.'},
