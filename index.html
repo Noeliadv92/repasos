@@ -791,8 +791,9 @@ function qView(){
   return h+`</article>`}
 /* ---------- Lecciones (al empezar cada parte en Practicar) ---------- */
 function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x.id===q.L),V=VF[d.lang]||VF.es;
-  const infos=p.leccio.filter(x=>!x.t),nck=p.leccio.length-infos.length;
-  if(!R.les||R.les.i!==R.i)R.les={i:R.i,part:q.L,steps:[...(infos.length>1?[{intro:1}]:[]),...p.leccio],j:0,r:null,again:new Set(),ord:{}};
+  /* 10/12/2026 (pedido por la madre): una pregunta que no ha fallado nunca no se le repite. Si la lección pregunta lo mismo que una pregunta del tema que ya acertó hoy, se salta */
+  const lec=p.leccio.filter(x=>!x.t||!(twinQ(x)&&fixedToday(twinQ(x).id))),infos=lec.filter(x=>!x.t),nck=lec.length-infos.length;
+  if(!R.les||R.les.i!==R.i)R.les={i:R.i,part:q.L,steps:[...(infos.length>1?[{intro:1}]:[]),...lec],j:0,r:null,again:new Set(),ord:{}};
   const Ls=R.les,x=Ls.steps[Ls.j],done=!!P[lk(q.L)]?.done;
   let h=`<div class="ldots">${Ls.steps.map((_,k)=>`<i class="${k<Ls.j?'on':k===Ls.j?'cur':''}"></i>`).join('')}</div><div class="top"><button class="backb" data-a="quit"><i aria-hidden="true">‹</i>${tx('Eixir')}</button><span>${tx('Lliçó')} · ${esc(p.titol)}${done?` <button class="ghost" data-a="lskip">${tx('Saltar')}</button>`:''}</span></div><article class="sheet les" lang="${esc(d.lang)}">`;
   if(x.intro)h+=`<div class="emo" aria-hidden="true">🎓</div><h2>${tx('En aquesta lliçó aprendràs')}</h2><div class="lintro">${infos.map((y,k)=>`<div><span class="ie">${y.i||'📌'}</span><span><small>${tx('Concepte {n}',{n:k+1})}</small>${esc(y.h)}</span></div>`).join('')}</div>${nck?`<p class="msg">${tx(nck===1?'I contestaràs 1 pregunta fàcil per a comprovar que ho has entés. Val mig punt.':'I contestaràs {n} preguntes fàcils per a comprovar que ho has entés. Cada una val mig punt.',{n:nck})}</p>`:''}
@@ -808,12 +809,19 @@ function lessonView(){const R=S.run,q=R.qs[R.i],d=TD[S.tema],p=d.parts.find(x=>x
     if(sh){const ok=isOk(x,r);h+=`<div class="fb ${ok?'bien':'mal'}"><strong>${ok?tx('Molt bé!'):tx('Quasi. Fixa’t:')}</strong>${ok?'':`<p><b>${tx('Resposta correcta:')}</b> ${esc(x.t==='num'?x.a:x.t==='vf'?(x.c?V[0]:V[1]):x.o[x.c])}</p>`}${x.e?`<p>${esc(x.e)}</p>`:''}${Ls.rq?`<p><i>${tx('Te la tornaré a preguntar al final de la lliçó.')}</i></p>`:''}</div>
       <div class="acts stick" style="margin-top:16px"><button class="pri" data-a="lnext" id="lnext">${tx(Ls.j+1<Ls.steps.length?'Continuar':'A practicar!')}</button></div>`}}
   return h+'</article>'}
-function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[Ls.j];Ls.r=r;Ls.rq=false;
+/* La pregunta de la lección y la del tema con el mismo enunciado son la misma pregunta (no repetir lo acertado) */
+const qKey=s=>String(s||'').toLowerCase().replace(/[¿?¡!«»“”"….,:;\s]+/g,' ').trim();
+const twinQ=x=>{const k=qKey(x.q);return TD[S.tema].preguntes.find(q=>qKey(q.q)===k)};
+function lAns(r){const Ls=S.run?.les;if(!Ls||Ls.r!=null)return;const x=Ls.steps[Ls.j],tw=twinQ(x);Ls.r=r;Ls.rq=false;
   const ok=isOk(x,r);
   if(!Ls.seen)Ls.seen=new Set();if(!Ls.seen.has(x)){Ls.seen.add(x);const R=S.run,k=lk(Ls.part),v={...(P[k]||{})};
-    if(ok){v.ok=(v.ok||0)+1;R.lok=(R.lok||0)+1}else{v.ko=(v.ko||0)+1;R.lko=(R.lko||0)+1}v.t=Date.now();P[k]=v;mark(S.tema)}
+    /* con gemela en el tema, la respuesta se apunta en la gemela (punto entero) y no en la lección (medio punto), para no contarla dos veces */
+    if(!tw){if(ok){v.ok=(v.ok||0)+1;R.lok=(R.lok||0)+1}else{v.ko=(v.ko||0)+1;R.lko=(R.lko||0)+1}}v.t=Date.now();P[k]=v;mark(S.tema)}
+  /* la gemela queda acertada hoy cuando la acierta (a la primera o al repetirla) y lesDone la quita de la tanda */
+  if(tw&&(ok||!Ls.again.has(x)))rec(tw,ok);
   if(!ok&&!Ls.again.has(x)){Ls.again.add(x);Ls.steps.push(x);Ls.rq=true}render();$('#lnext')?.focus()}
-function lesDone(){const R=S.run;P[lk(R.les.part)]={...(P[lk(R.les.part)]||{}),done:1,t:Date.now()};mark(S.tema);R.les=null;R.i++;render();scrollTo({top:0})}
+function lesDone(){const R=S.run;{const L=R.les,ok=[...(L.seen||[])].filter(x=>x.t).map(twinQ).filter(q=>q&&fixedToday(q.id));
+    if(ok.length)for(let k=R.qs.length-1;k>R.i;k--)if(ok.includes(R.qs[k])){R.qs.splice(k,1);R.ord.splice(k,1)}}P[lk(R.les.part)]={...(P[lk(R.les.part)]||{}),done:1,t:Date.now()};mark(S.tema);R.les=null;R.i++;render();scrollTo({top:0})}
 const isOk=(q,r)=>q.t==='num'?numOk(q,r):r===q.c;
 document.addEventListener('submit',e=>{if(e.target.matches('[data-login]')){e.preventDefault();doLogin();return}if(e.target.matches('[data-del]')){e.preventDefault();delAccount();return}if(e.target.matches('[data-move]')){e.preventDefault();adminMove(e.target.dataset.u,$('#mv-user').value);return}if(e.target.matches('[data-lnum]')){e.preventDefault();const v=$('#lnum').value.trim();if(!v){$('#lnum').focus();return}lAns(v);return}if(!e.target.matches('[data-num]'))return;e.preventDefault();const v=$('#num').value.trim();if(!v){$('#num').focus();return}answer(v);setTimeout(()=>$('#num')?.focus(),0)});
 
