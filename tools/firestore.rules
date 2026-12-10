@@ -31,7 +31,7 @@ service cloud.firestore {
     }
 
     // Registro de Estadísticas: cada niño apunta solo sus propias entradas (usuario, tipo y hora, nada más).
-    // Solo la madre lo lee. El niño puede leer y borrar lo suyo (al borrar su usuario). Se borra solo a los 90 días.
+    // Solo la madre lo lee. El niño puede leer y borrar lo suyo (al borrar su usuario). Se borra solo a los 13 meses.
     match /registre/{id} {
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['uid', 'u', 'ev', 't'])
