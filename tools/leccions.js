@@ -135,7 +135,57 @@ const L={
   {i:'🎂',h:'En quin grup va?',p:'El grup «de 6 a 8» té els de 6 i 7 anys. Qui té 8 anys ja va al grup «de 8 a 10».'},
   {t:'test',q:'Una xiqueta té 10 anys. En quin grup va?',o:['De 10 a 12','De 8 a 10','En tots dos'],c:0,e:'El número de la dreta d\'un grup ja és del grup següent.'},
   {i:'🧠',h:'Resoldre problemes',ex:['1. Llig bé i busca les dades',"2. Pensa quina operació necessites",'3. Calcula i contesta amb una frase']},
-  {t:'num',q:'Hi ha 6 caixes amb 25 llapis cada una. Quants llapis hi ha?',a:'150',e:'6 × 25 = 150 llapis.'}]}};
+  {t:'num',q:'Hi ha 6 caixes amb 25 llapis cada una. Quants llapis hi ha?',a:'150',e:'6 × 25 = 150 llapis.'}]},
+'valencia-sa1':{
+ v1:[
+  {i:'🏖️',h:'El clot',p:"És un conte d'Enric Lluch. A l'estiu, a la platja, Roser i el seu amic Ferran Ortí volien fer un castell d'arena, però un home els va dir que la gent ensopegaria i cauria.",ex:['Personatges: Roser, Ferran Ortí, el pare de Roser i un home']},
+  {t:'test',q:'Què els va dir el pare de Roser que feren?',o:['Un clot','Un castell','Un pont'],c:0,e:'«Doncs... feu un clot i en pau.»'},
+  {i:'🦘',h:'Fins a Austràlia',p:"Ferran Ortí deia que, amb un clot molt fondo, arribarien a Austràlia, on hi ha cangurs i persones. El clot es va convertir en un bassal ple d'aigua.",ex:["Al final, l'home els ajuda, tapa el clot i li sembla vore un cangur menut"]},
+  {t:'vf',q:"L'home va acabar ajudant els xiquets a fer el clot.",c:true,e:"Es va asseure al costat i va apartar l'arena mullada."}],
+ v2:[
+  {i:'📖',h:'El diccionari',p:"Recull les paraules d'una llengua, ordenades alfabèticament, amb informació sobre aquestes.",ex:['General → significats','Bilingüe → traducció','De sinònims i antònims → el mateix o el contrari','Visual → imatges']},
+  {t:'test',q:'Quin diccionari tradueix a una altra llengua?',o:['Bilingüe','General','Visual'],c:0,e:'El bilingüe dona la traducció.'},
+  {i:'🔎',h:'Com busquem?',ex:['Substantius en singular: pilotes → pilota','Adjectius en masculí singular: roja → roig','Verbs en infinitiu: tallant → tallar']},
+  {t:'test',q:'Com busques «tallant»?',o:['tallar','tallant','tallat'],c:0,e:'Els verbs, en infinitiu.'}],
+ v3:[
+  {i:'👏',h:'La síl·laba',p:'És el so o grup de sons que diem en un sol colp de veu. Cada síl·laba té almenys una vocal.',ex:['Monosíl·laba: sol','Bisíl·laba: ni-na','Trisíl·laba: cis-te-lla','Polisíl·laba: pa-pa-llo-na']},
+  {t:'test',q:'Com és «rinoceront»?',o:['Polisíl·laba','Trisíl·laba','Bisíl·laba'],c:0,e:'ri-no-ce-ront: quatre síl·labes.'},
+  {i:'🔗',h:'El diftong',p:'Dues vocals juntes en la mateixa síl·laba.',ex:['peu, nou, pa-lau, he-roi, ca-laix','No és diftong: co-et, pe-at-ge']},
+  {t:'vf',q:'«Coet» té un diftong.',c:false,e:'co-et: la o i la e van en síl·labes diferents.'}],
+ v4:[
+  {i:'🅱️',h:'S\'escriu b',ex:['Davant de r i l: braç, poble, llibres','Darrere de m: embut, tamboret, embenat']},
+  {t:'test',q:'Quina està ben escrita?',o:['embut','envut','enbut'],c:0,e:'Darrere de m, b.'},
+  {i:'✌️',h:"S'escriu v",ex:['Darrere de n: convidar, inventar, envasar','Imperfet dels verbs en -ar: caminava, estudiava']},
+  {t:'test',q:'Com es diu «toca» en imperfet?',o:['tocava','tocaba','tocarà'],c:0,e:'Imperfet dels verbs en -ar: amb v.'}]},
+'valencia-sa2':{
+ e1:[
+  {i:'🌺',h:'Les flors més grans',p:"Segons el text, les dues més grans són d'Indonèsia i fan pudor de carn podrida. De més menuda a més gran:",ex:['1. margarida','2. gira-sol','3. raflèsia','4. «flor cadàver»']},
+  {i:'🥀',h:'La «flor cadàver»',ex:['Planta: 3 metres i uns 70 quilos','Una sola fulla, verda per fora i roja per dins','Viu vora 40 anys','La flor dura un màxim de 3 dies']},
+  {t:'test',q:'Quant dura la flor de la «flor cadàver»?',o:['Un màxim de tres dies','De cinc a set dies','Quaranta anys'],c:0,e:'La de la raflèsia dura de cinc a set dies.'},
+  {i:'🌸',h:'La raflèsia',ex:['La segona més gran','Més de 10 quilos','Cinc pètals entre taronja i roig','No té arrels ni fulles','La flor dura de 5 a 7 dies']},
+  {t:'vf',q:'La raflèsia té moltes fulles.',c:false,e:'No té arrels ni fulles.'}],
+ e2:[
+  {i:'👯',h:'Paraules homònimes',p:'Sonen igual o s\'escriuen igual, però signifiquen coses diferents.',ex:['cec (no hi veu) · sec (sense aigua)','mà (part del cos) · ma (meua)','sella (del cavall) · cella (de l\'ull)']},
+  {t:'test',q:'Dona la ___ al teu germà.',o:['mà','ma','mar'],c:0,e:'Mà, amb accent, és la part del cos.'},
+  {i:'📚',h:'Més parelles',ex:['compte · comte','massa · maça','cent · sent','més · mes','món · mon','card · kart']},
+  {t:'test',q:'La ___ de la pizza és cruixent.',o:['massa','maça','masa'],c:0,e:'La maça és la del jutge.'}],
+ e3:[
+  {i:'🏷️',h:'Els substantius',p:'Anomenen persones, animals, llocs, objectes, sentiments i idees.',ex:['Comuns: ciutat, gos · Propis: Júlia, Xeraco (majúscula)']},
+  {t:'test',q:'Com és «Xúquer»?',o:['Propi','Comú','Abstracte'],c:0,e:'Anomena un riu concret i porta majúscula.'},
+  {i:'💭',h:'Concrets i abstractes',ex:['Concrets (es veuen, es toquen): flor, taula, plat','Abstractes (sentiments, idees): amor, alegria, respecte']},
+  {i:'🐑',h:'Individuals i col·lectius',ex:['arbre → bosc','abella → eixam','ovella → ramat','ocell → estol','illa → arxipèlag']},
+  {t:'test',q:'Quin és el col·lectiu d\'«ovella»?',o:['ramat','eixam','estol'],c:0,e:'Moltes ovelles formen un ramat.'}],
+ e4:[
+  {i:'🔊',h:'Síl·laba tònica',p:'És la que sona més forta. Les altres són àtones. A vegades porta accent gràfic: agut (´) o greu (`).'},
+  {i:'✍️',h:'Quin accent?',ex:['à → sempre greu: sofà','í, ú → sempre agut: molí, barnús','è, ò → oberta: cèntim, arròs','é, ó → tancada: café, balcó']},
+  {t:'test',q:'Quin accent porta sempre la a?',o:['Greu (`)','Agut (´)','Cap accent'],c:0,e:'Sofà, màquina.'},
+  {t:'test',q:'Com s\'escriu «balco»?',o:['balcó','balcò','bàlco'],c:0,e:'La o sona tancada: accent agut.'}],
+ e5:[
+  {i:'📍',h:'On està la tònica?',ex:['Aguda → última: ca-mi-ó','Plana → penúltima: di-fí-cil','Esdrúixola → antepenúltima: mà-qui-na']},
+  {i:'✅',h:'Quan porten accent?',ex:['Agudes: en vocal, vocal + s, -en, -in (ningú, canyís, comprén)','Planes: en consonant, menys -as -es -is -os -us -en -in (semàfor), o en diftong (volíeu)','Esdrúixoles: sempre (música)']},
+  {t:'test',q:'Per què porta accent «ningú»?',o:['Aguda acabada en vocal','Plana acabada en consonant','Esdrúixola'],c:0,e:'Les agudes acabades en vocal porten accent.'},
+  {t:'vf',q:'Totes les esdrúixoles porten accent.',c:true,e:'Sempre: última, música, pel·lícula.'}]}
+};
 module.exports=L;
 if(require.main===module||process.env.LECCIONS_PATCH){
   const root=path.join(__dirname,'..');const idx=JSON.parse(fs.readFileSync(path.join(root,'temes/index.json'),'utf8'));
