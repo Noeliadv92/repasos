@@ -29,5 +29,21 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['tema', 'p', 'ses', 't'])
         && request.resource.data.tema == tema;
     }
+
+    // Registro de Estadísticas: cada niño apunta solo sus propias entradas (usuario, tipo y hora, nada más).
+    // Solo la madre lo lee. El niño puede leer y borrar lo suyo (al borrar su usuario). Se borra solo a los 90 días.
+    match /registre/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'u', 'ev', 't'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.ev in ['entrada', 'alta']
+        && request.resource.data.u is string
+        && request.resource.data.u.size() <= 20
+        && request.resource.data.t is int
+        && request.resource.data.t > request.time.toMillis() - 86400000
+        && request.resource.data.t < request.time.toMillis() + 86400000;
+      allow read, delete: if isAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
   }
 }
