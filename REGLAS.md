@@ -173,7 +173,7 @@ Aprendido el 8/12/2026: «437 × 4: 4 × 7 = 28…» y «4 × 4 = 16, + 1 = 17 �
 
 ### Estadísticas
 
-- **Siempre lo positivo junto a lo negativo:** «El que millor se te dona 💪» (verde) va antes que «El que més et costa 🔎» (naranja).
+- **Siempre lo positivo junto a lo negativo**, pero **primero lo que cuesta** (10/12/2026, decidido por la madre, para que practique eso): «El que més et costa 🔎» (rojo, con cada parte tocable para practicarla) va encima de «El que millor se te dona 💪» (verde), en el tema y en «Mi progreso».
 - **En «Mi progreso»** (una sola pantalla; se abre desde el menú 👤, o desde el botón del inicio cuando no hay usuario):
   - Arriba, los días estudiados y las barras de preguntas por día de los últimos 14 días.
   - Una tarjeta plegable por asignatura (sale abierta la última que ha estudiado; cerrada dice «N de M temas sabidos»): cada tema como objetivo de examen (🎉 sabido con su nota / 🏆 lo que falta) y, debajo, sus 2 partes que mejor se le dan y sus 2 que más le cuestan.
@@ -326,3 +326,4 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **10/12/2026 · La corrección no se veía en el ordenador.** Al pulsar una respuesta, «bien/mal» y la explicación quedaban por debajo de la pantalla (la cabecera del ordenador es alta) y solo se veían con zoom al 80 %. Ahora la página baja sola hasta la corrección, y con «Recorda» hasta las respuestas. `tools/pantallas.js` comprueba la corrección de cada pregunta (inicial, práctica, «Recorda» y final) y se ha probado en ordenador, portátil, tableta y móviles (DISENO §4 «Sin scroll»).
 - **10/12/2026 · Fuera «dominadas».** La madre: «las dominadas no están claras, sale 0 %; dejar solo aciertos y fallos». La barra del inicio, de cada asignatura y de cada tema pasa a «aciertos · fallos» de las respuestas, y se quita la frase de «dominada» de cada tema.
 - **10/12/2026 · Ordenador más compacto.** En el portátil todo salía grande y apretado en una columna y las tarjetas quedaban cortadas. Dos columnas no le gustaron a la madre; ahora, desde 900 px de ancho, la cabecera va en una fila y el tema sigue en una columna más ancha y compacta (DISENO §4 «Ordenador»). En «El que més et costa» cada parte floja se toca para practicarla sola, aunque ya haya corregido los fallos.
+- **10/12/2026 · Lo que cuesta, primero y en rojo.** La madre pidió «El que més et costa» en rojo y encima de lo que mejor se le da, para que practique eso. Se usa el rojo de corrección (no el de Valencià) y cambia la regla anterior (verde antes, naranja).

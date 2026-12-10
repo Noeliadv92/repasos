@@ -186,6 +186,8 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600;
 @media(max-width:600px){.vf{grid-template-columns:1fr}}
 /* «Següent», «Continuar», «Comencem!» siempre a mano (DISENO §4 «Sin scroll»): pegados abajo de la pantalla si la explicación es larga */
 .acts.stick{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--line);border-radius:0 0 16px 16px;margin:16px calc(-1 * clamp(16px,3vw,28px)) -24px calc(-1 * clamp(40px,7vw,64px))!important;padding:12px clamp(16px,3vw,28px) calc(12px + env(safe-area-inset-bottom)) clamp(40px,7vw,64px)}
+/* «El que més et costa» en rojo de corrección y arriba (10/12/2026, pedido por la madre: «en rojo y arriba de lo que mejor se te da, para que practiques eso»). Rojo de --bad, no el de Valencià */
+.card.bad{background:color-mix(in srgb,var(--badbg) 55%,#fff);border-color:#f0a0a0}.card.bad h2,h3.bad{color:var(--bad)}.card.bad .step{background:#fff}.card.bad .mini i,.hb.r i{background:var(--bad)}
 /* Ordenador (10/12/2026, DISENO §4 «Ordenador»): todo en una columna, pero más ancha y más compacta (pedido por la madre: «todo seguido, más pequeño y que ocupe mejor el espacio horizontal») */
 @media(min-width:900px){header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}header .wrap>a,header .wrap>.sub,header .wrap>.save{grid-column:1}header .wrap>.who{grid-column:2;grid-row:1/span 3;margin:0}
   body:has(.tgrid) .wrap{max-width:1080px}.tgrid .card{padding:18px 22px;margin-bottom:14px}.tgrid h2{font-size:24px;margin-bottom:10px}
@@ -552,7 +554,7 @@ const LOC=()=>({va:'ca-ES',es:'es-ES',en:'en-GB'})[LG()];
 const fmtN=n=>LG()==='en'?String(n):String(n).replace('.',',');
 const pcBar=(pc,w)=>`<span class="hb${w?' w':''}" aria-hidden="true"><i style="width:${pc}%"></i></span><b class="hbv">${pc} %</b>`;
 /* link: 1 = enlace al tema con su nombre debajo; 2 = solo el nombre del tema (vista de la madre) */
-const brow=(x,link,w)=>`<${link===1?`a href="#t-${esc(x.t)}"`:'div'} class="brow" title="${tx(x.a.ko===1?'{ok} bé · {ko} errada':'{ok} bé · {ko} errades',{ok:x.a.ok,ko:x.a.ko})}"><span>${w?'🔎':'💪'} ${esc(x.p.titol)}${link?`<br><span class="n">${esc(x.d.titol)}</span>`:''}</span>${pcBar(x.a.pc,w)}</${link===1?'a':'div'}>`;
+const brow=(x,link,w,r)=>`<${link===1?`a href="#t-${esc(x.t)}"`:'div'} class="brow" title="${tx(x.a.ko===1?'{ok} bé · {ko} errada':'{ok} bé · {ko} errades',{ok:x.a.ok,ko:x.a.ko})}"><span>${w?'🔎':'💪'} ${esc(x.p.titol)}${link?`<br><span class="n">${esc(x.d.titol)}</span>`:''}</span>${r?pcBar(x.a.pc,w).replace('class="hb w"','class="hb r"'):pcBar(x.a.pc,w)}</${link===1?'a':'div'}>`;
 function dayBars(all){const D=[],now=new Date();for(let k=13;k>=0;k--){const d=new Date(now);d.setDate(d.getDate()-k);D.push({k:dayKey(d),d,n:0})}
   const m=new Map(D.map(x=>[x.k,x]));for(const s of all){const x=m.get(dayKey(s.t));if(x)x.n+=(s.n||0)+(s.ln||0)}
   const max=Math.max(1,...D.map(x=>x.n)),tot=D.reduce((a,x)=>a+x.n,0);
@@ -576,8 +578,8 @@ function progresoView(kid){
     h+=`<details class="card asgd"${a===lastA?' open':''}><summary><div><h2 class="asigt" style="--h:${hue(slug(a))}">${esc(a)}</h2><small>${tx(ts.length===1?'{k} de 1 tema sabut':'{k} de {n} temes sabuts',{k:nk,n:ts.length})}</small></div><i aria-hidden="true">▾</i></summary>`;
     h+=ts.map((t,i)=>{const g=G[i];const tg=kid?'div':'a';return `<${tg} class="goal${g.ok?' open':''}"${kid?'':` href="#t-${esc(t.id)}"`}><span class="gtro" aria-hidden="true">${g.ok?'🎉':'🏆'}</span><span class="gtx"><b>${esc(TD[t.id].titol)}</b><span class="gbar"><i style="width:${g.pc}%"></i></span><small>${g.t}</small></span></${tg}>`}).join('');
     const sp=strongParts(ids).slice(0,2),wp=weakParts(ids).slice(0,2);
+    if(wp.length)h+=`<h3 class="bad">${tx('El que més et costa')} 🔎</h3>${wp.map(x=>brow(x,kid?2:1,1,1)).join('')}`;
     if(sp.length)h+=`<h3>${tx('El que millor se te dona')} 💪</h3>${sp.map(x=>brow(x,kid?2:1)).join('')}`;
-    if(wp.length)h+=`<h3>${tx('El que més et costa')} 🔎</h3>${wp.map(x=>brow(x,kid?2:1,1)).join('')}`;
     if(!sp.length&&!wp.length)h+=`<p class="msg">${tx('Quan contestes més preguntes, ací eixirà el que millor se te dona i el que més et costa.')}</p>`;
     h+=`</details>`}
   h+=kid?'':delCard();
@@ -661,9 +663,9 @@ let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on
 function weakCard(d){const sp=strongParts([d.id]).slice(0,3),wp=weakParts([d.id]).slice(0,3),wq=pendQs(d.preguntes).slice(0,5);
   const good=sp.length?`<section class="card good"><h2>${tx('El que millor se te dona')} 💪</h2>${sp.map(x=>brow(x)).join('')}<p class="msg">${tx('Això ja ho tens! Continua així.')}</p></section>`:'';
   if(!wp.length&&!wq.length)return good;
-  return good+`<section class="card"><h2>${tx('El que més et costa')} 🔎</h2>${wp.length?`<div class="path">${wp.map(x=>`<button class="step" data-a="practpart" data-p="${esc(x.p.id)}"><span class="si" aria-hidden="true">🔎</span><span><b>${esc(x.p.titol)}</b><small>${tx('{n} % bé · toca per a practicar-la',{n:x.a.pc})}</small><span class="mini"><i style="width:${x.a.pc}%"></i></span></span><span class="pp" aria-hidden="true">▶</span></button>`).join('')}</div>`:''}
+  return `<section class="card bad"><h2>${tx('El que més et costa')} 🔎</h2>${wp.length?`<div class="path">${wp.map(x=>`<button class="step" data-a="practpart" data-p="${esc(x.p.id)}"><span class="si" aria-hidden="true">🔎</span><span><b>${esc(x.p.titol)}</b><small>${tx('{n} % bé · toca per a practicar-la',{n:x.a.pc})}</small><span class="mini"><i style="width:${x.a.pc}%"></i></span></span><span class="pp" aria-hidden="true">▶</span></button>`).join('')}</div>`:''}
   ${wq.length?`<h3>${tx('Preguntes que més falles')}</h3><ul class="weak">${wq.map(q=>`<li lang="${esc(d.lang)}">${esc(q.q)}<br><b>${esc(answerText(q))}</b> <span class="n">· ${tx(P[q.id].ko===1?'{n} errada':'{n} errades',{n:P[q.id].ko})}</span></li>`).join('')}</ul>`:''}
-  <p class="msg">${tx('En «El que més falle» les repasses totes seguides.')}</p></section>`}
+  <p class="msg">${tx('En «El que més falle» les repasses totes seguides.')}</p></section>`+good}
 function temaView(){
   const d=TD[S.tema];if(!d)return `<div class="empty">${tx('Tema no trobat.')} <a href="#inicio">${tx('Tornar')}</a></div>`;
   if(S.run)return S.run.i>=S.run.qs.length?endView():qView();

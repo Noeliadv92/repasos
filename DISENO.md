@@ -40,7 +40,7 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 
 - **Verde = bien / adelante.** Botón grande «▶ Practicar», respuestas acertadas, «Repassada», resultado de un ejemplo resuelto.
 - **Amarillo = ejemplo o pista.** Recuadros de ejemplo, «💡 Recorda», «Ara et toca», objetivo del tema.
-- **Naranja = lo que hay que practicar.** «El que més et costa», partes que falla. Nunca rojo para eso.
+- **Rojo de corrección (`--bad`) = lo que más cuesta** (10/12/2026, decidido por la madre: «en rojo y arriba de lo que mejor se te da, para que practiques eso»): tarjeta «El que més et costa 🔎» del tema (`.card.bad`) y su título en «Mi progreso» (`h3.bad`, barras `.hb.r`). Es el rojo de «No és correcte», nunca el de Valencià. **Naranja** queda para los % de fallos de las Estadísticas de la madre.
 - **Rojo = solo una respuesta fallada**, en el momento de corregir.
 - **Azul = la app** (cabecera, botón de examen, títulos).
 - **Color de asignatura = solo una marca** (barra de 6 px en el borde): nunca fondo, texto ni botón, para no mezclarlo con los significados de arriba.
@@ -165,7 +165,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 - Modo oscuro, fondos oscuros o texto blanco sobre colores claros.
 - Colores, tipografías o tamaños de esquina fuera de esta plantilla sin añadirlos aquí.
 - Una asignatura con un color distinto en dos sitios, o su color usado como fondo, texto o botón (§2 «Color de cada asignatura»).
-- Rojo para «lo que te cuesta», notas en rojo o mensajes de castigo.
+- Notas en rojo o mensajes de castigo. (El rojo de «El que més et costa» sí se usa, §2.)
 - Más de un botón verde grande en la misma pantalla.
 - Avisos o textos informativos que parezcan un botón (recuadro de color con borde, relieve o sombra). Si no se puede tocar, va como texto: sin recuadro ni borde (9/12/2026: la madre vio «Et falten 5 parts per practicar» en amarillo y parecía un botón).
 - Párrafos de más de 2 frases, textos con flechas encadenadas o cálculos en una línea (REGLAS §4).
