@@ -1,0 +1,923 @@
+{
+ "id": "valencia-sa1",
+ "asig": "Valencià",
+ "titol": "Situació 1 · La fira",
+ "lang": "va",
+ "revisat": "2026-12-10",
+ "parts": [
+  {
+   "id": "v2",
+   "titol": "El diccionari i les seues classes",
+   "resum": [
+    {
+     "h": "Què és un diccionari?"
+    },
+    {
+     "p": "És un llibre, en paper o digital, on es recullen les paraules d'una llengua ordenades alfabèticament, amb informació sobre aquestes."
+    },
+    {
+     "h": "Classes de diccionaris"
+    },
+    {
+     "li": [
+      "General: dona el significat de totes les paraules d'una llengua.",
+      "Bilingüe: dona la traducció de les paraules d'una llengua a una altra.",
+      "De sinònims i antònims: diu quines paraules signifiquen el mateix o el contrari.",
+      "Visual: presenta el significat de les paraules amb imatges."
+     ]
+    },
+    {
+     "h": "Com busquem una paraula?"
+    },
+    {
+     "li": [
+      "Els substantius, en singular: pilotes → pilota.",
+      "Els adjectius, en masculí singular: roja → roig.",
+      "Els verbs, en infinitiu: tallant → tallar."
+     ]
+    },
+    {
+     "h": "L'ordre alfabètic"
+    },
+    {
+     "li": [
+      "Les paraules van per l'ordre de l'abecedari, per exemple: clavell, gerani, gira-sol, margarida, rosa, rosella, tulipa, violeta."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "📖",
+     "h": "El diccionari",
+     "p": "Recull les paraules d'una llengua, ordenades alfabèticament, amb informació sobre aquestes.",
+     "ex": [
+      "General → significats",
+      "Bilingüe → traducció",
+      "De sinònims i antònims → el mateix o el contrari",
+      "Visual → imatges"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Quin diccionari tradueix a una altra llengua?",
+     "o": [
+      "Bilingüe",
+      "General",
+      "Visual"
+     ],
+     "c": 0,
+     "e": "El bilingüe dona la traducció."
+    },
+    {
+     "i": "🔎",
+     "h": "Com busquem?",
+     "ex": [
+      "Substantius en singular: pilotes → pilota",
+      "Adjectius en masculí singular: roja → roig",
+      "Verbs en infinitiu: tallant → tallar"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Com busques «tallant»?",
+     "o": [
+      "tallar",
+      "tallant",
+      "tallat"
+     ],
+     "c": 0,
+     "e": "Els verbs, en infinitiu."
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "titol": "La paraula i la síl·laba",
+   "resum": [
+    {
+     "h": "La síl·laba"
+    },
+    {
+     "p": "Les paraules estan formades per síl·labes. Una síl·laba és el so o el grup de sons que pronunciem junts en un sol colp de veu. Cada síl·laba té almenys una vocal."
+    },
+    {
+     "h": "Segons el nombre de síl·labes"
+    },
+    {
+     "li": [
+      "Monosíl·labes: 1 síl·laba (sol, tot, trens).",
+      "Bisíl·labes: 2 síl·labes (ni-na, fus-ta, ta-xi).",
+      "Trisíl·labes: 3 síl·labes (ca-di-ra, bo-ti-ja, cis-te-lla).",
+      "Polisíl·labes: més de 3 síl·labes (pa-pa-llo-na, ri-no-ce-ront, sar-gan-ta-na)."
+     ]
+    },
+    {
+     "h": "El diftong"
+    },
+    {
+     "p": "Quan dues vocals juntes es pronuncien en la mateixa síl·laba, hi ha un diftong: peu, nou, pa-lau, he-roi, ca-laix."
+    },
+    {
+     "li": [
+      "ai (ai-gua), au (pa-lau), ei (jer-sei, ho-quei), eu (peu)",
+      "oi (he-roi), iu (es-tiu, xiu-let), ui (hui), ou (nou, rou-re)"
+     ]
+    },
+    {
+     "li": [
+      "No és diftong si les vocals van en síl·labes diferents (co-et, pe-at-ge)."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "👏",
+     "h": "La síl·laba",
+     "p": "És el so o grup de sons que diem en un sol colp de veu. Cada síl·laba té almenys una vocal.",
+     "ex": [
+      "Monosíl·laba: sol",
+      "Bisíl·laba: ni-na",
+      "Trisíl·laba: cis-te-lla",
+      "Polisíl·laba: pa-pa-llo-na"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Com és «rinoceront»?",
+     "o": [
+      "Polisíl·laba",
+      "Trisíl·laba",
+      "Bisíl·laba"
+     ],
+     "c": 0,
+     "e": "ri-no-ce-ront: quatre síl·labes."
+    },
+    {
+     "i": "🔗",
+     "h": "El diftong",
+     "p": "Dues vocals juntes en la mateixa síl·laba.",
+     "ex": [
+      "peu, nou, pa-lau, he-roi, ca-laix",
+      "No és diftong: co-et, pe-at-ge"
+     ]
+    },
+    {
+     "t": "vf",
+     "q": "«Coet» té un diftong.",
+     "c": false,
+     "e": "co-et: la o i la e van en síl·labes diferents."
+    }
+   ]
+  },
+  {
+   "id": "v4",
+   "titol": "Paraules amb b i amb v",
+   "resum": [
+    {
+     "h": "S'escriu b"
+    },
+    {
+     "li": [
+      "Davant de r i de l: braç, llibres, poble, bleda, biblioteca.",
+      "Darrere de m: embut, tamboret, embenat, sambori, embolic."
+     ]
+    },
+    {
+     "h": "S'escriu v"
+    },
+    {
+     "li": [
+      "Darrere de n: convidar, envasar, inventar, invertebrat, convit.",
+      "En l'imperfet d'indicatiu dels verbs de la primera conjugació (els acabats en -ar): caminava, parava, miraves, estudiava."
+     ]
+    },
+    {
+     "h": "Exemples"
+    },
+    {
+     "li": [
+      "De bena, embenar. De barca, embarcar.",
+      "De verí, enverinar. De volta, envoltar.",
+      "Cada dia caminava fins al cantó i esperava l'autobús."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🅱️",
+     "h": "S'escriu b",
+     "ex": [
+      "Davant de r i l: braç, poble, llibres",
+      "Darrere de m: embut, tamboret, embenat"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Quina està ben escrita?",
+     "o": [
+      "embut",
+      "envut",
+      "enbut"
+     ],
+     "c": 0,
+     "e": "Darrere de m, b."
+    },
+    {
+     "i": "✌️",
+     "h": "S'escriu v",
+     "ex": [
+      "Darrere de n: convidar, inventar, envasar",
+      "Imperfet dels verbs en -ar: caminava, estudiava"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Com es diu «toca» en imperfet?",
+     "o": [
+      "tocava",
+      "tocaba",
+      "tocarà"
+     ],
+     "c": 0,
+     "e": "Imperfet dels verbs en -ar: amb v."
+    }
+   ]
+  }
+ ],
+ "preguntes": [
+  {
+   "id": "v2-01",
+   "part": "v2",
+   "t": "test",
+   "q": "Què és un diccionari?",
+   "o": [
+    "Un llibre amb les paraules d'una llengua ordenades alfabèticament",
+    "Un llibre de contes",
+    "Un llibre de problemes",
+    "Un àlbum de fotos"
+   ],
+   "c": 0,
+   "e": "Recull les paraules d'una llengua, ordenades alfabèticament, amb informació sobre aquestes."
+  },
+  {
+   "id": "v2-02",
+   "part": "v2",
+   "t": "vf",
+   "q": "Un diccionari pot ser en paper o digital.",
+   "c": true,
+   "e": "Pot ser un llibre de paper o digital."
+  },
+  {
+   "id": "v2-03",
+   "part": "v2",
+   "t": "test",
+   "q": "Quin diccionari dona el significat de totes les paraules d'una llengua?",
+   "o": [
+    "General",
+    "Bilingüe",
+    "Visual",
+    "De sinònims i antònims"
+   ],
+   "c": 0,
+   "e": "El general dona els significats."
+  },
+  {
+   "id": "v2-04",
+   "part": "v2",
+   "t": "test",
+   "q": "Quin diccionari dona la traducció d'una paraula a una altra llengua?",
+   "o": [
+    "Bilingüe",
+    "General",
+    "Visual",
+    "De sinònims i antònims"
+   ],
+   "c": 0,
+   "e": "El bilingüe tradueix d'una llengua a una altra."
+  },
+  {
+   "id": "v2-05",
+   "part": "v2",
+   "t": "test",
+   "q": "Quin diccionari presenta el significat de les paraules amb imatges?",
+   "o": [
+    "Visual",
+    "General",
+    "Bilingüe",
+    "De sinònims i antònims"
+   ],
+   "c": 0,
+   "e": "El visual usa imatges."
+  },
+  {
+   "id": "v2-06",
+   "part": "v2",
+   "t": "test",
+   "q": "Quin diccionari diu quines paraules signifiquen el mateix o el contrari?",
+   "o": [
+    "De sinònims i antònims",
+    "General",
+    "Bilingüe",
+    "Visual"
+   ],
+   "c": 0,
+   "e": "Sinònims: el mateix. Antònims: el contrari."
+  },
+  {
+   "id": "v2-07",
+   "part": "v2",
+   "t": "test",
+   "q": "Àngela vol saber com es diu «vaca» en anglés. Quin diccionari ha d'usar?",
+   "o": [
+    "Bilingüe",
+    "General",
+    "Visual",
+    "De sinònims i antònims"
+   ],
+   "c": 0,
+   "e": "Per a traduir a una altra llengua, el bilingüe."
+  },
+  {
+   "id": "v2-08",
+   "part": "v2",
+   "t": "test",
+   "q": "Arnau vol saber què vol dir «allau». Quin diccionari ha d'usar?",
+   "o": [
+    "General",
+    "Bilingüe",
+    "Visual",
+    "De sinònims i antònims"
+   ],
+   "c": 0,
+   "e": "El significat d'una paraula, en el general."
+  },
+  {
+   "id": "v2-09",
+   "part": "v2",
+   "t": "test",
+   "q": "Joan vol saber quin aspecte té un agró. Quin diccionari ha d'usar?",
+   "o": [
+    "Visual",
+    "General",
+    "Bilingüe",
+    "De sinònims i antònims"
+   ],
+   "c": 0,
+   "e": "Per a vore com és, el visual, amb imatges."
+  },
+  {
+   "id": "v2-10",
+   "part": "v2",
+   "t": "test",
+   "q": "Cristina vol saber com es pot dir també «encisam». Quin diccionari ha d'usar?",
+   "o": [
+    "De sinònims i antònims",
+    "General",
+    "Bilingüe",
+    "Visual"
+   ],
+   "c": 0,
+   "e": "Una altra paraula que vol dir el mateix és un sinònim."
+  },
+  {
+   "id": "v2-11",
+   "part": "v2",
+   "t": "test",
+   "q": "Com busques «roja» en el diccionari?",
+   "o": [
+    "roig",
+    "roja",
+    "roges",
+    "rojos"
+   ],
+   "c": 0,
+   "e": "Els adjectius es busquen en masculí singular."
+  },
+  {
+   "id": "v2-12",
+   "part": "v2",
+   "t": "test",
+   "q": "Com busques «pilotes» en el diccionari?",
+   "o": [
+    "pilota",
+    "pilotes",
+    "pilotar"
+   ],
+   "c": 0,
+   "e": "Els substantius es busquen en singular."
+  },
+  {
+   "id": "v2-13",
+   "part": "v2",
+   "t": "test",
+   "q": "Com busques «tallant» en el diccionari?",
+   "o": [
+    "tallar",
+    "tallant",
+    "tallat",
+    "talle"
+   ],
+   "c": 0,
+   "e": "Els verbs es busquen en infinitiu."
+  },
+  {
+   "id": "v2-14",
+   "part": "v2",
+   "t": "test",
+   "q": "Com apareixen els verbs en el diccionari?",
+   "o": [
+    "En infinitiu",
+    "En plural",
+    "En femení",
+    "En passat"
+   ],
+   "c": 0,
+   "e": "Per exemple: tallar, cantar."
+  },
+  {
+   "id": "v2-15",
+   "part": "v2",
+   "t": "test",
+   "q": "Quina d'aquestes paraules va primer en el diccionari?",
+   "o": [
+    "clavell",
+    "gerani",
+    "margarida",
+    "rosa"
+   ],
+   "c": 0,
+   "e": "C va abans que G, M i R."
+  },
+  {
+   "id": "v2-16",
+   "part": "v2",
+   "t": "test",
+   "q": "Quina d'aquestes flors va l'última en el diccionari?",
+   "o": [
+    "violeta",
+    "tulipa",
+    "rosella",
+    "rosa"
+   ],
+   "c": 0,
+   "e": "V és la més avançada de l'abecedari."
+  },
+  {
+   "id": "v2-17",
+   "part": "v2",
+   "t": "test",
+   "q": "Què diu el diccionari general de la paraula «corbella»?",
+   "o": [
+    "Eina de fulla corbada per a segar herba",
+    "Eina per a remoure la terra, amb una planxa plana i un mànec",
+    "Llegona, càvec, magall"
+   ],
+   "c": 0,
+   "e": "La corbella és una eina per a segar herba."
+  },
+  {
+   "id": "v3-01",
+   "part": "v3",
+   "t": "test",
+   "q": "Què és una síl·laba?",
+   "o": [
+    "El so o grup de sons que diem en un sol colp de veu",
+    "Una lletra sola",
+    "Una paraula molt llarga",
+    "Un signe de puntuació"
+   ],
+   "c": 0,
+   "e": "Cada colp de veu és una síl·laba."
+  },
+  {
+   "id": "v3-02",
+   "part": "v3",
+   "t": "vf",
+   "q": "Cada síl·laba té almenys una vocal.",
+   "c": true,
+   "e": "Sí: no hi ha cap síl·laba sense vocal."
+  },
+  {
+   "id": "v3-03",
+   "part": "v3",
+   "t": "test",
+   "q": "Quantes síl·labes té «papallona»?",
+   "o": [
+    "4",
+    "3",
+    "5"
+   ],
+   "c": 0,
+   "e": "pa-pa-llo-na: quatre síl·labes."
+  },
+  {
+   "id": "v3-04",
+   "part": "v3",
+   "t": "test",
+   "q": "Com és la paraula «sol» segons el nombre de síl·labes?",
+   "o": [
+    "Monosíl·laba",
+    "Bisíl·laba",
+    "Trisíl·laba",
+    "Polisíl·laba"
+   ],
+   "c": 0,
+   "e": "Té una sola síl·laba."
+  },
+  {
+   "id": "v3-05",
+   "part": "v3",
+   "t": "test",
+   "q": "Com és la paraula «cistella»?",
+   "o": [
+    "Trisíl·laba",
+    "Bisíl·laba",
+    "Monosíl·laba",
+    "Polisíl·laba"
+   ],
+   "c": 0,
+   "e": "cis-te-lla: tres síl·labes."
+  },
+  {
+   "id": "v3-06",
+   "part": "v3",
+   "t": "test",
+   "q": "Com és la paraula «rinoceront»?",
+   "o": [
+    "Polisíl·laba",
+    "Trisíl·laba",
+    "Bisíl·laba",
+    "Monosíl·laba"
+   ],
+   "c": 0,
+   "e": "ri-no-ce-ront: més de tres síl·labes."
+  },
+  {
+   "id": "v3-07",
+   "part": "v3",
+   "t": "test",
+   "q": "Quina paraula és monosíl·laba?",
+   "o": [
+    "trens",
+    "fusta",
+    "visita",
+    "maquetes"
+   ],
+   "c": 0,
+   "e": "Trens té una sola síl·laba."
+  },
+  {
+   "id": "v3-08",
+   "part": "v3",
+   "t": "test",
+   "q": "Quina paraula és polisíl·laba?",
+   "o": [
+    "bicicletes",
+    "temple",
+    "joguets",
+    "temps"
+   ],
+   "c": 0,
+   "e": "bi-ci-cle-tes: quatre síl·labes."
+  },
+  {
+   "id": "v3-09",
+   "part": "v3",
+   "t": "test",
+   "q": "Quina paraula és bisíl·laba?",
+   "o": [
+    "taxi",
+    "botija",
+    "sargantana"
+   ],
+   "c": 0,
+   "e": "ta-xi: dues síl·labes."
+  },
+  {
+   "id": "v3-10",
+   "part": "v3",
+   "t": "test",
+   "q": "Com es separa en síl·labes «carpeta»?",
+   "o": [
+    "car-pe-ta",
+    "ca-rpe-ta",
+    "carp-e-ta"
+   ],
+   "c": 0,
+   "e": "car-pe-ta: tres síl·labes."
+  },
+  {
+   "id": "v3-11",
+   "part": "v3",
+   "t": "test",
+   "q": "Com es separa en síl·labes «ovella»?",
+   "o": [
+    "o-ve-lla",
+    "ov-e-lla",
+    "o-vel-la"
+   ],
+   "c": 0,
+   "e": "o-ve-lla: la ll va sempre junta."
+  },
+  {
+   "id": "v3-12",
+   "part": "v3",
+   "t": "test",
+   "q": "Com es separa en síl·labes «palau»?",
+   "o": [
+    "pa-lau",
+    "pa-la-u",
+    "pal-au"
+   ],
+   "c": 0,
+   "e": "«au» és un diftong: va en la mateixa síl·laba."
+  },
+  {
+   "id": "v3-13",
+   "part": "v3",
+   "t": "test",
+   "q": "Què és un diftong?",
+   "o": [
+    "Dues vocals juntes en la mateixa síl·laba",
+    "Dues consonants juntes",
+    "Una síl·laba sense vocal",
+    "Una paraula de dues síl·labes"
+   ],
+   "c": 0,
+   "e": "Per exemple: peu, nou, pa-lau."
+  },
+  {
+   "id": "v3-14",
+   "part": "v3",
+   "t": "test",
+   "q": "Quina d'aquestes paraules té un diftong?",
+   "o": [
+    "roure",
+    "coet",
+    "afluent",
+    "oceà"
+   ],
+   "c": 0,
+   "e": "rou-re: «ou» va en la mateixa síl·laba."
+  },
+  {
+   "id": "v3-15",
+   "part": "v3",
+   "t": "test",
+   "q": "Quina d'aquestes paraules NO té diftong?",
+   "o": [
+    "coet",
+    "peu",
+    "nou",
+    "calaix"
+   ],
+   "c": 0,
+   "e": "co-et: la o i la e van en síl·labes diferents."
+  },
+  {
+   "id": "v3-16",
+   "part": "v3",
+   "t": "vf",
+   "q": "En la paraula «heroi» hi ha un diftong.",
+   "c": true,
+   "e": "he-roi: «oi» va en la mateixa síl·laba."
+  },
+  {
+   "id": "v3-17",
+   "part": "v3",
+   "t": "test",
+   "q": "Quin diftong tenen «jersei», «hoquei» i «servei»?",
+   "o": [
+    "ei",
+    "ie",
+    "eu"
+   ],
+   "c": 0,
+   "e": "jer-sei, ho-quei, ser-vei."
+  },
+  {
+   "id": "v3-18",
+   "part": "v3",
+   "t": "test",
+   "q": "Quin diftong tenen «estiu» i «xiulet»?",
+   "o": [
+    "iu",
+    "ui",
+    "eu"
+   ],
+   "c": 0,
+   "e": "es-tiu, xiu-let."
+  },
+  {
+   "id": "v4-01",
+   "part": "v4",
+   "t": "test",
+   "q": "Per què «embenat» s'escriu amb b?",
+   "o": [
+    "Perquè va darrere de m",
+    "Perquè va darrere de n",
+    "Perquè és un imperfet"
+   ],
+   "c": 0,
+   "e": "Darrere de m, s'escriu b."
+  },
+  {
+   "id": "v4-02",
+   "part": "v4",
+   "t": "test",
+   "q": "Per què «convidar» s'escriu amb v?",
+   "o": [
+    "Perquè va darrere de n",
+    "Perquè va darrere de m",
+    "Perquè va davant de r"
+   ],
+   "c": 0,
+   "e": "Darrere de n, s'escriu v."
+  },
+  {
+   "id": "v4-03",
+   "part": "v4",
+   "t": "test",
+   "q": "Per què «caminava» s'escriu amb v?",
+   "o": [
+    "Perquè és l'imperfet d'un verb acabat en -ar",
+    "Perquè va darrere de n",
+    "Perquè va davant de l"
+   ],
+   "c": 0,
+   "e": "L'imperfet dels verbs de la primera conjugació porta v: caminava."
+  },
+  {
+   "id": "v4-04",
+   "part": "v4",
+   "t": "test",
+   "q": "Per què «llibres» s'escriu amb b?",
+   "o": [
+    "Perquè va davant de r",
+    "Perquè va darrere de m",
+    "Perquè va darrere de n"
+   ],
+   "c": 0,
+   "e": "Davant de r i de l, s'escriu b."
+  },
+  {
+   "id": "v4-05",
+   "part": "v4",
+   "t": "test",
+   "q": "Quina és correcta: tamboret, tamvoret o tanboret?",
+   "o": [
+    "tamboret",
+    "tamvoret",
+    "tanboret"
+   ],
+   "c": 0,
+   "e": "Darrere de m va b: tamboret."
+  },
+  {
+   "id": "v4-06",
+   "part": "v4",
+   "t": "test",
+   "q": "Quina és correcta: cambrera, camvrera o canbrera?",
+   "o": [
+    "cambrera",
+    "camvrera",
+    "canbrera"
+   ],
+   "c": 0,
+   "e": "Darrere de m va b: cambrera."
+  },
+  {
+   "id": "v4-07",
+   "part": "v4",
+   "t": "test",
+   "q": "Quina és correcta: imbentar, inbentar o inventar?",
+   "o": [
+    "inventar",
+    "imbentar",
+    "inbentar"
+   ],
+   "c": 0,
+   "e": "Darrere de n va v: inventar."
+  },
+  {
+   "id": "v4-08",
+   "part": "v4",
+   "t": "test",
+   "q": "Quin verb ve de «bena»?",
+   "o": [
+    "embenar",
+    "envenar",
+    "enbenar"
+   ],
+   "c": 0,
+   "e": "bena → embenar: darrere de m, b."
+  },
+  {
+   "id": "v4-09",
+   "part": "v4",
+   "t": "test",
+   "q": "Quin verb ve de «verí»?",
+   "o": [
+    "enverinar",
+    "emberinar",
+    "enberinar"
+   ],
+   "c": 0,
+   "e": "verí → enverinar: darrere de n, v."
+  },
+  {
+   "id": "v4-10",
+   "part": "v4",
+   "t": "test",
+   "q": "Quin verb ve de «barca»?",
+   "o": [
+    "embarcar",
+    "envarcar",
+    "enbarcar"
+   ],
+   "c": 0,
+   "e": "barca → embarcar."
+  },
+  {
+   "id": "v4-11",
+   "part": "v4",
+   "t": "test",
+   "q": "Quin verb ve de «volta»?",
+   "o": [
+    "envoltar",
+    "emboltar",
+    "emvoltar"
+   ],
+   "c": 0,
+   "e": "volta → envoltar: darrere de n, v."
+  },
+  {
+   "id": "v4-12",
+   "part": "v4",
+   "t": "test",
+   "q": "Com es diu en imperfet «Nosaltres caminem per la serra»?",
+   "o": [
+    "Nosaltres caminàvem per la serra",
+    "Nosaltres caminàbem per la serra",
+    "Nosaltres caminarem per la serra"
+   ],
+   "c": 0,
+   "e": "Imperfet d'un verb en -ar: amb v."
+  },
+  {
+   "id": "v4-13",
+   "part": "v4",
+   "t": "test",
+   "q": "Com es diu en imperfet «El pare toca la guitarra»?",
+   "o": [
+    "El pare tocava la guitarra",
+    "El pare tocaba la guitarra",
+    "El pare tocarà la guitarra"
+   ],
+   "c": 0,
+   "e": "tocar → tocava."
+  },
+  {
+   "id": "v4-14",
+   "part": "v4",
+   "t": "test",
+   "q": "Com es diu en imperfet «Tu jugues a bàsquet»?",
+   "o": [
+    "Tu jugaves a bàsquet",
+    "Tu jugabes a bàsquet",
+    "Tu jugaràs a bàsquet"
+   ],
+   "c": 0,
+   "e": "jugar → jugaves."
+  },
+  {
+   "id": "v4-15",
+   "part": "v4",
+   "t": "vf",
+   "q": "«Embut» s'escriu amb b perquè va darrere de m.",
+   "c": true,
+   "e": "Darrere de m, sempre b."
+  },
+  {
+   "id": "v4-16",
+   "part": "v4",
+   "t": "vf",
+   "q": "«Conbidar» està ben escrit.",
+   "c": false,
+   "e": "Darrere de n va v: convidar."
+  },
+  {
+   "id": "v4-17",
+   "part": "v4",
+   "t": "test",
+   "q": "Quina d'aquestes paraules porta b davant de l?",
+   "o": [
+    "poble",
+    "braç",
+    "embut"
+   ],
+   "c": 0,
+   "e": "po-ble: b davant de l."
+  }
+ ]
+}

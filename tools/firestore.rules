@@ -2,6 +2,8 @@ rules_version = '2';
 // Reglas de la base de datos (Firebase → Firestore Database → Reglas → pegar y Publicar).
 // Cada niño solo lee y escribe lo suyo. La madre (el mismo uid que ADMIN_UID en index.html) lee todo para Estadísticas
 // y puede escribir progreso para pasarlo a un usuario nuevo si alguien olvida la contraseña. Todo lo demás está cerrado.
+// Los temas y las preguntas NO están aquí: son archivos del repositorio (temes/) y solo cambian con un PR que fusiona la madre.
+// Comprobar después de cada cambio con tools/probar-reglas.mjs (usa el emulador; instrucciones dentro, no se lanza con node directamente).
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
@@ -9,6 +11,12 @@ service cloud.firestore {
     }
     function isOwner(uid) {
       return request.auth != null && request.auth.uid == uid;
+    }
+    // El nombre que se guarda tiene que ser el usuario con el que se entró (zorro-27 → zorro-27@noeliadv92.github.io).
+    // Así nadie puede salir en Estadísticas con el nombre de otro niño ni con el de la madre.
+    function isMyName(u) {
+      return u is string && u.size() <= 20
+        && request.auth.token.email == u + '@noeliadv92.github.io';
     }
     match /{path=**}/temes/{tema} {
       allow read, delete: if isAdmin();
@@ -18,8 +26,7 @@ service cloud.firestore {
       allow read, delete: if isOwner(uid) || isAdmin();
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly(['u', 't'])
-        && request.resource.data.u is string
-        && request.resource.data.u.size() <= 20;
+        && isMyName(request.resource.data.u);
     }
     match /usuaris/{uid}/temes/{tema} {
       allow read, delete: if isOwner(uid);
@@ -37,8 +44,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'u', 'ev', 't'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.ev in ['entrada', 'alta']
-        && request.resource.data.u is string
-        && request.resource.data.u.size() <= 20
+        && isMyName(request.resource.data.u)
         && request.resource.data.t is int
         && request.resource.data.t > request.time.toMillis() - 86400000
         && request.resource.data.t < request.time.toMillis() + 86400000;

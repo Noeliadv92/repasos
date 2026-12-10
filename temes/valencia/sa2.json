@@ -1,0 +1,1219 @@
+{
+ "id": "valencia-sa2",
+ "asig": "Valencià",
+ "titol": "Situació 2 · L'entrevista més personal",
+ "lang": "va",
+ "revisat": "2026-12-10",
+ "parts": [
+  {
+   "id": "e2",
+   "titol": "Paraules homònimes",
+   "resum": [
+    {
+     "h": "Què són les paraules homònimes?"
+    },
+    {
+     "p": "Són paraules que sonen igual o s'escriuen igual, però signifiquen coses diferents. En el diccionari, cada paraula homònima es presenta per separat."
+    },
+    {
+     "li": [
+      "cec (que no veu) i sec (sense aigua)",
+      "mà (part del cos) i ma (meua)",
+      "sella (del cavall) i cella (damunt de l'ull)"
+     ]
+    },
+    {
+     "h": "Més parelles"
+    },
+    {
+     "li": [
+      "compte (el que pagues) · comte (un noble)",
+      "conte (una història) · comte",
+      "massa (de la pizza; molt) · maça (del jutge)",
+      "cent (100) · sent (de sentir)",
+      "més (quantitat) · mes (de l'any)",
+      "ha (verb haver) · a",
+      "món (el planeta) · mon (meu)",
+      "card (una planta) · kart (un cotxe)",
+      "Kurd (del Kurdistan) · curt (contrari de llarg)",
+      "sol (el del cel) · sòl (el terra)",
+      "falç (eina) · fals (no és veritat)",
+      "signes (+, −) · cignes (animals)",
+      "cub (figura) · cup (lloc on es trepitja el raïm)"
+     ]
+    },
+    {
+     "h": "Una paraula, dos significats"
+    },
+    {
+     "li": [
+      "net: contrari de brut, i fill d'un fill",
+      "serra: conjunt de muntanyes, i ferramenta per a tallar",
+      "segon: part d'un minut, i el que va darrere del primer"
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "👯",
+     "h": "Paraules homònimes",
+     "p": "Sonen igual o s'escriuen igual, però signifiquen coses diferents.",
+     "ex": [
+      "cec (no hi veu) · sec (sense aigua)",
+      "mà (part del cos) · ma (meua)",
+      "sella (del cavall) · cella (de l'ull)"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Dona la ___ al teu germà.",
+     "o": [
+      "mà",
+      "ma",
+      "mar"
+     ],
+     "c": 0,
+     "e": "Mà, amb accent, és la part del cos."
+    },
+    {
+     "i": "📚",
+     "h": "Més parelles",
+     "ex": [
+      "compte · comte",
+      "massa · maça",
+      "cent · sent",
+      "més · mes",
+      "món · mon",
+      "card · kart"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "La ___ de la pizza és cruixent.",
+     "o": [
+      "massa",
+      "maça",
+      "masa"
+     ],
+     "c": 0,
+     "e": "La maça és la del jutge."
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "titol": "Els substantius",
+   "resum": [
+    {
+     "h": "Què són els substantius?"
+    },
+    {
+     "p": "Són les paraules que anomenen persones, animals, llocs, objectes, sentiments i idees."
+    },
+    {
+     "li": [
+      "Persones (xiqueta, mestre) i animals (gos, papallona)",
+      "Llocs (escola, poble) i objectes (motxilla, llapis)",
+      "Sentiments i idees (amor, alegria)"
+     ]
+    },
+    {
+     "h": "Comuns i propis"
+    },
+    {
+     "li": [
+      "Comuns: anomenen en general (ciutat, xiqueta, gos).",
+      "Propis: anomenen algú o un lloc concret (Júlia, Xeraco, Xúquer, Alzira). Comencen amb majúscula."
+     ]
+    },
+    {
+     "h": "Concrets i abstractes"
+    },
+    {
+     "li": [
+      "Concrets: els percebem amb els sentits, es poden vore, tocar, sentir (flor, taula, plat, música).",
+      "Abstractes: anomenen sentiments, idees o qualitats (amor, alegria, respecte, simpatia)."
+     ]
+    },
+    {
+     "h": "Individuals i col·lectius"
+    },
+    {
+     "li": [
+      "Individuals: anomenen un sol ésser o objecte (abella, arbre, ovella, illa).",
+      "Col·lectius: anomenen un conjunt en una sola paraula en singular (eixam, bosc, ramat, arxipèlag)."
+     ]
+    },
+    {
+     "li": [
+      "Molts arbres fan un bosc, moltes abelles un eixam i moltes ovelles un ramat.",
+      "Molts ocells fan un estol, i molts peixos un banc de peixos.",
+      "Molts coloms fan una bandada, i molta gent una gentada."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🏷️",
+     "h": "Els substantius",
+     "p": "Anomenen persones, animals, llocs, objectes, sentiments i idees.",
+     "ex": [
+      "Comuns: ciutat, gos · Propis: Júlia, Xeraco (majúscula)"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Com és «Xúquer»?",
+     "o": [
+      "Propi",
+      "Comú",
+      "Abstracte"
+     ],
+     "c": 0,
+     "e": "Anomena un riu concret i porta majúscula."
+    },
+    {
+     "i": "💭",
+     "h": "Concrets i abstractes",
+     "ex": [
+      "Concrets (es veuen, es toquen): flor, taula, plat",
+      "Abstractes (sentiments, idees): amor, alegria, respecte"
+     ]
+    },
+    {
+     "i": "🐑",
+     "h": "Individuals i col·lectius",
+     "ex": [
+      "arbre → bosc",
+      "abella → eixam",
+      "ovella → ramat",
+      "ocell → estol",
+      "illa → arxipèlag"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Quin és el col·lectiu d'«ovella»?",
+     "o": [
+      "ramat",
+      "eixam",
+      "estol"
+     ],
+     "c": 0,
+     "e": "Moltes ovelles formen un ramat."
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "titol": "L'accentuació",
+   "resum": [
+    {
+     "h": "Síl·laba tònica i àtones"
+    },
+    {
+     "p": "En cada paraula hi ha una síl·laba que sona més forta que les altres: és la síl·laba tònica. Les altres síl·labes són àtones."
+    },
+    {
+     "h": "L'accent gràfic"
+    },
+    {
+     "p": "En algunes paraules, la síl·laba tònica es marca amb l'accent gràfic. En valencià pot ser agut (´) o greu (`)."
+    },
+    {
+     "li": [
+      "La a sempre porta accent greu (sofà, màquina).",
+      "La i i la u sempre porten accent agut (molí, difícil, barnús, túnel).",
+      "La e i la o porten accent greu si sonen obertes (cèntim, arròs) i agut si sonen tancades (café, balcó)."
+     ]
+    },
+    {
+     "h": "Vocals obertes i tancades"
+    },
+    {
+     "li": [
+      "Sonen obertes: Terra, caragols, mel, pont.",
+      "Sonen tancades: avió, foca, finestra, marietes."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🔊",
+     "h": "Síl·laba tònica",
+     "p": "És la que sona més forta. Les altres són àtones. A vegades porta accent gràfic: agut (´) o greu (`)."
+    },
+    {
+     "i": "✍️",
+     "h": "Quin accent?",
+     "ex": [
+      "à → sempre greu: sofà",
+      "í, ú → sempre agut: molí, barnús",
+      "è, ò → oberta: cèntim, arròs",
+      "é, ó → tancada: café, balcó"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Quin accent porta sempre la a?",
+     "o": [
+      "Greu (`)",
+      "Agut (´)",
+      "Cap accent"
+     ],
+     "c": 0,
+     "e": "Sofà, màquina."
+    },
+    {
+     "t": "test",
+     "q": "Com s'escriu «balco»?",
+     "o": [
+      "balcó",
+      "balcò",
+      "bàlco"
+     ],
+     "c": 0,
+     "e": "La o sona tancada: accent agut."
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "titol": "Agudes, planes i esdrúixoles",
+   "resum": [
+    {
+     "h": "Agudes, planes i esdrúixoles"
+    },
+    {
+     "li": [
+      "Agudes: la síl·laba tònica és l'última (ca-mi-ó, sa-ló).",
+      "Planes: la tònica és la penúltima (di-fí-cil, pi-lo-ta).",
+      "Esdrúixoles: la tònica és l'antepenúltima (mà-qui-na, mú-si-ca)."
+     ]
+    },
+    {
+     "h": "Quan porten accent?"
+    },
+    {
+     "li": [
+      "Agudes: si acaben en vocal (meló, sofà), en vocal + s (espés, compàs) o en -en / -in (depén, sostín).",
+      "Planes: si acaben en consonant, excepte -as, -es, -is, -os, -us, -en, -in (fàcil, únic, semàfor), i si acaben en diftong (volíeu, demanàveu).",
+      "Esdrúixoles: totes porten accent (última, música, pel·lícula)."
+     ]
+    },
+    {
+     "h": "Exemples"
+    },
+    {
+     "li": [
+      "Agudes amb accent: ningú, canyís, comprén. Sense: forat, cartell, jugador.",
+      "Planes amb accent: telèfon, núvols, prismàtics. Sense: cadira, cotxe, arbre."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "📍",
+     "h": "On està la tònica?",
+     "ex": [
+      "Aguda → última: ca-mi-ó",
+      "Plana → penúltima: di-fí-cil",
+      "Esdrúixola → antepenúltima: mà-qui-na"
+     ]
+    },
+    {
+     "i": "✅",
+     "h": "Quan porten accent?",
+     "ex": [
+      "Agudes: en vocal, vocal + s, -en, -in (ningú, canyís, comprén)",
+      "Planes: en consonant, menys -as -es -is -os -us -en -in (semàfor), o en diftong (volíeu)",
+      "Esdrúixoles: sempre (música)"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Per què porta accent «ningú»?",
+     "o": [
+      "Aguda acabada en vocal",
+      "Plana acabada en consonant",
+      "Esdrúixola"
+     ],
+     "c": 0,
+     "e": "Les agudes acabades en vocal porten accent."
+    },
+    {
+     "t": "vf",
+     "q": "Totes les esdrúixoles porten accent.",
+     "c": true,
+     "e": "Sempre: última, música, pel·lícula."
+    }
+   ]
+  }
+ ],
+ "preguntes": [
+  {
+   "id": "e2-01",
+   "part": "e2",
+   "t": "test",
+   "q": "Què són les paraules homònimes?",
+   "o": [
+    "Paraules que sonen igual però signifiquen coses diferents",
+    "Paraules que signifiquen el mateix",
+    "Paraules que signifiquen el contrari",
+    "Paraules molt llargues"
+   ],
+   "c": 0,
+   "e": "Per exemple: cec i sec."
+  },
+  {
+   "id": "e2-02",
+   "part": "e2",
+   "t": "test",
+   "q": "Quina paraula vol dir 'que no hi veu'?",
+   "o": [
+    "cec",
+    "sec",
+    "sac"
+   ],
+   "c": 0,
+   "e": "Cec: privat del sentit de la vista. Sec: sense aigua."
+  },
+  {
+   "id": "e2-03",
+   "part": "e2",
+   "t": "test",
+   "q": "Ja he demanat el ___ al cambrer.",
+   "o": [
+    "compte",
+    "comte",
+    "conte"
+   ],
+   "c": 0,
+   "e": "El compte és el que pagues; el comte és un noble."
+  },
+  {
+   "id": "e2-04",
+   "part": "e2",
+   "t": "test",
+   "q": "Miquel, dona la ___ al teu germà menut.",
+   "o": [
+    "mà",
+    "ma",
+    "mar"
+   ],
+   "c": 0,
+   "e": "Mà, amb accent, és la part del cos. Ma vol dir 'meua'."
+  },
+  {
+   "id": "e2-05",
+   "part": "e2",
+   "t": "test",
+   "q": "La ___ d'aquesta pizza és molt cruixent.",
+   "o": [
+    "massa",
+    "maça",
+    "masa"
+   ],
+   "c": 0,
+   "e": "La maça és la del jutge."
+  },
+  {
+   "id": "e2-06",
+   "part": "e2",
+   "t": "test",
+   "q": "Abans de pujar al cavall, posa-li bé la ___.",
+   "o": [
+    "sella",
+    "cella",
+    "cela"
+   ],
+   "c": 0,
+   "e": "La cella està damunt de l'ull."
+  },
+  {
+   "id": "e2-07",
+   "part": "e2",
+   "t": "test",
+   "q": "En classe de Matemàtiques hem construït un ___.",
+   "o": [
+    "cub",
+    "cup",
+    "cum"
+   ],
+   "c": 0,
+   "e": "Un cub és una figura geomètrica."
+  },
+  {
+   "id": "e2-08",
+   "part": "e2",
+   "t": "test",
+   "q": "Hi cabrà tot el ___?",
+   "o": [
+    "món",
+    "mon",
+    "mont"
+   ],
+   "c": 0,
+   "e": "Món, amb accent, és el planeta. Mon vol dir 'meu'."
+  },
+  {
+   "id": "e2-09",
+   "part": "e2",
+   "t": "test",
+   "q": "El comte ha convidat ___ de cent persones.",
+   "o": [
+    "més",
+    "mes",
+    "mens"
+   ],
+   "c": 0,
+   "e": "Més és quantitat. Mes és del calendari."
+  },
+  {
+   "id": "e2-10",
+   "part": "e2",
+   "t": "test",
+   "q": "Al concert hi havia ___ persones.",
+   "o": [
+    "cent",
+    "sent",
+    "cen"
+   ],
+   "c": 0,
+   "e": "Cent és el número 100. Sent és del verb sentir."
+  },
+  {
+   "id": "e2-11",
+   "part": "e2",
+   "t": "test",
+   "q": "Hi ha un ___ clavat en la roda del kart.",
+   "o": [
+    "card",
+    "kart",
+    "carn"
+   ],
+   "c": 0,
+   "e": "El card és una planta amb punxes.",
+   "r": 1
+  },
+  {
+   "id": "e2-12",
+   "part": "e2",
+   "t": "test",
+   "q": "Amb K i D és del Kurdistan; amb C i T, antònim de llarg. Quines són?",
+   "o": [
+    "Kurd i curt",
+    "card i kart",
+    "cec i sec"
+   ],
+   "c": 0,
+   "e": "Kurd (del Kurdistan) i curt (contrari de llarg)."
+  },
+  {
+   "id": "e2-13",
+   "part": "e2",
+   "t": "test",
+   "q": "Quina paraula vol dir 'contrari de brut' i també 'fill d'un fill'?",
+   "o": [
+    "net",
+    "gat",
+    "serra"
+   ],
+   "c": 0,
+   "e": "Net té els dos significats."
+  },
+  {
+   "id": "e2-14",
+   "part": "e2",
+   "t": "test",
+   "q": "Quina paraula vol dir 'conjunt de muntanyes' i també 'ferramenta per a tallar'?",
+   "o": [
+    "serra",
+    "segon",
+    "gat"
+   ],
+   "c": 0,
+   "e": "La serra de muntanyes i la serra per a tallar."
+  },
+  {
+   "id": "e2-15",
+   "part": "e2",
+   "t": "test",
+   "q": "Quina paraula vol dir 'part d'un minut' i també 'el que va darrere del primer'?",
+   "o": [
+    "segon",
+    "net",
+    "serra"
+   ],
+   "c": 0,
+   "e": "Segon té els dos significats."
+  },
+  {
+   "id": "e2-16",
+   "part": "e2",
+   "t": "test",
+   "q": "Quina és l'eina per a segar?",
+   "o": [
+    "falç",
+    "fals",
+    "fal"
+   ],
+   "c": 0,
+   "e": "Falç és l'eina. Fals vol dir que no és veritat.",
+   "r": 1
+  },
+  {
+   "id": "e2-17",
+   "part": "e2",
+   "t": "vf",
+   "q": "En el diccionari, cada paraula homònima es presenta per separat.",
+   "c": true,
+   "e": "Sí: cada una té la seua entrada."
+  },
+  {
+   "id": "e3-01",
+   "part": "e3",
+   "t": "test",
+   "q": "Què són els substantius?",
+   "o": [
+    "Paraules que anomenen persones, animals, llocs, objectes, sentiments i idees",
+    "Paraules que diuen accions",
+    "Paraules que diuen com són les coses",
+    "Paraules que uneixen oracions"
+   ],
+   "c": 0,
+   "e": "Per exemple: xiqueta, gos, escola, amor."
+  },
+  {
+   "id": "e3-02",
+   "part": "e3",
+   "t": "test",
+   "q": "Com és el substantiu «Xeraco»?",
+   "o": [
+    "Propi",
+    "Comú",
+    "Abstracte",
+    "Col·lectiu"
+   ],
+   "c": 0,
+   "e": "Anomena un lloc concret i comença amb majúscula."
+  },
+  {
+   "id": "e3-03",
+   "part": "e3",
+   "t": "test",
+   "q": "Com és el substantiu «riu»?",
+   "o": [
+    "Comú",
+    "Propi",
+    "Abstracte",
+    "Col·lectiu"
+   ],
+   "c": 0,
+   "e": "Anomena qualsevol riu, en general."
+  },
+  {
+   "id": "e3-04",
+   "part": "e3",
+   "t": "vf",
+   "q": "Els substantius propis comencen amb majúscula.",
+   "c": true,
+   "e": "Júlia, Xeraco, Xúquer, Alzira."
+  },
+  {
+   "id": "e3-05",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin d'aquests substantius és abstracte?",
+   "o": [
+    "alegria",
+    "arbre",
+    "motxilla",
+    "flor"
+   ],
+   "c": 0,
+   "e": "L'alegria és un sentiment: no es pot tocar."
+  },
+  {
+   "id": "e3-06",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin d'aquests substantius és concret?",
+   "o": [
+    "eriçó",
+    "amistat",
+    "por",
+    "respecte"
+   ],
+   "c": 0,
+   "e": "L'eriçó es pot vore i tocar."
+  },
+  {
+   "id": "e3-07",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin substantiu NO és abstracte?",
+   "o": [
+    "regal",
+    "amistat",
+    "vellesa",
+    "temor"
+   ],
+   "c": 0,
+   "e": "Un regal es pot vore i tocar."
+  },
+  {
+   "id": "e3-08",
+   "part": "e3",
+   "t": "test",
+   "q": "Com és el substantiu «simpatia»?",
+   "o": [
+    "Abstracte",
+    "Concret",
+    "Propi",
+    "Col·lectiu"
+   ],
+   "c": 0,
+   "e": "És una qualitat."
+  },
+  {
+   "id": "e3-09",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin és el col·lectiu d'«arbre»?",
+   "o": [
+    "bosc",
+    "ramat",
+    "eixam",
+    "estol"
+   ],
+   "c": 0,
+   "e": "Molts arbres formen un bosc."
+  },
+  {
+   "id": "e3-10",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin és el col·lectiu d'«abella»?",
+   "o": [
+    "eixam",
+    "estol",
+    "bosc",
+    "ramat"
+   ],
+   "c": 0,
+   "e": "Moltes abelles formen un eixam."
+  },
+  {
+   "id": "e3-11",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin és el col·lectiu d'«ovella»?",
+   "o": [
+    "ramat",
+    "eixam",
+    "estol",
+    "banc"
+   ],
+   "c": 0,
+   "e": "Moltes ovelles formen un ramat."
+  },
+  {
+   "id": "e3-12",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin és el col·lectiu d'«ocell»?",
+   "o": [
+    "estol",
+    "ramat",
+    "eixam",
+    "bosc"
+   ],
+   "c": 0,
+   "e": "Molts ocells formen un estol."
+  },
+  {
+   "id": "e3-13",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin col·lectiu va en el buit? Una ___ de coloms ha sobrevolat el pati.",
+   "o": [
+    "bandada",
+    "gentada",
+    "eixam"
+   ],
+   "c": 0,
+   "e": "Bandada és un col·lectiu d'ocells."
+  },
+  {
+   "id": "e3-14",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin col·lectiu va en el buit? En la festa del poble ha participat una gran ___.",
+   "o": [
+    "gentada",
+    "bandada",
+    "eixam"
+   ],
+   "c": 0,
+   "e": "Gentada: molta gent junta."
+  },
+  {
+   "id": "e3-15",
+   "part": "e3",
+   "t": "test",
+   "q": "Quin és el col·lectiu d'«illa»?",
+   "o": [
+    "arxipèlag",
+    "ramat",
+    "bosc"
+   ],
+   "c": 0,
+   "e": "Moltes illes formen un arxipèlag.",
+   "r": 1
+  },
+  {
+   "id": "e3-16",
+   "part": "e3",
+   "t": "test",
+   "q": "«Toque a l'orquestra i cante a la coral.» Com són orquestra i coral?",
+   "o": [
+    "Col·lectius",
+    "Propis",
+    "Abstractes"
+   ],
+   "c": 0,
+   "e": "Anomenen un grup de persones en singular.",
+   "r": 1
+  },
+  {
+   "id": "e3-17",
+   "part": "e3",
+   "t": "test",
+   "q": "«El meu cosí Àlex viu a Elx.» Quins substantius són propis?",
+   "o": [
+    "Àlex i Elx",
+    "cosí i Elx",
+    "cosí i Àlex"
+   ],
+   "c": 0,
+   "e": "Àlex i Elx comencen amb majúscula; cosí és comú."
+  },
+  {
+   "id": "e4-01",
+   "part": "e4",
+   "t": "test",
+   "q": "Com es diu la síl·laba que sona més forta?",
+   "o": [
+    "Síl·laba tònica",
+    "Síl·laba àtona",
+    "Diftong",
+    "Accent"
+   ],
+   "c": 0,
+   "e": "Les altres són àtones."
+  },
+  {
+   "id": "e4-02",
+   "part": "e4",
+   "t": "test",
+   "q": "Com es diuen les síl·labes que no sonen fortes?",
+   "o": [
+    "Àtones",
+    "Tòniques",
+    "Agudes",
+    "Planes"
+   ],
+   "c": 0,
+   "e": "Només n'hi ha una de tònica."
+  },
+  {
+   "id": "e4-03",
+   "part": "e4",
+   "t": "vf",
+   "q": "Totes les síl·labes d'una paraula sonen igual de fortes.",
+   "c": false,
+   "e": "En cada paraula hi ha una síl·laba que sona més forta."
+  },
+  {
+   "id": "e4-04",
+   "part": "e4",
+   "t": "test",
+   "q": "Quins dos accents gràfics hi ha en valencià?",
+   "o": [
+    "Agut (´) i greu (`)",
+    "Agut i circumflex",
+    "Només un",
+    "Greu i dièresi"
+   ],
+   "c": 0,
+   "e": "Agut (´) i greu (`)."
+  },
+  {
+   "id": "e4-05",
+   "part": "e4",
+   "t": "test",
+   "q": "Quin accent porta sempre la a?",
+   "o": [
+    "Greu (`)",
+    "Agut (´)",
+    "Depén de si és oberta"
+   ],
+   "c": 0,
+   "e": "Sofà, màquina: sempre greu."
+  },
+  {
+   "id": "e4-06",
+   "part": "e4",
+   "t": "test",
+   "q": "Quin accent porten sempre la i i la u?",
+   "o": [
+    "Agut (´)",
+    "Greu (`)",
+    "Depén de si són obertes"
+   ],
+   "c": 0,
+   "e": "Molí, difícil, barnús, túnel."
+  },
+  {
+   "id": "e4-07",
+   "part": "e4",
+   "t": "test",
+   "q": "Quan porta accent greu la e o la o?",
+   "o": [
+    "Quan sona oberta",
+    "Quan sona tancada",
+    "Sempre"
+   ],
+   "c": 0,
+   "e": "Cèntim, arròs: obertes, greu."
+  },
+  {
+   "id": "e4-08",
+   "part": "e4",
+   "t": "test",
+   "q": "Quan porta accent agut la e o la o?",
+   "o": [
+    "Quan sona tancada",
+    "Quan sona oberta",
+    "Mai"
+   ],
+   "c": 0,
+   "e": "Café, balcó: tancades, agut."
+  },
+  {
+   "id": "e4-09",
+   "part": "e4",
+   "t": "test",
+   "q": "Com s'escriu bé «sofa»?",
+   "o": [
+    "sofà",
+    "sofá",
+    "sòfa"
+   ],
+   "c": 0,
+   "e": "La a sempre porta accent greu."
+  },
+  {
+   "id": "e4-10",
+   "part": "e4",
+   "t": "test",
+   "q": "Com s'escriu bé «moli»?",
+   "o": [
+    "molí",
+    "molì",
+    "mòli"
+   ],
+   "c": 0,
+   "e": "La i sempre porta accent agut."
+  },
+  {
+   "id": "e4-11",
+   "part": "e4",
+   "t": "test",
+   "q": "Com s'escriu bé «arros»?",
+   "o": [
+    "arròs",
+    "arrós",
+    "àrros"
+   ],
+   "c": 0,
+   "e": "La o d'arròs sona oberta: accent greu."
+  },
+  {
+   "id": "e4-12",
+   "part": "e4",
+   "t": "test",
+   "q": "Com s'escriu bé «balco»?",
+   "o": [
+    "balcó",
+    "balcò",
+    "bàlco"
+   ],
+   "c": 0,
+   "e": "La o de balcó sona tancada: accent agut."
+  },
+  {
+   "id": "e4-13",
+   "part": "e4",
+   "t": "test",
+   "q": "Com s'escriu bé «hipopotam»?",
+   "o": [
+    "hipopòtam",
+    "hipòpotam",
+    "hipopotàm"
+   ],
+   "c": 0,
+   "e": "La síl·laba tònica és «pò»."
+  },
+  {
+   "id": "e4-14",
+   "part": "e4",
+   "t": "test",
+   "q": "Com s'escriu bé «aguila»?",
+   "o": [
+    "àguila",
+    "aguíla",
+    "aguilà"
+   ],
+   "c": 0,
+   "e": "La síl·laba tònica és «à»."
+  },
+  {
+   "id": "e4-15",
+   "part": "e4",
+   "t": "vf",
+   "q": "A «Terra», la e sona oberta.",
+   "c": true,
+   "e": "Terra, mel i pont tenen vocal oberta."
+  },
+  {
+   "id": "e4-16",
+   "part": "e4",
+   "t": "vf",
+   "q": "A «avió», la o sona oberta.",
+   "c": false,
+   "e": "Avió, foca i finestra tenen vocal tancada."
+  },
+  {
+   "id": "e5-01",
+   "part": "e5",
+   "t": "test",
+   "q": "On té la síl·laba tònica una paraula aguda?",
+   "o": [
+    "En l'última síl·laba",
+    "En la penúltima",
+    "En l'antepenúltima"
+   ],
+   "c": 0,
+   "e": "Ca-mi-ó, sa-ló."
+  },
+  {
+   "id": "e5-02",
+   "part": "e5",
+   "t": "test",
+   "q": "On té la síl·laba tònica una paraula plana?",
+   "o": [
+    "En la penúltima síl·laba",
+    "En l'última",
+    "En l'antepenúltima"
+   ],
+   "c": 0,
+   "e": "Di-fí-cil, pi-lo-ta."
+  },
+  {
+   "id": "e5-03",
+   "part": "e5",
+   "t": "test",
+   "q": "On té la síl·laba tònica una paraula esdrúixola?",
+   "o": [
+    "En l'antepenúltima síl·laba",
+    "En l'última",
+    "En la penúltima"
+   ],
+   "c": 0,
+   "e": "Mà-qui-na, mú-si-ca."
+  },
+  {
+   "id": "e5-04",
+   "part": "e5",
+   "t": "vf",
+   "q": "Totes les paraules esdrúixoles porten accent.",
+   "c": true,
+   "e": "Última, distància, música... totes."
+  },
+  {
+   "id": "e5-05",
+   "part": "e5",
+   "t": "test",
+   "q": "Com és la paraula «màquina»?",
+   "o": [
+    "Esdrúixola",
+    "Plana",
+    "Aguda"
+   ],
+   "c": 0,
+   "e": "Mà-qui-na: la tònica és l'antepenúltima."
+  },
+  {
+   "id": "e5-06",
+   "part": "e5",
+   "t": "test",
+   "q": "Com és la paraula «cadira»?",
+   "o": [
+    "Plana",
+    "Aguda",
+    "Esdrúixola"
+   ],
+   "c": 0,
+   "e": "Ca-di-ra: la tònica és la penúltima."
+  },
+  {
+   "id": "e5-07",
+   "part": "e5",
+   "t": "test",
+   "q": "Com és la paraula «cançó»?",
+   "o": [
+    "Aguda",
+    "Plana",
+    "Esdrúixola"
+   ],
+   "c": 0,
+   "e": "Can-çó: la tònica és l'última."
+  },
+  {
+   "id": "e5-08",
+   "part": "e5",
+   "t": "test",
+   "q": "Per què porta accent «ningú»?",
+   "o": [
+    "És aguda acabada en vocal",
+    "És aguda acabada en -en",
+    "És plana acabada en consonant"
+   ],
+   "c": 0,
+   "e": "Les agudes acabades en vocal porten accent."
+  },
+  {
+   "id": "e5-09",
+   "part": "e5",
+   "t": "test",
+   "q": "Per què porta accent «canyís»?",
+   "o": [
+    "És aguda acabada en vocal + s",
+    "És aguda acabada en -in",
+    "És esdrúixola"
+   ],
+   "c": 0,
+   "e": "Aguda acabada en vocal seguida de -s."
+  },
+  {
+   "id": "e5-10",
+   "part": "e5",
+   "t": "test",
+   "q": "Per què porta accent «comprén»?",
+   "o": [
+    "És aguda acabada en -en",
+    "És aguda acabada en vocal",
+    "És plana acabada en diftong"
+   ],
+   "c": 0,
+   "e": "Les agudes acabades en -en o -in porten accent."
+  },
+  {
+   "id": "e5-11",
+   "part": "e5",
+   "t": "test",
+   "q": "Per què NO porta accent «forat»?",
+   "o": [
+    "És aguda però acaba en t",
+    "És plana acabada en vocal",
+    "És esdrúixola"
+   ],
+   "c": 0,
+   "e": "Les agudes que no acaben en vocal, vocal + s, -en o -in no porten accent."
+  },
+  {
+   "id": "e5-12",
+   "part": "e5",
+   "t": "test",
+   "q": "Quina paraula plana porta accent?",
+   "o": [
+    "semàfor",
+    "cadira",
+    "arbre",
+    "cotxe"
+   ],
+   "c": 0,
+   "e": "Plana acabada en consonant (r): semàfor."
+  },
+  {
+   "id": "e5-13",
+   "part": "e5",
+   "t": "test",
+   "q": "Per què porta accent «núvols»?",
+   "o": [
+    "És plana acabada en consonant",
+    "És aguda acabada en vocal",
+    "És esdrúixola"
+   ],
+   "c": 0,
+   "e": "Les planes acabades en consonant porten accent, excepte -as, -es, -is, -os, -us, -en, -in.",
+   "r": 1
+  },
+  {
+   "id": "e5-14",
+   "part": "e5",
+   "t": "test",
+   "q": "Per què porta accent «volíeu»?",
+   "o": [
+    "És plana acabada en diftong",
+    "És aguda acabada en vocal",
+    "És esdrúixola"
+   ],
+   "c": 0,
+   "e": "Les planes acabades en diftong porten accent."
+  },
+  {
+   "id": "e5-15",
+   "part": "e5",
+   "t": "test",
+   "q": "«Compas» és aguda acabada en vocal + s. Com s'escriu?",
+   "o": [
+    "compàs",
+    "compas",
+    "cómpas"
+   ],
+   "c": 0,
+   "e": "Aguda acabada en vocal + s: porta accent."
+  },
+  {
+   "id": "e5-16",
+   "part": "e5",
+   "t": "test",
+   "q": "Quina paraula aguda NO porta accent?",
+   "o": [
+    "jugador",
+    "ratolí",
+    "cançó",
+    "magazín"
+   ],
+   "c": 0,
+   "e": "Jugador acaba en r: no en porta."
+  },
+  {
+   "id": "e5-17",
+   "part": "e5",
+   "t": "test",
+   "q": "Quina paraula és esdrúixola?",
+   "o": [
+    "pel·lícula",
+    "paper",
+    "pinzell",
+    "cadira"
+   ],
+   "c": 0,
+   "e": "Pel-lí-cu-la: la tònica és l'antepenúltima."
+  }
+ ]
+}
