@@ -43,6 +43,19 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 - **Naranja = lo que hay que practicar.** «El que més et costa», partes que falla. Nunca rojo para eso.
 - **Rojo = solo una respuesta fallada**, en el momento de corregir.
 - **Azul = la app** (cabecera, botón de examen, títulos).
+- **Color de asignatura = solo una marca** (barra de 6 px en el borde): nunca fondo, texto ni botón, para no mezclarlo con los significados de arriba.
+
+### Color de cada asignatura (10/12/2026, elegido por la madre)
+
+Cada asignatura tiene siempre su color, igual en toda la web: tarjeta de la asignatura en Inicio, título y temas de la asignatura, plegable de «Mi progreso» y Estadísticas («Per tema», «Per assignatura», «Parts més difícils»). Se pinta con `hue(slug(asignatura))`, que lee `ASIG_COL` de `index.html`.
+
+| Asignatura (`slug`) | Color | |
+|---|---|---|
+| Valencià (`valencia`) | `#d0342c` | rojo |
+| Castellano (`castellano`) | `#e8730c` | naranja (se distingue del rojo de Valencià) |
+| Matemàtiques (`matematiques`) | `#2a5bd7` | azul (más claro que el azul de la app) |
+| Coneixement del medi (`coneixement-del-medi`) | `#1b9e55` | verde |
+| Asignatura nueva | `#7a5cc4` `#1f8a9c` `#a8780f` | lila, turquesa u ocre (por su nombre) hasta que la madre le dé uno; entonces se añade a esta tabla y a `ASIG_COL` |
 
 ### Lista completa (la que lee el revisor)
 
@@ -63,8 +76,10 @@ Solo se usan los colores de esta lista en la app (`index.html`, icono y manifest
 #ffeef4 #f4bcd1 #b8336a #f3f4f8 #dfe2ea #7b819a #b9bfd3
 # colores de los pasos de una multiplicación en columna (WC), en este orden
 #2a5bd7 #e8730c #1b9e55 #9b3fc4 #d1366b #0e8a9e
-# color de cada asignatura (HUES)
-#2f8f5b #d0632a #7a5cc4 #1f8a9c #a8780f
+# color de cada asignatura (ASIG_COL: Valencià, Castellano, Mates, Medi) y de las nuevas (HUES)
+#d0342c #e8730c #2a5bd7 #1b9e55 #7a5cc4 #1f8a9c #a8780f
+# naranja del zorro del icono
+#d0632a
 ```
 
 ## 3. Letra
@@ -118,7 +133,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 | Opciones | `.opts` (`.ok`, `.bad`), `.vf`, `.numf` | Test, verdadero/falso, número |
 | Corrección | `.fb.bien`, `.fb.tip`, `.fb.mal` | Después de contestar |
 | Indicadores | `.brow`, `.days` (y `.goal` como fila de tema) | «Mi progreso» |
-| Tarjeta plegable de asignatura | `details.card.asgd` (título con su color, debajo «N de M temas sabidos», flecha ▾ a la derecha; sale abierta la última estudiada) | «Mi progreso» |
+| Tarjeta plegable de asignatura | `details.card.asgd` (título con la barra del color de la asignatura, §2, debajo «N de M temas sabidos», flecha ▾ a la derecha; sale abierta la última estudiada) | «Mi progreso» |
 | Entrar / crear usuario | `.login` (`.tabs`: interruptor gris, la pestaña `.on` en blanco; el único botón fuerte es el de abajo), `.lform`, `.lnote` | Web del móvil sin sesión: usuario y contraseña inventados |
 | Menú del usuario | `.who .umenu` (botón «👤 usuario ▾» a la derecha del nombre; al tocarlo: 📊 Estadísticas solo para la madre, 📈 Mi progreso, 🚪 Cerrar sesión) | Cabecera de una sola línea, con sesión iniciada |
 | Tarjeta «És teu?» | `.card.legacy` | Progreso del aparato de antes de los usuarios |
@@ -145,6 +160,7 @@ Todos están en `index.html` y se ven en `tools/disseny.html`. Para algo nuevo, 
 
 - Modo oscuro, fondos oscuros o texto blanco sobre colores claros.
 - Colores, tipografías o tamaños de esquina fuera de esta plantilla sin añadirlos aquí.
+- Una asignatura con un color distinto en dos sitios, o su color usado como fondo, texto o botón (§2 «Color de cada asignatura»).
 - Rojo para «lo que te cuesta», notas en rojo o mensajes de castigo.
 - Más de un botón verde grande en la misma pantalla.
 - Avisos o textos informativos que parezcan un botón (recuadro de color con borde, relieve o sombra). Si no se puede tocar, va como texto: sin recuadro ni borde (9/12/2026: la madre vio «Et falten 5 parts per practicar» en amarillo y parecía un botón).

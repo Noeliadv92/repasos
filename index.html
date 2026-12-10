@@ -153,8 +153,8 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .stats div{background:var(--bg);border-radius:12px;padding:12px;text-align:center}.stats b{display:block;font-size:clamp(26px,6vw,36px);color:var(--blue);line-height:1.1}.stats span{font-size:14px;color:var(--soft)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.prow .n{font-size:14px;color:var(--soft);text-align:right}
 .ses{width:100%;border-collapse:collapse;font-size:15px}.ses td{padding:7px 4px;border-top:1px solid var(--line)}.ses .num{text-align:right;white-space:nowrap}
-.tema.asig{border-top:6px solid var(--h)}.tema.asig b{font-size:22px}
-.asigt{border-left:6px solid var(--h);padding-left:12px;margin-top:8px}a.goal{color:inherit;text-decoration:none}.asgd>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:0;color:inherit}.asgd>summary::-webkit-details-marker{display:none}.asgd>summary>div{flex:1;min-width:0}.card>details:first-child{margin-top:0}.asgd>summary h2{margin:0}.asgd>summary small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin:4px 0 0 18px}.asgd>summary>i{font-style:normal;font-size:22px;color:var(--blue);transition:transform .2s}.asgd[open]>summary>i{transform:rotate(180deg)}.asgd[open]>summary{margin-bottom:12px}
+.tema:is(.asig,.asc){border-top:6px solid var(--h)}.tema.asig b{font-size:22px}
+.asigt{border-left:6px solid var(--h);padding-left:12px;margin-top:8px}.am{border-left:6px solid var(--h);padding-left:10px}.pcell.am{border-radius:0 12px 12px 0}a.goal{color:inherit;text-decoration:none}.asgd>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:0;color:inherit}.asgd>summary::-webkit-details-marker{display:none}.asgd>summary>div{flex:1;min-width:0}.card>details:first-child{margin-top:0}.asgd>summary h2{margin:0}.asgd>summary small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin:4px 0 0 18px}.asgd>summary>i{font-style:normal;font-size:22px;color:var(--blue);transition:transform .2s}.asgd[open]>summary>i{transform:rotate(180deg)}.asgd[open]>summary{margin-bottom:12px}
 .stf>summary small{margin-left:0}.lt{font-weight:400;font-size:14px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}.lday{border-top:1px solid var(--line)}.lday>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:700;color:var(--ink)}.lday>summary::-webkit-details-marker{display:none}.lday>summary small{flex:1;font-weight:400;color:var(--soft);font-size:14px}.lday>summary i{font-style:normal;color:var(--blue);transition:transform .2s}.lday[open]>summary i{transform:rotate(180deg)}
 .sbar em{flex:none;display:flex;flex-direction:column;width:100%;border-radius:8px 8px 0 0;overflow:hidden;background:var(--line)}.sbar em i{width:100%;border-radius:0;min-height:0}.sbar i.na{background:var(--blue)}.leg{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin:8px 0 0}.leg i{width:12px;height:12px;border-radius:50%;background:#9db2f2}.leg i.na{background:var(--blue);margin-left:8px}
 .lrow{justify-content:flex-start;min-height:44px;padding:8px 0}.lrow .lt{width:48px;flex:none}.lrow span{flex:1;min-width:0}.lrow small{display:inline;font-size:14px;color:var(--soft);margin-left:4px}
@@ -362,7 +362,7 @@ function statsView(){
     h+=fold('tema',`📚 ${tx('Per tema')}`,tx('Quants nens el saben i la nota mitjana'),`<div class="pgrid">`+IDX.filter(t=>TD[t.id]).map(t=>{const ds=D.filter(d=>(d.tema||'')===t.id);
       const ex=ds.map(d=>(d.ses||[]).filter(s=>s.m==='exam'&&s.n)).filter(a=>a.length);const best=ex.map(a=>Math.max(...a.map(mark)));
       const sab=ex.filter(a=>a.some(sabS)).length,avg=best.length?fmtN(Math.round(10*best.reduce((x,y)=>x+y,0)/best.length)/10):'–';
-      return `<div class="pcell"><b>${esc(TD[t.id].titol)}</b><span class="mini"><i style="width:${pc(sab,ds.length)}%"></i></span>
+      return `<div class="pcell am" style="--h:${hue(slug(t.asig))}"><b>${esc(TD[t.id].titol)}</b><span class="mini"><i style="width:${pc(sab,ds.length)}%"></i></span>
       <span class="n">👧 ${tx(ds.length===1?'{n} nen':'{n} nens',{n:ds.length})} · 🏆 ${tx(sab===1?'{n} el sap':'{n} el saben',{n:sab})} · ⭐ ${avg}</span></div>`}).join('')+`</div>
       <p class="msg">⭐ ${tx('Nota: la mitjana de la millor nota de cada nen. Sabut: 8 o més i cap part fluixa.')}</p>`,false);
   }
@@ -371,11 +371,11 @@ function statsView(){
     const agg={};const add=(k,ok,ko,u)=>{const a=agg[k]||(agg[k]={ok:0,ko:0,u:new Set()});a.ok+=ok;a.ko+=ko;a.u.add(u)};
     for(const d of D)for(const k in d.p||{}){const x=d.p[k],Q=QQ[k];if(!Q)continue;const ok=x.ok||0,ko=x.ko||0;
       add('a:'+Q.t.asig,ok,ko,d.uid);add('p:'+Q.t.id+':'+Q.q.part,ok,ko,d.uid);add('q:'+k,ok,ko,d.uid)}
-    const fr=a=>pc(a.ko,a.ok+a.ko),row=(l,s,a)=>`<div class="brow"><span>${l}<small class="n">${s}</small></span><span class="hb w"><i style="width:${fr(a)}%"></i></span><span class="hbv">${fr(a)} %</span></div>`;
+    const fr=a=>pc(a.ko,a.ok+a.ko),row=(l,s,a,c)=>`<div class="brow"><span${c?` class="am" style="--h:${c}"`:''}>${l}<small class="n">${s}</small></span><span class="hb w"><i style="width:${fr(a)}%"></i></span><span class="hbv">${fr(a)} %</span></div>`;
     const AS=Object.entries(agg).filter(([k])=>k.startsWith('a:')).sort((a,b)=>fr(b[1])-fr(a[1]));
-    let hc=(AS.length?`<h3>${tx('Per assignatura')}</h3>`+AS.map(([k,a])=>row(esc(k.slice(2)),tx(a.u.size===1?'{n} nen':'{n} nens',{n:a.u.size}),a)).join(''):`<p class="msg">${tx('Encara no hi ha prou respostes.')}</p>`);
+    let hc=(AS.length?`<h3>${tx('Per assignatura')}</h3>`+AS.map(([k,a])=>row(esc(k.slice(2)),tx(a.u.size===1?'{n} nen':'{n} nens',{n:a.u.size}),a,hue(slug(k.slice(2))))).join(''):`<p class="msg">${tx('Encara no hi ha prou respostes.')}</p>`);
     const PS=Object.entries(agg).filter(([k,a])=>k.startsWith('p:')&&a.ok+a.ko>=5).sort((a,b)=>fr(b[1])-fr(a[1])).slice(0,5);
-    if(PS.length)hc+=`<h3>${tx('Parts més difícils')}</h3>`+PS.map(([k,a])=>{const[,t,p]=k.split(':');const P=TD[t]?.parts.find(x=>x.id===p);return row(esc(P?.titol||p),tt(t)+' · '+tx(a.u.size===1?'{n} nen':'{n} nens',{n:a.u.size}),a)}).join('');
+    if(PS.length)hc+=`<h3>${tx('Parts més difícils')}</h3>`+PS.map(([k,a])=>{const[,t,p]=k.split(':');const P=TD[t]?.parts.find(x=>x.id===p);return row(esc(P?.titol||p),tt(t)+' · '+tx(a.u.size===1?'{n} nen':'{n} nens',{n:a.u.size}),a,TD[t]?hue(slug(TD[t].asig)):'')}).join('');
     h+=fold('costa',`🧩 ${tx('Què costa més')}`,tx('Per a saber què cal explicar millor. Percentatge de respostes errades de tots els nens, des del principi.'),hc,true);
     const QS=Object.entries(agg).filter(([k,a])=>k.startsWith('q:')&&a.ko>0&&a.ok+a.ko>=3).sort((a,b)=>fr(b[1])-fr(a[1])||b[1].ko-a[1].ko).slice(0,8);
     const ans=q=>q.t==='num'?numStr(q):q.t==='vf'?VF.es[q.c?0:1]:q.t==='fitxa'?q.a:(q.o?.[q.c]??q.a??'');
@@ -519,10 +519,12 @@ const meter=p=>`<div class="meter"><i class="a" style="width:${p.pa}%"></i><i st
 const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const BASE_ASIG=['Coneixement del medi','Matemàtiques','Valencià','Castellano','English'];
 const ASIG_LANG={'castellano':'es','english':'en','ingles':'en','angles':'en'};
-const HUES=['#2f8f5b','#d0632a','#2643b5','#b8336a','#7a5cc4','#1f8a9c','#a8780f'];
+/* 10/12/2026 (la madre): color fijo por asignatura. Valencià rojo, Castellano naranja, Mates azul, Medi verde (DISENO.md §2) */
+const ASIG_COL={'valencia':'#d0342c','castellano':'#e8730c','matematiques':'#2a5bd7','coneixement-del-medi':'#1b9e55'};
+const HUES=['#7a5cc4','#1f8a9c','#a8780f'];
 function asigs(){const m=new Map();for(const t of IDX)m.set(slug(t.asig),t.asig);for(const u of U.list)if(u.asig&&!m.has(slug(u.asig)))m.set(slug(u.asig),u.asig);return[...m.entries()].map(([id,name])=>({id,name}))}
-const hue=id=>HUES[[...id].reduce((s,c)=>s+c.charCodeAt(0),0)%HUES.length];
-function pendCards(list){return list.length?`<h3>${tx('En preparació')}</h3><div class="temes">${list.map(u=>`<button class="tema" data-a="openup" data-id="${esc(u.id)}"><b>${esc(u.tema)}</b><span class="msg">${tx('{n} fotos',{n:(u.fotos||[]).length})}</span><span class="state">${tx(u.estado==='pendiente'?'Enviat: Claude l’està preparant':'Sense enviar: toca per a continuar')}</span></button>`).join('')}</div>`:''}
+const hue=id=>ASIG_COL[id]||HUES[[...id].reduce((s,c)=>s+c.charCodeAt(0),0)%HUES.length];
+function pendCards(list){return list.length?`<h3>${tx('En preparació')}</h3><div class="temes">${list.map(u=>`<button class="tema asc" style="--h:${hue(slug(u.asig))}" data-a="openup" data-id="${esc(u.id)}"><b>${esc(u.tema)}</b><span class="msg">${tx('{n} fotos',{n:(u.fotos||[]).length})}</span><span class="state">${tx(u.estado==='pendiente'?'Enviat: Claude l’està preparant':'Sense enviar: toca per a continuar')}</span></button>`).join('')}</div>`:''}
 function home(){
   const A=asigs();
   let h=legacyCard()+(A.length?`<h2>${tx('Assignatures')}</h2><div class="temes">${A.map(a=>{const ts=IDX.filter(t=>slug(t.asig)===a.id&&TD[t.id]),qs=ts.flatMap(t=>core(TD[t.id].preguntes)),p=prog(qs),np=U.list.filter(u=>slug(u.asig)===a.id&&u.estado!=='listo').length;
@@ -534,7 +536,7 @@ function asigView(id){
   const ts=IDX.filter(t=>slug(t.asig)===id&&TD[t.id]),pend=U.list.filter(u=>slug(u.asig)===id&&u.estado!=='listo').sort((x,y)=>y.creado-x.creado);
   return `${backB('#inicio',tx('Inici'))}<h2 class="asigt" style="--h:${hue(id)}">${esc(a.name)}</h2>
   ${ts.length?`<div class="temes">${ts.map(t=>{const d=TD[t.id],p=prog(core(d.preguntes));
-    return `<a class="tema" href="#t-${esc(t.id)}"><b>${esc(d.titol)}</b><span class="msg">${tx('{a} parts · {n} preguntes',{a:d.parts.length,n:p.n})}</span>${meter(p)}</a>`}).join('')}</div>`:`<p class="msg">${tx('Encara no hi ha temes preparats en aquesta assignatura.')}</p>`}
+    return `<a class="tema asc" style="--h:${hue(id)}" href="#t-${esc(t.id)}"><b>${esc(d.titol)}</b><span class="msg">${tx('{a} parts · {n} preguntes',{a:d.parts.length,n:p.n})}</span>${meter(p)}</a>`}).join('')}</div>`:`<p class="msg">${tx('Encara no hi ha temes preparats en aquesta assignatura.')}</p>`}
   ${pendCards(pend)}
   ${APP?'':`<div class="acts" style="margin-top:24px"><button data-a="newup" data-asig="${esc(a.name)}">${tx('Pujar fotos d’un tema de {a}',{a:esc(a.name)})}</button></div>`}`}
 
