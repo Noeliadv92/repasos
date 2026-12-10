@@ -72,11 +72,11 @@ Todo esto es automático en la app y vale igual para todos los temas.
 - **15 preguntas: al menos 3 de cada parte** (con 5 partes, 3 de cada una) y el resto según el tamaño de cada parte (`examK()`). Solo preguntas en uso, nunca las de reserva.
 - **Solo preguntas que no ha visto hoy** (ni en el examen inicial ni en la práctica). Si en una parte ya no quedan, usa las que vio hace más rato.
 - **Corrección en cada pregunta**, en el momento. Si falla una multiplicación, ve la cuenta resuelta paso a paso.
-- **Tema sabido = 8 o más y ninguna parte floja.** Sale «🎉 Tema sabut!» y queda así en el tema, en la barra 🏆 y en las estadísticas de la madre.
+- **Tema sabido = 8 o más, ninguna parte floja y ninguna pregunta fallada sin corregir.** Sale «🎉 Tema sabut!» y queda así en el tema, en la barra 🏆 y en las estadísticas de la madre.
 - **Parte floja en el examen final** = falla 2 o más de sus preguntas y acierta menos del 70 % (con 3 preguntas: 2 o 3 fallos; con 4: 2 o más; con 7: 3 o más). Así un 8 no esconde una parte que no sabe (antes, con un 8, una parte con 2-3 fallos quedaba como sabida).
 - **Con un 8 o más pero alguna parte floja**, sale «Encara no està sabut» con esas partes: «Has tret un 8,7, però aquestes parts encara et costen». Se practican solo esas y se repite el final.
 - **Con un 8 o más, sin partes flojas, pero con preguntas falladas sin corregir** (10/12/2026): sale «Encara no està sabut» con «Has tret 10, molt bé! Però et queden N preguntes que vas fallar abans» y el botón «🎯 El que més falle». En el tema y en «Mi progreso»: «Bona nota! Et falten N preguntes per corregir». Cuando las acierta, el tema queda sabido.
-- **Siempre, aunque apruebe**, debajo sale «Encara et costa 🔎» con las partes por debajo del 70 % de aciertos (contando todo lo que ha contestado), cada una con su botón para practicarla.
+- **Con un 8 o más sin partes flojas, aunque el tema quede sabido**, debajo sale «Encara et costa 🔎» con las partes por debajo del 70 % de aciertos (contando todo lo que ha contestado), cada una con su botón para practicarla.
 - **Con menos de un 8**, sale «Encara no està sabut» con las partes en las que ha fallado alguna pregunta: se practican (lección + tanda) y se repite el examen final.
 - Un tema que ya estaba sabido con la regla anterior sigue sabido (no se quita una etapa hecha), salvo si tiene preguntas falladas sin corregir: entonces vuelve a «Bona nota! Et falten N…» hasta corregirlas (decidido por la madre el 10/12/2026).
 - Al final: la nota, **«Les teues estadístiques»** (aciertos por parte en este examen: lo que mejor se le da primero, en verde, y lo que más le cuesta, en naranja; qué conceptos repasar; comparación con su mejor nota anterior), la corrección completa y el botón para repetir los fallos.
