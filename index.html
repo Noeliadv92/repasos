@@ -167,7 +167,7 @@ button.go:hover{filter:brightness(1.04)}button.go:active{transform:translateY(5p
 .kl .kk{width:30px;flex:none;text-align:right;font-size:14px;color:var(--soft)}.kl .kw{width:22px;flex:none;text-align:center;font-size:14px}
 .ptit{margin:0;font-size:22px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 4px;margin:0 0 12px;text-align:center}.pstrip b{display:block;font-size:22px;line-height:1.2;color:var(--blue)}.pstrip span{font-size:12px;color:var(--soft)}
-.pasg{padding-top:4px;padding-bottom:4px}.pah{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;border-top:1px solid var(--line)}.pasg .pah:first-child{border-top:0}.pah h3{margin:0;font-size:17px;padding-left:8px}.pah small{font-size:12px;color:var(--soft);white-space:nowrap}
+.pasg{padding-top:4px;padding-bottom:4px}.pah{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;border-top:1px solid var(--line)}.pasg .pah:first-child{border-top:0}.pah h3{margin:0;font-size:17px;padding-left:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trow.wk{color:var(--bad)}.trow.wk span{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trow.wk b{flex:none;font-size:14px}.pah small{font-size:12px;color:var(--soft);white-space:nowrap}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding-left:14px;border-top:1px solid var(--rule);color:inherit;text-decoration:none}.trow b{font-size:15px;min-width:0}
 .nchip{flex:none;min-width:44px;height:28px;padding:0 8px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:#f3f4f8;color:#7b819a}.nchip.ok{background:var(--okbg);color:#14532d}.nchip.w{background:#fff8dc;color:#5c4200}
 .kwhy{margin:0 0 8px;font-size:14px;color:#5c4200}.kleg{margin:0 4px;font-size:12px}
@@ -587,7 +587,7 @@ function progresoView(kid){
       ts.map(t=>{const g=G[t.id],tg=kid?'div':'a',v=g.best===null?'–':fmtN(g.best);
         return `<${tg} class="trow"${kid?'':` href="#t-${esc(t.id)}"`} title="${esc(g.t)}"><b>${esc(TD[t.id].titol)}</b><span class="nchip ${g.ok?'ok':g.best===null?'':'w'}">${g.ok?'🎉 ':''}${v}</span></${tg}>`}).join('');
     /* Lo que más le cuesta de esa asignatura, en rojo y tocable (DISENO §2, 10/12/2026): solo la parte más floja, para que quepa */
-    const wp=weakParts(ts.map(t=>t.id)).slice(0,1);if(wp.length)h+=wp.map(x=>brow(x,kid?2:1,1,1)).join('')}
+    const wp=weakParts(ts.map(t=>t.id)).slice(0,1);h+=wp.map(x=>{const tg=kid?'div':'a';return `<${tg} class="trow wk"${kid?'':` href="#t-${esc(x.t)}"`} title="${esc(x.d.titol)}"><span>🔎 ${esc(x.p.titol)}</span><b>${x.a.pc} %</b></${tg}>`}).join('')}
   h+=`</section><p class="msg kleg">${tx('Nota de l’examen final · 🎉 tema sabut (8 o més)')}</p>`;
   h+=kid?'':delCard();
   return h}
