@@ -210,7 +210,7 @@ const L={
   {i:'💗',h:'Las emociones',ex:['alegría, miedo, asombro, alivio','tensión, nostalgia, decepción, serenidad']},
   {t:'vf',q:'En un diario se cuentan historias inventadas.',c:false,e:'Se cuenta lo que vivimos y sentimos.'}],
  d2:[
-  {i:'✂️',h:'Las abreviaturas',p:'Letras que se escriben en lugar de una palabra entera. Llevan punto o raya.',ex:['pág. → página · sig. → siguiente · etc. → etcétera','adj. → adjetivo · v. → verbo · n. → nombre','Sr. → señor · Sra. → señora · Dir. → director']},
+  {i:'✂️',h:'Las abreviaturas',p:'Letras que se escriben en lugar de una palabra entera. Llevan punto o barra (/).',ex:['pág. → página · sig. → siguiente · etc. → etcétera','adj. → adjetivo · v. → verbo · n. → nombre','Sr. → señor · Sra. → señora · Dir. → director']},
   {i:'🏠',h:'En las direcciones',ex:['C/ → calle · Avda. → avenida · Pl. → plaza','núm. → número · C. P. → código postal','dcha. → derecha · izq. → izquierda']},
   {t:'test',q:'¿Qué significa «sig.»?',o:['siguiente','signo','siglo'],c:0,e:'sig. → siguiente.'},
   {t:'test',q:'¿Cuál es la abreviatura de «avenida»?',o:['Avda.','Av','Avn.'],c:0,e:'avenida → Avda.'}],

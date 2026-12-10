@@ -1229,10 +1229,10 @@
    "id": "c4-06",
    "part": "c4",
    "t": "test",
-   "q": "¿Cuál de estos verbos terminados en -vir es una excepción y va con v?",
+   "q": "Los verbos en -bir van con b. ¿Cuál es una excepción?",
    "o": [
     "hervir",
-    "percibir",
+    "recibir",
     "escribir"
    ],
    "c": 0,

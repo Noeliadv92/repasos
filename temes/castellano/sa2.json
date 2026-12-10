@@ -85,7 +85,7 @@
      "h": "Las abreviaturas"
     },
     {
-     "p": "Son letras o grupos de letras que se escriben en lugar de una palabra entera. Tienen un punto final o una raya."
+     "p": "Son letras o grupos de letras que se escriben en lugar de una palabra entera. Tienen un punto final o una barra (/)."
     },
     {
      "li": [
@@ -101,7 +101,7 @@
     {
      "i": "✂️",
      "h": "Las abreviaturas",
-     "p": "Letras que se escriben en lugar de una palabra entera. Llevan punto o raya.",
+     "p": "Letras que se escriben en lugar de una palabra entera. Llevan punto o barra (/).",
      "ex": [
       "pág. → página · sig. → siguiente · etc. → etcétera",
       "adj. → adjetivo · v. → verbo · n. → nombre",
@@ -588,12 +588,12 @@
    "t": "test",
    "q": "¿Cómo terminan las abreviaturas?",
    "o": [
-    "Con un punto o una raya",
+    "Con un punto o una barra",
     "Con una coma",
     "Con dos puntos"
    ],
    "c": 0,
-   "e": "Tienen un punto final o una raya: pág., C/."
+   "e": "Tienen un punto final o una barra: pág., C/."
   },
   {
    "id": "d2-03",
@@ -749,7 +749,7 @@
     "Cll"
    ],
    "c": 0,
-   "e": "calle → C/ (con raya)."
+   "e": "calle → C/ (con barra)."
   },
   {
    "id": "d2-15",
@@ -1012,14 +1012,14 @@
    "id": "d3-17",
    "part": "d3",
    "t": "test",
-   "q": "Completa: «A mi hermano y a mí ___ viajar a Groenlandia».",
+   "q": "Completa: «Los inuit ___ ahora sus casas de madera».",
    "o": [
-    "nos gustaría",
-    "les gustaría",
-    "te gustaría"
+    "hacen",
+    "hace",
+    "hago"
    ],
    "c": 0,
-   "e": "Mi hermano y yo → nos."
+   "e": "Los inuit (plural) → hacen."
   },
   {
    "id": "d3-18",
@@ -1266,7 +1266,7 @@
     "véhiculo"
    ],
    "c": 0,
-   "e": "Lleva tilde en la í: vehículo."
+   "e": "ve-HÍ-cu-lo: esdrújula, siempre lleva tilde."
   },
   {
    "id": "d4-18",
