@@ -9,10 +9,10 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 
 ## 0. Lo esencial (si solo lees esto)
 
-1. Cada tema se repasa **el día antes del examen del cole, en 1 hora como máximo**.
-2. **Examen inicial** (3 preguntas por parte) → **se practican solo las partes que falla** (lección + tanda) → **examen final** de 15 (al menos 3 de cada parte), siempre abierto.
+1. Cada tema se repasa **el día antes del examen del cole, en más o menos 1 hora** (10/12/2026, la madre: «si pasa de 1 h no pasa nada; que entre todo el temario de las fotos»; lo importante es no repetir preguntas y no pasar de 2 h).
+2. **Examen inicial** (4 preguntas por parte; 3 en las partes de menos de 14, como mates) → **se practican solo las partes que falla** (lección + tanda) → **examen final** de 15 (al menos 3 de cada parte), siempre abierto.
 3. **Tema sabido = 8 o más en el examen final y ninguna parte floja en él** (parte floja = 2 o más fallos y menos del 70 % de sus preguntas). Si no, practica esas partes y repite el final. Las mismas reglas valen para cualquier asignatura y tema nuevo.
-4. **Unas 16 preguntas en uso por parte**, como máximo 5 partes. Los exámenes no cambian (3 por parte en el inicial, 15 en el final); la práctica de una parte floja lleva todas las que no ha visto hoy. **El mismo día no se repite ninguna pregunta** y una acertada sale como mucho dos veces más, entre examen inicial, práctica y examen final (solo vuelven a propósito hasta 2 falladas en la práctica). Mates se queda con unas 8 por parte (decidido por la madre).
+4. **Unas 16 preguntas en uso por parte**, como máximo 5 partes. Los exámenes no cambian (4 por parte en el inicial, 3 en las partes de menos de 14; 15 en el final); la práctica de una parte floja lleva todas las que no ha visto hoy. **El mismo día no se repite ninguna pregunta** y una acertada sale como mucho dos veces más, entre examen inicial, práctica y examen final (solo vuelven a propósito hasta 2 falladas en la práctica). Mates se queda con unas 8 por parte (decidido por la madre).
 5. **«💡 Recorda»** con los ejemplos de la lección cuando una pregunta se ha fallado 3 veces.
 6. **Todo cálculo de ejemplo va paso a paso** (ejemplo resuelto `w`): operación arriba, cuenta en columna, pasos numerados, resultado en verde. Nunca una línea con flechas.
 7. La app se llama **«Mi Repaso»** en todas partes. Dentro de un tema, **la interfaz va en el idioma del tema** (valenciano AVL, castellano o inglés); fuera de los temas, en castellano. Colores claros, frases cortas, nivel de 9 años. Los datos, revisados y calculados.
@@ -26,7 +26,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 ## 1. Objetivo
 
 - **Cada tema se repasa en una sola sesión de 1 hora como máximo, el día antes del examen del cole.** No es un repaso de varios días.
-  - Examen inicial: unos 10 minutos (3 preguntas por parte).
+  - Examen inicial: unos 10-14 minutos (4 preguntas por parte; 3 en las de menos de 14). Los minutos de más se restan de la práctica.
   - Lecciones y práctica, solo de las partes que falla: unos 40 minutos en total como máximo (con pocas partes flojas, más preguntas por parte).
   - Examen final: unos 10 minutos.
   - Repetir los errores del examen: unos 5 minutos.
@@ -41,22 +41,23 @@ Todo esto es automático en la app y vale igual para todos los temas.
 
 ### Examen inicial
 
-- **Cada tema empieza con un examen inicial:** 3 preguntas de cada parte (unos 10 minutos), corregidas al momento. Elige primero las que no ha visto hoy.
+- **Cada tema empieza con un examen inicial:** 4 preguntas de cada parte que tenga 14 o más en uso, y 3 de las partes más pequeñas como las de mates (10/12/2026, pedido por la madre: «una pregunta más de cada sección sin que luego se repitan»; con 8 por parte no llegarían para practicar sin repetir). Unos 10-13 minutos, corregidas al momento. Elige primero las que no ha visto hoy.
 - **Por qué 3 y no 2** (9/12/2026, pedido por la madre para saber bien qué no sabe): con 2, una parte que no sabe pasaba como sabida 1 de cada 6 veces acertando de suerte; con 3, 1 de cada 15. Repreguntar solo cuando falla 1 de 2 se descartó: ahorra minutos pero deja escapar más partes flojas.
-- **Parte con las 3 bien → «Ja la saps» ✅:** no hace falta practicarla.
+- **Parte con todas bien → «repàs curt» de 5 preguntas** (sin lección) antes del examen final (10/12/2026, pedido por la madre: con un 8 en el inicial parecía que ya no había que estudiar). Solo las que no ha visto hoy y sin gastar las que guarda para el final; si no quedan, la parte cuenta como repasada. Sus minutos (unos 3 por parte) se descuentan de los 40 de práctica. Los exámenes iniciales hechos antes del 10/12/2026 siguen como estaban (la parte ya contaba como sabida).
 - **Parte con algún fallo → se practica:** su lección (se puede saltar si ya la había hecho) y una tanda con sus preguntas.
-- Al acabar sale «Què practicaràs»: lo que ya sabe (verde) y lo que va a practicar (naranja), con el tiempo que le llevará.
+- **Al acabar no sale nota grande:** sale «7 de 12 bé. És el punt de partida: encara no està aprés.» y siempre «▶ Practicar». Debajo, «Què practicaràs»: primero «Vas bé: un repàs curt 👍» (lo acertado) y luego «Ho practicarem 🔎» (lo fallado), con el tiempo que le llevará.
+- En el tema, debajo del objetivo, los **3 pasos**: Examen inicial · Practicar · Examen final (✓ en los hechos).
 - Para repetir el diagnóstico más adelante, se hace otro examen inicial (cuenta el último).
 
 ### Practicar
 
-- **Un solo botón grande**, arriba del todo del tema: «▶ Examen inicial» si aún no lo ha hecho y «▶ Practicar» después. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle) y luego «🗺️ El teu camí». El camino normal no pide elegir partes, pero cada parte de «El teu camí» se puede tocar (toda la fila es un botón, con ▶ a la derecha) para practicar solo esa parte (su lección y hasta 14 de sus preguntas, primero las que no ha visto hoy y guardando las suyas del examen final; cuenta como practicada). Pedido por la madre el 10/12/2026 («que practiquen una sección específica, por ejemplo la b/v»).
+- **Un solo botón grande**, arriba del todo del tema: «▶ Examen inicial» si aún no lo ha hecho y «▶ Practicar» después. Debajo, tres tarjetas de colores con icono (📖 resum, 📝 examen, 🎯 el que més falle) y luego «🗺️ El teu camí». El camino normal no pide elegir partes, pero cada parte de «El teu camí» se puede tocar (toda la fila es un botón, con ▶ a la derecha) para practicar solo esa parte (su lección y hasta 14 de sus preguntas, primero las que no ha visto hoy y guardando las suyas del examen final; cuenta como practicada). Solo salen las que no ha visto hoy y las falladas que aún no ha acertado; si no queda ninguna, sale «Ja te les saps totes! 🎉» y no se repite nada (10/12/2026: «salen siempre las mismas»). Pedido por la madre el 10/12/2026 («que practiquen una sección específica, por ejemplo la b/v»).
 - **Solo las partes que falló en el último examen** (inicial o final), por orden (`plan()` en index.html):
   - La tanda empieza por la **lección** de esa parte.
   - Luego **las preguntas de esa parte que no ha visto hoy** (así no repite las del examen inicial), en su orden, menos las que esa parte pondrá en el examen final (unas 3), que se guardan para que el final también sea nuevo. Para que quepa en 1 hora, la práctica total es de unos 40 minutos repartidos entre las partes flojas: con 1-3 partes flojas, hasta 14 por parte (en Els romans, unas 11); con 4, unas 8; con 5, 6. Nunca menos de 6 (si no llega, completa con las que vio hace más rato). En mates, 6 por parte. Pedido por la madre el 9/12/2026: «que salgan muchas más en practicar».
   - La parte queda practicada cuando ha hecho su lección y 8 de sus preguntas después del examen (o las de su tanda, si son menos).
   - Entre ellas, **hasta 2 de las que ha fallado antes**, de cualquier parte.
-- **Las falladas vuelven en la tanda siguiente, el mismo día.** No hay repaso de días siguientes.
+- **Las falladas vuelven en la tanda siguiente, el mismo día**, hasta que las acierta: **una fallada que ya ha acertado hoy no vuelve a salir hoy** (10/12/2026, pedido por la madre), ni en Practicar ni en «El que més falle». No hay repaso de días siguientes.
 - **Nunca preguntas repetidas el mismo día** en Practicar, salvo esas falladas que vuelven a propósito.
 - **Pregunta acertada, como mucho dos veces más** (pedido por la madre el 9/12/2026): con 3 aciertos y la última bien, queda «jubilada» y ya no sale en Practicar ni en los exámenes mientras haya otras. Si la falla, vuelve como cualquier fallada.
 - Cuando ha practicado todas las partes que fallaba, Practicar sigue disponible como repaso libre: primero lo que falla, luego lo que aún no ha visto; lo visto hoy, al final.
@@ -81,7 +82,7 @@ Todo esto es automático en la app y vale igual para todos los temas.
 
 ### «El que més falle»
 
-- **Siempre disponible** en cuanto haya algún fallo. Si no hay nada que repasar, sale ✅ «Res pendent».
+- **Siempre disponible** en cuanto haya algún fallo. Si no hay nada que repasar, sale ✅ «Res pendent». No entran las falladas que ya ha acertado hoy (vuelven otro día si aún no las ha acertado dos veces seguidas).
 - Hasta 15 preguntas, de la que más le cuesta a la que menos.
 - Una pregunta cuenta como fallada si la falló alguna vez y todavía no la ha acertado dos veces seguidas.
 
@@ -105,7 +106,7 @@ Todo esto es automático en la app y vale igual para todos los temas.
   - `num`: para cálculos. La unidad va en `u` («kg», «€»). Si escribe el número con texto o unidades detrás («150llapis», «150 kg»), vale si es el único número de la respuesta.
 - **Nunca preguntas de autoevaluación** («¿la sabías?»): tiene que demostrar que lo sabe. El validador rechaza el tipo `fitxa`.
 - **Cantidad:**
-  - **Unas 16 preguntas en uso por parte** (al menos 10, como mucho 20) y como mucho 5 partes. Los exámenes usan 3 por parte + 15 (al menos 3 de cada parte); la práctica, las que no ha visto hoy. Cuantas más haya, menos se repiten. Las que se escriben de más van a reserva.
+  - **Unas 16 preguntas en uso por parte** (al menos 10, como mucho 20) y como mucho 5 partes. Los exámenes usan 4 por parte (3 si la parte tiene menos de 14) + 15 (al menos 3 de cada parte); la práctica, las que no ha visto hoy. Cuantas más haya, menos se repiten. Las que se escriben de más van a reserva.
   - **Mates:** unas 8 por parte (al menos 4), decidido por la madre el 9/12/2026. Con menos de 6, el examen inicial (3) y el final (3) tienen que repetir alguna pregunta el mismo día: el validador lo avisa (no es error).
   - **Sin preguntas casi iguales** (la misma pregunta con otras palabras) ni preguntas que dependen de otra («I 105 caixes…»). El validador rechaza dos enunciados iguales.
   - Las preguntas salen **solo de los apuntes**: no se inventa contenido.
@@ -183,7 +184,7 @@ Aprendido el 8/12/2026: «437 × 4: 4 × 7 = 28…» y «4 × 4 = 16, + 1 = 17 �
 
 ## 5. Crear un tema nuevo (a partir de fotos de apuntes)
 
-El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
+El tema sale ya preparado para más o menos 1 hora, sin que haya que pedirlo, y con todo el temario de las fotos (aunque pase algo de la hora). Pasos:
 
 1. **Leer los apuntes** y corregir lo que esté mal (avisando a la familia).
 2. **Partes:** como máximo 5. Si los apuntes dan para más, se juntan partes.
@@ -315,4 +316,7 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **10/12/2026 · Valencià por unidades.** La madre subió las fotos de Valencià de una vez y pidió separarlo «por unidades, como mates»: un tema por cada Situació d'aprenentatge (SA1 «La fira», SA2 «L'entrevista més personal»), con las partes de sus «Sabers bàsics». Lo que no es de Valencià (una auca de Jaume I, que es de Medi) no entra. Tampoco las lecturas («El clot», «Les flors més grans del món»): sin el texto delante no se pueden contestar y en el examen del cole ya les dan el texto (decidido por la madre). SA2 deja unas 16 en uso por parte (el resto en reserva).
 - **10/12/2026 · Subir fotos mejor.** En la subida de Valencià, 4 fotos se subieron dos veces y 16 se quedaron sin leer (cuando el lector se satura, se perdían las que esperaban). Ahora: la misma foto no se sube dos veces (huella SHA-256 del archivo, aviso «Esta foto ya estaba»), las que no se leen se reintentan solas, sale «Leídas X de Y» y un botón «Leer las que faltan», y hay un campo «¿Qué entra en el examen?» (se guarda en la subida como `examen`).
 - **10/12/2026 · Practicar una parte suelta.** La madre pidió que puedan practicar una sección concreta (por ejemplo, b/v). Cada parte de «El teu camí» se puede tocar entera (modo `part`) con su lección y sus preguntas; el camino normal de 1 hora sigue igual.
+- **10/12/2026 · El 8 del examen inicial engañaba.** La niña sacó un 8,8 en el inicial de Valencià, corrigió los fallos y parecía que ya no tenía nada que repasar. Ahora el inicial no da nota grande («es el punto de partida»), el tema enseña los 3 pasos y las partes acertadas llevan un repaso corto de 5 preguntas. Además, una fallada acertada hoy no vuelve hoy. Coste medido con simular.js (20 repasos): hasta el primer final, Els romans 44 → 53 min de media (máx. 60), Valencià S1 28 → 35, S2 35 → 44, mates 29-36 → 33-35. Cabe en 1 hora, pero justo.
+- **10/12/2026 · Examen inicial más largo.** La madre pidió una pregunta más por parte sin que se repitan después. Va con 4 en las partes de 14 o más preguntas (Medi, Valencià) y sigue con 3 en mates, que tiene pocas; la madre aceptó que pase algo de 1 hora; esos minutos de más se restan de la práctica para no pasar de 1 hora. Medido (30 repasos): hasta el primer final, Els romans 53 min de media (máx. 65), Valencià S1 39 (máx. 48), S2 46 (máx. 57), mates 30-36 (máx. 60).
+- **10/12/2026 · La hora no es un límite fijo.** La madre: «si pasa de 1 h no pasa nada; que entre todo el temario de las fotos». Al crear un tema, entra todo lo de los apuntes (sin preguntas de lecturas del libro). Después añadió: «lo importante es no repetir preguntas; que vayan bien preparados pero no estén más de 2 h estudiando». simular.js avisa a partir de 60 min hasta el primer final y da error por encima de 90 (así, con un final repetido, queda en unas 2 h).
 - **10/12/2026 · Estadísticas en 2 pestañas.** La madre pidió juntar Hoy, Niños y Registro en una sola. Quedan **Niños** (cifras de hoy y de 7 días, «Hoy han estudiado», la lista de cada niño con el filtro «Necesitan ayuda / Todos», el gráfico de entradas y cuentas nuevas con sus totales, y plegados: respuestas por día, finales de la semana, registro y por tema) y **Qué cuesta**. Se quitaron «Llevan días sin estudiar» y «Última vez que entraron» porque repetían lo que ya dice la lista de niños (el motivo y el último día van debajo de cada nombre). Los totales (entradas y cuentas nuevas) pasan a la línea gris de «Entradas y cuentas nuevas».

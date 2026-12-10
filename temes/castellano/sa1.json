@@ -1,0 +1,1620 @@
+{
+ "id": "castellano-sa1",
+ "asig": "Castellano",
+ "titol": "Situación 1 · El planeta Tierra",
+ "lang": "es",
+ "revisat": "2026-12-10",
+ "parts": [
+  {
+   "id": "c1",
+   "titol": "La carta y el correo electrónico",
+   "resum": [
+    {
+     "h": "La carta"
+    },
+    {
+     "p": "La carta es una forma de comunicación escrita. Se envía en un sobre por correo."
+    },
+    {
+     "li": [
+      "Lugar y fecha: Villamartín, 2 de octubre.",
+      "Saludo: Estimado Defensor del Pueblo:",
+      "Cuerpo: el motivo por el que se escribe.",
+      "Despedida: Un saludo,",
+      "Firma: el nombre de quien escribe."
+     ]
+    },
+    {
+     "h": "El sobre"
+    },
+    {
+     "li": [
+      "Destinatario: la persona que recibe la carta (nombre y dirección).",
+      "Remitente: la persona que escribe y manda la carta. Sus datos sirven por si hubiera que devolverla."
+     ]
+    },
+    {
+     "h": "El correo electrónico"
+    },
+    {
+     "p": "También es un medio de comunicación escrito, pero se envía por internet."
+    },
+    {
+     "li": [
+      "DE: el remitente.",
+      "PARA: el destinatario (puede haber varios).",
+      "ASUNTO: de qué trata el correo.",
+      "Texto del correo: saludo, cuerpo, despedida y firma."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "✉️",
+     "h": "La carta",
+     "p": "Es una forma de comunicación escrita. Tiene cinco partes.",
+     "ex": [
+      "Lugar y fecha → Villamartín, 2 de octubre",
+      "Saludo → Estimado Defensor del Pueblo:",
+      "Cuerpo → el motivo por el que se escribe",
+      "Despedida → Un saludo,",
+      "Firma → el nombre de quien escribe"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿Qué parte de la carta es «Un saludo,»?",
+     "o": [
+      "La despedida",
+      "El saludo",
+      "La firma"
+     ],
+     "c": 0,
+     "e": "Va antes de la firma."
+    },
+    {
+     "i": "📮",
+     "h": "El sobre",
+     "ex": [
+      "Destinatario → quien recibe la carta",
+      "Remitente → quien escribe y manda la carta"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿Quién recibe la carta?",
+     "o": [
+      "El destinatario",
+      "El remitente",
+      "El cartero"
+     ],
+     "c": 0,
+     "e": "El remitente es quien la manda."
+    },
+    {
+     "i": "📧",
+     "h": "El correo electrónico",
+     "p": "También es escrito, pero va por internet.",
+     "ex": [
+      "DE → remitente",
+      "PARA → destinatario",
+      "ASUNTO → de qué trata",
+      "Texto → saludo, cuerpo, despedida y firma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "titol": "Las lenguas de España y los gentilicios",
+   "resum": [
+    {
+     "h": "Las lenguas de España"
+    },
+    {
+     "p": "Junto con el castellano o español, en algunas comunidades autónomas hay otras lenguas oficiales:"
+    },
+    {
+     "li": [
+      "Catalán: Cataluña, Comunidad Valenciana (donde se llama valenciano) e Illes Balears.",
+      "Gallego: Galicia.",
+      "Euskera o vasco: País Vasco y Comunidad Foral de Navarra.",
+      "La lengua de signos también es una lengua oficial de España."
+     ]
+    },
+    {
+     "h": "La riqueza del español"
+    },
+    {
+     "li": [
+      "El castellano o español es lengua oficial de otros países, como Colombia, República Dominicana o Perú. Lo hablan cerca de 500 millones de personas.",
+      "Una misma lengua tiene variedades de pronunciación o de vocabulario según la zona: patatas - papas, judías - fabes, pajita (España) - popote (México) - bombilla (Chile)."
+     ]
+    },
+    {
+     "h": "Los gentilicios"
+    },
+    {
+     "p": "Indican de dónde procede una persona, un animal o una cosa."
+    },
+    {
+     "li": [
+      "-o, -a: navarro, indio",
+      "-és, -esa: leonés, logroñesa",
+      "-ense: melillense, gandiense",
+      "-ano, -ana: valenciano, granadino",
+      "-eño, -eña: brasileño, cacereño, albaceteño",
+      "-ino, -ina: alicantino, salmantina"
+     ]
+    },
+    {
+     "li": [
+      "Gandia → gandiense · Xàtiva → setabense · Elx → ilicitano",
+      "Dénia → dianense · Alicante → alicantino · Cullera → cullerense",
+      "Alzira → alzireño · Cuenca → conquense · Aragón → aragonés",
+      "Cantabria → cántabro · Andorra → andorrano"
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🗺️",
+     "h": "Las lenguas de España",
+     "p": "El castellano o español es oficial en toda España. Algunas comunidades tienen otra lengua oficial.",
+     "ex": [
+      "Catalán → Cataluña, Comunidad Valenciana (valenciano) e Illes Balears",
+      "Gallego → Galicia",
+      "Euskera o vasco → País Vasco y Navarra",
+      "También la lengua de signos"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿Dónde se habla gallego?",
+     "o": [
+      "En Galicia",
+      "En Navarra",
+      "En Baleares"
+     ],
+     "c": 0,
+     "e": "El euskera, en el País Vasco y Navarra."
+    },
+    {
+     "i": "🌎",
+     "h": "La riqueza del español",
+     "p": "Lo hablan unos 500 millones de personas: México, Colombia, Perú… Tiene variedades según la zona.",
+     "ex": [
+      "patatas - papas",
+      "pajita (España) - popote (México) - bombilla (Chile)"
+     ]
+    },
+    {
+     "i": "🏷️",
+     "h": "Los gentilicios",
+     "p": "Dicen de dónde es una persona, un animal o una cosa.",
+     "ex": [
+      "-ense: gandiense, melillense",
+      "-és: leonés · -ano: valenciano",
+      "-eño: brasileño · -ino: alicantino",
+      "Xàtiva → setabense · Elx → ilicitano"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿Cuál es el gentilicio de Gandia?",
+     "o": [
+      "gandiense",
+      "gandiano",
+      "gandiés"
+     ],
+     "c": 0,
+     "e": "Gandia → gandiense."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "titol": "Agudas, llanas y esdrújulas",
+   "resum": [
+    {
+     "h": "La sílaba tónica"
+    },
+    {
+     "p": "Es la sílaba que se pronuncia más fuerte: e-le-FAN-te, bas-TÓN, MÚ-si-ca."
+    },
+    {
+     "h": "Agudas, llanas y esdrújulas"
+    },
+    {
+     "li": [
+      "Agudas: la sílaba tónica es la última. pa-RED, ca-FÉ, Ra-MÓN.",
+      "Llanas: la sílaba tónica es la penúltima. bo-TE-lla, LÁ-piz, di-FÍ-cil.",
+      "Esdrújulas: la sílaba tónica es la antepenúltima. RÁ-pi-do, PÁ-ja-ro, MÚ-si-ca."
+     ]
+    },
+    {
+     "h": "¿Cuándo llevan tilde?"
+    },
+    {
+     "li": [
+      "Agudas: cuando terminan en vocal, -n o -s: puré, ratón, compás.",
+      "Llanas: cuando terminan en consonante que no sea -n ni -s: azúcar, césped, móvil.",
+      "Esdrújulas: siempre: fábula, pirámide, plátanos."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🔊",
+     "h": "La sílaba tónica",
+     "p": "Es la que suena más fuerte.",
+     "ex": [
+      "e-le-FAN-te",
+      "bas-TÓN",
+      "MÚ-si-ca"
+     ]
+    },
+    {
+     "i": "📍",
+     "h": "Según dónde está",
+     "ex": [
+      "Aguda → la última: pa-RED, ca-FÉ",
+      "Llana → la penúltima: bo-TE-lla, LÁ-piz",
+      "Esdrújula → la antepenúltima: RÁ-pi-do, PÁ-ja-ro"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "«Ratón» es una palabra…",
+     "o": [
+      "aguda",
+      "llana",
+      "esdrújula"
+     ],
+     "c": 0,
+     "e": "ra-TÓN: la tónica es la última."
+    },
+    {
+     "t": "test",
+     "q": "«Pájaro» es una palabra…",
+     "o": [
+      "esdrújula",
+      "llana",
+      "aguda"
+     ],
+     "c": 0,
+     "e": "PÁ-ja-ro: la antepenúltima."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "titol": "La b y la v",
+   "resum": [
+    {
+     "h": "Siempre se escriben con b"
+    },
+    {
+     "li": [
+      "Las palabras que empiezan por bu-, bur- y bus-: bufón, burdeos, busca.",
+      "Los verbos terminados en -bir y -buir y todas sus formas: percibir, retribuir. Excepto hervir, servir y vivir.",
+      "Todas las formas de haber, caber, beber, deber y saber: había, caben, bebes, debimos, sabrán.",
+      "Las palabras terminadas en -bilidad: responsabilidad, sensibilidad, habilidad. Excepto movilidad."
+     ]
+    },
+    {
+     "h": "Se escriben con v"
+    },
+    {
+     "li": [
+      "Los adjetivos llanos terminados en -avo, -ava, -ave, -eve, -evo, -eva, -ivo, -iva: bravo, vivo, decisivo, leve."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "🅱️",
+     "h": "Siempre con b",
+     "ex": [
+      "bu-, bur-, bus- → bufón, burdeos, busca",
+      "-bir, -buir → percibir, retribuir (menos hervir, servir y vivir)",
+      "haber, caber, beber, deber, saber → había, caben, bebes, debimos, sabrán",
+      "-bilidad → habilidad (menos movilidad)"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿Cuál es la excepción de -bilidad?",
+     "o": [
+      "movilidad",
+      "habilidad",
+      "sensibilidad"
+     ],
+     "c": 0,
+     "e": "Movilidad va con v."
+    },
+    {
+     "i": "✌️",
+     "h": "Con v",
+     "p": "Los adjetivos llanos en -avo, -ava, -ave, -eve, -evo, -eva, -ivo, -iva.",
+     "ex": [
+      "bravo, leve, vivo, decisivo"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "Marcó un gol ___.",
+     "o": [
+      "decisivo",
+      "decisibo",
+      "dezisivo"
+     ],
+     "c": 0,
+     "e": "Adjetivo en -ivo: con v."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "titol": "El cuento y la novela",
+   "resum": [
+    {
+     "h": "El cuento y la novela"
+    },
+    {
+     "p": "Los dos son textos narrativos: cuentan una historia. Tienen la misma estructura, pero la novela es una narración más extensa que el cuento."
+    },
+    {
+     "h": "Estructura"
+    },
+    {
+     "li": [
+      "Inicio: se presentan el lugar, los personajes y el tiempo.",
+      "Nudo: se cuenta qué ocurre y se complica la trama (el conflicto).",
+      "Desenlace: se resuelve el conflicto y termina la historia."
+     ]
+    },
+    {
+     "h": "Los personajes"
+    },
+    {
+     "li": [
+      "Protagonistas: los buenos de la historia, con cualidades positivas (Blancanieves) y los malos, que se enfrentan a los buenos (la madrastra).",
+      "Secundarios: ayudan a los buenos (los siete enanitos) o a los malos (el cuervo de la madrastra). Pueden ser un amigo, un familiar, una mascota, un ser fantástico…"
+     ]
+    },
+    {
+     "h": "Diferencias"
+    },
+    {
+     "li": [
+      "La novela es más extensa que el cuento.",
+      "En los cuentos hay menos personajes que en la novela.",
+      "En los cuentos los personajes son planos: son buenos o malos.",
+      "En las novelas los personajes son más complejos: tienen a la vez virtudes y defectos.",
+      "En las novelas aparecen más personajes secundarios.",
+      "Los acontecimientos de las novelas suelen ocurrir en distintos lugares."
+     ]
+    }
+   ],
+   "leccio": [
+    {
+     "i": "📚",
+     "h": "Cuento y novela",
+     "p": "Los dos cuentan una historia con la misma estructura. La novela es más extensa.",
+     "ex": [
+      "Inicio → personajes, lugar y tiempo",
+      "Nudo → pasa algo y se complica",
+      "Desenlace → se resuelve y termina"
+     ]
+    },
+    {
+     "t": "test",
+     "q": "¿En qué parte se resuelve el conflicto?",
+     "o": [
+      "En el desenlace",
+      "En el nudo",
+      "En el inicio"
+     ],
+     "c": 0,
+     "e": "Inicio → nudo → desenlace."
+    },
+    {
+     "i": "🎭",
+     "h": "Los personajes",
+     "ex": [
+      "Protagonistas → los buenos (Blancanieves) y los malos (la madrastra)",
+      "Secundarios → ayudan a los buenos (los enanitos) o a los malos (el cuervo)"
+     ]
+    },
+    {
+     "i": "⚖️",
+     "h": "Diferencias",
+     "ex": [
+      "Cuento → menos personajes, planos (buenos o malos)",
+      "Novela → más personajes, complejos (virtudes y defectos), en varios lugares"
+     ]
+    },
+    {
+     "t": "vf",
+     "q": "En los cuentos los personajes son planos: buenos o malos.",
+     "c": true,
+     "e": "En la novela son más complejos."
+    }
+   ]
+  }
+ ],
+ "preguntes": [
+  {
+   "id": "c1-01",
+   "part": "c1",
+   "t": "test",
+   "q": "¿Qué es la carta?",
+   "o": [
+    "Una forma de comunicación escrita",
+    "Una forma de comunicación oral",
+    "Un tipo de cuento"
+   ],
+   "c": 0,
+   "e": "La carta es una forma de comunicación escrita."
+  },
+  {
+   "id": "c1-02",
+   "part": "c1",
+   "t": "test",
+   "q": "¿Qué va al principio de una carta, arriba a la derecha?",
+   "o": [
+    "El lugar y la fecha",
+    "La firma",
+    "La despedida"
+   ],
+   "c": 0,
+   "e": "Primero se escriben el lugar y la fecha: «Villamartín, 2 de octubre»."
+  },
+  {
+   "id": "c1-03",
+   "part": "c1",
+   "t": "test",
+   "q": "«Estimado Defensor del Pueblo:» es…",
+   "o": [
+    "El saludo",
+    "La despedida",
+    "La firma"
+   ],
+   "c": 0,
+   "e": "Es el saludo: va después del lugar y la fecha."
+  },
+  {
+   "id": "c1-04",
+   "part": "c1",
+   "t": "test",
+   "q": "¿En qué parte de la carta se cuenta el motivo por el que se escribe?",
+   "o": [
+    "En el cuerpo",
+    "En el saludo",
+    "En la firma"
+   ],
+   "c": 0,
+   "e": "El cuerpo cuenta el motivo de la carta."
+  },
+  {
+   "id": "c1-05",
+   "part": "c1",
+   "t": "test",
+   "q": "«Un saludo,» es…",
+   "o": [
+    "La despedida",
+    "El saludo",
+    "El cuerpo"
+   ],
+   "c": 0,
+   "e": "Es la despedida: va antes de la firma."
+  },
+  {
+   "id": "c1-06",
+   "part": "c1",
+   "t": "test",
+   "q": "¿Qué parte va al final de la carta?",
+   "o": [
+    "La firma",
+    "El lugar y la fecha",
+    "El saludo"
+   ],
+   "c": 0,
+   "e": "La carta termina con la firma: el nombre de quien escribe."
+  },
+  {
+   "id": "c1-07",
+   "part": "c1",
+   "t": "test",
+   "q": "¿Cuál es el orden correcto de las partes de una carta?",
+   "o": [
+    "Lugar y fecha, saludo, cuerpo, despedida, firma",
+    "Saludo, firma, cuerpo, despedida, fecha",
+    "Cuerpo, saludo, fecha, firma, despedida"
+   ],
+   "c": 0,
+   "e": "Lugar y fecha → saludo → cuerpo → despedida → firma."
+  },
+  {
+   "id": "c1-08",
+   "part": "c1",
+   "t": "test",
+   "q": "¿Quién es el destinatario?",
+   "o": [
+    "La persona que recibe la carta",
+    "La persona que escribe la carta",
+    "El cartero"
+   ],
+   "c": 0,
+   "e": "El destinatario recibe la carta."
+  },
+  {
+   "id": "c1-09",
+   "part": "c1",
+   "t": "test",
+   "q": "¿Quién es el remitente?",
+   "o": [
+    "La persona que escribe y manda la carta",
+    "La persona que recibe la carta",
+    "El dueño de la oficina de correos"
+   ],
+   "c": 0,
+   "e": "El remitente escribe y manda la carta."
+  },
+  {
+   "id": "c1-10",
+   "part": "c1",
+   "t": "test",
+   "q": "¿Para qué sirven los datos del remitente en el sobre?",
+   "o": [
+    "Por si hubiera que devolver la carta",
+    "Para saber la fecha",
+    "Para pagar el sello"
+   ],
+   "c": 0,
+   "e": "Si la carta no llega, se devuelve al remitente."
+  },
+  {
+   "id": "c1-11",
+   "part": "c1",
+   "t": "vf",
+   "q": "En el sobre se escriben los datos del destinatario y los del remitente.",
+   "c": true,
+   "e": "Destinatario: quien recibe. Remitente: quien manda."
+  },
+  {
+   "id": "c1-12",
+   "part": "c1",
+   "t": "test",
+   "q": "¿Qué es el correo electrónico?",
+   "o": [
+    "Un medio de comunicación escrito que se envía por internet",
+    "Una carta en papel",
+    "Una llamada de teléfono"
+   ],
+   "c": 0,
+   "e": "Es escrito, como la carta, pero va por internet."
+  },
+  {
+   "id": "c1-13",
+   "part": "c1",
+   "t": "test",
+   "q": "En un correo electrónico, ¿qué indica «PARA»?",
+   "o": [
+    "El destinatario",
+    "El remitente",
+    "El asunto"
+   ],
+   "c": 0,
+   "e": "«PARA» es a quién va dirigido. «DE» es el remitente."
+  },
+  {
+   "id": "c1-14",
+   "part": "c1",
+   "t": "test",
+   "q": "En un correo electrónico, ¿qué indica «DE»?",
+   "o": [
+    "El remitente",
+    "El destinatario",
+    "La fecha"
+   ],
+   "c": 0,
+   "e": "«DE» es quien escribe el correo."
+  },
+  {
+   "id": "c1-15",
+   "part": "c1",
+   "t": "test",
+   "q": "¿Dónde se indica de qué trata un correo electrónico?",
+   "o": [
+    "En el asunto",
+    "En la firma",
+    "En «DE»"
+   ],
+   "c": 0,
+   "e": "El asunto dice de qué trata: «Carta de la Tierra»."
+  },
+  {
+   "id": "c1-16",
+   "part": "c1",
+   "t": "vf",
+   "q": "Un correo electrónico solo se puede enviar a una persona.",
+   "c": false,
+   "e": "En «PARA» puede haber varios destinatarios.",
+   "r": 1
+  },
+  {
+   "id": "c1-17",
+   "part": "c1",
+   "t": "vf",
+   "q": "El texto de un correo electrónico también tiene saludo, cuerpo, despedida y firma.",
+   "c": true,
+   "e": "Como la carta: saludo, cuerpo, despedida y firma."
+  },
+  {
+   "id": "c2-01",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Qué lengua es oficial en toda España?",
+   "o": [
+    "El castellano o español",
+    "El catalán",
+    "El gallego"
+   ],
+   "c": 0,
+   "e": "El castellano es oficial en toda España; otras lenguas lo son en algunas comunidades."
+  },
+  {
+   "id": "c2-02",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cómo se llama el catalán en la Comunidad Valenciana?",
+   "o": [
+    "Valenciano",
+    "Gallego",
+    "Euskera"
+   ],
+   "c": 0,
+   "e": "En la Comunidad Valenciana recibe el nombre de valenciano."
+  },
+  {
+   "id": "c2-03",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Dónde se habla gallego?",
+   "o": [
+    "En Galicia",
+    "En Cataluña",
+    "En Navarra"
+   ],
+   "c": 0,
+   "e": "El gallego se habla en Galicia."
+  },
+  {
+   "id": "c2-04",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Dónde se habla euskera o vasco?",
+   "o": [
+    "En el País Vasco y Navarra",
+    "En Galicia y Asturias",
+    "En Cataluña y Baleares"
+   ],
+   "c": 0,
+   "e": "El euskera se habla en el País Vasco y en la Comunidad Foral de Navarra."
+  },
+  {
+   "id": "c2-05",
+   "part": "c2",
+   "t": "test",
+   "q": "¿En cuál de estos lugares NO se habla catalán?",
+   "o": [
+    "Galicia",
+    "Cataluña",
+    "Illes Balears"
+   ],
+   "c": 0,
+   "e": "Catalán: Cataluña, Comunidad Valenciana e Illes Balears."
+  },
+  {
+   "id": "c2-06",
+   "part": "c2",
+   "t": "vf",
+   "q": "La lengua de signos es una de las lenguas oficiales de España.",
+   "c": true,
+   "e": "Sí: el libro dice que es otra de las lenguas oficiales."
+  },
+  {
+   "id": "c2-07",
+   "part": "c2",
+   "t": "test",
+   "q": "«Eu falo galego» está en…",
+   "o": [
+    "Gallego",
+    "Catalán",
+    "Euskera"
+   ],
+   "c": 0,
+   "e": "«Eu falo galego» = Yo hablo gallego."
+  },
+  {
+   "id": "c2-08",
+   "part": "c2",
+   "t": "test",
+   "q": "¿En qué lengua está «Nik euskaraz hitz egiten dut»?",
+   "o": [
+    "Euskera",
+    "Gallego",
+    "Valenciano"
+   ],
+   "c": 0,
+   "e": "Es euskera: «Yo hablo euskera».",
+   "r": 1
+  },
+  {
+   "id": "c2-09",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cuál de estos países tiene también el español como lengua oficial?",
+   "o": [
+    "Colombia",
+    "Francia",
+    "Italia"
+   ],
+   "c": 0,
+   "e": "El español es oficial en Colombia, República Dominicana, Perú…"
+  },
+  {
+   "id": "c2-10",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cuántas personas hablan español como lengua materna, más o menos?",
+   "o": [
+    "Unos 500 millones",
+    "Unos 5 millones",
+    "Unos 50 millones"
+   ],
+   "c": 0,
+   "e": "Cerca de 500 millones de personas nativas."
+  },
+  {
+   "id": "c2-11",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Qué país tiene más hablantes nativos de español?",
+   "o": [
+    "México",
+    "España",
+    "Argentina"
+   ],
+   "c": 0,
+   "e": "Según el gráfico del libro, México."
+  },
+  {
+   "id": "c2-12",
+   "part": "c2",
+   "t": "test",
+   "q": "«Patatas» y «papas» son un ejemplo de…",
+   "o": [
+    "Variedades de vocabulario del español",
+    "Dos lenguas distintas",
+    "Gentilicios"
+   ],
+   "c": 0,
+   "e": "Una misma lengua puede tener variedades de pronunciación o de vocabulario."
+  },
+  {
+   "id": "c2-13",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cómo se llama la pajita en México?",
+   "o": [
+    "Popote",
+    "Bombilla",
+    "Cañita"
+   ],
+   "c": 0,
+   "e": "Pajita (España), popote (México), bombilla (Chile), cañita (Perú)."
+  },
+  {
+   "id": "c2-14",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Qué es un gentilicio?",
+   "o": [
+    "Una palabra que indica de dónde procede alguien o algo",
+    "El nombre de una lengua",
+    "Un saludo en otra lengua"
+   ],
+   "c": 0,
+   "e": "Indica la procedencia de una persona, un animal o una cosa."
+  },
+  {
+   "id": "c2-15",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cuál es el gentilicio de Gandia?",
+   "o": [
+    "Gandiense",
+    "Gandiano",
+    "Gandiés"
+   ],
+   "c": 0,
+   "e": "De Gandia: gandiense."
+  },
+  {
+   "id": "c2-16",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cuál es el gentilicio de Xàtiva?",
+   "o": [
+    "Setabense",
+    "Xativano",
+    "Xativés"
+   ],
+   "c": 0,
+   "e": "De Xàtiva: setabense."
+  },
+  {
+   "id": "c2-17",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cuál es el gentilicio de Elx?",
+   "o": [
+    "Ilicitano",
+    "Elchense",
+    "Elxino"
+   ],
+   "c": 0,
+   "e": "De Elx: ilicitano."
+  },
+  {
+   "id": "c2-18",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cuál es el gentilicio de Alicante?",
+   "o": [
+    "Alicantino",
+    "Alicantés",
+    "Alicantense"
+   ],
+   "c": 0,
+   "e": "Con -ino: alicantino."
+  },
+  {
+   "id": "c2-19",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cuál es el gentilicio de León?",
+   "o": [
+    "Leonés",
+    "Leonino",
+    "Leonense"
+   ],
+   "c": 0,
+   "e": "Con -és: leonés."
+  },
+  {
+   "id": "c2-20",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cuál es el gentilicio de Brasil?",
+   "o": [
+    "Brasileño",
+    "Brasilés",
+    "Brasilense"
+   ],
+   "c": 0,
+   "e": "Con -eño: brasileño."
+  },
+  {
+   "id": "c2-21",
+   "part": "c2",
+   "t": "test",
+   "q": "Alguien de Japón es…",
+   "o": [
+    "Japonés",
+    "Japonino",
+    "Japonense"
+   ],
+   "c": 0,
+   "e": "Japón → japonés.",
+   "r": 1
+  },
+  {
+   "id": "c2-22",
+   "part": "c2",
+   "t": "test",
+   "q": "¿Cuál de estas palabras es un gentilicio?",
+   "o": [
+    "Navarro",
+    "Becerro",
+    "Hogareño"
+   ],
+   "c": 0,
+   "e": "Navarro dice de dónde es alguien (Navarra)."
+  },
+  {
+   "id": "c3-01",
+   "part": "c3",
+   "t": "test",
+   "q": "¿Qué es la sílaba tónica?",
+   "o": [
+    "La sílaba que se pronuncia más fuerte",
+    "La primera sílaba de la palabra",
+    "La sílaba que lleva siempre tilde"
+   ],
+   "c": 0,
+   "e": "Es la que suena más fuerte: e-le-FAN-te."
+  },
+  {
+   "id": "c3-02",
+   "part": "c3",
+   "t": "test",
+   "q": "¿Cuál es la sílaba tónica de «elefante»?",
+   "o": [
+    "fan",
+    "e",
+    "te"
+   ],
+   "c": 0,
+   "e": "e-le-FAN-te."
+  },
+  {
+   "id": "c3-03",
+   "part": "c3",
+   "t": "test",
+   "q": "Si la sílaba tónica es la última, la palabra es…",
+   "o": [
+    "Aguda",
+    "Llana",
+    "Esdrújula"
+   ],
+   "c": 0,
+   "e": "Agudas: tónica en la última sílaba: pa-RED."
+  },
+  {
+   "id": "c3-04",
+   "part": "c3",
+   "t": "test",
+   "q": "Si la sílaba tónica es la penúltima, la palabra es…",
+   "o": [
+    "Llana",
+    "Aguda",
+    "Esdrújula"
+   ],
+   "c": 0,
+   "e": "Llanas: tónica en la penúltima: bo-TE-lla."
+  },
+  {
+   "id": "c3-05",
+   "part": "c3",
+   "t": "test",
+   "q": "Si la sílaba tónica es la antepenúltima, la palabra es…",
+   "o": [
+    "Esdrújula",
+    "Llana",
+    "Aguda"
+   ],
+   "c": 0,
+   "e": "Esdrújulas: tónica en la antepenúltima: RÁ-pi-do."
+  },
+  {
+   "id": "c3-06",
+   "part": "c3",
+   "t": "test",
+   "q": "«Café» es una palabra…",
+   "o": [
+    "Aguda",
+    "Llana",
+    "Esdrújula"
+   ],
+   "c": 0,
+   "e": "ca-FÉ: la tónica es la última."
+  },
+  {
+   "id": "c3-07",
+   "part": "c3",
+   "t": "test",
+   "q": "«Lápiz» es una palabra…",
+   "o": [
+    "Llana",
+    "Aguda",
+    "Esdrújula"
+   ],
+   "c": 0,
+   "e": "LÁ-piz: la tónica es la penúltima."
+  },
+  {
+   "id": "c3-08",
+   "part": "c3",
+   "t": "test",
+   "q": "«Pájaro» es una palabra…",
+   "o": [
+    "Esdrújula",
+    "Llana",
+    "Aguda"
+   ],
+   "c": 0,
+   "e": "PÁ-ja-ro: la tónica es la antepenúltima."
+  },
+  {
+   "id": "c3-09",
+   "part": "c3",
+   "t": "test",
+   "q": "¿Cuál de estas palabras es aguda?",
+   "o": [
+    "Ratón",
+    "Campana",
+    "Plátano"
+   ],
+   "c": 0,
+   "e": "ra-TÓN. Cam-PA-na es llana y PLÁ-ta-no, esdrújula."
+  },
+  {
+   "id": "c3-10",
+   "part": "c3",
+   "t": "test",
+   "q": "¿Cuál de estas palabras es llana?",
+   "o": [
+    "Marzo",
+    "Pincel",
+    "Tarántula"
+   ],
+   "c": 0,
+   "e": "MAR-zo. Pin-CEL es aguda y ta-RÁN-tu-la, esdrújula."
+  },
+  {
+   "id": "c3-11",
+   "part": "c3",
+   "t": "test",
+   "q": "¿Cuál de estas palabras es esdrújula?",
+   "o": [
+    "Tarántula",
+    "Albornoz",
+    "Goma"
+   ],
+   "c": 0,
+   "e": "ta-RÁN-tu-la."
+  },
+  {
+   "id": "c3-12",
+   "part": "c3",
+   "t": "test",
+   "q": "Ordena las sílabas «ba - al - ñil». ¿Qué palabra es?",
+   "o": [
+    "Albañil, aguda",
+    "Albañil, llana",
+    "Albañil, esdrújula"
+   ],
+   "c": 0,
+   "e": "al-ba-ÑIL: tónica en la última, aguda.",
+   "r": 1
+  },
+  {
+   "id": "c3-13",
+   "part": "c3",
+   "t": "test",
+   "q": "Ordena las sílabas «co - li - brí». ¿Qué palabra es?",
+   "o": [
+    "Colibrí, aguda",
+    "Colibrí, llana",
+    "Colibrí, esdrújula"
+   ],
+   "c": 0,
+   "e": "co-li-BRÍ: aguda."
+  },
+  {
+   "id": "c3-14",
+   "part": "c3",
+   "t": "test",
+   "q": "Adivinanza: «Soy el sexto de la semana y todos me esperan con ganas». Es una esdrújula:",
+   "o": [
+    "Sábado",
+    "Domingo",
+    "Viernes"
+   ],
+   "c": 0,
+   "e": "SÁ-ba-do: esdrújula."
+  },
+  {
+   "id": "c3-15",
+   "part": "c3",
+   "t": "test",
+   "q": "¿Cuál es la sílaba tónica de «espectáculo»?",
+   "o": [
+    "tá",
+    "pec",
+    "lo"
+   ],
+   "c": 0,
+   "e": "es-pec-TÁ-cu-lo."
+  },
+  {
+   "id": "c3-16",
+   "part": "c3",
+   "t": "test",
+   "q": "¿Cuál es la sílaba tónica de «último»?",
+   "o": [
+    "úl",
+    "ti",
+    "mo"
+   ],
+   "c": 0,
+   "e": "ÚL-ti-mo: esdrújula."
+  },
+  {
+   "id": "c3-17",
+   "part": "c3",
+   "t": "vf",
+   "q": "«Favorito» es una palabra llana.",
+   "c": true,
+   "e": "fa-vo-RI-to: la tónica es la penúltima."
+  },
+  {
+   "id": "c3-18",
+   "part": "c3",
+   "t": "vf",
+   "q": "«Comencé» es una palabra esdrújula.",
+   "c": false,
+   "e": "co-men-CÉ: es aguda."
+  },
+  {
+   "id": "c4-01",
+   "part": "c4",
+   "t": "test",
+   "q": "El payaso de la corte es un…",
+   "o": [
+    "bufón",
+    "vufón",
+    "bufon"
+   ],
+   "c": 0,
+   "e": "Las palabras que empiezan por bu- se escriben con b."
+  },
+  {
+   "id": "c4-02",
+   "part": "c4",
+   "t": "test",
+   "q": "Elige bien escrita: «El perro ___ su pelota».",
+   "o": [
+    "busca",
+    "vusca",
+    "buzca"
+   ],
+   "c": 0,
+   "e": "Bus- se escribe con b: busca."
+  },
+  {
+   "id": "c4-03",
+   "part": "c4",
+   "t": "test",
+   "q": "¿Cómo se escribe el color?",
+   "o": [
+    "burdeos",
+    "vurdeos",
+    "burdeoz"
+   ],
+   "c": 0,
+   "e": "Bur- se escribe con b: burdeos."
+  },
+  {
+   "id": "c4-04",
+   "part": "c4",
+   "t": "test",
+   "q": "Notar algo con los sentidos es…",
+   "o": [
+    "percibir",
+    "percivir",
+    "perzibir"
+   ],
+   "c": 0,
+   "e": "Los verbos terminados en -bir van con b: percibir."
+  },
+  {
+   "id": "c4-05",
+   "part": "c4",
+   "t": "test",
+   "q": "Pagar a alguien por un trabajo es…",
+   "o": [
+    "retribuir",
+    "retrivuir",
+    "retribuyr"
+   ],
+   "c": 0,
+   "e": "Los verbos en -buir van con b: retribuir."
+  },
+  {
+   "id": "c4-06",
+   "part": "c4",
+   "t": "test",
+   "q": "Los verbos en -bir van con b. ¿Cuál es una excepción?",
+   "o": [
+    "hervir",
+    "recibir",
+    "escribir"
+   ],
+   "c": 0,
+   "e": "Excepciones: hervir, servir y vivir."
+  },
+  {
+   "id": "c4-07",
+   "part": "c4",
+   "t": "test",
+   "q": "Mi hermano sabe ___ la pasta.",
+   "o": [
+    "hervir",
+    "herbir",
+    "erbir"
+   ],
+   "c": 0,
+   "e": "Hervir es una excepción: va con v."
+  },
+  {
+   "id": "c4-08",
+   "part": "c4",
+   "t": "test",
+   "q": "Ayer ___ muchas personas en la biblioteca.",
+   "o": [
+    "había",
+    "havía",
+    "abía"
+   ],
+   "c": 0,
+   "e": "Todas las formas de haber van con b: había."
+  },
+  {
+   "id": "c4-09",
+   "part": "c4",
+   "t": "test",
+   "q": "Es importante ___ agua todos los días.",
+   "o": [
+    "beber",
+    "veber",
+    "bever"
+   ],
+   "c": 0,
+   "e": "Todas las formas de beber van con b."
+  },
+  {
+   "id": "c4-10",
+   "part": "c4",
+   "t": "test",
+   "q": "¿Cómo se escribe esta forma de deber?",
+   "o": [
+    "debimos",
+    "devimos",
+    "devemos"
+   ],
+   "c": 0,
+   "e": "Todas las formas de deber van con b."
+  },
+  {
+   "id": "c4-11",
+   "part": "c4",
+   "t": "test",
+   "q": "¿Cómo se escribe esta forma de saber?",
+   "o": [
+    "sabrán",
+    "savrán",
+    "zabrán"
+   ],
+   "c": 0,
+   "e": "Todas las formas de saber van con b."
+  },
+  {
+   "id": "c4-12",
+   "part": "c4",
+   "t": "test",
+   "q": "Cumplir con tus tareas es tener…",
+   "o": [
+    "responsabilidad",
+    "responsavilidad",
+    "responsabilida"
+   ],
+   "c": 0,
+   "e": "Las palabras en -bilidad van con b."
+  },
+  {
+   "id": "c4-13",
+   "part": "c4",
+   "t": "test",
+   "q": "La ___ de la pierna mejoró.",
+   "o": [
+    "movilidad",
+    "movibilidad",
+    "mobilidad"
+   ],
+   "c": 0,
+   "e": "Movilidad es la excepción de -bilidad: va con v."
+  },
+  {
+   "id": "c4-14",
+   "part": "c4",
+   "t": "test",
+   "q": "Tiene mucha ___ para dibujar.",
+   "o": [
+    "habilidad",
+    "havilidad",
+    "abilidad"
+   ],
+   "c": 0,
+   "e": "-bilidad se escribe con b."
+  },
+  {
+   "id": "c4-15",
+   "part": "c4",
+   "t": "test",
+   "q": "El equipo fue muy ___.",
+   "o": [
+    "bravo",
+    "brabo",
+    "bravvo"
+   ],
+   "c": 0,
+   "e": "Adjetivo llano en -avo: con v."
+  },
+  {
+   "id": "c4-16",
+   "part": "c4",
+   "t": "test",
+   "q": "Marcó un gol ___ para ganar.",
+   "o": [
+    "decisivo",
+    "decisibo",
+    "dezisivo"
+   ],
+   "c": 0,
+   "e": "Adjetivo llano en -ivo: con v."
+  },
+  {
+   "id": "c4-17",
+   "part": "c4",
+   "t": "test",
+   "q": "Una herida pequeña y poco grave es…",
+   "o": [
+    "leve",
+    "lebe",
+    "lleve"
+   ],
+   "c": 0,
+   "e": "Adjetivo llano en -eve: con v."
+  },
+  {
+   "id": "c4-18",
+   "part": "c4",
+   "t": "test",
+   "q": "¿Cuál está bien escrita?",
+   "o": [
+    "vivo",
+    "bibo",
+    "vibo"
+   ],
+   "c": 0,
+   "e": "Los adjetivos en -ivo van con v."
+  },
+  {
+   "id": "c4-19",
+   "part": "c4",
+   "t": "vf",
+   "q": "Todas las palabras terminadas en -bilidad se escriben con b, sin excepción.",
+   "c": false,
+   "e": "La excepción es movilidad."
+  },
+  {
+   "id": "c4-20",
+   "part": "c4",
+   "t": "vf",
+   "q": "«Servir» se escribe con v aunque termina en -vir.",
+   "c": true,
+   "e": "Hervir, servir y vivir son las excepciones."
+  },
+  {
+   "id": "c5-01",
+   "part": "c5",
+   "t": "test",
+   "q": "¿Qué tienen en común el cuento y la novela?",
+   "o": [
+    "Los dos son textos narrativos con la misma estructura",
+    "Los dos son poemas",
+    "Los dos son cartas"
+   ],
+   "c": 0,
+   "e": "Los dos cuentan una historia con inicio, nudo y desenlace."
+  },
+  {
+   "id": "c5-02",
+   "part": "c5",
+   "t": "test",
+   "q": "¿Cuál es más extensa?",
+   "o": [
+    "La novela",
+    "El cuento",
+    "Las dos igual"
+   ],
+   "c": 0,
+   "e": "La novela es una narración más extensa que el cuento."
+  },
+  {
+   "id": "c5-03",
+   "part": "c5",
+   "t": "test",
+   "q": "¿En qué parte se presentan el lugar, los personajes y el tiempo?",
+   "o": [
+    "En el inicio",
+    "En el nudo",
+    "En el desenlace"
+   ],
+   "c": 0,
+   "e": "El inicio presenta personajes, lugar y tiempo."
+  },
+  {
+   "id": "c5-04",
+   "part": "c5",
+   "t": "test",
+   "q": "¿En qué parte se complica la historia?",
+   "o": [
+    "En el nudo",
+    "En el inicio",
+    "En el desenlace"
+   ],
+   "c": 0,
+   "e": "En el nudo suceden la acción y el conflicto."
+  },
+  {
+   "id": "c5-05",
+   "part": "c5",
+   "t": "test",
+   "q": "¿En qué parte se resuelve el conflicto?",
+   "o": [
+    "En el desenlace",
+    "En el nudo",
+    "En el inicio"
+   ],
+   "c": 0,
+   "e": "En el desenlace se resuelve el conflicto y termina la historia."
+  },
+  {
+   "id": "c5-06",
+   "part": "c5",
+   "t": "test",
+   "q": "¿Cuál es el orden de la estructura de una narración?",
+   "o": [
+    "Inicio, nudo y desenlace",
+    "Nudo, inicio y desenlace",
+    "Desenlace, nudo e inicio"
+   ],
+   "c": 0,
+   "e": "Inicio → nudo → desenlace."
+  },
+  {
+   "id": "c5-07",
+   "part": "c5",
+   "t": "test",
+   "q": "¿Dónde hay normalmente más personajes?",
+   "o": [
+    "En la novela",
+    "En el cuento",
+    "En los dos igual"
+   ],
+   "c": 0,
+   "e": "En los cuentos hay menos personajes que en la novela."
+  },
+  {
+   "id": "c5-08",
+   "part": "c5",
+   "t": "test",
+   "q": "¿Cómo son los personajes de los cuentos?",
+   "o": [
+    "Planos: buenos o malos",
+    "Muy complejos",
+    "Siempre animales"
+   ],
+   "c": 0,
+   "e": "En los cuentos los personajes son planos: buenos o malos."
+  },
+  {
+   "id": "c5-09",
+   "part": "c5",
+   "t": "test",
+   "q": "¿Cómo son los personajes de las novelas?",
+   "o": [
+    "Más complejos: con virtudes y defectos a la vez",
+    "Siempre buenos",
+    "Siempre malos"
+   ],
+   "c": 0,
+   "e": "En las novelas pueden tener a la vez virtudes y defectos."
+  },
+  {
+   "id": "c5-10",
+   "part": "c5",
+   "t": "vf",
+   "q": "En las novelas suelen aparecer más personajes secundarios que en los cuentos.",
+   "c": true,
+   "e": "Sí, la novela tiene más personajes secundarios."
+  },
+  {
+   "id": "c5-11",
+   "part": "c5",
+   "t": "vf",
+   "q": "Los acontecimientos de las novelas suelen ocurrir en un solo lugar.",
+   "c": false,
+   "e": "Suelen ocurrir en distintos lugares."
+  },
+  {
+   "id": "c5-12",
+   "part": "c5",
+   "t": "vf",
+   "q": "Los personajes de un cuento son muy complejos, mientras que la novela tiene personajes planos.",
+   "c": false,
+   "e": "Es al revés: planos en el cuento, complejos en la novela."
+  },
+  {
+   "id": "c5-13",
+   "part": "c5",
+   "t": "test",
+   "q": "En Blancanieves, la madrastra es…",
+   "o": [
+    "Un personaje protagonista malo",
+    "Un personaje secundario bueno",
+    "Un personaje secundario malo"
+   ],
+   "c": 0,
+   "e": "Los malos se enfrentan a los buenos: es protagonista mala."
+  },
+  {
+   "id": "c5-14",
+   "part": "c5",
+   "t": "test",
+   "q": "En Blancanieves, los siete enanitos son…",
+   "o": [
+    "Personajes secundarios que ayudan a los buenos",
+    "Protagonistas malos",
+    "Personajes que ayudan a los malos"
+   ],
+   "c": 0,
+   "e": "Los secundarios ayudan a los buenos o a los malos."
+  },
+  {
+   "id": "c5-15",
+   "part": "c5",
+   "t": "test",
+   "q": "El cuervo de la madrastra es…",
+   "o": [
+    "Un personaje secundario que ayuda a los malos",
+    "El protagonista bueno",
+    "Un personaje secundario que ayuda a los buenos"
+   ],
+   "c": 0,
+   "e": "Ayuda a la madrastra, que es la mala."
+  },
+  {
+   "id": "c5-16",
+   "part": "c5",
+   "t": "test",
+   "q": "¿Qué puede ser un personaje secundario?",
+   "o": [
+    "Un amigo, un familiar, una mascota o un ser fantástico",
+    "Solo un rey",
+    "Solo el narrador"
+   ],
+   "c": 0,
+   "e": "Los secundarios pueden ser muchas cosas: amigo, familiar, mascota, ser fantástico…"
+  },
+  {
+   "id": "c5-17",
+   "part": "c5",
+   "t": "test",
+   "q": "Los protagonistas buenos de la historia…",
+   "o": [
+    "Tienen cualidades positivas",
+    "Se enfrentan siempre a los buenos",
+    "Solo aparecen al final"
+   ],
+   "c": 0,
+   "e": "Son los buenos: tienen cualidades positivas."
+  }
+ ]
+}
