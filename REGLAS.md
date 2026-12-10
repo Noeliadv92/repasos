@@ -9,7 +9,7 @@ Si una regla cambia, se actualiza aquí en el mismo cambio. Este es el único do
 
 ## 0. Lo esencial (si solo lees esto)
 
-1. Cada tema se repasa **el día antes del examen del cole, en 1 hora como máximo**.
+1. Cada tema se repasa **el día antes del examen del cole, en más o menos 1 hora** (10/12/2026, la madre: «si pasa de 1 h no pasa nada; que entre todo el temario de las fotos»).
 2. **Examen inicial** (4 preguntas por parte; 3 en las partes de menos de 14, como mates) → **se practican solo las partes que falla** (lección + tanda) → **examen final** de 15 (al menos 3 de cada parte), siempre abierto.
 3. **Tema sabido = 8 o más en el examen final y ninguna parte floja en él** (parte floja = 2 o más fallos y menos del 70 % de sus preguntas). Si no, practica esas partes y repite el final. Las mismas reglas valen para cualquier asignatura y tema nuevo.
 4. **Unas 16 preguntas en uso por parte**, como máximo 5 partes. Los exámenes no cambian (4 por parte en el inicial, 3 en las partes de menos de 14; 15 en el final); la práctica de una parte floja lleva todas las que no ha visto hoy. **El mismo día no se repite ninguna pregunta** y una acertada sale como mucho dos veces más, entre examen inicial, práctica y examen final (solo vuelven a propósito hasta 2 falladas en la práctica). Mates se queda con unas 8 por parte (decidido por la madre).
@@ -41,7 +41,7 @@ Todo esto es automático en la app y vale igual para todos los temas.
 
 ### Examen inicial
 
-- **Cada tema empieza con un examen inicial:** 4 preguntas de cada parte que tenga 14 o más en uso (si el tema tiene como mucho 4 partes), y 3 de las partes más pequeñas como las de mates (10/12/2026, pedido por la madre: «una pregunta más de cada sección sin que luego se repitan»; con 8 por parte no llegarían para practicar sin repetir). Unos 10-13 minutos, corregidas al momento. Elige primero las que no ha visto hoy.
+- **Cada tema empieza con un examen inicial:** 4 preguntas de cada parte que tenga 14 o más en uso, y 3 de las partes más pequeñas como las de mates (10/12/2026, pedido por la madre: «una pregunta más de cada sección sin que luego se repitan»; con 8 por parte no llegarían para practicar sin repetir). Unos 10-13 minutos, corregidas al momento. Elige primero las que no ha visto hoy.
 - **Por qué 3 y no 2** (9/12/2026, pedido por la madre para saber bien qué no sabe): con 2, una parte que no sabe pasaba como sabida 1 de cada 6 veces acertando de suerte; con 3, 1 de cada 15. Repreguntar solo cuando falla 1 de 2 se descartó: ahorra minutos pero deja escapar más partes flojas.
 - **Parte con todas bien → «repàs curt» de 5 preguntas** (sin lección) antes del examen final (10/12/2026, pedido por la madre: con un 8 en el inicial parecía que ya no había que estudiar). Solo las que no ha visto hoy y sin gastar las que guarda para el final; si no quedan, la parte cuenta como repasada. Sus minutos (unos 3 por parte) se descuentan de los 40 de práctica. Los exámenes iniciales hechos antes del 10/12/2026 siguen como estaban (la parte ya contaba como sabida).
 - **Parte con algún fallo → se practica:** su lección (se puede saltar si ya la había hecho) y una tanda con sus preguntas.
@@ -184,7 +184,7 @@ Aprendido el 8/12/2026: «437 × 4: 4 × 7 = 28…» y «4 × 4 = 16, + 1 = 17 �
 
 ## 5. Crear un tema nuevo (a partir de fotos de apuntes)
 
-El tema sale ya preparado para 1 hora, sin que haya que pedirlo. Pasos:
+El tema sale ya preparado para más o menos 1 hora, sin que haya que pedirlo, y con todo el temario de las fotos (aunque pase algo de la hora). Pasos:
 
 1. **Leer los apuntes** y corregir lo que esté mal (avisando a la familia).
 2. **Partes:** como máximo 5. Si los apuntes dan para más, se juntan partes.
@@ -317,4 +317,5 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **10/12/2026 · Subir fotos mejor.** En la subida de Valencià, 4 fotos se subieron dos veces y 16 se quedaron sin leer (cuando el lector se satura, se perdían las que esperaban). Ahora: la misma foto no se sube dos veces (huella SHA-256 del archivo, aviso «Esta foto ya estaba»), las que no se leen se reintentan solas, sale «Leídas X de Y» y un botón «Leer las que faltan», y hay un campo «¿Qué entra en el examen?» (se guarda en la subida como `examen`).
 - **10/12/2026 · Practicar una parte suelta.** La madre pidió que puedan practicar una sección concreta (por ejemplo, b/v). Cada parte de «El teu camí» se puede tocar entera (modo `part`) con su lección y sus preguntas; el camino normal de 1 hora sigue igual.
 - **10/12/2026 · El 8 del examen inicial engañaba.** La niña sacó un 8,8 en el inicial de Valencià, corrigió los fallos y parecía que ya no tenía nada que repasar. Ahora el inicial no da nota grande («es el punto de partida»), el tema enseña los 3 pasos y las partes acertadas llevan un repaso corto de 5 preguntas. Además, una fallada acertada hoy no vuelve hoy. Coste medido con simular.js (20 repasos): hasta el primer final, Els romans 44 → 53 min de media (máx. 60), Valencià S1 28 → 35, S2 35 → 44, mates 29-36 → 33-35. Cabe en 1 hora, pero justo.
-- **10/12/2026 · Examen inicial más largo.** La madre pidió una pregunta más por parte sin que se repitan después. Va con 4 en las partes de 14 o más preguntas si el tema tiene como mucho 4 partes (Valencià); Els romans (5 partes) y mates siguen con 3, porque si no pasaban de 1 hora; esos minutos de más se restan de la práctica para no pasar de 1 hora. Medido (30 repasos): hasta el primer final, Els romans 50 min de media (máx. 57), Valencià S1 39 (máx. 48), S2 46 (máx. 57), mates 30-36 (máx. 60).
+- **10/12/2026 · Examen inicial más largo.** La madre pidió una pregunta más por parte sin que se repitan después. Va con 4 en las partes de 14 o más preguntas (Medi, Valencià) y sigue con 3 en mates, que tiene pocas; la madre aceptó que pase algo de 1 hora; esos minutos de más se restan de la práctica para no pasar de 1 hora. Medido (30 repasos): hasta el primer final, Els romans 53 min de media (máx. 65), Valencià S1 39 (máx. 48), S2 46 (máx. 57), mates 30-36 (máx. 60).
+- **10/12/2026 · La hora no es un límite fijo.** La madre: «si pasa de 1 h no pasa nada; que entre todo el temario de las fotos». Al crear un tema, entra todo lo de los apuntes (sin preguntas de lecturas del libro). simular.js avisa a partir de 60 min y solo da error por encima de 75.

@@ -882,7 +882,7 @@ function spread(cand,n,base=[]){const g=new Map();for(const q of cand){if(!g.has
   for(const capped of [true,false])while(out.length<n){let took=false;for(const [p,x] of g){if(out.length>=n)break;if(x.length&&(!capped||(cnt[p]||0)<cap)){out.push(x.shift());cnt[p]=(cnt[p]||0)+1;took=true}}if(!took)break}return out}
 /* ---------- Examen inicial: 3 preguntas por parte (2 hasta el 9/12/2026: con 2 se escapaban más partes flojas acertadas de suerte). Las partes con las 3 bien quedan hechas; las demás se practican ---------- */
 const INI_N=3,INI_BIG=14; /* examen inicial: 3 preguntas por parte; 10/12/2026 (pedido por la madre): 4 si la parte tiene 14 o más en uso; con menos (mates), 3 para no repetir. Sus minutos de más se descuentan de la práctica (pracCap) */
-const iniN=pid=>inUse(pid).length>=INI_BIG&&TD[S.tema].parts.filter(p=>inUse(p.id).length).length<=4?INI_N+1:INI_N; /* con 5 partes (Els romans) no cabe en 1 hora: 3 */
+const iniN=pid=>inUse(pid).length>=INI_BIG?INI_N+1:INI_N; /* 10/12/2026 la madre: «si pasa de 1 h no pasa nada» */
 const inUse=pid=>TD[S.tema].preguntes.filter(q=>q.part===pid&&!q.r&&q.t!=='fitxa');
 /* Punto de partida: el último examen inicial o examen final. Final con 8 o más → todo sabido; con menos → se practican sus partes falladas */
 const SABUT=8,FLOJA_KO=2,FLOJA_PC=70; /* Tema sabido = 8 o más en el final y ninguna parte floja en él */
