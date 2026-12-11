@@ -264,7 +264,10 @@ async function fbInit(){
     if(EMU){Au.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(fs,'127.0.0.1',8080)}
     ACC.fb={Au,F,auth,fs};Au.onAuthStateChanged(auth,u=>accSet(u))}
   catch(e){ACC.ready=true;ACC.err=true;render()}}
+/* 11/12/2026: el móvil preguntaba «¿Guardar contraseña?» más tarde, al navegar. Al entrar se vacían los campos de contraseña antes de quitar el formulario, y también al cambiar de pantalla */
+const pwClear=()=>{for(const i of document.querySelectorAll('input[type=password]'))i.value=''};
 async function accSet(u){
+  if(u)pwClear();
   ACC.ready=true;ACC.err=false;clearTimeout(ACC.T);ACC.dirty.clear();
   if(!u){ACC.user=ACC.name=null;P={};SES={};S.run=null;render();return}
   ACC.user=u.uid;ACC.name=(u.email||'').replace(MAIL,'');
@@ -592,11 +595,11 @@ function progresoView(kid){
   /* 11/12/2026 (prototipo L, elegido por la madre): asignaturas en lista, primero la que tiene la parte más floja.
      Cada una: su barra verde (aciertos) y roja (fallos), «🔎 Lo que más te cuesta» en rojo y tocable para practicarla,
      «💪 Lo que mejor se te da» como texto (no se toca), y sus temas plegados. */
-  const AS=A.map(a=>{const ids=order.filter(t=>t.asig===a).map(t=>t.id);return{a,ids,w:weakParts(ids)[0],g:strongParts(ids)[0]}}).sort((x,y)=>(x.w?x.w.a.pc:101)-(y.w?y.w.a.pc:101));
-  const prt=(x,w)=>{const tg=w&&!kid?'button':'div';return `<${tg} class="ppt ${w?'w':'g'}${kid?' ro':''}"${tg==='button'?` data-a="practgo" data-t="${esc(x.t)}" data-p="${esc(x.p.id)}"`:''}><span class="tn"><small class="lb">${w?'🔎 '+tx('El que més et costa'):'💪 '+tx('El que millor se te dona')}</small><b>${esc(x.p.titol)}</b><small>${esc(x.d.titol)}</small></span><span class="pv"><span class="meter r"><i style="width:${x.a.pc}%"></i><i class="f" style="left:${x.a.pc}%;width:${100-x.a.pc}%"></i></span><em>${tx('{p} % encerts',{p:x.a.pc})}</em></span></${tg}>`};
+  const AS=A.map(a=>{const ids=order.filter(t=>t.asig===a).map(t=>t.id);return{a,ids,w:weakParts(ids).slice(0,2),g:strongParts(ids).slice(0,2)}}).sort((x,y)=>(x.w[0]?x.w[0].a.pc:101)-(y.w[0]?y.w[0].a.pc:101));
+  const prt=(x,w,i)=>{const tg=w&&!kid?'button':'div';return `<${tg} class="ppt ${w?'w':'g'}${kid?' ro':''}"${tg==='button'?` data-a="practgo" data-t="${esc(x.t)}" data-p="${esc(x.p.id)}"`:''}><span class="tn">${i?'':`<small class="lb">${w?'🔎 '+tx('El que més et costa'):'💪 '+tx('El que millor se te dona')}</small>`}<b>${esc(x.p.titol)}</b><small>${esc(x.d.titol)}</small></span><span class="pv"><span class="meter r"><i style="width:${x.a.pc}%"></i><i class="f" style="left:${x.a.pc}%;width:${100-x.a.pc}%"></i></span><em>${tx('{p} % encerts',{p:x.a.pc})}</em></span></${tg}>`};
   for(const {a,ids,w,g} of AS){const k=ids.filter(id=>G[id].ok).length,r=acc(ids.flatMap(id=>TD[id].preguntes));
     h+=`<section class="card pasg"><div class="pah"><h3 class="asigt" style="--h:${hue(slug(a))}">${esc(a)}</h3><small>${tx(ids.length===1?'{k} de 1 tema sabut':'{k} de {n} temes sabuts',{k,n:ids.length})}</small></div>`+
-      meter(r,'r')+(w?prt(w,1):'')+(g?prt(g,0):'')+
+      meter(r,'r')+w.map((x,i)=>prt(x,1,i)).join('')+g.map((x,i)=>prt(x,0,i)).join('')+
       `<details class="ptem"><summary>${tx(ids.length===1?'Veure el seu tema':'Veure els seus {n} temes',{n:ids.length})}</summary>`+
       ids.map(id=>{const g=G[id],tg=kid?'div':'a';
         return `<${tg} class="trow"${kid?'':` href="#t-${esc(id)}"`}><span class="tn"><b>${esc(TD[id].titol)}</b>${g.ok?'':`<small>${g.t}</small>`}</span>${g.best===null?'':`<span class="nchip ${g.ok?'ok':'w'}" title="${tx('Nota de l’examen final')}">${g.ok?'🎉':'📝'} ${fmtN(g.best)}</span>`}</${tg}>`}).join('')+`</details></section>`}
@@ -1100,7 +1103,7 @@ document.addEventListener('keydown',e=>{const R=S.run;if(!R||R.i>=R.qs.length||e
   if(R.res[R.i]==null&&q.t==='test'&&R.mode!=='cards'&&n>=0){const oi=R.ord[R.i][n%4];if(oi!=null)answer(oi)}});
 /* Al salir de «Mi progreso», se cierra «Borrar mi usuario» y se vacía su contraseña: si se quedaba abierto, el navegador
    rellenaba la contraseña cada vez y luego preguntaba si quería guardarla (10/12/2026). */
-addEventListener('hashchange',()=>{if(DEL.open&&location.hash!=='#progreso'){const d=$('#d-pass');if(d)d.value='';DEL.open=false;DEL.msg=''}render()});
+addEventListener('hashchange',()=>{pwClear();if(DEL.open&&location.hash!=='#progreso'){DEL.open=false;DEL.msg=''}render()});
 
 async function cloud(){
   if(!window.claude){U.ready=true;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(fbOn())fbInit();else setSave('local');return}
