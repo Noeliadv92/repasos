@@ -576,7 +576,7 @@ function temaGoal(id){const old=S.tema;S.tema=id;let e,sb,fin,pt;const fx=(SES[i
   const pc=sb?100:e.ini&&e.tot?Math.round(100*(e.tot-e.pend)/e.tot):0;
   const best=sb?Math.round(100*sb.ok/sb.n)/10:fx.length?Math.max(...fx.map(s=>Math.round(100*s.ok/s.n)/10)):null;
   /* 11/12/2026: con un 8 o más pero sin estar sabido (parte floja), no decir «cal un 8»: ya lo tiene */
-  const hi=fin&&best!==null&&best>=8;
+  const lf=fx.length?fx.reduce((x,y)=>y.t>x.t?y:x):null,hi=fin&&lf&&lf.ok/lf.n>=0.8;/* la nota del último final, no la mejor */
   const t=sb?tx('Sabut · nota de l’examen final: {n}',{n:fmtN(Math.round(100*sb.ok/sb.n)/10)}):pt?pendTx(pt):hi&&(!e.ini||!e.pend)?tx('Bona nota! Però una part et costa: practica-la i torna a fer l’examen final'):!e.ini?tx(fin?'Practica el que et costa i torna a fer l’examen final (cal un 8)':'Encara no has fet l’examen inicial'):e.pend?tx(e.pend===1?'Només et falta practicar 1 part':'Et falten {n} parts per practicar',{n:e.pend}):tx(fin?'Ho has practicat tot. Torna a fer l’examen final (cal un 8)':'Ho tens tot practicat! Fes l’examen final');
   return{ok:!!sb,pc,t,best}}
 /* 10/12/2026 (elegido por la madre): compacto y sin repetir. Arriba 4 cifras; debajo, una tarjeta por asignatura
