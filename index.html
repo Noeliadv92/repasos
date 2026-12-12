@@ -299,7 +299,7 @@ async function doLogin(){const u=$('#l-user').value.trim().toLowerCase(),pw=$('#
   const b=$('#l-go');b.disabled=true;msg.textContent=tx(nw?'Creant l’usuari…':'Entrant…');ACC.newAcc=nw;
   try{const{Au,auth}=ACC.fb;await(nw?Au.createUserWithEmailAndPassword:Au.signInWithEmailAndPassword)(auth,u+MAIL,pw)}
   catch(e){ACC.newAcc=false;msg.textContent=tx(AUTH_ERR[e.code]||'No s’ha pogut entrar. Torna-ho a provar.');b.disabled=false}}
-async function doLogout(){ST.data=null;DEL.open=false;clearTimeout(ACC.T);lsSet();try{await fbSend()}catch(e){}S.run=null;ACC.tab='in';location.hash='#inicio';await ACC.fb.Au.signOut(ACC.fb.auth)}
+async function doLogout(){stReset();DEL.open=false;clearTimeout(ACC.T);lsSet();try{await fbSend()}catch(e){}S.run=null;ACC.tab='in';location.hash='#inicio';await ACC.fb.Au.signOut(ACC.fb.auth)}
 /* Registro de Estadísticas (solo lo ve la madre): usuario, «entrada» o «alta» y la hora. Nada más: ni IP ni aparato.
    Una entrada cada 30 min como mucho por aparato; se borra sola a los 13 meses. */
 async function logEv(u){if(isAdmin()){ACC.newAcc=false;return}const k='repas-log:'+u.uid,now=Date.now();let last=0;try{last=+localStorage.getItem(k)||0}catch(e){}
@@ -309,9 +309,10 @@ const isAdmin=()=>!!ACC.user&&(ACC.user===ADMIN_UID||(EMU&&ACC.name==='admin'));
 const ST={data:null,busy:false,err:false,gen:0};
 /* 12/12/2026: la madre se quedó en «Cargando…» en el iPhone. Una petición que no contesta (móvil en segundo plano, cobertura) dejaba la carga colgada para siempre.
    Ahora cada carga tiene 25 s; si no llega, sale el aviso con «Volver a intentar». Lo principal se pinta en cuanto llega; los totales del registro, después. */
+const stReset=()=>{ST.data=null;ST.err=false;ST.busy=false;ST.gen++};
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
 async function statsLoad(){if(ST.busy&&Date.now()-ST.t0<30000)return;const g=++ST.gen;ST.busy=true;ST.t0=Date.now();ST.err=false;ST.at=Date.now();
-  const redraw=()=>{if(g===ST.gen&&(location.hash==='#estadistiques'||location.hash.startsWith('#nen-')))render()};
+  const redraw=()=>{if(g===ST.gen&&(location.hash==='#estadistiques'||location.hash.startsWith('#nen-')))try{render()}catch(e){console.error(e)}};
   try{const{F,fs}=ACC.fb;const[ss,us,rg]=await tmo(Promise.all([F.getDocs(F.collectionGroup(fs,'temes')),F.getDocs(F.collection(fs,'usuaris')).catch(()=>({docs:[]})),
       F.getDocs(F.query(F.collection(fs,'registre'),F.orderBy('t','desc'),F.limit(1000))).catch(()=>null)]),25000);
     if(g!==ST.gen)return;ST.at=Date.now();ST.data=ss.docs.map(d=>({uid:d.ref.parent.parent.id,tema:d.id,...d.data()}));ST.names={};for(const d of us.docs)ST.names[d.id]=d.data().u||''
@@ -320,7 +321,7 @@ async function statsLoad(){if(ST.busy&&Date.now()-ST.t0<30000)return;const g=++S
       const R=F.collection(fs,'registre'),cnt=q=>F.getCount(q).then(x=>x.data().count),m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
       const MS=Array.from({length:13},(_,i)=>new Date(m0.getFullYear(),m0.getMonth()-12+i,1).getTime());
       try{const[all,al,...mc]=await tmo(Promise.all([cnt(R),F.getDocs(F.query(R,F.where('ev','==','alta'))),...MS.map((a,i)=>cnt(F.query(R,F.where('t','>=',a),F.where('t','<',MS[i+1]||9e15))))]),25000);
-        if(g===ST.gen){ST.tot={all,alta:al.docs.map(d=>d.data()),months:MS.map((a,i)=>({a,n:mc[i]}))};redraw()}}catch(e){}
+        if(g===ST.gen){ST.tot={all,alta:al.docs.map(d=>d.data()),months:MS.map((a,i)=>({a,n:mc[i]}))};if(!ST2.open)redraw()}}catch(e){}
       F.getDocs(F.query(R,F.where('t','<',Date.now()-400*864e5),F.limit(200))).then(o=>Promise.all(o.docs.map(d=>F.deleteDoc(d.ref)))).catch(()=>{})}}catch(e){if(g===ST.gen){ST.err=true;ST.busy=false;redraw()}}}
 const ST2={open:null,msg:'',sure:null,fo:{},lf:'all',lim:40};
 /* Secciones plegables de Estadísticas: se recuerda cuáles abrió la madre */
@@ -456,7 +457,7 @@ async function adminMove(from,to){const msg=$('#mv-msg');const nn=to.trim().toLo
       const chk=(await F.getDoc(ref)).data()||{};if(Object.keys(d.p||{}).some(k=>!(chk.p||{})[k]))throw new Error('verify');
       await F.deleteDoc(sd.ref)}/* solo se borra el antiguo cuando el nuevo ya lo tiene todo */
     try{await F.deleteDoc(F.doc(fs,'usuaris',from))}catch(e){}
-    ST2.open=null;ST2.msg='';ST.data=null;toast(tx('Fet! El progrés ja és de {u}.',{u:nn}));render()}
+    ST2.open=null;ST2.msg='';stReset();toast(tx('Fet! El progrés ja és de {u}.',{u:nn}));render()}
   catch(e){msg.textContent=tx('No s’ha pogut passar. Torna-ho a provar.')}}
 /* Borrar la cuenta: el niño (o su familia) borra su usuario y todo su progreso. Pide la contraseña otra vez. */
 const DEL={open:false,busy:false,msg:''};
@@ -1038,8 +1039,10 @@ function render0(){
   if(fbOn()&&!ACC.user){S.tema=null;S.run=null;$('#main').innerHTML=ACC.ready?loginView():`<p class="msg">${tx('Carregant…')}</p>`;return}
   if(h.startsWith('t-')&&TD[h.slice(2)]){if(S.tema!==h.slice(2)){S.tema=h.slice(2);S.parts=new Set(TD[S.tema].parts.map(p=>p.id));S.run=null;S.view='tema'}$('#main').innerHTML=temaView()}
   else if(h.startsWith('a-')){S.tema=null;S.run=null;$('#main').innerHTML=asigView(h.slice(2))}
-  else if(h==='estadistiques'){S.tema=null;S.run=null;$('#main').innerHTML=statsView()}
-  else if(h.startsWith('nen-')){S.tema=null;S.run=null;$('#main').innerHTML=kidView(h.slice(4))}
+  else if(h==='estadistiques'||h.startsWith('nen-')){S.tema=null;S.run=null;
+    /* 12/12/2026: si algo falla al dibujar, se dice y se puede volver a intentar (antes se quedaba el «Cargando…» de antes) */
+    try{$('#main').innerHTML=h==='estadistiques'?statsView():kidView(h.slice(4))}
+    catch(e){console.error(e);$('#main').innerHTML=`<section class="card"><h2>📊 ${tx('Estadístiques')}</h2><p class="msg">${tx('No s’han pogut carregar. Revisa la connexió.')}</p><p class="msg"><small>${esc(String(e&&e.message||e).slice(0,120))}</small></p><div class="acts"><button data-a="streload">🔄 ${tx('Tornar a provar')}</button></div></section>`}}
   else if(h==='progreso'){S.tema=null;S.run=null;$('#main').innerHTML=progresoView()}
   else if(h==='subir'&&!APP){S.tema=null;S.run=null;$('#main').innerHTML=uploadView();drawUp()}
   else{S.tema=null;S.run=null;$('#main').innerHTML=home()}}
@@ -1047,7 +1050,7 @@ function render0(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=TD[S.tema],R=S.run;
   if(a==='ltab'){ACC.tab=b.dataset.t;render();$('#l-user')?.focus();return}
   if(a==='logout'){doLogout();return}
-  if(a==='streload'){ST.data=null;ST.err=false;ST.busy=false;render();return}
+  if(a==='streload'){stReset();render();return}
   if(a==='sttab'){ST2.tab=b.dataset.t;ST2.open=null;render();return}
   if(a==='lgf'){ST2.lf=b.dataset.t;ST2.lim=40;render();return}
   if(a==='gokid'){const u=b.dataset.u;ST2.tab='nens';ST2.open=u;ST2.msg='';ST2.sure=null;render();requestAnimationFrame(()=>document.getElementById('kid-'+u)?.scrollIntoView({block:'start'}));return}
