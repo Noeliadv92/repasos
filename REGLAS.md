@@ -233,7 +233,7 @@ El tema sale ya preparado para más o menos 1 hora, sin que haya que pedirlo, y 
    - avisarla en el hilo con el enlace de la vista previa y qué probar.
 5. **Solo cuando la madre lo ha probado y fusiona el PR** se publica de verdad:
    - GitHub Pages (la web que usan los niños) se actualiza sola al fusionar;
-   - el artefacto «Temes d'estudi»: comprobar antes el progreso (db_list), no publicar si se está a mitad de un examen (mirar la hora del último progreso) y comprobarlo después (tiene que seguir entero).
+   - el artefacto «Temes d'estudi» (con `vendor/fonts/`, que lleva las letras): comprobar antes el progreso (db_list), no publicar si se está a mitad de un examen (mirar la hora del último progreso) y comprobarlo después (tiene que seguir entero).
 6. **Nunca** se sube nada directo a `main`: la rama está protegida y solo se cambia con un PR que fusiona la madre.
 7. **Si el cambio toca `tools/firestore.rules`:** pasar `tools/probar-reglas.mjs` con el emulador (instrucciones dentro del archivo) sin ningún caso mal. Las reglas se publican en Firebase (consola → Firestore → Reglas) solo después de fusionar y con el permiso de la madre.
 
@@ -276,6 +276,7 @@ tools/
   firestore.rules      Reglas de Firebase: cada niño solo ve su progreso; la madre ve los nombres y puede pasar progreso (se pegan en la consola).
   probar-reglas.mjs    Prueba las reglas de Firebase con el emulador: nadie crea temas ni toca datos de otros.
 vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de otros dominios).
+vendor/fonts/          Letras Lexend y Caveat copiadas aquí (antes venían de Google Fonts).
 ```
 
 **Comandos:**
@@ -339,3 +340,4 @@ vendor/firebase/       Librería de Firebase copiada aquí (no se carga nada de 
 - **11/12/2026 · Dos de cada.** La madre pidió que en cada asignatura de «Mi progreso» salgan 2 partes en «Lo que más te cuesta» y 2 en «Lo que mejor se te da» (si las hay). El título sale una vez, encima de la primera.
 - **11/12/2026 · Otra vez «¿Guardar contraseña?».** A la madre le seguía saliendo al navegar después de entrar. Al entrar y al cambiar de pantalla se vacían los campos de contraseña antes de quitarlos, para que el móvil no crea que se acaba de enviar una contraseña.
 - **12/12/2026 · Estadísticas se quedaban en «Cargando…».** En el iPhone (abierta desde WhatsApp) la carga se colgó y no salía nada: si una petición a Firebase no contesta (móvil en segundo plano o sin cobertura), se esperaba para siempre y las siguientes cargas no arrancaban. Ahora cada carga tiene 25 s; si no llega, sale «No se han podido cargar» con el botón «🔄 Volver a intentar». Los niños se pintan en cuanto llegan y los totales del registro, después.
+- **17/12/2026 · Revisión de seguridad.** La madre pidió revisar vulnerabilidades y ciberataques. Se comprobó que un niño no puede leer ni cambiar datos de otro, ni entrar en Estadísticas, ni colar código en los nombres (todo se escapa). Se cerraron tres huecos pequeños: (1) las letras venían de Google Fonts, así que cada aparato de los niños se conectaba a Google al abrir la web; ahora están en `vendor/fonts/` y la web solo habla con GitHub y Firebase; (2) las reglas de Firebase ponen tope de tamaño y de tipo al progreso (como mucho 1000 respuestas y 400 sesiones por tema, nombre de tema solo con letras, números y guiones), para que nadie pueda llenar la base ni las Estadísticas de basura; (3) el nombre de usuario solo puede tener los caracteres que deja la pantalla de entrar, también si alguien crea la cuenta por fuera de la web. `tools/probar-reglas.mjs` lo comprueba (35 casos).

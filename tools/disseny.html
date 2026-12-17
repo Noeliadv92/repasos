@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plantilla de disseny · Mi Repaso</title>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <!-- Muestrario de DISENO.md. Los estilos se leen de ../index.html: así siempre enseña los de verdad. -->
 <style>.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.sw div{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}.sw i{display:block;height:30px}.sw span{display:block;padding:4px 8px}
 .grp{font-size:13px;color:var(--soft);margin:14px 0 6px}.demo{display:grid;gap:12px}</style>
@@ -33,7 +32,7 @@
 <section class="card"><h2>📊 El meu progrés</h2><div class="stats"><div><i>📅</i><b>3</b><span>dies</span></div><div><i>✏️</i><b>120</b><span>respostes</span></div><div><i>🎯</i><b>78 %</b><span>encerts</span></div><div><i>🔎</i><b>22 %</b><span>errades</span></div></div></section>
 </div></main>
 <script>
-fetch('../index.html').then(r=>r.text()).then(h=>{const m=h.match(/<style>([\s\S]*?)<\/style>/);const s=document.createElement('style');s.textContent=m[1];document.head.prepend(s)});
+fetch('../index.html').then(r=>r.text()).then(h=>{const m=h.match(/<style>([\s\S]*?)<\/style>/);const s=document.createElement('style');s.textContent=m[1].replaceAll('url(vendor/','url(../vendor/');document.head.prepend(s)});
 fetch('../DISENO.md').then(r=>r.text()).then(md=>{const b=md.match(/```paleta\n([\s\S]*?)```/)[1];let h='';
   for(const l of b.split('\n')){if(!l.trim())continue;if(l.startsWith('#')&&!/^#[0-9a-f]{3,6}\b/i.test(l)){h+=`</div><p class="grp">${l.slice(1).trim()}</p><div class="sw">`;continue}
     for(const c of l.split(/\s+/).filter(Boolean))h+=`<div><i style="background:${c}"></i><span>${c}</span></div>`}

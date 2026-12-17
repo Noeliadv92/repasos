@@ -4,9 +4,12 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Repaso"><meta name="theme-color" content="#2643b5">
 <meta name="claude:search" content="Página de estudio con temas revisados por asignatura: un resumen para leer y preguntas comprobadas de tipo test, verdadero o falso, tarjetas de memoria y examen, algunas con dibujos numerados. Guarda al momento cada respuesta, el nivel de cada parte y el historial de sesiones, y permite subir fotos de los apuntes de un tema nuevo para que se prepare. Aspecto de cuaderno de rayas con cabecera azul, como unas fichas de repaso o un cuestionario de autoevaluación.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
+/* 17/12/2026: letras copiadas en vendor/fonts (antes venían de Google Fonts): así ningún aparato de los niños se conecta a Google al abrir la web. */
+@font-face{font-family:'Lexend';font-style:normal;font-weight:400 800;font-display:swap;src:url(vendor/fonts/lexend-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:400 800;font-display:swap;src:url(vendor/fonts/lexend-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/caveat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/caveat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 /* VOICE: amable y claro, como una compañera que te toma la lección
    IDEA: un cuaderno de rayas con fichas de repaso ya corregidas por el profe
    PICTURE: la hoja de la pregunta, con su dibujo numerado cuando lo hay
