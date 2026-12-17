@@ -84,7 +84,7 @@ Cada asignatura tiene siempre su color, igual en toda la web: tarjeta de la asig
 
 ## 3. Letra
 
-- **Lexend** (400, 600, 800) para todo: está hecha para leer con facilidad.
+- **Lexend** (400, 600, 800) para todo: está hecha para leer con facilidad. Las letras están copiadas en `vendor/fonts/` (Lexend es variable, de 400 a 800); nunca se cargan de Google Fonts ni de otro dominio.
 - **Caveat** (700) solo para notas «escritas a mano» (`.hand`), nunca para texto que hay que leer con atención.
 - Números de una cuenta en columna: monoespaciada (`ui-monospace`).
 - **Tamaños (9/12/2026, unificados): solo estos 9** → 12 (etiqueta, lo más pequeño, también ejes de gráficos) · 14 (texto secundario) · 15 (botón) · 16 (texto) · 17 (subtítulo, texto de lección) · 22 (botón grande, título en el móvil) · 24 (título) · 28 (nota «a mano», número grande) · 36 (emoji grande).

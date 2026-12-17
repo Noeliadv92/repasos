@@ -15,7 +15,9 @@ service cloud.firestore {
     // El nombre que se guarda tiene que ser el usuario con el que se entró (zorro-27 → zorro-27@noeliadv92.github.io).
     // Así nadie puede salir en Estadísticas con el nombre de otro niño ni con el de la madre.
     function isMyName(u) {
-      return u is string && u.size() <= 20
+      // 17/12/2026: además, solo letras sin acento, números, «.», «_» y «-» (lo mismo que deja la pantalla de entrar):
+      // así nadie puede colar símbolos raros en Estadísticas creando la cuenta por fuera de la web.
+      return u is string && u.matches('^[a-z0-9][a-z0-9._-]{2,19}$')
         && request.auth.token.email == u + '@noeliadv92.github.io';
     }
     match /{path=**}/temes/{tema} {
@@ -26,15 +28,21 @@ service cloud.firestore {
       allow read, delete: if isOwner(uid) || isAdmin();
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly(['u', 't'])
+        && request.resource.data.t is int
         && isMyName(request.resource.data.u);
     }
     match /usuaris/{uid}/temes/{tema} {
       allow read, delete: if isOwner(uid);
       // La madre también escribe para pasar el progreso a un usuario nuevo.
+      // 17/12/2026: límites de tamaño y de tipo. Un tema tiene como mucho unas 130 preguntas y lecciones y la web guarda
+      // las 400 últimas sesiones; con estos topes nadie puede llenar la base (ni las Estadísticas de la madre) de basura.
       allow create, update: if (isOwner(uid) || isAdmin())
-        && tema.size() <= 60
+        && tema.matches('^[a-z0-9-]{1,60}$')
         && request.resource.data.keys().hasOnly(['tema', 'p', 'ses', 't'])
-        && request.resource.data.tema == tema;
+        && request.resource.data.tema == tema
+        && request.resource.data.p is map && request.resource.data.p.size() <= 1000
+        && request.resource.data.ses is list && request.resource.data.ses.size() <= 400
+        && request.resource.data.t is int;
     }
 
     // Registro de Estadísticas: cada niño apunta solo sus propias entradas (usuario, tipo y hora, nada más).

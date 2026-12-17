@@ -15,7 +15,7 @@ await env.withSecurityRulesDisabled(async c=>{const d=c.firestore();
 const nino=env.authenticatedContext('nino1',{email:'zorro-27'+D}).firestore();
 const anon=env.unauthenticatedContext().firestore();
 const adm=env.authenticatedContext(ADM,{email:MAMA+D}).firestore();
-const T={tema:'x',p:{},ses:{},t:1},now=Date.now();
+const T={tema:'x',p:{},ses:[],t:1},now=Date.now();
 const casos=[
   // Contenido: nadie puede crear temas, asignaturas ni preguntas en la base de datos
   ['Niño crea un tema',()=>setDoc(doc(nino,'temes/x'),T),false],
@@ -39,14 +39,23 @@ const casos=[
   ['Niño se pone el nombre de la madre',()=>setDoc(doc(nino,'usuaris/nino1'),{u:MAMA,t:1}),false],
   ['Niño se pone el nombre de otro niño',()=>setDoc(doc(nino,'usuaris/nino1'),{u:'otro',t:1}),false],
   ['Niño apunta una entrada con el nombre de la madre',()=>addDoc(collection(nino,'registre'),{uid:'nino1',u:MAMA,ev:'entrada',t:now}),false],
+  // Basura y tamaños (17/12/2026)
+  ['Niño se pone un nombre con símbolos',()=>setDoc(doc(env.authenticatedContext('nino2',{email:'<b>x'+D}).firestore(),'usuaris/nino2'),{u:'<b>x',t:1}),false],
+  ['Niño guarda un tema con nombre raro',()=>setDoc(doc(nino,'usuaris/nino1/temes/<img>'),{tema:'<img>',p:{},ses:[],t:1}),false],
+  ['Niño guarda texto en vez de progreso',()=>setDoc(doc(nino,'usuaris/nino1/temes/x'),{tema:'x',p:'basura',ses:[],t:1}),false],
+  ['Niño guarda 1001 respuestas en un tema',()=>setDoc(doc(nino,'usuaris/nino1/temes/x'),{tema:'x',p:Object.fromEntries(Array.from({length:1001},(_,i)=>['q'+i,{ok:1}])),ses:[],t:1}),false],
+  ['Niño guarda 401 sesiones',()=>setDoc(doc(nino,'usuaris/nino1/temes/x'),{tema:'x',p:{},ses:Array.from({length:401},(_,i)=>({t:i})),t:1}),false],
+  ['Niño guarda la fecha como texto',()=>setDoc(doc(nino,'usuaris/nino1/temes/x'),{tema:'x',p:{},ses:[],t:'ayer'}),false],
   // Lo que sí tiene que funcionar
+  ['Niño guarda un tema lleno (130 respuestas y 400 sesiones)',()=>setDoc(doc(nino,'usuaris/nino1/temes/mates-tema3'),{tema:'mates-tema3',p:Object.fromEntries(Array.from({length:130},(_,i)=>['q'+i,{ok:1,ko:0,t:now}])),ses:Array.from({length:400},(_,i)=>({t:now-i,m:'test',ok:1,n:1})),t:now}),true],
+  ['Niño con punto y guion bajo en el nombre',()=>setDoc(doc(env.authenticatedContext('nino3',{email:'zorro.27_b'+D}).firestore(),'usuaris/nino3'),{u:'zorro.27_b',t:now}),true],
   ['Niño guarda su progreso',()=>setDoc(doc(nino,'usuaris/nino1/temes/x'),T),true],
   ['Niño guarda su nombre',()=>setDoc(doc(nino,'usuaris/nino1'),{u:'zorro-27',t:1}),true],
   ['Niño apunta su entrada',()=>addDoc(collection(nino,'registre'),{uid:'nino1',u:'zorro-27',ev:'entrada',t:now}),true],
   ['Niño borra su progreso',()=>deleteDoc(doc(nino,'usuaris/nino1/temes/x')),true],
   ['La madre lee el progreso de un niño',()=>getDoc(doc(adm,'usuaris/otro/temes/t1')),true],
   ['La madre ve la lista de usuarios',()=>getDocs(collection(adm,'usuaris')),true],
-  ['La madre pasa progreso a otro usuario',()=>setDoc(doc(adm,'usuaris/otro/temes/t2'),{tema:'t2',p:{},ses:{},t:1}),true],
+  ['La madre pasa progreso a otro usuario',()=>setDoc(doc(adm,'usuaris/otro/temes/t2'),{tema:'t2',p:{},ses:[],t:1}),true],
   ['La madre guarda su nombre',()=>setDoc(doc(adm,`usuaris/${ADM}`),{u:MAMA,t:1}),true],
 ];
 let mal=0;
